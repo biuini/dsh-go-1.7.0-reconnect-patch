@@ -101,6 +101,17 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 | SHA-256 | `23519fa2d22080cf8c531481e0953bdf90f3f9de68a54d41aed7cd93534c4fc5` |
 | 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
 
+同一 Release 还附了一个 debug 包，用于对比与抓日志：
+
+| 项 | 值 |
+| --- | --- |
+| 文件名 | `dsh-go-1.7.0-arm64-debug.apk` |
+| versionName / versionCode | `1.7.0` / `12060801` |
+| 构建方式 | `flutter build apk --debug --flavor arm64`，同样带 1.7.0 运行环境包 |
+| 与 release 的区别 | Dart 走 JIT（`kernel_blob.bin`，无 `libapp.so`）、保留断言与调试检查、带 `libVkLayer_khronos_validation.so`、未做 R8/tree-shaking |
+| 大小 / SHA-256 | 326,391,210 字节 / `80c311589367f309633837cfec593411fc2649aace1f7589d49a68c49c3c96a7` |
+| 用途 | 排查启动/运行期问题（JIT 下堆栈带完整符号）；**帧率与耗时不能代表正式表现** |
+
 APK 作为 Release 附件发布，不进入 git 历史（超过 GitHub 单文件 100 MB 限制）。
 
 ## 安装
