@@ -1,0 +1,39 @@
+name: upstream-watch
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'   # 每周一 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check upstream release and patch applicability
+        id: check
+        run: |
+          set +e
+          sh scripts/check-upstream.sh > check.log 2>&1
+          code=$?
+          set -e
+          cat check.log
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Report upstream update or patch conflict
+        if: steps.check.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 上游有更新，需要同步补丁
+        run: |
+          existing=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file check.log
+          else
+            gh issue create --title "$TITLE" --body-file check.log
+          fi
