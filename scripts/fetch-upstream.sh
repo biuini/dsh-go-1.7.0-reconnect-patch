@@ -1,25 +1,29 @@
 #!/bin/sh
-# Download the pinned upstream source tarball, verify it, and extract it to ./work.
+# 按 upstream.env 钉住的版本下载上游源码、校验 SHA-256、解压到 ./work，并打上补丁。
 set -eu
 
-TAG=v1.7.0
-SHA256=780e4f94f6e7255a064dd3b6ef4d3b20cc61c0300dd56e7d857e4dd30463785f
-URL="https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/$TAG"
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+. "$HERE/upstream.env"
+
 WORK="$HERE/work"
-TARBALL="$WORK/dsh-go-$TAG.tar.gz"
+TARBALL="$WORK/dsh-go-$UPSTREAM_TAG.tar.gz"
+SRC="$WORK/upstream-src"
 
 mkdir -p "$WORK"
 if [ ! -f "$TARBALL" ]; then
-  echo "downloading $URL"
-  curl -fL --retry 3 -o "$TARBALL.part" "$URL"
+  echo "downloading $UPSTREAM_TARBALL_URL"
+  curl -fL --retry 3 -o "$TARBALL.part" "$UPSTREAM_TARBALL_URL"
   mv "$TARBALL.part" "$TARBALL"
 fi
 
-echo "$SHA256  $TARBALL" | sha256sum -c -
+echo "$UPSTREAM_TARBALL_SHA256  $TARBALL" | sha256sum -c -
 
-rm -rf "$WORK/dsh-Go-1.7.0"
+rm -rf "$SRC"
+root=$(tar tzf "$TARBALL" | head -n 1 | cut -d/ -f1)
 tar xzf "$TARBALL" -C "$WORK" --no-same-owner --no-same-permissions
+mv "$WORK/$root" "$SRC"
 
-echo "extracted to $WORK/dsh-Go-1.7.0"
-echo "next: cd $WORK/dsh-Go-1.7.0 && git apply $HERE/patches/0001-reconnect-on-transport-close-codes.patch"
+echo "extracted $UPSTREAM_TAG to $SRC"
+echo "applying $PATCH_FILE"
+( cd "$SRC" && patch -p1 -i "$HERE/$PATCH_FILE" )
+echo "done: $SRC"

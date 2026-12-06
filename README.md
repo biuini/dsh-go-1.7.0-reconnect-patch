@@ -72,19 +72,18 @@ retryable: shutdown || heartbeat || transportClose,
 ## 复现构建
 
 ```sh
-# 1. 取上游源码并校验
-scripts/fetch-upstream.sh          # 下载 v1.7.0 tarball，校验 SHA-256，解压到 ./work
+# 1. 取上游源码、校验 SHA-256、解压到 ./work 并打补丁（版本钉在 upstream.env）
+scripts/fetch-upstream.sh
 
-# 2. 打补丁
-cd work/dsh-Go-1.7.0
-git apply ../../patches/0001-reconnect-on-transport-close-codes.patch
+# 2. 在隔离包里验证关闭语义
+scripts/verify-patch.sh work/upstream-src
 
 # 3. 准备运行环境包（从官方 1.7.0 APK 提取，运行环境与 App 版本绑定，不能跨版本混用）
 #    见 docs/BUILD.md 的「运行环境包」一节
 
-# 4. 构建
-cd app
-flutter build apk --release --flavor arm64 --target-platform android-arm64 \
+# 4. 构建（flutter build apk --release 在 AGP 9.1.0 下会丢 manifest，走 AAB + bundletool，见 docs/BUILD.md）
+cd work/upstream-src/app
+flutter build appbundle --release --flavor arm64 --target-platform android-arm64 \
   --build-name 1.7.0 --build-number 12060817 \
   --dart-define=DSH_APP_VERSION=1.7.0+12060817
 ```
@@ -108,6 +107,29 @@ APK 作为 Release 附件发布，不进入 git 历史（超过 GitHub 单文件
 
 签名与上游正式包不同，**必须先卸载已安装的 DSH Go**，否则会报签名冲突。
 卸载会清除本地会话数据；内置运行环境会在首次启动时从 APK 内解压，无需另装。
+
+## 上游更新时怎么同步
+
+版本钉在 [upstream.env](upstream.env)（tag、tarball URL、tarball SHA-256），所有脚本都读它。
+
+```sh
+sh scripts/check-upstream.sh
+```
+
+这个脚本查上游最新 release，下载对应 tarball，试打补丁，并检查上游是否已经自己改过
+`retryable` 那一行。按最后一行 `RESULT=` 分三种情况：
+
+| RESULT | 含意 | 下一步 |
+| --- | --- | --- |
+| `none` | 上游无新版本，补丁仍能干净应用 | 无需动作 |
+| `new` | 上游有新版本，补丁仍能干净应用 | 按脚本末尾打印的内容更新 `upstream.env` 的 tag / URL / SHA-256，然后跑 `scripts/verify-patch.sh work/upstream-src`，再按 [docs/BUILD.md](docs/BUILD.md) 用新版本重新出包，最后更新 README 的产物表与 `SHA256SUMS` |
+| `conflict` | 补丁打不上，或上游已自行修了这个问题 | 看 `work/conflict/` 里的上游原文件，按 [docs/PATCH.md](docs/PATCH.md) 的语义重做 hunk；若上游采用同类修法，则本仓库只需补发布一个新的 release |
+
+`scripts/check-upstream.sh` 的退出码：`0` = 无更新 / 补丁可应用，`2` = 有更新，`3` = 冲突。
+
+自动化：[.github/workflows/upstream-watch.yml](.github/workflows/upstream-watch.yml) 每周一 03:00 UTC 跑一次，
+把上游更新或补丁冲突自动开成 issue（已存在同名 issue 时改为追加评论）。也可在 Actions 页手动
+`workflow_dispatch` 触发。
 
 ## 许可
 
