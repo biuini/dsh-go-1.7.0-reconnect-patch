@@ -149,7 +149,20 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 
 ### v1.7.0-r3（当前，含 `0001 + 0002 + 0003`）
 
-Release：构建完成后更新为 `v1.7.0-r3`，文件名 `dsh-go-1.7.0-arm64-root.apk`。
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.7.0-r3>
+
+| 项 | 值 |
+| --- | --- |
+| 文件名 | `dsh-go-1.7.0-arm64-root.apk` |
+| 包名 | `io.github.ccch1mneyyy.dsh_app` |
+| versionName / versionCode | `1.7.0` / `12061351` |
+| 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
+| 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
+| 大小 | 238,037,282 字节 |
+| SHA-256 | `4c35177076e97e6d5e52b401fb2ffa61ba7cd7af10624414f65e4b3783d47193` |
+| APK 结构 | 758 个条目，含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`（52,233,096 字节） |
+| 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
+| 更新日志 | 同 Release 的 `update.json`；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
 
 ### v1.7.0-r2（含 `0001 + 0002`）
 
