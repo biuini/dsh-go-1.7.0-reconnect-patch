@@ -62,10 +62,8 @@ jobs:
           mkdir -p upstream/runtime/out/arm64-v8a/assets/runtime \
                    upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a \
                    upstream/runtime/out-tawcroot/jniLibs/arm64-v8a
-          echo '=== runtime-related APK entries ==='
-          unzip -Z1 official-arm64.apk | grep -E 'runtime|companion' | head -80 || true
-          unzip -o official-arm64.apk 'assets/runtime/*' \
-            -d upstream/runtime/out/arm64-v8a/assets
+          unzip -q -o official-arm64.apk 'assets/runtime/*' \
+            -d upstream/runtime/out/arm64-v8a
           mkdir -p jni-extract
           unzip -q -o official-arm64.apk \
             'lib/arm64-v8a/libproot.so' \
@@ -76,8 +74,11 @@ jobs:
           mv jni-extract/lib/arm64-v8a/*.so upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a/
           unzip -q -o official-arm64.apk 'lib/arm64-v8a/libtawcroot.so' -d jni-extract
           mv jni-extract/lib/arm64-v8a/libtawcroot.so upstream/runtime/out-tawcroot/jniLibs/arm64-v8a/
-          if unzip -Z1 official-arm64.apk | grep -qx 'assets/companion/whale-girl.zip'; then
-            unzip -q -o official-arm64.apk 'assets/companion/whale-girl.zip' -d upstream/app
+          if unzip -Z1 official-arm64.apk | grep -qx 'assets/flutter_assets/assets/companion/whale-girl.zip'; then
+            mkdir -p upstream/app/assets/companion
+            unzip -p official-arm64.apk \
+              'assets/flutter_assets/assets/companion/whale-girl.zip' \
+              > upstream/app/assets/companion/whale-girl.zip
             echo 'companion pack: from official APK'
           else
             echo 'companion pack: absent (build without it)'
