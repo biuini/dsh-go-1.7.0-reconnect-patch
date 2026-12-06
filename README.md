@@ -91,8 +91,8 @@ retryable: shutdown || heartbeat || transportClose,
 
 `0002`（动效优化）已用 `patch --dry-run` 验证两个 hunk 能干净应用；绘制节流需要在真机上
 按 [docs/PERFORMANCE.md](docs/PERFORMANCE.md) 的 GPU 占用方法验证。构建由 GitHub Actions
-完成，工作流会校验运行环境包清单摘要、APK 内的 manifest / resources.arsc / libapp.so，
-并输出 SHA-256。
+完成：运行 `47610765308` 全部步骤通过，运行环境包清单摘要、APK 内的 manifest /
+resources.arsc / libapp.so 均已校验，产物 758 个条目、SHA-256 见上方产物表。
 
 ## 复现构建
 
@@ -125,21 +125,30 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 
 ## 产物
 
-`v1.7.0-r1` 的旧构建**只含 `0001`**；包含 `0001 + 0002` 的新包由云端工作流发布在
-Release `v1.7.0-r2`，文件名 `dsh-go-1.7.0-arm64-perf.apk`，其 SHA-256 见该 Release 的
-`SHA256SUMS`。版本号（versionCode）按构建时间递增；但云端包使用的是新生成的 debug 密钥，
-与 r1 和上游正式包的签名都不同，安装前需要先卸载旧版。
+### v1.7.0-r2（当前，含 `0001 + 0002`）
+
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.7.0-r2>
+
+| 项 | 值 |
+| --- | --- |
+| 文件名 | `dsh-go-1.7.0-arm64-perf.apk` |
+| 包名 | `io.github.ccch1mneyyy.dsh_app` |
+| versionName / versionCode | `1.7.0` / `12061300` |
+| 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
+| 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
+| 大小 | 238,033,186 字节 |
+| SHA-256 | `cb5c2a7b371cbad594de4e23a5fee41aee29ae6c773ceefc350a4957565b607a` |
+| APK 结构 | 758 个条目，含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`（52,233,096 字节） |
+| 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
+| 更新日志 | 同 Release 的 `update.json`；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
+
+### v1.7.0-r1（旧包，仅 `0001`）
 
 | 项 | 值 |
 | --- | --- |
 | 文件名 | `dsh-go-1.7.0-arm64-patched.apk` |
-| 包名 | `io.github.ccch1mneyyy.dsh_app` |
 | versionName / versionCode | `1.7.0` / `12060817` |
-| 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
-| 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
-| 大小 | 233,404,607 字节 |
-| SHA-256 | `23519fa2d22080cf8c531481e0953bdf90f3f9de68a54d41aed7cd93534c4fc5` |
-| 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
+| 大小 / SHA-256 | 233,404,607 字节 / `23519fa2d22080cf8c531481e0953bdf90f3f9de68a54d41aed7cd93534c4fc5` |
 
 同一 Release 还附了一个 debug 包，用于对比与抓日志：
 
