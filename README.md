@@ -1,13 +1,16 @@
-# DSH Go 1.7.0 非官方修补（断连恢复 + 动效 GPU 优化）
+# DSH Go 1.7.0 非官方修补（断连恢复 + 动效 GPU 优化 + Root 通道）
 
-本仓库记录对 **DSH Go 1.7.0** 的两处修补，并提供据此构建的 ARM64 APK：
+本仓库记录对 **DSH Go 1.7.0** 的三处修补，并提供据此构建的 ARM64 APK：
 
 - `0001` 断连恢复：解决「网络断开后客户端不再重连、会话永久卡死」；
-- `0002` 动效 GPU 优化：解决高刷新率屏上开启动效后 GPU 占用过高的问题。
+- `0002` 动效 GPU 优化：解决高刷新率屏上开启动效后 GPU 占用过高的问题；
+- `0003` Android Shell root 后端：KernelSU / Magisk 用户不装 Shizuku、不开无线调试
+  也能执行系统命令；按命令调用，无常驻 root 进程。
 
-**注意**：Release `v1.7.0-r1` 的 APK 只含 `0001`；`0002` 由
+**注意**：Release `v1.7.0-r1` 只含 `0001`，`v1.7.0-r2` 含 `0001 + 0002`；最新的
+`v1.7.0-r3` 含三者，由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
-上构建，发布为 `v1.7.0-r2`。
+上构建。
 
 ## 来源
 
@@ -70,6 +73,20 @@ retryable: shutdown || heartbeat || transportClose,
 [changed-files/voice_beam.dart](changed-files/voice_beam.dart)
 原理、阈值调整与验证方法：[docs/PERFORMANCE.md](docs/PERFORMANCE.md)
 
+## Root 通道（Android Shell）
+
+Android Shell 原本只有 Shizuku 和自连 ADB 两个后端。`0003` 增加 `root` 后端：
+连接时启动一次 `su -c app_process` 宿主，协议、超时、输出上限、取消语义全部复用；
+停止、切换后端或 App 退出时宿主随之退出，**没有常驻 root 进程**。
+
+- 打开页面只查 `su` 文件，不执行 `su`、不弹授权；点「连接所选通道」才请求 root；
+- `probe()` 在执行命令前读取实际 UID，root 只接受 `uid == 0`；
+- 每条命令仍需原生确认卡，root 不绕过 `PhoneAndroidShell` 的授权逻辑；
+- root 不可用时返回 `rootMissing`，不影响 Shizuku / ADB。
+
+完整补丁：[patches/0003-root-shell-backend.patch](patches/0003-root-shell-backend.patch)
+设计、生命周期与构建注意：[docs/ROOT.md](docs/ROOT.md)
+
 构建链路记录（含 ARM64 宿主上的 AOT 交叉执行）：[docs/BUILD.md](docs/BUILD.md)
 
 ## 验证
@@ -93,6 +110,10 @@ retryable: shutdown || heartbeat || transportClose,
 按 [docs/PERFORMANCE.md](docs/PERFORMANCE.md) 的 GPU 占用方法验证。构建由 GitHub Actions
 完成：运行 `47610765308` 全部步骤通过，运行环境包清单摘要、APK 内的 manifest /
 resources.arsc / libapp.so 均已校验，产物 758 个条目、SHA-256 见上方产物表。
+
+`0003`（root 后端）已在原始文件副本上 `patch --dry-run` 验证 12 个文件可干净应用，
+应用结果与 `changed-files/` 逐字一致；Kotlin 侧的 `ShellRootBackend` 复用原有
+`ShellLink` / `ShellJobCore` 协议，构建时再由 Dart/Kotlin 编译器做完整检查。
 
 ## 复现构建
 
@@ -119,13 +140,18 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 `ubuntu-24.04`
 上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 1.7.0 APK 提取
 运行环境包并校验摘要 → Flutter 3.47.7 / JDK 17 构建 AAB → bundletool 1.18.3 转通用 APK →
-校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v1.7.0-r2`。
+校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v1.7.0-r3`。
+本地化文件由 `python3 tool/l10n_merge.py` 在构建前重新生成，root 新增文案才能编译。
 推送 `main` 上的补丁/脚本/工作流变更会自动触发，也可在 Actions 页手动触发。
 不需要自托管构建机，也不需要上游的签名密钥。
 
 ## 产物
 
-### v1.7.0-r2（当前，含 `0001 + 0002`）
+### v1.7.0-r3（当前，含 `0001 + 0002 + 0003`）
+
+Release：构建完成后更新为 `v1.7.0-r3`，文件名 `dsh-go-1.7.0-arm64-root.apk`。
+
+### v1.7.0-r2（含 `0001 + 0002`）
 
 Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.7.0-r2>
 

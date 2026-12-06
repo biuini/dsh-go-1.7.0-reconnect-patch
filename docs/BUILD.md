@@ -115,6 +115,13 @@ python3 -I tooling/check_runtime_bundle.py arm64
 
 绕行：走 AAB，再用 bundletool 转成通用 APK。
 
+构建前先重新生成本地化类（root 通道新增了文案；跳过这步会因为缺少
+`l10n.androidShellRoot*` getter 而编译失败）：
+
+```sh
+cd app && python3 tool/l10n_merge.py
+```
+
 ```sh
 # 1) 出 AAB（bundle 打包路径不受影响，AAB 内含 base/manifest/AndroidManifest.xml 与 base/resources.pb）
 flutter build appbundle --release --flavor arm64 --target-platform android-arm64 \
