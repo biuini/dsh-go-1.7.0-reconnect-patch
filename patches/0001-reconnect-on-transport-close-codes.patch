@@ -1,0 +1,45 @@
+diff --git a/packages/dsh_remote/lib/src/protocol/close_semantics.dart b/packages/dsh_remote/lib/src/protocol/close_semantics.dart
+index beb18bd..2f7f86f 100644
+--- a/packages/dsh_remote/lib/src/protocol/close_semantics.dart
++++ b/packages/dsh_remote/lib/src/protocol/close_semantics.dart
+@@ -23,10 +23,15 @@ ControlCloseClassification classifyControlClose(int? code, String? reason) {
+   final shutdown = const [4009, 4001, 1013].contains(code) && normalized == 'server shutdown';
+   final heartbeat =
+       (code == 4009 && normalized == 'heartbeat timeout') || (code == 4001 && normalized == 'CONNECTION_FAILED');
++  // A bare WebSocket-level close carries no application verdict: protocol error,
++  // dropped socket and the empty close that dart:io reports for a suspended
++  // socket all have to re-enter the reconnect path. Codes in the application
++  // range stay terminal unless they name a shutdown or a heartbeat.
++  final transportClose = code == null || (code >= 1000 && code < 4000);
+   return ControlCloseClassification(
+     serverShutdown: shutdown,
+     heartbeatTimeout: heartbeat,
+-    retryable: shutdown || heartbeat || const [1000, 1001, 1006, 1011, 1012, 1013].contains(code ?? 1006),
++    retryable: shutdown || heartbeat || transportClose,
+     replaced: code == 4003,
+   );
+ }
+diff --git a/packages/dsh_remote/test/control_close_test.dart b/packages/dsh_remote/test/control_close_test.dart
+index 94603f3..d83bf8c 100644
+--- a/packages/dsh_remote/test/control_close_test.dart
++++ b/packages/dsh_remote/test/control_close_test.dart
+@@ -20,13 +20,17 @@ void main() {
+     }
+   });
+ 
+-  test('replacement, auth and unknown application codes do not retain tunnels', () {
++  test('replacement, auth and application close codes do not retain tunnels', () {
+     expect(classifyControlClose(4003, 'CONNECTION_REPLACED').replaced, isTrue);
+     for (final code in [4001, 4002, 4003, 4004, 4008, 4011, 4012, 4999]) {
+       expect(classifyControlClose(code, 'AUTH_INVALID').retryable, isFalse);
+     }
+-    for (final code in [1000, 1001, 1006, 1011, 1012, 1013]) {
++  });
++
++  test('bare WebSocket close codes re-enter the reconnect path', () {
++    for (final code in [1000, 1001, 1002, 1003, 1006, 1008, 1011, 1012, 1013, 1015]) {
+       expect(classifyControlClose(code, '').retryable, isTrue);
+     }
++    expect(classifyControlClose(null, '').retryable, isTrue);
+   });
+ }

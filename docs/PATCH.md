@@ -1,0 +1,100 @@
+# 断连恢复修补：根因、改动与验证
+
+## 1. 现象
+
+DSH Go 1.6.1 / 1.7.0 在以下场景后不再自动重连，界面停在断开状态：
+
+- 锁屏数分钟后点亮；
+- Wi-Fi 与移动数据互切；
+- 开关飞行模式；
+- 代理/中转节点抖动导致连接被中途掐断。
+
+此时手动退出会话再进入即可恢复，说明服务端与凭据都没问题，是客户端把连接状态判成了终态。
+
+## 2. 调用链
+
+```
+WebSocket onDone / onError
+  └─ ControlChannel._onClose(code, reason)
+       └─ classifyControlClose(code, reason)      // packages/dsh_remote/lib/src/protocol/close_semantics.dart
+            └─ ControlCloseClassification.retryable
+                 └─ _controlLost()
+                      ├─ retryable == true  → 进入重连（backoff）
+                      └─ retryable == false → _fail(reason)，载体终止，不再重连
+```
+
+## 3. 根因
+
+`classifyControlClose()` 用一个固定白名单判定「可重试」：
+
+```dart
+retryable: shutdown || heartbeat || const [1000, 1001, 1006, 1011, 1012, 1013].contains(code ?? 1006),
+```
+
+名单之外一律 `retryable: false`。而 WebSocket 关闭码语义里，`1002`（协议错）、`1003`（不接受的数据）、
+`1008`（策略违规）、`1015`（TLS 握手失败）都是**传输层结果**，不携带应用层的终止意愿；
+dart:io 在 socket 被系统挂起时还会给出空关闭码（`code == null`）。
+
+白名单把这几种情况判成终态，`_controlLost()` 于是 `_fail(reason)`，载体进入 terminated，
+后续任何重连尝试都被拒绝 —— 症状就是「断开即卡死」。
+
+`1002` 只是移动网络下最容易命中的一个，单独特判 `1002` 只能掩盖其中一类。
+
+## 4. 改动
+
+把「传输层关闭」和「应用层终止」分开判：
+
+```dart
+final transportClose = code == null || (code >= 1000 && code < 4000);
+bretryable: shutdown || heartbeat || transportClose,
+```
+
+- 传输层关闭码区间 `[1000, 4000)` 与空关闭码 → 可重试；
+- 应用层码 `40xx`（`AUTH_INVALID`、`CONNECTION_REPLACED`、`HOST_BUSY` 等）→ 仍为终态，行为不变；
+- 例外保留：明确 `server shutdown` 或 heartbeat 的码仍然可重试，与改动前一致。
+
+`replaced: code == 4003` 未改动。
+
+## 5. 测试
+
+`packages/dsh_remote/test/control_close_test.dart` 在原有用例基础上新增：
+
+```dart
+test('bare WebSocket close codes re-enter the reconnect path', () {
+  for (final code in [1000, 1001, 1002, 1003, 1006, 1008, 1011, 1012, 1013, 1015]) {
+    expect(classifyControlClose(code, '').retryable, isTrue);
+  }
+  expect(classifyControlClose(null, '').retryable, isTrue);
+});
+```
+
+原用例的断言集合从 `[1000, 1001, 1006, 1011, 1012, 1013]` 挪进新用例，
+`40xx` 的终态断言保持不变，因此「应用层码不被误判为可重试」这一点仍被覆盖。
+
+隔离包内执行结果：
+
+```
+00:00 +0: shutdown and heartbeat are classified by code and reason together
+00:00 +1: replacement, auth and application close codes do not retain tunnels
+00:00 +2: bare WebSocket close codes re-enter the reconnect path
+00:00 +3: All tests passed!
+```
+
+## 6. 负向对照
+
+把 `retryable` 改回原白名单，其余不变，重跑同一测试：
+
+```
+00:00 +0: shutdown and heartbeat ...
+00:00 +1: replacement, auth and application close codes ...
+00:00 +2: bare WebSocket close codes re-enter the reconnect path  [FAILED]
+```
+
+失败即证明该用例真的在约束本次改动，而不是恒真断言。
+
+## 7. 未覆盖的部分
+
+- 整包 `packages/dsh_remote` 的测试依赖 `sqlite3` 构建钩子，在 ARM64 容器内需要下载
+  `libsqlite3.arm64.linux.so`，该下载在当前网络不可达，因此只跑了隔离包的关闭语义用例。
+- 真机断连恢复（锁屏、Wi-Fi↔移动数据、飞行模式）需要在设备上验证，
+  本仓库的 APK 即为此准备。
