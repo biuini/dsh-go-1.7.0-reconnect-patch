@@ -1,0 +1,184 @@
+# Builds the patched ARM64 APK without needing a self-hosted runner or the
+# upstream release secrets: upstream v1.7.0 source + the two patches in this
+# repo, runtime bundle lifted from the official v1.7.0 APK, Flutter 3.47.7 on
+# a hosted runner, then bundletool for a universal signed APK.
+name: Build patched APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'patches/**'
+      - 'scripts/**'
+      - 'upstream.env'
+      - '.github/workflows/build-patched-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-patched-apk
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+  DSH_MAVEN_MIRRORS: 0          # Aliyun mirrors are unreliable from a US runner
+  FLUTTER_VERSION: 3.47.7
+  GRADLE_VERSION: 9.3.1
+  RELEASE_TAG: v1.7.0-r2
+  APK_NAME: dsh-go-1.7.0-arm64-perf.apk
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Fetch and patch upstream v1.7.0
+        run: |
+          set -euo pipefail
+          . ./upstream.env
+          curl -fL --retry 5 --retry-delay 3 -o upstream.tar.gz "$UPSTREAM_TARBALL_URL"
+          printf '%s  upstream.tar.gz\n' "$UPSTREAM_TARBALL_SHA256" | sha256sum -c -
+          mkdir -p upstream
+          tar -xzf upstream.tar.gz -C upstream --strip-components=1
+          for p in patches/*.patch; do
+            echo "applying $p"
+            ( cd upstream && patch -p1 -i "$GITHUB_WORKSPACE/$p" )
+          done
+
+      # The runtime bundle (proot rootfs + JNI libs) is version-bound to the
+      # app. Taking it from the official 1.7.0 APK guarantees the manifest
+      # digests match, without running upstream's runtime build pipeline.
+      - name: Extract runtime bundle from the official APK
+        run: |
+          set -euo pipefail
+          curl -fL --retry 5 --retry-delay 3 -o official-arm64.apk \
+            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.7.0/dsh-go-1.7.0-arm64.apk
+          mkdir -p upstream/runtime/out/arm64-v8a/assets/runtime \
+                   upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a \
+                   upstream/runtime/out-tawcroot/jniLibs/arm64-v8a
+          unzip -q -o official-arm64.apk 'assets/runtime/*' \
+            -d upstream/runtime/out/arm64-v8a/assets
+          mkdir -p jni-extract
+          unzip -q -o official-arm64.apk \
+            'lib/arm64-v8a/libproot.so' \
+            'lib/arm64-v8a/libproot-loader.so' \
+            'lib/arm64-v8a/libtalloc.so' \
+            'lib/arm64-v8a/libandroid-shmem.so' \
+            -d jni-extract
+          mv jni-extract/lib/arm64-v8a/*.so upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a/
+          unzip -q -o official-arm64.apk 'lib/arm64-v8a/libtawcroot.so' -d jni-extract
+          mv jni-extract/lib/arm64-v8a/libtawcroot.so upstream/runtime/out-tawcroot/jniLibs/arm64-v8a/
+          if unzip -Z1 official-arm64.apk | grep -qx 'assets/companion/whale-girl.zip'; then
+            unzip -q -o official-arm64.apk 'assets/companion/whale-girl.zip' -d upstream/app
+            echo 'companion pack: from official APK'
+          else
+            echo 'companion pack: absent (build without it)'
+          fi
+          ( cd upstream && python3 tooling/check_runtime_bundle.py arm64 )
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      - name: Ensure Android SDK 36 components
+        run: |
+          set -euo pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            --install 'platforms;android-36' 'build-tools;36.0.0'
+
+      - name: Build AAB
+        working-directory: upstream/app
+        run: |
+          set -euo pipefail
+          flutter pub get --enforce-lockfile
+          printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
+          build_number=$(python3 ../tooling/build_number.py)
+          echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
+          flutter build appbundle --release --flavor arm64 \
+            --target-platform android-arm64 \
+            --build-name 1.7.0 --build-number "$build_number" \
+            --dart-define="DSH_APP_VERSION=1.7.0+$build_number"
+
+      - name: Convert AAB to signed universal APK
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 -o bundletool.jar \
+            https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar
+          keytool -genkeypair -keystore "$RUNNER_TEMP/dsh-debug.jks" -storetype JKS \
+            -storepass android -keypass android -alias androiddebugkey \
+            -dname 'CN=Android Debug,O=Android,C=US' \
+            -keyalg RSA -keysize 2048 -validity 10000 -noprompt
+          java -jar bundletool.jar build-apks \
+            --bundle=upstream/app/build/app/outputs/bundle/arm64Release/app-arm64-release.aab \
+            --output=app-universal.apks --mode=universal \
+            --aapt2="$ANDROID_HOME/build-tools/36.0.0/aapt2" \
+            --ks="$RUNNER_TEMP/dsh-debug.jks" --ks-pass=pass:android \
+            --ks-key-alias=androiddebugkey --key-pass=pass:android
+          unzip -q -o app-universal.apks universal.apk
+          mv universal.apk "$APK_NAME"
+
+      - name: Verify the APK
+        run: |
+          set -euo pipefail
+          python3 - "$APK_NAME" <<'PY'
+          import sys, zipfile
+          apk = sys.argv[1]
+          with zipfile.ZipFile(apk) as z:
+              names = z.namelist()
+              for required in ('AndroidManifest.xml', 'resources.arsc',
+                               'classes.dex', 'assets/runtime/manifest.json',
+                               'assets/runtime/rootfs-arm64-v8a.tar.xz'):
+                  assert required in names, f'missing {required}'
+              libs = [n for n in names if n.endswith('/libapp.so')]
+              assert libs and z.getinfo(libs[0]).file_size > 10_000_000, 'libapp.so missing/too small'
+              print(f'APK verified: {len(names)} entries, libapp.so={z.getinfo(libs[0]).file_size}')
+          PY
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK_NAME" | sed -n '1p'
+          sha256sum "$APK_NAME" | tee SHA256SUMS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patched-apk
+          path: |
+            ${{ env.APK_NAME }}
+            SHA256SUMS
+          retention-days: 30
+
+      - name: Publish to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cat > RELEASE_NOTES.md <<EOF
+          DSH Go 1.7.0，基于上游 v1.7.0，包含两项修改：
+
+          - 断连后自动重连（0001）
+          - 常驻动效帧率节流：Metal 材质 30fps 上限、VoiceBeam 60fps 上限（0002）
+
+          APK 为 ARM64 通用包，签名与上游正式包不同，安装前需先卸载旧版。
+          EOF
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$APK_NAME" SHA256SUMS --clobber
+          else
+            gh release create "$RELEASE_TAG" "$APK_NAME" SHA256SUMS \
+              --title 'DSH Go 1.7.0 断连恢复 + 动效省电修补' \
+              --notes-file RELEASE_NOTES.md
+          fi

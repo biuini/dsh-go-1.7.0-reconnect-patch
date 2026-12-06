@@ -1,7 +1,13 @@
-# DSH Go 1.7.0 断连恢复修补（非官方构建）
+# DSH Go 1.7.0 非官方修补（断连恢复 + 动效 GPU 优化）
 
-本仓库记录对 **DSH Go 1.7.0** 的一处传输层修补，并发布据此构建的 ARM64 APK。
-修补解决的是「网络断开后客户端不再重连、会话永久卡死」的问题。
+本仓库记录对 **DSH Go 1.7.0** 的两处修补，并提供据此构建的 ARM64 APK：
+
+- `0001` 断连恢复：解决「网络断开后客户端不再重连、会话永久卡死」；
+- `0002` 动效 GPU 优化：解决高刷新率屏上开启动效后 GPU 占用过高的问题。
+
+**注意**：Release `v1.7.0-r1` 的 APK 只含 `0001`；`0002` 由
+[.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
+上构建，发布为 `v1.7.0-r2`。
 
 ## 来源
 
@@ -14,8 +20,8 @@
 | 上游许可 | GNU AGPL-3.0（见 [LICENSE](LICENSE)） |
 | 上游作者 | ccch1mneyyy 及贡献者 |
 
-本仓库不是上游官方仓库，与上游维护者无关；所有修改仅为上述一处传输层语义修补，
-未改动界面、遥测、模型调用或授权逻辑。
+本仓库不是上游官方仓库，与上游维护者无关；修改只涉及断连语义与两处动效绘制节流，
+未改动遥测、模型调用或授权逻辑。
 
 ## 问题
 
@@ -50,11 +56,25 @@ retryable: shutdown || heartbeat || transportClose,
 修改后文件：[changed-files/close_semantics.dart](changed-files/close_semantics.dart)、
 [changed-files/control_close_test.dart](changed-files/control_close_test.dart)
 根因分析与验证记录：[docs/PATCH.md](docs/PATCH.md)
+
+## 界面动效 GPU 优化
+
+120 Hz 屏上开启动效后 GPU 占用高，而把刷新率降到 30 Hz 就明显变低。根因是
+`RefreshRateService` 一有帧就申请最高刷新率，而最费 GPU 的 Metal 着色器与语音光晕
+在 120 Hz 下每帧重绘（上游已给 VoiceRing、BorderBeam 做了节流，唯独漏了这两个）。
+补丁把材质动画的重绘上限设为 30 fps、语音光晕设为 60 fps，手指交互仍逐帧绘制，
+动画的时间与速度不变。
+
+完整补丁：[patches/0002-ambient-motion-frame-cap.patch](patches/0002-ambient-motion-frame-cap.patch)
+修改后文件：[changed-files/metal_shader.dart](changed-files/metal_shader.dart)、
+[changed-files/voice_beam.dart](changed-files/voice_beam.dart)
+原理、阈值调整与验证方法：[docs/PERFORMANCE.md](docs/PERFORMANCE.md)
+
 构建链路记录（含 ARM64 宿主上的 AOT 交叉执行）：[docs/BUILD.md](docs/BUILD.md)
 
 ## 验证
 
-隔离包内 `dart test` 三项全部通过：
+`0001`（断连恢复）在隔离包内 `dart test` 三项全部通过（原构建时已跑）：
 
 ```
 00:00 +0: shutdown and heartbeat are classified by code and reason together
@@ -69,10 +89,16 @@ retryable: shutdown || heartbeat || transportClose,
 覆盖的关闭码：`1000 1001 1002 1003 1006 1008 1011 1012 1013 1015` 与 `null` 可重试；
 `4001 4002 4003 4004 4008 4011 4012 4999` 不可重试（其中 `4003` 仍标记为 replaced）。
 
+`0002`（动效优化）已用 `patch --dry-run` 验证两个 hunk 能干净应用；绘制节流需要在真机上
+按 [docs/PERFORMANCE.md](docs/PERFORMANCE.md) 的 GPU 占用方法验证。构建由 GitHub Actions
+完成，工作流会校验运行环境包清单摘要、APK 内的 manifest / resources.arsc / libapp.so，
+并输出 SHA-256。
+
 ## 复现构建
 
 ```sh
-# 1. 取上游源码、校验 SHA-256、解压到 ./work 并打补丁（版本钉在 upstream.env）
+# 1. 取上游源码、校验 SHA-256、解压到 ./work 并按顺序打上全部补丁
+#    （0001 断连恢复 + 0002 动效优化；版本钉在 upstream.env）
 scripts/fetch-upstream.sh
 
 # 2. 在隔离包里验证关闭语义
@@ -88,7 +114,21 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
   --dart-define=DSH_APP_VERSION=1.7.0+12060817
 ```
 
+### 云端构建（推荐）
+
+[.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 `ubuntu-24.04`
+上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 1.7.0 APK 提取
+运行环境包并校验摘要 → Flutter 3.47.7 / JDK 17 构建 AAB → bundletool 1.18.3 转通用 APK →
+校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v1.7.0-r2`。
+推送 `main` 上的补丁/脚本/工作流变更会自动触发，也可在 Actions 页手动触发。
+不需要自托管构建机，也不需要上游的签名密钥。
+
 ## 产物
+
+`v1.7.0-r1` 的旧构建**只含 `0001`**；包含 `0001 + 0002` 的新包由云端工作流发布在
+Release `v1.7.0-r2`，文件名 `dsh-go-1.7.0-arm64-perf.apk`，其 SHA-256 见该 Release 的
+`SHA256SUMS`。版本号（versionCode）按构建时间递增；但云端包使用的是新生成的 debug 密钥，
+与 r1 和上游正式包的签名都不同，安装前需要先卸载旧版。
 
 | 项 | 值 |
 | --- | --- |
@@ -127,8 +167,8 @@ APK 作为 Release 附件发布，不进入 git 历史（超过 GitHub 单文件
 sh scripts/check-upstream.sh
 ```
 
-这个脚本查上游最新 release，下载对应 tarball，试打补丁，并检查上游是否已经自己改过
-`retryable` 那一行。按最后一行 `RESULT=` 分三种情况：
+这个脚本查上游最新 release，下载对应 tarball，逐个试打 `patches/*.patch`，并检查上游
+是否已经自己改过 `retryable` 那一行。按最后一行 `RESULT=` 分三种情况：
 
 | RESULT | 含意 | 下一步 |
 | --- | --- | --- |
@@ -152,4 +192,4 @@ sh scripts/check-upstream.sh
 
 构建链路中的三处非标准绕行（aarch64 宿主上运行 x86_64 `gen_snapshot`、从官方 APK 提取运行环境包、
 AGP 9.1.0 的 APK 打包缺 manifest 而改走 AAB + bundletool）记录在 [docs/BUILD.md](docs/BUILD.md)。
-修改基于上游 `v1.7.0`，全部改动都在这一个补丁里，配合上游源码包即为完整的对应源码。
+修改基于上游 `v1.7.0`，全部改动都在这两个补丁里，配合上游源码包即为完整的对应源码。

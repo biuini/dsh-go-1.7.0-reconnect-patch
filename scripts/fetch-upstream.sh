@@ -24,6 +24,9 @@ tar xzf "$TARBALL" -C "$WORK" --no-same-owner --no-same-permissions
 mv "$WORK/$root" "$SRC"
 
 echo "extracted $UPSTREAM_TAG to $SRC"
-echo "applying $PATCH_FILE"
-( cd "$SRC" && patch -p1 -i "$HERE/$PATCH_FILE" )
+echo "applying patches"
+for p in "$HERE"/patches/*.patch; do
+  echo "  ${p##*/}"
+  ( cd "$SRC" && patch -p1 -i "$p" )
+done
 echo "done: $SRC"

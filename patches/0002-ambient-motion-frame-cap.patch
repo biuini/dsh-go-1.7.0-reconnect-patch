@@ -1,0 +1,87 @@
+diff --git a/app/lib/ui/fx/metal/metal_shader.dart b/app/lib/ui/fx/metal/metal_shader.dart
+--- a/app/lib/ui/fx/metal/metal_shader.dart
++++ b/app/lib/ui/fx/metal/metal_shader.dart
+@@ -91,10 +91,19 @@
+   /// reduced motion shows.
+   static const stillSeconds = 2.0;
+ 
++  /// Ambient material motion (the slow wander and flow) has nothing to show at
++  /// 120 Hz: its pixels barely change between two adjacent frames, while each
++  /// repaint runs the fragment shader over the whole element. Capping its
++  /// repaints is the largest GPU saving on a high-refresh screen. A finger
++  /// driven bend ([busy]) still paints every frame, so interaction stays
++  /// display-rate smooth.
++  static const ambientFrameInterval = Duration(microseconds: 33333);
++
+   final repaint = _Repaint();
+   final shading = MetalShading();
+   late final Ticker _ticker = createTicker(_tick);
+   Duration _last = Duration.zero;
++  Duration? _lastPaint;
+ 
+   /// Animation time since mount, ms. Holds while paused or under reduced motion.
+   double clockMs = 0;
+@@ -141,6 +150,7 @@
+     final run = _animating || busy;
+     if (run && !_ticker.isActive) {
+       _last = Duration.zero;
++      _lastPaint = null;
+       _ticker.start();
+     } else if (!run && _ticker.isActive) {
+       _ticker.stop();
+@@ -152,7 +162,11 @@
+     _last = elapsed;
+     wallMs += dt;
+     if (_animating) clockMs += dt;
+-    repaint.notify();
++    final lastPaint = _lastPaint;
++    if (lastPaint == null || busy || elapsed - lastPaint >= ambientFrameInterval) {
++      _lastPaint = elapsed;
++      repaint.notify();
++    }
+     if (!_animating && !busy) _ticker.stop();
+   }
+ 
+diff --git a/app/lib/ui/fx/voice_glow/voice_beam.dart b/app/lib/ui/fx/voice_glow/voice_beam.dart
+--- a/app/lib/ui/fx/voice_glow/voice_beam.dart
++++ b/app/lib/ui/fx/voice_glow/voice_beam.dart
+@@ -178,12 +178,18 @@
+ }
+ 
+ class _VoiceBeamState extends State<VoiceBeam> with SingleTickerProviderStateMixin {
++  /// The glow is several blurred layers stacked in offscreen buffers; on a
++  /// 120 Hz screen a repaint per vsync doubles that cost for no visible gain.
++  /// Like VoiceRing, keep the engine on every tick but paint at 60 Hz.
++  static const _paintInterval = Duration(microseconds: 16667);
++
+   final _engine = VoiceGlowEngine();
+   final _renderer = VoiceGlowRenderer();
+   final _repaint = _Repaint();
+   late final Ticker _ticker = createTicker(_tick);
+   late VoiceGlowConfig _config;
+   Duration? _last;
++  Duration? _lastPaint;
+   bool _reduced = false;
+   ValueListenable<double>? _levelHeard;
+   ValueListenable<VoiceBeamMotion>? _motionHeard;
+@@ -262,6 +268,7 @@
+     final run = widget.active ? !widget.paused : _engine.visible;
+     if (run && !_ticker.isActive) {
+       _last = null;
++      _lastPaint = null;
+       _ticker.start();
+     } else if (!run && _ticker.isActive) {
+       _ticker.stop();
+@@ -290,7 +297,11 @@
+       active: widget.active,
+       frozen: widget.paused,
+     );
+-    _repaint.notify();
++    final lastPaint = _lastPaint;
++    if (lastPaint == null || elapsed - lastPaint >= _paintInterval) {
++      _lastPaint = elapsed;
++      _repaint.notify();
++    }
+     if (!widget.active && !_engine.visible) _ticker.stop();
+   }
+ 

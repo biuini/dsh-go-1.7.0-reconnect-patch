@@ -37,17 +37,24 @@ mv "$WORK/$root" "$src"
 
 echo
 echo "== 补丁可应用性 =="
-if ( cd "$src" && patch -p1 --dry-run --silent -i "$HERE/$PATCH_FILE" ) 2>"$WORK/apply.err"; then
-  echo "补丁可干净应用。"
-  applies=1
-else
-  echo "补丁无法直接应用，冲突如下："
-  ( cd "$src" && patch -p1 --dry-run -i "$HERE/$PATCH_FILE" ) 2>&1 | grep -E "FAILED|Hunk" | sed 's/^/  /' || true
+applies=1
+for p in "$HERE"/patches/*.patch; do
+  name=${p##*/}
+  if ( cd "$src" && patch -p1 --dry-run --silent -i "$p" ) 2>"$WORK/apply.err"; then
+    echo "  $name: 可干净应用"
+  else
+    echo "  $name: 冲突"
+    ( cd "$src" && patch -p1 --dry-run -i "$p" ) 2>&1 | grep -E "FAILED|Hunk" | sed 's/^/    /' || true
+    applies=0
+  fi
+done
+if [ "$applies" = 0 ]; then
   mkdir -p "$WORK/conflict"
   cp "$src/$SEMANTICS_PATH" "$WORK/conflict/close_semantics.dart"
   cp "$src/$TEST_PATH" "$WORK/conflict/control_close_test.dart"
+  cp "$src/app/lib/ui/fx/metal/metal_shader.dart" "$WORK/conflict/metal_shader.dart" 2>/dev/null || true
+  cp "$src/app/lib/ui/fx/voice_glow/voice_beam.dart" "$WORK/conflict/voice_beam.dart" 2>/dev/null || true
   echo "上游对应文件已复制到 work/conflict/ 供手工移植。"
-  applies=0
 fi
 
 echo
