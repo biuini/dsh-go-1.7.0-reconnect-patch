@@ -62,7 +62,9 @@ jobs:
           mkdir -p upstream/runtime/out/arm64-v8a/assets/runtime \
                    upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a \
                    upstream/runtime/out-tawcroot/jniLibs/arm64-v8a
-          unzip -q -o official-arm64.apk 'assets/runtime/*' \
+          echo '=== runtime-related APK entries ==='
+          unzip -Z1 official-arm64.apk | grep -E 'runtime|companion' | head -80 || true
+          unzip -o official-arm64.apk 'assets/runtime/*' \
             -d upstream/runtime/out/arm64-v8a/assets
           mkdir -p jni-extract
           unzip -q -o official-arm64.apk \
