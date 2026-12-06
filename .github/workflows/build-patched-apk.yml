@@ -23,7 +23,7 @@ concurrency:
 
 env:
   TZ: Asia/Shanghai
-  DSH_MAVEN_MIRRORS: 0          # Aliyun mirrors are unreliable from a US runner
+  DSH_MAVEN_MIRRORS: 1          # Maven Central 429s from shared runner IPs; use the upstream Aliyun mirrors
   FLUTTER_VERSION: 3.47.7
   GRADLE_VERSION: 9.3.1
   RELEASE_TAG: v1.7.0-r2
