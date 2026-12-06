@@ -127,9 +127,14 @@ sh scripts/check-upstream.sh
 
 `scripts/check-upstream.sh` 的退出码：`0` = 无更新 / 补丁可应用，`2` = 有更新，`3` = 冲突。
 
-自动化：[.github/workflows/upstream-watch.yml](.github/workflows/upstream-watch.yml) 每周一 03:00 UTC 跑一次，
-把上游更新或补丁冲突自动开成 issue（已存在同名 issue 时改为追加评论）。也可在 Actions 页手动
-`workflow_dispatch` 触发。
+自动化：`.github/workflows/upstream-watch.yml`（周检工作流）在本地已写好，但推送带
+`.github/workflows/` 的提交需要令牌具备 `workflow` scope，否则 GitHub 会拒收；给授权后可一条命令补上。
+工作流本身是：每周一 03:00 UTC 跑 `scripts/check-upstream.sh`，结果非 `none` 时自动开 issue
+（已存在同名 issue 时改为追加评论）。在补上之前，手动跑这一行等效：
+
+```sh
+sh scripts/check-upstream.sh
+```
 
 ## 许可
 
