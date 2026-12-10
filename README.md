@@ -171,8 +171,8 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
 | 大小 | 239,411,551 字节 |
-| SHA-256 | `085f0868d001553d277e64bc7e15dafb2bde8f0993cf6142a0876c0d895de420` |
-| APK 结构 | 含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`；758 个条目 |
+| SHA-256 | `b53891a8a953fb133ae961c6179feb9fed28b987b11154e797149c6893a5b2ca` |
+| APK 结构 | 含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`；与 `-noroot` 条目数相同（两者仅差 root 后端代码） |
 | 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
 | 更新日志 | 见 Release 说明；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
 
@@ -189,7 +189,8 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
 | 含补丁 | `0001` 断连恢复 + `0002` 动效节流；**不含** `0003` root 后端 |
 | 适用 | 只用 Shizuku / 自连 ADB 的手机；Android Shell 只有这两条通道 |
-| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
+| 大小 | 239,411,551 字节 |
+| SHA-256 | `3d67e222cdd22d25a7bf89aa1ff9f93ee7ac65d2ea4adcf37b614466fb2f2d1d` |
 
 ### v1.7.0-r3（含 `0001 + 0002 + 0003`，上游 1.7.0）
 

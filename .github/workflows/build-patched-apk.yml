@@ -55,9 +55,12 @@ jobs:
             notes_title: 'DSH Go 1.8.1 断连恢复 + 动效省电（无 Root）'
             notes_extra: '- 不含 0003 root 后端，Android Shell 仍只有 Shizuku 与自连 ADB 两条通道'
     steps:
+      # persist-credentials stays on: the last step pushes the merged SHA256SUMS
+      # back to the branch, and a token-less checkout fails with
+      # "could not read Username for 'https://github.com'".
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
 
       - name: Fetch and patch upstream v1.8.1
         run: |
