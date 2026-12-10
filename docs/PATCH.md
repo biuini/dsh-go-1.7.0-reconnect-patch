@@ -2,7 +2,7 @@
 
 ## 1. 现象
 
-DSH Go 1.6.1 / 1.7.0 在以下场景后不再自动重连，界面停在断开状态：
+DSH Go 1.6.1 / 1.7.0 / 1.8.0 / 1.8.1 在以下场景后不再自动重连，界面停在断开状态：
 
 - 锁屏数分钟后点亮；
 - Wi-Fi 与移动数据互切；
@@ -92,7 +92,16 @@ test('bare WebSocket close codes re-enter the reconnect path', () {
 
 失败即证明该用例真的在约束本次改动，而不是恒真断言。
 
-## 7. 未覆盖的部分
+## 7. 在 1.8.1 上的复核
+
+- 上游 1.8.1 的 `close_semantics.dart` 与 1.7.0 **逐字节相同**，`relay_transport.dart`
+  也一行未改（两者均 971 行），`_controlLost()` 里 `if (!reason.retryable || _lease?.canDetach != true
+  || !_dataPlaneAlive) { _fail(reason); return; }` 与 1.7.0 完全一致 —— 补丁仍然命中同一个根因。
+- 补丁以 `--fuzz=0` 在 1.8.1 源码上干净应用，落地结果与 `changed-files/close_semantics.dart`
+  逐字节一致；`scripts/verify-patch.sh` 在 ARM64 + Dart 3.14.3 下三条用例全部通过，
+  负向对照（退回旧白名单）第 3 条立即失败。
+
+## 8. 未覆盖的部分
 
 - 整包 `packages/dsh_remote` 的测试依赖 `sqlite3` 构建钩子，在 ARM64 容器内需要下载
   `libsqlite3.arm64.linux.so`，该下载在当前网络不可达，因此只跑了隔离包的关闭语义用例。

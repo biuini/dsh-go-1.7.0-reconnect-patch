@@ -1,7 +1,27 @@
 # 更新日志
 
-本仓库只记录相对上游 `v1.7.0` 的修补构建；上游本身的更新日志见
-[上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases/tag/v1.7.0)。
+本仓库只记录相对上游的修补构建；上游本身的更新日志见
+[上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
+
+## v1.8.1-r1 — 基线换到上游 1.8.1
+
+- **基线**：`v1.7.0` → `v1.8.1`（源码包 SHA-256
+  `51bd6cd86b7d3a3db67abc21419f3f70d784f35fa49bade699bad169b5b38b52`）。
+- **三个补丁一行未改**：在 1.8.1 源码上以 `--fuzz=0` 逐个应用，全部干净落地、无 `.rej`；
+  落地结果与 `changed-files/` 11 个参照件逐字节一致。
+- **上游仍未修断连问题**：1.8.1 的 `close_semantics.dart` 与 1.7.0 逐字节相同，
+  `relay_transport.dart` 也一字未动（971 行 vs 971 行），`0001` 仍然必要。
+- **动效节流仍然有效**：1.8.0 的高刷智能回落没有改到 `metal_shader.dart` 与
+  `voice_beam.dart`；但阈值需要在 1.8.1 真机上按 [docs/PERFORMANCE.md](docs/PERFORMANCE.md) 重测。
+- **root 后端与上游新功能并存**：`0003` 的 12 个目标文件里只有 `PhonePlugin.kt` 被上游改过
+  （新增 `skills.previewImport` / `skills.importMarkdown` 两项白名单），补丁 hunk 不在该行，
+  新能力完整保留。
+- **验证**：`scripts/verify-patch.sh` 用真 Dart SDK 3.14.3 在 ARM64 上跑隔离包，
+  三条用例全绿；负向对照把 `retryable` 退回旧白名单后第 3 条立即失败。
+- **构建**：运行环境包仍从官方 1.8.1 APK 提取，`check_runtime_bundle.py arm64` 通过
+  （schema 1，5 个文件）；Flutter 3.47.7 / JDK 17 / Gradle 9.3.1 / AGP 9.1.0 与 1.7.0 一致。
+- **安装**：签名仍为新生成的 Android debug key，与 v1.7.0-r1/r2/r3 及上游正式包都不同，
+  安装前需卸载旧版。
 
 ## v1.7.0-r3 — 断连恢复 + 动效 GPU 优化 + Root 通道
 
