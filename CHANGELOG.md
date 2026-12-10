@@ -3,6 +3,19 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v1.8.1-r2 — 无 root 变体（0001 + 0002）
+
+- **与 r1 同一基线**：上游 `v1.8.1`，源码包 SHA-256
+  `51bd6cd86b7d3a3db67abc21419f3f70d784f35fa49bade699bad169b5b38b52`。
+- **只含 `0001` 断连恢复 + `0002` 动效节流**，不含 `0003` root 后端：Android Shell 仍只有
+  Shizuku 与自连 ADB 两条通道，`PhonePlugin` 的 backend 白名单仍是 `setOf("shizuku", "adb")`，
+  源码里没有 `ShellRootBackend.kt`，也没有 `androidShellRoot*` 文案。
+- **因此不需要重跑 l10n**：`0003` 是唯一新增文案的补丁，构建时跳过 `tool/l10n_merge.py`。
+- **为什么单独出一个**：root 后端只是在 KernelSU / Magisk 上省掉 Shizuku；不用 root 的手机
+  没必要承担那条代码路径和额外的一次 `su` 授权弹窗。
+- **产物**：`dsh-go-1.8.1-arm64-noroot.apk`，Release `v1.8.1-r2`，大小与 SHA-256 见该
+  Release 的 `SHA256SUMS`（`SHA256SUMS` 由工作流合并回写，两个包各占一行）。
+
 ## v1.8.1-r1 — 基线换到上游 1.8.1
 
 - **基线**：`v1.7.0` → `v1.8.1`（源码包 SHA-256

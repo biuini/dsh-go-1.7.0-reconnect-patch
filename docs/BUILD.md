@@ -73,11 +73,12 @@ file libapp.so
 
 ## 3. 运行环境包（runtime bundle）
 
-内置运行环境与 App 版本绑定：1.7.0 的 `bridge/` 新增了 `phone-ownership.js`、`screen-lines.js`，
-`lib/index.js`、`routes.js` 都改过，proot 与 rootfs 也与 1.6.1 不同（rootfs 155,580,096 字节 vs
-155,637,032）。用错版本会在启动阶段被 manifest 摘要校验拦下，界面提示「运行环境包不完整」。
+内置运行环境与 App 版本绑定，**不能跨版本混用**：manifest 里记着 rootfs 与各 JNI 库的
+大小和 SHA-256，版本对不上会在启动阶段被摘要校验拦下，界面提示「运行环境包不完整」。
+1.8.1 的 rootfs 为 `rootfs-arm64-v8a.tar.xz`（155,595,888 字节），
+`runtimeVersion` 是 `r15-dsh0.2.2-rc.1-node24.22.1-ubuntu24.04.5-131e0cae737e`。
 
-因此从官方 `dsh-go-1.7.0-arm64.apk` 里取出对应文件，放到构建期望的位置：
+因此从官方 `dsh-go-1.8.1-arm64.apk` 里取出对应文件，放到构建期望的位置：
 
 ```
 runtime/out/arm64-v8a/assets/runtime/{manifest.json, rootfs-arm64-v8a.tar.xz, licenses/*}
@@ -125,8 +126,8 @@ cd app && python3 tool/l10n_merge.py
 ```sh
 # 1) 出 AAB（bundle 打包路径不受影响，AAB 内含 base/manifest/AndroidManifest.xml 与 base/resources.pb）
 flutter build appbundle --release --flavor arm64 --target-platform android-arm64 \
-  --build-name 1.7.0 --build-number 12060817 \
-  --dart-define=DSH_APP_VERSION=1.7.0+12060817
+  --build-name 1.8.1 --build-number 12100500 \
+  --dart-define=DSH_APP_VERSION=1.8.1+12100500
 
 # 2) 转通用 APK（bundletool 1.18.3）
 java -jar bundletool.jar build-apks \
@@ -176,7 +177,7 @@ runtime: ['assets/runtime/licenses/...', 'assets/runtime/manifest.json', 'assets
 
 ```sh
 $ANDROID_HOME/build-tools/36.0.0/aapt2 dump badging universal.apk | head -n 1
-# package: name='io.github.ccch1mneyyy.dsh_app' versionCode='12060817' versionName='1.7.0' ...
+# package: name='io.github.ccch1mneyyy.dsh_app' versionCode='<构建分钟>' versionName='1.8.1' ...
 
 $ANDROID_HOME/build-tools/36.0.0/apksigner verify --print-certs universal.apk | head -n 1
 # Signer #1 certificate DN: C=US, O=Android, CN=Android Debug

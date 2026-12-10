@@ -1,14 +1,23 @@
-# DSH Go 1.8.1 
+# DSH Go 1.8.1 非官方修补（断连恢复 + 动效 GPU 优化 + 可选 Root 通道）
 
-本仓库记录对 **DSH Go 1.8.1** 的三处修补，并提供据此构建的 ARM64 APK：
+本仓库记录对 **DSH Go 1.8.1** 的三处修补，并提供据此构建的 ARM64 APK。
+**出两个变体**，按你的手机选一个装：
+
+| 变体 | 含补丁 | 适用 |
+| --- | --- | --- |
+| `-root` | `0001 + 0002 + 0003` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
+| `-noroot` | `0001 + 0002` | 只用 Shizuku 或自连 ADB，不需要 root 通道 |
+
+补丁说明：
 
 - `0001` 断连恢复：解决「网络断开后客户端不再重连、会话永久卡死」；
 - `0002` 动效 GPU 优化：解决高刷新率屏上开启动效后 GPU 占用过高的问题；
 - `0003` Android Shell root 后端：KernelSU / Magisk 用户不装 Shizuku、不开无线调试
-  也能执行系统命令；按命令调用，无常驻 root 进程。
+  也能执行系统命令；按命令调用，无常驻 root 进程。**仅 `-root` 包含**。
 
 **注意**：`v1.7.0-r1` 只含 `0001`，`v1.7.0-r2` 含 `0001 + 0002`，`v1.7.0-r3`
-含三者（对应上游 1.7.0）；当前版本 `v1.8.1-r1` 同样含三者，基线换成上游 1.8.1，由
+含三者（对应上游 1.7.0）。当前基线换成上游 1.8.1，出两个 release：
+`v1.8.1-r1`（三者，root）与 `v1.8.1-r2`（`0001 + 0002`，无 root），由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -165,7 +174,22 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | SHA-256 | `085f0868d001553d277e64bc7e15dafb2bde8f0993cf6142a0876c0d895de420` |
 | APK 结构 | 含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`；758 个条目 |
 | 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
-| 更新日志 | 同 Release 的 `update.json`；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
+| 更新日志 | 见 Release 说明；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
+
+### v1.8.1-r2（无 root，含 `0001 + 0002`）
+
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r2>
+
+| 项 | 值 |
+| --- | --- |
+| 文件名 | `dsh-go-1.8.1-arm64-noroot.apk` |
+| 包名 | `io.github.ccch1mneyyy.dsh_app` |
+| versionName | `1.8.1` |
+| 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
+| 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
+| 含补丁 | `0001` 断连恢复 + `0002` 动效节流；**不含** `0003` root 后端 |
+| 适用 | 只用 Shizuku / 自连 ADB 的手机；Android Shell 只有这两条通道 |
+| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
 
 ### v1.7.0-r3（含 `0001 + 0002 + 0003`，上游 1.7.0）
 
@@ -182,7 +206,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | SHA-256 | `4c35177076e97e6d5e52b401fb2ffa61ba7cd7af10624414f65e4b3783d47193` |
 | APK 结构 | 758 个条目，含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`（52,233,096 字节） |
 | 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
-| 更新日志 | 同 Release 的 `update.json`；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
+| 更新日志 | 见 Release 说明；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
 
 ### v1.7.0-r2（含 `0001 + 0002`）
 
@@ -199,7 +223,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | SHA-256 | `cb5c2a7b371cbad594de4e23a5fee41aee29ae6c773ceefc350a4957565b607a` |
 | APK 结构 | 758 个条目，含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`（52,233,096 字节） |
 | 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
-| 更新日志 | 同 Release 的 `update.json`；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
+| 更新日志 | 见 Release 说明；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
 
 ### v1.7.0-r1（旧包，仅 `0001`）
 
