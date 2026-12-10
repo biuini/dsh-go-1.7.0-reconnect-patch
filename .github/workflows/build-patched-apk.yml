@@ -284,16 +284,22 @@ jobs:
           set -euo pipefail
           python3 - <<'PY'
           import pathlib
+          # Start from what the repo already lists so a build of one variant does
+          # not erase the others, then overwrite the rows it just produced.
           merged = {}
-          for line in pathlib.Path('checksums').rglob('SHA256SUMS'):
-              for row in line.read_text().splitlines():
+          current = pathlib.Path('SHA256SUMS')
+          if current.exists():
+              for row in current.read_text().splitlines():
                   row = row.strip()
-                  if not row:
-                      continue
-                  digest, name = row.split()[0], row.split()[-1]
-                  merged[name] = digest
+                  if row and len(row.split()) >= 2:
+                      merged[row.split()[-1]] = row.split()[0]
+          for f in pathlib.Path('checksums').rglob('SHA256SUMS'):
+              for row in f.read_text().splitlines():
+                  row = row.strip()
+                  if row and len(row.split()) >= 2:
+                      merged[row.split()[-1]] = row.split()[0]
           rows = [f'{d}  {n}' for n, d in sorted(merged.items())]
-          pathlib.Path('SHA256SUMS').write_text('\n'.join(rows) + '\n')
+          current.write_text('\n'.join(rows) + '\n')
           print('\n'.join(rows))
           PY
 
