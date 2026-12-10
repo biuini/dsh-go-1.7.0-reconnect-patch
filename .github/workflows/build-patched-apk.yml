@@ -26,13 +26,34 @@ env:
   DSH_MAVEN_MIRRORS: 1          # Maven Central 429s from shared runner IPs; use the upstream Aliyun mirrors
   FLUTTER_VERSION: 3.47.7
   GRADLE_VERSION: 9.3.1
-  RELEASE_TAG: v1.8.1-r1
-  APK_NAME: dsh-go-1.8.1-arm64-root.apk
 
 jobs:
   apk:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      # Both variants commit SHA256SUMS back to the same branch; run them one at a
+      # time so the second one reads what the first one wrote.
+      max-parallel: 1
+      matrix:
+        include:
+          # Full patched build: reconnect + motion throttle + KernelSU/Magisk root backend.
+          - variant: root
+            release_tag: v1.8.1-r1
+            apk_name: dsh-go-1.8.1-arm64-root.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0002-ambient-motion-frame-cap.patch 0003-root-shell-backend.patch'
+            l10n: 'true'
+            notes_title: 'DSH Go 1.8.1 断连恢复 + 动效省电 + Root 通道'
+            notes_extra: '- Android Shell 新增 KernelSU / Magisk root 后端，按命令调用、无常驻（0003）'
+          # Same base without the root backend, for phones that stay on Shizuku / self-ADB.
+          - variant: noroot
+            release_tag: v1.8.1-r2
+            apk_name: dsh-go-1.8.1-arm64-noroot.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0002-ambient-motion-frame-cap.patch'
+            l10n: 'false'
+            notes_title: 'DSH Go 1.8.1 断连恢复 + 动效省电（无 Root）'
+            notes_extra: '- 不含 0003 root 后端，Android Shell 仍只有 Shizuku 与自连 ADB 两条通道'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -46,9 +67,9 @@ jobs:
           printf '%s  upstream.tar.gz\n' "$UPSTREAM_TARBALL_SHA256" | sha256sum -c -
           mkdir -p upstream
           tar -xzf upstream.tar.gz -C upstream --strip-components=1
-          for p in patches/*.patch; do
-            echo "applying $p"
-            ( cd upstream && patch -p1 -i "$GITHUB_WORKSPACE/$p" )
+          for name in ${{ matrix.patches }}; do
+            echo "applying $name"
+            ( cd upstream && patch -p1 -i "$GITHUB_WORKSPACE/patches/$name" )
           done
 
       # The runtime bundle (proot rootfs + JNI libs) is version-bound to the
@@ -113,8 +134,9 @@ jobs:
           set -euo pipefail
           flutter pub get --enforce-lockfile
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
-          # The l10n getters are generated; the root backend adds new strings.
-          python3 tool/l10n_merge.py
+          # The l10n getters are generated. Only the root backend adds new strings,
+          # so the no-root variant does not need to regenerate them.
+          if [ '${{ matrix.l10n }}' = 'true' ]; then python3 tool/l10n_merge.py; fi
           build_number=$(python3 ../tooling/build_number.py)
           echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
           # bcpkix 1.81 depends on bcutil [1.81,1.82) — a *dynamic* version, so Gradle
@@ -177,12 +199,12 @@ jobs:
             --ks="$RUNNER_TEMP/dsh-debug.jks" --ks-pass=pass:android \
             --ks-key-alias=androiddebugkey --key-pass=pass:android
           unzip -q -o app-universal.apks universal.apk
-          mv universal.apk "$APK_NAME"
+          mv universal.apk "${{ matrix.apk_name }}"
 
       - name: Verify the APK
         run: |
           set -euo pipefail
-          python3 - "$APK_NAME" <<'PY'
+          python3 - "${{ matrix.apk_name }}" <<'PY'
           import sys, zipfile
           apk = sys.argv[1]
           with zipfile.ZipFile(apk) as z:
@@ -195,14 +217,14 @@ jobs:
               assert libs and z.getinfo(libs[0]).file_size > 10_000_000, 'libapp.so missing/too small'
               print(f'APK verified: {len(names)} entries, libapp.so={z.getinfo(libs[0]).file_size}')
           PY
-          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "$APK_NAME" | sed -n '1p'
-          sha256sum "$APK_NAME" | tee SHA256SUMS
+          "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "${{ matrix.apk_name }}" | sed -n '1p'
+          sha256sum "${{ matrix.apk_name }}" > SHA256SUMS
 
       - uses: actions/upload-artifact@v4
         with:
-          name: patched-apk
+          name: patched-apk-${{ matrix.variant }}
           path: |
-            ${{ env.APK_NAME }}
+            ${{ matrix.apk_name }}
             SHA256SUMS
           retention-days: 30
 
@@ -212,18 +234,51 @@ jobs:
         run: |
           set -euo pipefail
           cat > RELEASE_NOTES.md <<EOF
-          DSH Go 1.8.1，基于上游 v1.8.1，包含三项修改：
+          DSH Go 1.8.1，基于上游 v1.8.1。
 
           - 断连后自动重连（0001）
           - 常驻动效帧率节流：Metal 材质 30fps 上限、VoiceBeam 60fps 上限（0002）
-          - Android Shell 新增 KernelSU / Magisk root 后端，按命令调用、无常驻（0003）
+          ${{ matrix.notes_extra }}
 
           APK 为 ARM64 通用包，签名与上游正式包不同，安装前需先卸载旧版。
           EOF
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" "$APK_NAME" SHA256SUMS --clobber
+          if gh release view "${{ matrix.release_tag }}" >/dev/null 2>&1; then
+            gh release upload "${{ matrix.release_tag }}" "${{ matrix.apk_name }}" SHA256SUMS --clobber
           else
-            gh release create "$RELEASE_TAG" "$APK_NAME" SHA256SUMS \
-              --title 'DSH Go 1.8.1 断连恢复 + 动效省电修补' \
+            gh release create "${{ matrix.release_tag }}" "${{ matrix.apk_name }}" SHA256SUMS \
+              --title '${{ matrix.notes_title }}' \
               --notes-file RELEASE_NOTES.md
           fi
+
+      # The release asset alone leaves the repository's SHA256SUMS stale until
+      # someone edits it by hand, and a stale checksum file is worse than none.
+      # Commit it back so the repo always describes the APK it just built.
+      # One file lists every artifact, so merge this variant's line in rather than
+      # overwriting the other variant's checksum.
+      - name: Commit SHA256SUMS back to the branch
+        run: |
+          set -euo pipefail
+          name='${{ matrix.apk_name }}'
+          sum=$(cut -d' ' -f1 SHA256SUMS)
+          git config user.name  'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          cd "$GITHUB_WORKSPACE"
+          python3 - "$name" "$sum" <<'PY'
+          import sys, pathlib
+          name, digest = sys.argv[1], sys.argv[2]
+          path = pathlib.Path('SHA256SUMS')
+          keep = []
+          if path.exists():
+              keep = [ln for ln in path.read_text().splitlines()
+                      if ln.strip() and not ln.split()[-1] == name]
+          keep.append(f'{digest}  {name}')
+          keep.sort(key=lambda ln: ln.split()[-1])
+          path.write_text('\n'.join(keep) + '\n')
+          PY
+          if git diff --quiet -- SHA256SUMS; then
+            echo 'SHA256SUMS unchanged'
+            exit 0
+          fi
+          git add SHA256SUMS
+          git commit -m "chore: SHA256SUMS for $name"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
