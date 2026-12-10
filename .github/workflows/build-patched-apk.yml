@@ -231,6 +231,15 @@ jobs:
             SHA256SUMS
           retention-days: 30
 
+      # Hand the checksum to the single writer job below instead of pushing here:
+      # two matrix legs pushing to the same branch race, and rebasing a one-line
+      # file just turns that race into a merge conflict.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checksum-${{ matrix.variant }}
+          path: SHA256SUMS
+          retention-days: 1
+
       - name: Publish to the release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -253,78 +262,52 @@ jobs:
               --notes-file RELEASE_NOTES.md
           fi
 
-      # The release asset alone leaves the repository's SHA256SUMS stale until
-      # someone edits it by hand, and a stale checksum file is worse than none.
-      # Commit it back so the repo always describes the APK it just built.
-      # One file lists every artifact, so merge this variant's line in rather than
-      # overwriting the other variant's checksum.
-      - name: Commit SHA256SUMS back to the branch
+  # One writer for SHA256SUMS. It runs after both builds, reads their checksum
+  # artifacts, and commits the merged file once — no concurrent push, no rebase.
+  checksums:
+    needs: apk
+    if: always() && needs.apk.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: checksum-*
+          path: checksums
+
+      - name: Merge the per-variant checksums
         run: |
           set -euo pipefail
-          name='${{ matrix.apk_name }}'
-          sum=$(cut -d' ' -f1 SHA256SUMS)
+          python3 - <<'PY'
+          import pathlib
+          merged = {}
+          for line in pathlib.Path('checksums').rglob('SHA256SUMS'):
+              for row in line.read_text().splitlines():
+                  row = row.strip()
+                  if not row:
+                      continue
+                  digest, name = row.split()[0], row.split()[-1]
+                  merged[name] = digest
+          rows = [f'{d}  {n}' for n, d in sorted(merged.items())]
+          pathlib.Path('SHA256SUMS').write_text('\n'.join(rows) + '\n')
+          print('\n'.join(rows))
+          PY
+
+      - name: Commit if it changed
+        run: |
+          set -euo pipefail
           git config user.name  'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
-          cd "$GITHUB_WORKSPACE"
-          python3 - "$name" "$sum" <<'PY'
-          import sys, pathlib
-          name, digest = sys.argv[1], sys.argv[2]
-          path = pathlib.Path('SHA256SUMS')
-          keep = []
-          if path.exists():
-              keep = [ln for ln in path.read_text().splitlines()
-                      if ln.strip() and not ln.split()[-1] == name]
-          keep.append(f'{digest}  {name}')
-          keep.sort(key=lambda ln: ln.split()[-1])
-          path.write_text('\n'.join(keep) + '\n')
-          PY
           if git diff --quiet -- SHA256SUMS; then
             echo 'SHA256SUMS unchanged'
             exit 0
           fi
-          # Both matrix legs check out the same trigger commit, so the second one
-          # to finish is behind the first one's checksum commit. Rebase onto the
-          # newest branch head, re-merge our line, and retry instead of failing.
-          for attempt in 1 2 3; do
-            python3 - "$name" "$sum" <<'PY'
-          import sys, pathlib
-          name, digest = sys.argv[1], sys.argv[2]
-          path = pathlib.Path('SHA256SUMS')
-          keep = []
-          if path.exists():
-              keep = [ln for ln in path.read_text().splitlines()
-                      if ln.strip() and not ln.split()[-1] == name]
-          keep.append(f'{digest}  {name}')
-          keep.sort(key=lambda ln: ln.split()[-1])
-          path.write_text('\n'.join(keep) + '\n')
-          PY
-            git add SHA256SUMS
-            git commit -m "chore: SHA256SUMS for $name" || true
-            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}"; then
-              # The rebase may re-apply a stale line; merge ours again on top.
-              python3 - "$name" "$sum" <<'PY'
-          import sys, pathlib
-          name, digest = sys.argv[1], sys.argv[2]
-          path = pathlib.Path('SHA256SUMS')
-          keep = []
-          if path.exists():
-              keep = [ln for ln in path.read_text().splitlines()
-                      if ln.strip() and not ln.split()[-1] == name]
-          keep.append(f'{digest}  {name}')
-          keep.sort(key=lambda ln: ln.split()[-1])
-          path.write_text('\n'.join(keep) + '\n')
-          PY
-              if ! git diff --quiet -- SHA256SUMS; then
-                git add SHA256SUMS
-                git commit -m "chore: SHA256SUMS for $name (merged)" || true
-              fi
-              if git push origin "HEAD:${GITHUB_REF_NAME}"; then
-                echo "pushed on attempt $attempt"
-                exit 0
-              fi
-            fi
-            echo "::warning::push attempt $attempt rejected; retrying" >&2
-            sleep $((attempt * 5))
-          done
-          echo 'SHA256SUMS push failed after 3 attempts' >&2
-          exit 1
+          git add SHA256SUMS
+          git commit -m "chore: SHA256SUMS for the v1.8.1 artifacts"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
