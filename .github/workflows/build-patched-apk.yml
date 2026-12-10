@@ -117,10 +117,30 @@ jobs:
           python3 tool/l10n_merge.py
           build_number=$(python3 ../tooling/build_number.py)
           echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
-          flutter build appbundle --release --flavor arm64 \
-            --target-platform android-arm64 \
-            --build-name 1.8.1 --build-number "$build_number" \
-            --dart-define="DSH_APP_VERSION=1.8.1+$build_number"
+          # BouncyCastle pins bcutil to a dynamic range ([1.81,1.82)), so Gradle lists
+          # versions from every repository — including Maven Central, which answers 429
+          # to shared runner IPs often enough to fail the whole resolve even though the
+          # Aliyun mirror already carries the artifact. Back off and retry instead.
+          {
+            printf '\n# Maven Central 429s on shared IPs: back off and retry instead of failing.\n'
+            printf 'systemProp.org.gradle.internal.repository.max.retries=8\n'
+            printf 'systemProp.org.gradle.internal.repository.initial.backoff=2000\n'
+          } >> android/gradle.properties
+          attempt=1
+          max=3
+          until flutter build appbundle --release --flavor arm64 \
+              --target-platform android-arm64 \
+              --build-name 1.8.1 --build-number "$build_number" \
+              --dart-define="DSH_APP_VERSION=1.8.1+$build_number"; do
+            code=$?
+            if [ "$attempt" -ge "$max" ]; then
+              echo "bundle failed after $attempt attempts (last exit $code)" >&2
+              exit "$code"
+            fi
+            attempt=$((attempt + 1))
+            echo "::warning::bundle attempt $((attempt - 1)) failed (exit $code); retrying in $((attempt * 20))s"
+            sleep $((attempt * 20))
+          done
 
       - name: Convert AAB to signed universal APK
         run: |
