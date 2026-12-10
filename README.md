@@ -1,23 +1,32 @@
-# DSH Go 1.8.1 非官方修补（断连恢复 + 动效 GPU 优化 + 可选 Root 通道）
+# DSH Go 1.8.1 非官方修补（断连恢复 + Root 通道）
 
-本仓库记录对 **DSH Go 1.8.1** 的三处修补，并提供据此构建的 ARM64 APK。
-**出两个变体**，按你的手机选一个装：
+本仓库对 **DSH Go 1.8.1** 做两处修补，并提供据此构建的 ARM64 APK。
 
-| 变体 | 含补丁 | 适用 |
+## 装哪个
+
+**只用 `v1.8.1-r3`。**
+
+| 版本 | 含补丁 | 状态 |
 | --- | --- | --- |
-| `-root` | `0001 + 0002 + 0003` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
-| `-noroot` | `0001 + 0002` | 只用 Shizuku 或自连 ADB，不需要 root 通道 |
+| `v1.8.1-r3` | `0001 + 0003` | **推荐**，动效与上游 1.8.1 完全一致 |
+| `v1.8.1-r2` | `0001 + 0002` | 已弃用：含 `0002`，高刷屏掉帧 |
+| `v1.8.1-r1` | `0001 + 0002 + 0003` | 已弃用：含 `0002`，高刷屏掉帧 |
+
+> **为什么砍掉 `0002`。** `0002` 把材质动画压到 30 fps、语音光晕压到 60 fps，是给
+> **1.7.0** 打的补丁——那时上游漏了这两个组件，120 Hz 上每帧重绘。**1.8.0 起上游已经
+> 自带高刷智能回落**（无交互时过滤空闲帧、桌宠帧、隐藏 WebView），再叠一层帧率上限
+> 只会让界面看起来卡。2026-12-10 有用户在 OnePlus PJZ110（120 Hz）上反馈明显掉帧，
+> 据此从 r3 起移除该补丁。补丁文件仍留在 `patches/` 里供复现旧版。
 
 补丁说明：
 
 - `0001` 断连恢复：解决「网络断开后客户端不再重连、会话永久卡死」；
-- `0002` 动效 GPU 优化：解决高刷新率屏上开启动效后 GPU 占用过高的问题；
+- `0002` 动效 GPU 优化：**仅 r1/r2 使用，已因掉帧弃用**，见上；
 - `0003` Android Shell root 后端：KernelSU / Magisk 用户不装 Shizuku、不开无线调试
-  也能执行系统命令；按命令调用，无常驻 root 进程。**仅 `-root` 包含**。
+  也能执行系统命令；按命令调用，无常驻 root 进程。`v1.8.1-r3` 包含它。
 
-**注意**：`v1.7.0-r1` 只含 `0001`，`v1.7.0-r2` 含 `0001 + 0002`，`v1.7.0-r3`
-含三者（对应上游 1.7.0）。当前基线换成上游 1.8.1，出两个 release：
-`v1.8.1-r1`（三者，root）与 `v1.8.1-r2`（`0001 + 0002`，无 root），由
+**历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1/r2` 已弃用（见上表）。
+当前推荐 `v1.8.1-r3`，由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -159,7 +168,22 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 
 ## 产物
 
-### v1.8.1-r1（当前，含 `0001 + 0002 + 0003`）
+### v1.8.1-r3（推荐，含 `0001 + 0003`）
+
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r3>
+
+| 项 | 值 |
+| --- | --- |
+| 文件名 | `dsh-go-1.8.1-arm64-r3.apk` |
+| 包名 | `io.github.ccch1mneyyy.dsh_app` |
+| versionName | `1.8.1` |
+| 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
+| 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
+| 含补丁 | `0001` 断连恢复 + `0003` root 后端；**不含** `0002` 动效节流 |
+| 动效 | 与上游 1.8.1 完全一致，120 Hz 满帧 |
+| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
+
+### v1.8.1-r1（已弃用，含 `0001 + 0002 + 0003`）
 
 Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r1>
 
@@ -172,11 +196,12 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
 | 大小 | 239,411,551 字节 |
 | SHA-256 | `96296b00754ccc828e55f922703befd91563ddb17bd612373616b73d15e96be6` |
+| 状态 | **已弃用** — 含 `0002`，高刷屏掉帧，请改用 `v1.8.1-r3` |
 | APK 结构 | 含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`；与 `-noroot` 条目数相同（两者仅差 root 后端代码） |
 | 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
 | 更新日志 | 见 Release 说明；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
 
-### v1.8.1-r2（无 root，含 `0001 + 0002`）
+### v1.8.1-r2（已弃用，含 `0001 + 0002`）
 
 Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r2>
 
@@ -191,6 +216,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 适用 | 只用 Shizuku / 自连 ADB 的手机；Android Shell 只有这两条通道 |
 | 大小 | 239,411,551 字节 |
 | SHA-256 | `fd7ecf0c78ec39b284a5a17d0717bc19218494213466ae6584e7800ac9b07c6a` |
+| 状态 | **已弃用** — 含 `0002`，高刷屏掉帧，请改用 `v1.8.1-r3` |
 
 ### v1.7.0-r3（含 `0001 + 0002 + 0003`，上游 1.7.0）
 

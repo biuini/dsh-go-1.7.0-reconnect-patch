@@ -33,27 +33,25 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      # Both variants commit SHA256SUMS back to the same branch; run them one at a
-      # time so the second one reads what the first one wrote.
+      # Kept at 1 even though only r3 builds today: a second variant must not
+      # race the first on the branch (that is what broke the previous round).
       max-parallel: 1
       matrix:
         include:
-          # Full patched build: reconnect + motion throttle + KernelSU/Magisk root backend.
-          - variant: root
-            release_tag: v1.8.1-r1
-            apk_name: dsh-go-1.8.1-arm64-root.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0002-ambient-motion-frame-cap.patch 0003-root-shell-backend.patch'
+          # r3: the only recommended build. 0001 + 0003, no motion throttle.
+          # 0002 capped the metal/voice repaint rate at 30/60 fps, which was a fix
+          # for 1.7.0 — upstream 1.8.x already throttles idle frames itself, so on
+          # a 120 Hz screen that cap only read as stutter. Dropped on user report.
+          - variant: r3
+            release_tag: v1.8.1-r3
+            apk_name: dsh-go-1.8.1-arm64-r3.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch'
             l10n: 'true'
-            notes_title: 'DSH Go 1.8.1 断连恢复 + 动效省电 + Root 通道'
-            notes_extra: '- Android Shell 新增 KernelSU / Magisk root 后端，按命令调用、无常驻（0003）'
-          # Same base without the root backend, for phones that stay on Shizuku / self-ADB.
-          - variant: noroot
-            release_tag: v1.8.1-r2
-            apk_name: dsh-go-1.8.1-arm64-noroot.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0002-ambient-motion-frame-cap.patch'
-            l10n: 'false'
-            notes_title: 'DSH Go 1.8.1 断连恢复 + 动效省电（无 Root）'
-            notes_extra: '- 不含 0003 root 后端，Android Shell 仍只有 Shizuku 与自连 ADB 两条通道'
+            notes_title: 'DSH Go 1.8.1-r3 断连恢复 + Root 通道（动效回归上游）'
+            notes_extra: '- 移除 0002 动效节流：材质与语音光晕回到上游 1.8.1 原速，120 Hz 不再被锁在 30/60 fps'
+          # r1/r2 stay published but are no longer rebuilt: both carry 0002 and
+          # stutter on high-refresh screens. Rebuild them by hand from the tag if
+          # ever needed; patch 0002 is still in the repo for that.
     steps:
       # persist-credentials stays on: the last step pushes the merged SHA256SUMS
       # back to the branch, and a token-less checkout fails with
@@ -232,8 +230,8 @@ jobs:
           retention-days: 30
 
       # Hand the checksum to the single writer job below instead of pushing here:
-      # two matrix legs pushing to the same branch race, and rebasing a one-line
-      # file just turns that race into a merge conflict.
+      # several matrix legs pushing to the same branch race, and rebasing a
+      # one-line file just turns that race into a merge conflict.
       - uses: actions/upload-artifact@v4
         with:
           name: checksum-${{ matrix.variant }}

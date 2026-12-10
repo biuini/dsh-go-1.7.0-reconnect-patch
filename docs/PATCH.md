@@ -92,7 +92,15 @@ test('bare WebSocket close codes re-enter the reconnect path', () {
 
 失败即证明该用例真的在约束本次改动，而不是恒真断言。
 
-## 7. 在 1.8.1 上的复核
+## 7. `0002` 为什么在 1.8.x 上弃用
+
+`0002` 的 30/60 fps 上限是为 **1.7.0** 准备的：那一版上游没有节流 Metal 材质与 VoiceBeam。
+**1.8.0 起上游自带高刷智能回落**（空闲帧过滤、桌宠帧过滤、隐藏 WebView 暂停、滤镜路径复用），
+在 120 Hz 设备上再叠一层硬上限只会把可用的 120 fps 锁成 30 fps，用户看到的就是掉帧。
+2026-12-10 收到 OnePlus PJZ110 实测反馈后，从 `v1.8.1-r3` 起不再应用本补丁。
+补丁文件保留在 `patches/`，仅用于复现 r1/r2。
+
+## 8. 在 1.8.1 上的复核
 
 - 上游 1.8.1 的 `close_semantics.dart` 与 1.7.0 **逐字节相同**，`relay_transport.dart`
   也一行未改（两者均 971 行），`_controlLost()` 里 `if (!reason.retryable || _lease?.canDetach != true
@@ -101,7 +109,7 @@ test('bare WebSocket close codes re-enter the reconnect path', () {
   逐字节一致；`scripts/verify-patch.sh` 在 ARM64 + Dart 3.14.3 下三条用例全部通过，
   负向对照（退回旧白名单）第 3 条立即失败。
 
-## 8. 未覆盖的部分
+## 9. 未覆盖的部分
 
 - 整包 `packages/dsh_remote` 的测试依赖 `sqlite3` 构建钩子，在 ARM64 容器内需要下载
   `libsqlite3.arm64.linux.so`，该下载在当前网络不可达，因此只跑了隔离包的关闭语义用例。

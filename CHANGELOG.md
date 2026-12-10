@@ -3,6 +3,32 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v1.8.1-r3 — 去掉 0002 动效节流（真机反馈修复）
+
+**问题**：r1/r2 在高刷新率屏上明显掉帧、不跟手。用户设备 OnePlus PJZ110（120 Hz，
+`tier=high`，`refreshRate=max`）实测反馈。
+
+**根因**：`0002` 把材质动画压到 30 fps、语音光晕压到 60 fps：
+
+```dart
+static const ambientFrameInterval = Duration(microseconds: 33333);  // 30 fps
+static const _paintInterval      = Duration(microseconds: 16667);  // 60 fps
+```
+
+这个补丁是给 **1.7.0** 打的 —— 当时上游没有对 `metal_shader.dart` 和
+`voice_beam.dart` 做帧率节流。但 **1.8.0 起上游已自带「高刷智能回落」**：无交互时自动
+过滤空闲光标与桌宠帧、暂停隐藏 WebView、复用液态玻璃滤镜路径。在有回落机制的新版本上
+再叠一层 30/60 fps 硬上限，120 Hz 屏就只能看到被锁低的帧率，表现就是卡顿。
+
+**修复**：r3 移除 `0002`，只保留 `0001`（断连恢复）+ `0003`（root 后端）。
+`metal_shader.dart` 与 `voice_beam.dart` 回到上游 1.8.1 原样（已逐字节比对确认）。
+`0002` 补丁文件仍留在 `patches/` 供复现 r1/r2。
+
+**连带**：r1（`0001+0002+0003`）与 r2（`0001+0002`）标记为已弃用，不再随 push 重建。
+
+**产物**：`dsh-go-1.8.1-arm64-r3.apk`，Release `v1.8.1-r3`，大小与 SHA-256 见该 Release
+的 `SHA256SUMS`。
+
 ## v1.8.1-r2 — 无 root 变体（0001 + 0002）
 
 - **与 r1 同一基线**：上游 `v1.8.1`，源码包 SHA-256
