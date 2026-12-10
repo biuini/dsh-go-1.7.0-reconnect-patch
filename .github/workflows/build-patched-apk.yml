@@ -117,15 +117,34 @@ jobs:
           python3 tool/l10n_merge.py
           build_number=$(python3 ../tooling/build_number.py)
           echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
-          # BouncyCastle pins bcutil to a dynamic range ([1.81,1.82)), so Gradle lists
-          # versions from every repository — including Maven Central, which answers 429
-          # to shared runner IPs often enough to fail the whole resolve even though the
-          # Aliyun mirror already carries the artifact. Back off and retry instead.
-          {
-            printf '\n# Maven Central 429s on shared IPs: back off and retry instead of failing.\n'
-            printf 'systemProp.org.gradle.internal.repository.max.retries=8\n'
-            printf 'systemProp.org.gradle.internal.repository.initial.backoff=2000\n'
-          } >> android/gradle.properties
+          # bcpkix 1.81 depends on bcutil [1.81,1.82) — a *dynamic* version, so Gradle
+          # asks every repository for its maven-metadata.xml, Maven Central included.
+          # Central answers 429 to shared runner IPs and the resolve dies before the
+          # Aliyun mirror (which has 1.81) is ever consulted; Gradle does not retry
+          # metadata failures, so retrying the build does not help either.
+          # Pin the BouncyCastle versions and keep Central out of that dependency's
+          # search path entirely: the mirror serves the same artifacts.
+          cat > "$GRADLE_USER_HOME/init.d/bouncycastle-mirror.gradle" <<'INIT'
+          allprojects { p ->
+              def pin = { repo ->
+                  if (repo instanceof MavenArtifactRepository) {
+                      def u = repo.url.toString()
+                      if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) {
+                          repo.content { excludeGroup 'org.bouncycastle' }
+                      }
+                  }
+              }
+              p.repositories.all(pin)
+              p.repositories.whenObjectAdded(pin)
+              p.configurations.all {
+                  resolutionStrategy {
+                      force 'org.bouncycastle:bcpkix-jdk15to18:1.81'
+                      force 'org.bouncycastle:bcprov-jdk15to18:1.81'
+                      force 'org.bouncycastle:bcutil-jdk15to18:1.81'
+                  }
+              }
+          }
+          INIT
           attempt=1
           max=3
           until flutter build appbundle --release --flavor arm64 \
