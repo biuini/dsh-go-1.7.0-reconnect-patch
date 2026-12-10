@@ -108,9 +108,11 @@ Android Shell 原本只有 Shizuku 和自连 ADB 两个后端。`0003` 增加 `r
 
 `0002`（动效优化）已用 `patch --dry-run` 验证两个 hunk 能干净应用；绘制节流需要在真机上
 按 [docs/PERFORMANCE.md](docs/PERFORMANCE.md) 的 GPU 占用方法验证。构建由 GitHub Actions
-完成：1.7.0 基线运行 `47610765308` 全部步骤通过；1.8.1 基线请在 Actions 跑通后填入运行号。
-运行环境包清单摘要、APK 内的 manifest / resources.arsc / libapp.so 均已校验，
-1.7.0 产物 758 个条目；1.8.1 官方包为 696 个条目，出包后按实际填写。
+完成：1.7.0 基线运行 `47610765308`、1.8.1 基线运行 `48478888107` 全部步骤通过。
+运行环境包清单摘要、APK 内的 manifest / resources.arsc / libapp.so 均已校验。
+1.8.1 首次构建被 Maven Central 的 429 限流卡住（`bcutil` 是动态版本区间，Gradle 会去
+Central 拉 metadata 且不重试），工作流已改为钉住 BouncyCastle 1.81 并把 Central 从该组
+的解析路径里排除，详见 `.github/workflows/build-patched-apk.yml` 的 Build AAB 步骤。
 
 `0003`（root 后端）已在原始文件副本上 `patch --dry-run` 验证 12 个文件可干净应用，
 应用结果与 `changed-files/` 逐字一致；Kotlin 侧的 `ShellRootBackend` 复用原有
@@ -159,9 +161,9 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | versionName / versionCode | `1.8.1` / 由 `tooling/build_number.py` 生成的分钟数 |
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
-| 大小 | 构建后填写（官方 1.8.1 为 239,462,060 字节，打补丁后略增） |
-| SHA-256 | 构建后写入 `SHA256SUMS` |
-| APK 结构 | 含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`（官方 1.8.1 共 696 个条目） |
+| 大小 | 239,411,551 字节 |
+| SHA-256 | `085f0868d001553d277e64bc7e15dafb2bde8f0993cf6142a0876c0d895de420` |
+| APK 结构 | 含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`；758 个条目 |
 | 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
 | 更新日志 | 同 Release 的 `update.json`；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
 

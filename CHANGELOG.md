@@ -20,6 +20,14 @@
   三条用例全绿；负向对照把 `retryable` 退回旧白名单后第 3 条立即失败。
 - **构建**：运行环境包仍从官方 1.8.1 APK 提取，`check_runtime_bundle.py arm64` 通过
   （schema 1，5 个文件）；Flutter 3.47.7 / JDK 17 / Gradle 9.3.1 / AGP 9.1.0 与 1.7.0 一致。
+- **构建期踩到并修掉的坑**：`bcpkix-jdk15to18:1.81` 依赖 `bcutil-jdk15to18:[1.81,1.82)` 这种
+  动态版本，Gradle 会向每个仓库（含 Maven Central）查 `maven-metadata.xml`；共享 runner IP
+  被 Central 判 429，且 Gradle 不重试 metadata 失败，构建直接挂（连续 3 次）。工作流现在用
+  init script 把 BouncyCastle 钉到 1.81，并把 Central 从 `org.bouncycastle` 的解析路径排除，
+  由阿里云镜像供包。
+- **产物**：`dsh-go-1.8.1-arm64-root.apk`，239,411,551 字节，SHA-256
+  `085f0868d001553d277e64bc7e15dafb2bde8f0993cf6142a0876c0d895de420`，
+  Release `v1.8.1-r1`，构建运行 `48478888107`。
 - **安装**：签名仍为新生成的 Android debug key，与 v1.7.0-r1/r2/r3 及上游正式包都不同，
   安装前需卸载旧版。
 
