@@ -49,6 +49,17 @@ jobs:
             l10n: 'true'
             notes_title: 'DSH Go 1.8.1-r3 断连恢复 + Root 通道（动效回归上游）'
             notes_extra: '- 移除 0002 动效节流：材质与语音光晕回到上游 1.8.1 原速，120 Hz 不再被锁在 30/60 fps'
+          # Same as r3 without the root backend: 0001 only. For phones that stay
+          # on Shizuku / self-ADB and do not want the KernelSU/Magisk code path.
+          # Distinct filename: SHA256SUMS dedupes by name, so reusing the r2 name
+          # would overwrite that row instead of adding a new artifact.
+          - variant: noroot
+            release_tag: v1.8.1-r4
+            apk_name: dsh-go-1.8.1-arm64-r4-noroot.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch'
+            l10n: 'false'
+            notes_title: 'DSH Go 1.8.1-r4 断连恢复（无 Root）'
+            notes_extra: '- 不含 0003 root 后端：Android Shell 仍只有 Shizuku 与自连 ADB 两条通道'
           # r1/r2 stay published but are no longer rebuilt: both carry 0002 and
           # stutter on high-refresh screens. Rebuild them by hand from the tag if
           # ever needed; patch 0002 is still in the repo for that.

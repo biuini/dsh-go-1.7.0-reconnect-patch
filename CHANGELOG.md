@@ -3,6 +3,16 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v1.8.1-r4 — 无 root 版（只含 0001）
+
+- 与 r3 同基线（上游 `v1.8.1`），同样**不含** `0002`：动效与上游一致，120 Hz 满帧。
+- **只含 `0001` 断连恢复**：没有 `0003` root 后端，`PhonePlugin` 的 backend 白名单仍是
+  `setOf("shizuku", "adb")`，源码里没有 `ShellRootBackend.kt`、没有 `androidShellRoot*` 文案。
+- **不需要重跑 l10n**：`0003` 是唯一新增文案的补丁，构建时跳过 `tool/l10n_merge.py`。
+- **文件名与 r2 不同**（`dsh-go-1.8.1-arm64-r4-noroot.apk`）：`SHA256SUMS` 按文件名去重，
+  沿用 r2 的名字会覆盖旧行而不是新增一条。
+- **产物**：Release `v1.8.1-r4`，大小与 SHA-256 见该 Release 的 `SHA256SUMS`。
+
 ## v1.8.1-r3 — 去掉 0002 动效节流（真机反馈修复）
 
 **问题**：r1/r2 在高刷新率屏上明显掉帧、不跟手。用户设备 OnePlus PJZ110（120 Hz，

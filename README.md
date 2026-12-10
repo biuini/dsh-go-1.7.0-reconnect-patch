@@ -4,13 +4,21 @@
 
 ## 装哪个
 
-**只用 `v1.8.1-r3`。**
+**两个推荐版本，按是否需要 root 通道选一个：**
 
-| 版本 | 含补丁 | 状态 |
-| --- | --- | --- |
-| `v1.8.1-r3` | `0001 + 0003` | **推荐**，动效与上游 1.8.1 完全一致 |
-| `v1.8.1-r2` | `0001 + 0002` | 已弃用：含 `0002`，高刷屏掉帧 |
-| `v1.8.1-r1` | `0001 + 0002 + 0003` | 已弃用：含 `0002`，高刷屏掉帧 |
+| 版本 | 文件 | 含补丁 | 适用 |
+| --- | --- | --- | --- |
+| **`v1.8.1-r3`** | `...-r3.apk` | `0001 + 0003` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
+| **`v1.8.1-r4`** | `...-r4-noroot.apk` | `0001` | 只用 Shizuku / 自连 ADB，不需要 root 通道 |
+
+两者的动效都与上游 1.8.1 完全一致，120 Hz 满帧；区别只在 Android Shell 的 root 后端。
+
+已弃用（含 `0002`，高刷屏掉帧，勿装）：
+
+| 版本 | 含补丁 |
+| --- | --- |
+| `v1.8.1-r1` | `0001 + 0002 + 0003` |
+| `v1.8.1-r2` | `0001 + 0002` |
 
 > **为什么砍掉 `0002`。** `0002` 把材质动画压到 30 fps、语音光晕压到 60 fps，是给
 > **1.7.0** 打的补丁——那时上游漏了这两个组件，120 Hz 上每帧重绘。**1.8.0 起上游已经
@@ -26,7 +34,7 @@
   也能执行系统命令；按命令调用，无常驻 root 进程。`v1.8.1-r3` 包含它。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1/r2` 已弃用（见上表）。
-当前推荐 `v1.8.1-r3`，由
+当前推荐 `v1.8.1-r3`（含 root）与 `v1.8.1-r4`（无 root），由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -183,6 +191,22 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 动效 | 与上游 1.8.1 完全一致，120 Hz 满帧 |
 | 大小 | 239,411,551 字节 |
 | SHA-256 | `0d358e3d649b14653a7d047cd9b18a907cc4ab01d7a55aa6c202cd2065edbbd2` |
+
+### v1.8.1-r4（推荐·无 root，含 `0001`）
+
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r4>
+
+| 项 | 值 |
+| --- | --- |
+| 文件名 | `dsh-go-1.8.1-arm64-r4-noroot.apk` |
+| 包名 | `io.github.ccch1mneyyy.dsh_app` |
+| versionName | `1.8.1` |
+| 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
+| 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
+| 含补丁 | `0001` 断连恢复；**不含** `0002` 动效节流、**不含** `0003` root 后端 |
+| Android Shell | 只有 Shizuku 与自连 ADB 两条通道 |
+| 动效 | 与上游 1.8.1 完全一致，120 Hz 满帧 |
+| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
 
 ### v1.8.1-r1（已弃用，含 `0001 + 0002 + 0003`）
 
