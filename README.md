@@ -190,7 +190,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 含补丁 | `0001` 断连恢复 + `0003` root 后端；**不含** `0002` 动效节流 |
 | 动效 | 与上游 1.8.1 完全一致，120 Hz 满帧 |
 | 大小 | 239,411,551 字节 |
-| SHA-256 | `0d358e3d649b14653a7d047cd9b18a907cc4ab01d7a55aa6c202cd2065edbbd2` |
+| SHA-256 | `347ede1d4b8e3e57e9a74b6c96c9c893b140b3afeba8a4c723d00b128ddd670f` |
 
 ### v1.8.1-r4（推荐·无 root，含 `0001`）
 
@@ -206,7 +206,8 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 含补丁 | `0001` 断连恢复；**不含** `0002` 动效节流、**不含** `0003` root 后端 |
 | Android Shell | 只有 Shizuku 与自连 ADB 两条通道 |
 | 动效 | 与上游 1.8.1 完全一致，120 Hz 满帧 |
-| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
+| 大小 | 239,411,551 字节 |
+| SHA-256 | `4478dd9ab7415eb4f9f64f1f4aea81a039c7491306c6f76e4cb793b333fb27f1` |
 
 ### v1.8.1-r1（已弃用，含 `0001 + 0002 + 0003`）
 
@@ -226,7 +227,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
 | 更新日志 | 见 Release 说明；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
 
-### v1.8.1-r2（已弃用，含 `0001 + 0002`）
+### v1.8.1-r2（已弃用，含 `0001 + 0002`，由 `v1.8.1-r4` 取代）
 
 Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r2>
 
@@ -241,7 +242,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 适用 | 只用 Shizuku / 自连 ADB 的手机；Android Shell 只有这两条通道 |
 | 大小 | 239,411,551 字节 |
 | SHA-256 | `fd7ecf0c78ec39b284a5a17d0717bc19218494213466ae6584e7800ac9b07c6a` |
-| 状态 | **已弃用** — 含 `0002`，高刷屏掉帧，请改用 `v1.8.1-r3` |
+| 状态 | **已弃用** — 含 `0002`，高刷屏掉帧；无 root 需求请改用 `v1.8.1-r4` |
 
 ### v1.7.0-r3（含 `0001 + 0002 + 0003`，上游 1.7.0）
 
