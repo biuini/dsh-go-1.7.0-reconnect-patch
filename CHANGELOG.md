@@ -3,6 +3,31 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v1.8.1-r5 / r6 — 选择模型按厂商分区（补丁 0004）
+
+**需求**：一个渠道下模型平铺，「码道 CodeArts」里 GLM / 盘古 / DeepSeek / Kimi 混在一起，
+找某个厂商要一行行扫。
+
+**实现**（`0004-group-models-by-vendor.patch`，只改 `app/lib/ui/chat/model_sheet.dart`）：
+
+- `session/modelCatalog` 只给 `provider` + 模型名，没有厂商字段，所以从名称前缀识别：
+  `deepseek / openpangu / sensenova / minimax / minicpm / glm / kimi / qwen / step /
+  mimo / spark / gpt / pangu`，长前缀优先（`minicpm` 先于 `mini`）。
+- 匹配前先剥三样东西：`vendor/model` 路径段、`sn-` 转售前缀（`raccoon/sn-qwen4-max`）、
+  `:free` 价格后缀（`glm-5.3-flash:free`）。
+- 认不出的归「其它」并排在最后，不猜厂商。
+- 只有一个厂商的渠道**不显示分区标题**（寻梦全是 GLM、星驰只有 GPT，加标题只是噪音）。
+- 既有行为不变：渠道筛选胶囊、选中态、思考深度选择、卡片两列/单列自适应。
+
+**版本**：`v1.8.1-r5` = `0001 + 0003 + 0004`（含 root）；`v1.8.1-r6` = `0001 + 0004`（无 root）。
+`v1.8.1-r3` / `r4` 因此标记为已弃用。
+
+**验证**：16 个真实模型名（含 `sn-`、`:free`、路径段等别名）归类全部正确；分区排序与
+「单一厂商不加标题」在独立 Dart 脚本上跑过；补丁在 1.8.1 源码上 `--fuzz=0` 干净应用，
+与手改结果逐字节一致；两条补丁链（`0001+0003+0004`、`0001+0004`）均无 `.rej`。
+**未做**：本机没有 Flutter SDK（下载 ~1GB、实测 35KB/s），`flutter analyze` / `flutter test`
+未运行；改为 `dart format` 语法解析 + 逻辑独立验证。
+
 ## v1.8.1-r4 — 无 root 版（只含 0001）
 
 - 与 r3 同基线（上游 `v1.8.1`），同样**不含** `0002`：动效与上游一致，120 Hz 满帧。

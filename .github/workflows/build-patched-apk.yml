@@ -38,28 +38,27 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          # r3: the only recommended build. 0001 + 0003, no motion throttle.
+          # r5: recommended, with root. 0001 + 0003 + 0004, no motion throttle.
           # 0002 capped the metal/voice repaint rate at 30/60 fps, which was a fix
           # for 1.7.0 — upstream 1.8.x already throttles idle frames itself, so on
           # a 120 Hz screen that cap only read as stutter. Dropped on user report.
           - variant: r3
-            release_tag: v1.8.1-r3
-            apk_name: dsh-go-1.8.1-arm64-r3.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch'
+            release_tag: v1.8.1-r5
+            apk_name: dsh-go-1.8.1-arm64-r5.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch'
             l10n: 'true'
-            notes_title: 'DSH Go 1.8.1-r3 断连恢复 + Root 通道（动效回归上游）'
-            notes_extra: '- 移除 0002 动效节流：材质与语音光晕回到上游 1.8.1 原速，120 Hz 不再被锁在 30/60 fps'
-          # Same as r3 without the root backend: 0001 only. For phones that stay
-          # on Shizuku / self-ADB and do not want the KernelSU/Magisk code path.
+            notes_title: 'DSH Go 1.8.1-r5 断连恢复 + Root 通道 + 模型按厂商分组'
+            notes_extra: '- 选择模型：同一渠道内按模型厂商（GLM / Kimi / DeepSeek / MiniMax …）分区展示（0004）'
+          # r6: same as r5 without the root backend. For phones on Shizuku / self-ADB.
           # Distinct filename: SHA256SUMS dedupes by name, so reusing the r2 name
           # would overwrite that row instead of adding a new artifact.
           - variant: noroot
-            release_tag: v1.8.1-r4
-            apk_name: dsh-go-1.8.1-arm64-r4-noroot.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch'
+            release_tag: v1.8.1-r6
+            apk_name: dsh-go-1.8.1-arm64-r6-noroot.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch'
             l10n: 'false'
-            notes_title: 'DSH Go 1.8.1-r4 断连恢复（无 Root）'
-            notes_extra: '- 不含 0003 root 后端：Android Shell 仍只有 Shizuku 与自连 ADB 两条通道'
+            notes_title: 'DSH Go 1.8.1-r6 断连恢复 + 模型按厂商分组（无 Root）'
+            notes_extra: '- 选择模型：同一渠道内按模型厂商分区展示（0004）；不含 0003 root 后端，Android Shell 仍只有 Shizuku 与自连 ADB'
           # r1/r2 stay published but are no longer rebuilt: both carry 0002 and
           # stutter on high-refresh screens. Rebuild them by hand from the tag if
           # ever needed; patch 0002 is still in the repo for that.

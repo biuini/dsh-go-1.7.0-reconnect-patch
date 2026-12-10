@@ -109,7 +109,32 @@ test('bare WebSocket close codes re-enter the reconnect path', () {
   逐字节一致；`scripts/verify-patch.sh` 在 ARM64 + Dart 3.14.3 下三条用例全部通过，
   负向对照（退回旧白名单）第 3 条立即失败。
 
-## 9. 未覆盖的部分
+## 9. 0004：选择模型按厂商分区
+
+**症状**：一个渠道下模型平铺。「码道 CodeArts」同时有 GLM-5.2 / GLM-5.3 / openpangu-2.1-pro /
+kimi-k3 / kimi-k3.1-pro / deepseek-v4.1-flash-1017 等，找某个厂商要逐行扫。
+
+**约束**：`session/modelCatalog` 的 `ProviderGroup` 只有 `id` / `name` / `models`，
+`ModelInfo` 只有 `provider` / `id` / `name` / `description` / `efforts`——**没有厂商字段**。
+所以只能在客户端从模型名推断，无法从协议拿。
+
+**改动**（只碰 `app/lib/ui/chat/model_sheet.dart`）：
+
+- `enum ModelVendor` + `vendorOf()`：按前缀表匹配，长前缀优先。
+- `groupByVendor()`：分区并排序，`other` 垫底。
+- `_VendorSections`：`sections.length < 2` 时直接退回原 `_ModelGrid`，不加标题。
+- `_picker()` 里把 `_ModelGrid` 换成 `_VendorSections`。
+
+**归一化**（匹配前依次剥掉）：`vendor/model` 路径段 → `sn-` 转售前缀 → `:free` 价格后缀。
+
+**为什么不用「渠道 = 厂商」**：渠道是转售/聚合商（代码、星驰、寻梦），同一渠道代理多家
+厂商的模型；r5 之前的渠道胶囊已经按渠道分了，0004 是在渠道**内部**再按厂商细分。
+
+**验证**：16 个真实模型名归类全对；`dart format` 语法通过；补丁 `--fuzz=0` 干净应用。
+**未验证**：`flutter analyze` / `flutter test` 需 Flutter SDK，本机没装（网络 ~35KB/s），
+所以 UI 层只做了语法与逻辑验证，没有 widget 测试结论。
+
+## 10. 未覆盖的部分
 
 - 整包 `packages/dsh_remote` 的测试依赖 `sqlite3` 构建钩子，在 ARM64 容器内需要下载
   `libsqlite3.arm64.linux.so`，该下载在当前网络不可达，因此只跑了隔离包的关闭语义用例。

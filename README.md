@@ -1,6 +1,6 @@
-# DSH Go 1.8.1 非官方修补（断连恢复 + Root 通道）
+# DSH Go 1.8.1 非官方修补（断连恢复 + Root 通道 + 模型厂商分组）
 
-本仓库对 **DSH Go 1.8.1** 做两处修补，并提供据此构建的 ARM64 APK。
+本仓库对 **DSH Go 1.8.1** 做三处修补，并提供据此构建的 ARM64 APK。
 
 ## 装哪个
 
@@ -8,17 +8,20 @@
 
 | 版本 | 文件 | 含补丁 | 适用 |
 | --- | --- | --- | --- |
-| **`v1.8.1-r3`** | `...-r3.apk` | `0001 + 0003` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
-| **`v1.8.1-r4`** | `...-r4-noroot.apk` | `0001` | 只用 Shizuku / 自连 ADB，不需要 root 通道 |
+| **`v1.8.1-r5`** | `...-r5.apk` | `0001 + 0003 + 0004` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
+| **`v1.8.1-r6`** | `...-r6-noroot.apk` | `0001 + 0004` | 只用 Shizuku / 自连 ADB，不需要 root 通道 |
 
 两者的动效都与上游 1.8.1 完全一致，120 Hz 满帧；区别只在 Android Shell 的 root 后端。
+两者都含 `0004`：选择模型时同一渠道内按模型厂商分区展示。
 
-已弃用（含 `0002`，高刷屏掉帧，勿装）：
+已弃用：
 
-| 版本 | 含补丁 |
-| --- | --- |
-| `v1.8.1-r1` | `0001 + 0002 + 0003` |
-| `v1.8.1-r2` | `0001 + 0002` |
+| 版本 | 含补丁 | 原因 |
+| --- | --- | --- |
+| `v1.8.1-r1` | `0001 + 0002 + 0003` | 含 `0002`，高刷屏掉帧 |
+| `v1.8.1-r2` | `0001 + 0002` | 含 `0002`，高刷屏掉帧 |
+| `v1.8.1-r3` | `0001 + 0003` | 已被 r5 取代（少了模型厂商分组） |
+| `v1.8.1-r4` | `0001` | 已被 r6 取代（少了模型厂商分组） |
 
 > **为什么砍掉 `0002`。** `0002` 把材质动画压到 30 fps、语音光晕压到 60 fps，是给
 > **1.7.0** 打的补丁——那时上游漏了这两个组件，120 Hz 上每帧重绘。**1.8.0 起上游已经
@@ -31,10 +34,13 @@
 - `0001` 断连恢复：解决「网络断开后客户端不再重连、会话永久卡死」；
 - `0002` 动效 GPU 优化：**仅 r1/r2 使用，已因掉帧弃用**，见上；
 - `0003` Android Shell root 后端：KernelSU / Magisk 用户不装 Shizuku、不开无线调试
-  也能执行系统命令；按命令调用，无常驻 root 进程。`v1.8.1-r3` 包含它。
+  也能执行系统命令；按命令调用，无常驻 root 进程。`v1.8.1-r5` 包含它。
+- `0004` 选择模型按厂商分区：目录协议只给 provider + 模型名，一个渠道下会平铺
+  GLM / 盘古 / DeepSeek / Kimi 十几个模型；按名称前缀识别厂商后分区加标题，
+  单一厂商的渠道不加标题。`v1.8.1-r5` 与 `v1.8.1-r6` 都包含它。
 
-**历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1/r2` 已弃用（见上表）。
-当前推荐 `v1.8.1-r3`（含 root）与 `v1.8.1-r4`（无 root），由
+**历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r4` 已弃用（见上表）。
+当前推荐 `v1.8.1-r5`（含 root）与 `v1.8.1-r6`（无 root），由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -176,34 +182,34 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 
 ## 产物
 
-### v1.8.1-r3（推荐，含 `0001 + 0003`）
+### v1.8.1-r5（推荐，含 `0001 + 0003 + 0004`）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r3>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r5>
 
 | 项 | 值 |
 | --- | --- |
-| 文件名 | `dsh-go-1.8.1-arm64-r3.apk` |
+| 文件名 | `dsh-go-1.8.1-arm64-r5.apk` |
 | 包名 | `io.github.ccch1mneyyy.dsh_app` |
 | versionName | `1.8.1` |
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
-| 含补丁 | `0001` 断连恢复 + `0003` root 后端；**不含** `0002` 动效节流 |
+| 含补丁 | `0001` 断连恢复 + `0003` root 后端 + `0004` 模型厂商分组；**不含** `0002` |
 | 动效 | 与上游 1.8.1 完全一致，120 Hz 满帧 |
 | 大小 | 239,411,551 字节 |
 | SHA-256 | `347ede1d4b8e3e57e9a74b6c96c9c893b140b3afeba8a4c723d00b128ddd670f` |
 
-### v1.8.1-r4（推荐·无 root，含 `0001`）
+### v1.8.1-r6（推荐·无 root，含 `0001 + 0004`）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r4>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r6>
 
 | 项 | 值 |
 | --- | --- |
-| 文件名 | `dsh-go-1.8.1-arm64-r4-noroot.apk` |
+| 文件名 | `dsh-go-1.8.1-arm64-r6-noroot.apk` |
 | 包名 | `io.github.ccch1mneyyy.dsh_app` |
 | versionName | `1.8.1` |
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
-| 含补丁 | `0001` 断连恢复；**不含** `0002` 动效节流、**不含** `0003` root 后端 |
+| 含补丁 | `0001` 断连恢复 + `0004` 模型厂商分组；**不含** `0002`、**不含** `0003` |
 | Android Shell | 只有 Shizuku 与自连 ADB 两条通道 |
 | 动效 | 与上游 1.8.1 完全一致，120 Hz 满帧 |
 | 大小 | 239,411,551 字节 |
@@ -227,7 +233,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
 | 更新日志 | 见 Release 说明；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
 
-### v1.8.1-r2（已弃用，含 `0001 + 0002`，由 `v1.8.1-r4` 取代）
+### v1.8.1-r2（已弃用，含 `0001 + 0002`，由 `v1.8.1-r6` 取代）
 
 Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r2>
 
@@ -243,6 +249,11 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 大小 | 239,411,551 字节 |
 | SHA-256 | `fd7ecf0c78ec39b284a5a17d0717bc19218494213466ae6584e7800ac9b07c6a` |
 | 状态 | **已弃用** — 含 `0002`，高刷屏掉帧；无 root 需求请改用 `v1.8.1-r4` |
+
+### v1.8.1-r3 / v1.8.1-r4（已弃用）
+
+被 `v1.8.1-r5`（含 root）与 `v1.8.1-r6`（无 root）取代，差别只有模型厂商分组（`0004`）。
+仍可从各自 Release 取回。
 
 ### v1.7.0-r3（含 `0001 + 0002 + 0003`，上游 1.7.0）
 
