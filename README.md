@@ -181,7 +181,8 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
 | 含补丁 | `0001` 断连恢复 + `0003` root 后端；**不含** `0002` 动效节流 |
 | 动效 | 与上游 1.8.1 完全一致，120 Hz 满帧 |
-| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
+| 大小 | 239,411,551 字节 |
+| SHA-256 | `0d358e3d649b14653a7d047cd9b18a907cc4ab01d7a55aa6c202cd2065edbbd2` |
 
 ### v1.8.1-r1（已弃用，含 `0001 + 0002 + 0003`）
 
