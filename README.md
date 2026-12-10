@@ -1,14 +1,14 @@
-# DSH Go 1.7.0 非官方修补（断连恢复 + 动效 GPU 优化 + Root 通道）
+# DSH Go 1.8.1 非官方修补（断连恢复 + 动效 GPU 优化 + Root 通道）
 
-本仓库记录对 **DSH Go 1.7.0** 的三处修补，并提供据此构建的 ARM64 APK：
+本仓库记录对 **DSH Go 1.8.1** 的三处修补，并提供据此构建的 ARM64 APK：
 
 - `0001` 断连恢复：解决「网络断开后客户端不再重连、会话永久卡死」；
 - `0002` 动效 GPU 优化：解决高刷新率屏上开启动效后 GPU 占用过高的问题；
 - `0003` Android Shell root 后端：KernelSU / Magisk 用户不装 Shizuku、不开无线调试
   也能执行系统命令；按命令调用，无常驻 root 进程。
 
-**注意**：Release `v1.7.0-r1` 只含 `0001`，`v1.7.0-r2` 含 `0001 + 0002`；最新的
-`v1.7.0-r3` 含三者，由
+**注意**：`v1.7.0-r1` 只含 `0001`，`v1.7.0-r2` 含 `0001 + 0002`，`v1.7.0-r3`
+含三者（对应上游 1.7.0）；当前版本 `v1.8.1-r1` 同样含三者，基线换成上游 1.8.1，由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -17,9 +17,9 @@
 | 项 | 值 |
 | --- | --- |
 | 上游项目 | https://github.com/ccch1mneyyy/dsh-go |
-| 基线版本 | `v1.7.0`（2026-12-05 发布） |
-| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v1.7.0` |
-| 源码包 SHA-256 | `780e4f94f6e7255a064dd3b6ef4d3b20cc61c0300dd56e7d857e4dd30463785f` |
+| 基线版本 | `v1.8.1`（2026-12-10 发布） |
+| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v1.8.1` |
+| 源码包 SHA-256 | `51bd6cd86b7d3a3db67abc21419f3f70d784f35fa49bade699bad169b5b38b52` |
 | 上游许可 | GNU AGPL-3.0（见 [LICENSE](LICENSE)） |
 | 上游作者 | ccch1mneyyy 及贡献者 |
 
@@ -108,8 +108,9 @@ Android Shell 原本只有 Shizuku 和自连 ADB 两个后端。`0003` 增加 `r
 
 `0002`（动效优化）已用 `patch --dry-run` 验证两个 hunk 能干净应用；绘制节流需要在真机上
 按 [docs/PERFORMANCE.md](docs/PERFORMANCE.md) 的 GPU 占用方法验证。构建由 GitHub Actions
-完成：运行 `47610765308` 全部步骤通过，运行环境包清单摘要、APK 内的 manifest /
-resources.arsc / libapp.so 均已校验，产物 758 个条目、SHA-256 见上方产物表。
+完成：1.7.0 基线运行 `47610765308` 全部步骤通过；1.8.1 基线请在 Actions 跑通后填入运行号。
+运行环境包清单摘要、APK 内的 manifest / resources.arsc / libapp.so 均已校验，
+1.7.0 产物 758 个条目；1.8.1 官方包为 696 个条目，出包后按实际填写。
 
 `0003`（root 后端）已在原始文件副本上 `patch --dry-run` 验证 12 个文件可干净应用，
 应用结果与 `changed-files/` 逐字一致；Kotlin 侧的 `ShellRootBackend` 复用原有
@@ -125,29 +126,46 @@ scripts/fetch-upstream.sh
 # 2. 在隔离包里验证关闭语义
 scripts/verify-patch.sh work/upstream-src
 
-# 3. 准备运行环境包（从官方 1.7.0 APK 提取，运行环境与 App 版本绑定，不能跨版本混用）
+# 3. 准备运行环境包（从官方 1.8.1 APK 提取，运行环境与 App 版本绑定，不能跨版本混用）
 #    见 docs/BUILD.md 的「运行环境包」一节
 
 # 4. 构建（flutter build apk --release 在 AGP 9.1.0 下会丢 manifest，走 AAB + bundletool，见 docs/BUILD.md）
 cd work/upstream-src/app
 flutter build appbundle --release --flavor arm64 --target-platform android-arm64 \
-  --build-name 1.7.0 --build-number 12060817 \
-  --dart-define=DSH_APP_VERSION=1.7.0+12060817
+  --build-name 1.8.1 --build-number 12100500 \
+  --dart-define=DSH_APP_VERSION=1.8.1+12100500
 ```
 
 ### 云端构建（推荐）
 
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 `ubuntu-24.04`
-上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 1.7.0 APK 提取
+上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 1.8.1 APK 提取
 运行环境包并校验摘要 → Flutter 3.47.7 / JDK 17 构建 AAB → bundletool 1.18.3 转通用 APK →
-校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v1.7.0-r3`。
+校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v1.8.1-r1`。
 本地化文件由 `python3 tool/l10n_merge.py` 在构建前重新生成，root 新增文案才能编译。
 推送 `main` 上的补丁/脚本/工作流变更会自动触发，也可在 Actions 页手动触发。
 不需要自托管构建机，也不需要上游的签名密钥。
 
 ## 产物
 
-### v1.7.0-r3（当前，含 `0001 + 0002 + 0003`）
+### v1.8.1-r1（当前，含 `0001 + 0002 + 0003`）
+
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r1>
+
+| 项 | 值 |
+| --- | --- |
+| 文件名 | `dsh-go-1.8.1-arm64-root.apk` |
+| 包名 | `io.github.ccch1mneyyy.dsh_app` |
+| versionName / versionCode | `1.8.1` / 由 `tooling/build_number.py` 生成的分钟数 |
+| 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
+| 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
+| 大小 | 构建后填写（官方 1.8.1 为 239,462,060 字节，打补丁后略增） |
+| SHA-256 | 构建后写入 `SHA256SUMS` |
+| APK 结构 | 含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`（官方 1.8.1 共 696 个条目） |
+| 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
+| 更新日志 | 同 Release 的 `update.json`；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
+
+### v1.7.0-r3（含 `0001 + 0002 + 0003`，上游 1.7.0）
 
 Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.7.0-r3>
 
@@ -240,4 +258,4 @@ sh scripts/check-upstream.sh
 
 构建链路中的三处非标准绕行（aarch64 宿主上运行 x86_64 `gen_snapshot`、从官方 APK 提取运行环境包、
 AGP 9.1.0 的 APK 打包缺 manifest 而改走 AAB + bundletool）记录在 [docs/BUILD.md](docs/BUILD.md)。
-修改基于上游 `v1.7.0`，全部改动都在这两个补丁里，配合上游源码包即为完整的对应源码。
+修改基于上游 `v1.8.1`，全部改动都在这三个补丁里，配合上游源码包即为完整的对应源码。

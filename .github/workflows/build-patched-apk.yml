@@ -1,6 +1,6 @@
 # Builds the patched ARM64 APK without needing a self-hosted runner or the
-# upstream release secrets: upstream v1.7.0 source + the two patches in this
-# repo, runtime bundle lifted from the official v1.7.0 APK, Flutter 3.47.7 on
+# upstream release secrets: upstream v1.8.1 source + the patches in this
+# repo, runtime bundle lifted from the official v1.8.1 APK, Flutter 3.47.7 on
 # a hosted runner, then bundletool for a universal signed APK.
 name: Build patched APK
 
@@ -26,8 +26,8 @@ env:
   DSH_MAVEN_MIRRORS: 1          # Maven Central 429s from shared runner IPs; use the upstream Aliyun mirrors
   FLUTTER_VERSION: 3.47.7
   GRADLE_VERSION: 9.3.1
-  RELEASE_TAG: v1.7.0-r3
-  APK_NAME: dsh-go-1.7.0-arm64-root.apk
+  RELEASE_TAG: v1.8.1-r1
+  APK_NAME: dsh-go-1.8.1-arm64-root.apk
 
 jobs:
   apk:
@@ -38,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Fetch and patch upstream v1.7.0
+      - name: Fetch and patch upstream v1.8.1
         run: |
           set -euo pipefail
           . ./upstream.env
@@ -52,13 +52,13 @@ jobs:
           done
 
       # The runtime bundle (proot rootfs + JNI libs) is version-bound to the
-      # app. Taking it from the official 1.7.0 APK guarantees the manifest
+      # app. Taking it from the official 1.8.1 APK guarantees the manifest
       # digests match, without running upstream's runtime build pipeline.
       - name: Extract runtime bundle from the official APK
         run: |
           set -euo pipefail
           curl -fL --retry 5 --retry-delay 3 -o official-arm64.apk \
-            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.7.0/dsh-go-1.7.0-arm64.apk
+            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.8.1/dsh-go-1.8.1-arm64.apk
           mkdir -p upstream/runtime/out/arm64-v8a/assets/runtime \
                    upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a \
                    upstream/runtime/out-tawcroot/jniLibs/arm64-v8a
@@ -119,8 +119,8 @@ jobs:
           echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
           flutter build appbundle --release --flavor arm64 \
             --target-platform android-arm64 \
-            --build-name 1.7.0 --build-number "$build_number" \
-            --dart-define="DSH_APP_VERSION=1.7.0+$build_number"
+            --build-name 1.8.1 --build-number "$build_number" \
+            --dart-define="DSH_APP_VERSION=1.8.1+$build_number"
 
       - name: Convert AAB to signed universal APK
         run: |
@@ -173,7 +173,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > RELEASE_NOTES.md <<EOF
-          DSH Go 1.7.0，基于上游 v1.7.0，包含三项修改：
+          DSH Go 1.8.1，基于上游 v1.8.1，包含三项修改：
 
           - 断连后自动重连（0001）
           - 常驻动效帧率节流：Metal 材质 30fps 上限、VoiceBeam 60fps 上限（0002）
@@ -185,6 +185,6 @@ jobs:
             gh release upload "$RELEASE_TAG" "$APK_NAME" SHA256SUMS --clobber
           else
             gh release create "$RELEASE_TAG" "$APK_NAME" SHA256SUMS \
-              --title 'DSH Go 1.7.0 断连恢复 + 动效省电修补' \
+              --title 'DSH Go 1.8.1 断连恢复 + 动效省电修补' \
               --notes-file RELEASE_NOTES.md
           fi
