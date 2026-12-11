@@ -130,7 +130,15 @@ kimi-k3 / kimi-k3.1-pro / deepseek-v4.1-flash-1017 等，找某个厂商要逐�
 **为什么不用「渠道 = 厂商」**：渠道是转售/聚合商（代码、星驰、寻梦），同一渠道代理多家
 厂商的模型；r5 之前的渠道胶囊已经按渠道分了，0004 是在渠道**内部**再按厂商细分。
 
-**验证**：16 个真实模型名归类全对；`dart format` 语法通过；补丁 `--fuzz=0` 干净应用。
+**验证**：用真实清单（5 渠道 / 91 模型）全量跑过：
+`aill` 69 个 → DeepSeek 12 / GPT 11 / MiniMax 10 / GLM 8 / Kimi 5 / 混元 5 / MiMo 3 /
+Qwen 3 / SenseNova 2 / Spark 1 / Step 1 / 其它 8；
+`码道 CodeArts` 9 个 → GLM 4 / Kimi 2 / DeepSeek 1 / 盘古 1 / 其它 1；
+`星驰` 1 个 → GPT 1（单厂商，不显示标题）；`寻梦` 11 个 → GLM 4 / DeepSeek 4 /
+MiniMax 2 / MiniCPM 1；`deep` 1 个 → DeepSeek 1（单厂商）。
+归「其它」的 9 个确实无厂商标识可依：`auto`、`group/smart-coding`、`group/reasoning`、
+`speed`、`space-bunny`、`raccoon-090dd3/19b265/405a1c`。
+`dart format` 语法通过；补丁 `--fuzz=0` 干净应用，与手改结果逐字节一致。
 **未验证**：`flutter analyze` / `flutter test` 需 Flutter SDK，本机没装（网络 ~35KB/s），
 所以 UI 层只做了语法与逻辑验证，没有 widget 测试结论。
 

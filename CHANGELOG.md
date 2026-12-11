@@ -11,8 +11,9 @@
 **实现**（`0004-group-models-by-vendor.patch`，只改 `app/lib/ui/chat/model_sheet.dart`）：
 
 - `session/modelCatalog` 只给 `provider` + 模型名，没有厂商字段，所以从名称前缀识别：
-  `deepseek / openpangu / sensenova / minimax / minicpm / glm / kimi / qwen / step /
-  mimo / spark / gpt / pangu`，长前缀优先（`minicpm` 先于 `mini`）。
+  `deepseek / openpangu / sensenova / minimax / minicpm / hunyuan / hy4 / glm / kimi /
+  qwen / step / mimo / spark / gpt / pangu`，长前缀优先（`minicpm` 先于 `mini`）。
+  混元两个前缀:`hunyuan-*` 是全名，`hy4*` 是转售站的缩写（`hy4std` / `hy4flash`）。
 - 匹配前先剥三样东西：`vendor/model` 路径段、`sn-` 转售前缀（`raccoon/sn-qwen4-max`）、
   `:free` 价格后缀（`glm-5.3-flash:free`）。
 - 认不出的归「其它」并排在最后，不猜厂商。
@@ -22,8 +23,9 @@
 **版本**：`v1.8.1-r5` = `0001 + 0003 + 0004`（含 root）；`v1.8.1-r6` = `0001 + 0004`（无 root）。
 `v1.8.1-r3` / `r4` 因此标记为已弃用。
 
-**验证**：16 个真实模型名（含 `sn-`、`:free`、路径段等别名）归类全部正确；分区排序与
-「单一厂商不加标题」在独立 Dart 脚本上跑过；补丁在 1.8.1 源码上 `--fuzz=0` 干净应用，
+**验证**：用真实清单（5 个渠道 / 91 个模型）全量核对 —— 82 个正确归厂商，9 个归「其它」
+且确实是路由别名（`auto`、`group/*`、`speed`、`space-bunny`）或匿名代号（`raccoon-*`）。
+分区排序、「其它」垫底、「单一厂商不加标题」在同一 Dart 脚本中断言通过；补丁在 1.8.1 源码上 `--fuzz=0` 干净应用，
 与手改结果逐字节一致；两条补丁链（`0001+0003+0004`、`0001+0004`）均无 `.rej`。
 **未做**：本机没有 Flutter SDK（下载 ~1GB、实测 35KB/s），`flutter analyze` / `flutter test`
 未运行；改为 `dart format` 语法解析 + 逻辑独立验证。

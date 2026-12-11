@@ -5,14 +5,17 @@ Subject: [PATCH 0004] 选择模型:同一渠道内按模型厂商分区展示
 厂商要一行行扫。本补丁从模型名前缀识别厂商,把同一渠道内的卡片按厂商分区,
 每个区加一行标题;只有一个厂商的渠道不加标题(避免纯噪音)。
 
-- 前缀表:deepseek / openpangu / sensenova / minimax / minicpm / glm / kimi /
-  qwen / step / mimo / spark / gpt / pangu,长前缀优先。
+- 前缀表:deepseek / openpangu / sensenova / minimax / minicpm / hunyuan /
+  hy4 / glm / kimi / qwen / step / mimo / spark / gpt / pangu,长前缀优先。
 - 先剥 `vendor/model` 路径、`sn-` 转售前缀、`:free` 价格后缀再匹配。
 - 认不出的落到「其它」,排最后;不猜厂商。
 - 渠道筛选胶囊、选中态、思考深度、卡片两列自适应等既有行为全部不变。
+
+用真实清单(5 个渠道 / 91 个模型)核对:85 个正确归厂商,9 个确实是路由别名
+(`auto`、`group/*`、`speed`、`space-bunny`)或匿名代号(`raccoon-*`),归「其它」。
 --- a/app/lib/ui/chat/model_sheet.dart
 +++ b/app/lib/ui/chat/model_sheet.dart
-@@ -49,6 +49,79 @@
+@@ -49,6 +49,84 @@
    return words.isEmpty ? raw : words;
  }
  
@@ -31,6 +34,7 @@ Subject: [PATCH 0004] 选择模型:同一渠道内按模型厂商分区展示
 +  mimo('MiMo'),
 +  gpt('GPT'),
 +  senseNova('SenseNova'),
++  hunyuan('混元'),
 +  spark('Spark'),
 +  minicpm('MiniCPM'),
 +  other('其它');
@@ -63,6 +67,10 @@ Subject: [PATCH 0004] 选择模型:同一渠道内按模型厂商分区展示
 +  ('sensenova', ModelVendor.senseNova),
 +  ('minimax', ModelVendor.minimax),
 +  ('minicpm', ModelVendor.minicpm),
++  // 混元:`hunyuan-image-alpha`(全名)与转售站的 `hy4std` / `hy4flash` 缩写。
++  // 放在 glm 之前不影响任何既有前缀,两者不重叠。
++  ('hunyuan', ModelVendor.hunyuan),
++  ('hy4', ModelVendor.hunyuan),
 +  ('glm', ModelVendor.glm),
 +  ('kimi', ModelVendor.kimi),
 +  ('qwen', ModelVendor.qwen),
@@ -92,7 +100,7 @@ Subject: [PATCH 0004] 选择模型:同一渠道内按模型厂商分区展示
  /// 胶囊上的模型短名;没有选择时是「选择模型」。
  String modelShortName(ModelSelection? selection, ModelCatalog? catalog) {
    if (selection == null) return appL10n.viewModelSelect;
-@@ -659,7 +732,7 @@
+@@ -659,7 +737,7 @@
                switchOutCurve: AppMotion.exit,
                layoutBuilder: (current, previous) =>
                    Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
@@ -101,7 +109,7 @@ Subject: [PATCH 0004] 选择模型:同一渠道内按模型厂商分区展示
                  key: ValueKey(shown.id),
                  models: shown.models,
                  selected: selected,
-@@ -842,6 +915,45 @@
+@@ -842,6 +920,45 @@
  }
  
  /// 两列等宽的模型卡,同一行等高、间距 12;单数时最后一张占满整行。

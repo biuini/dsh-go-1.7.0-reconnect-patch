@@ -64,6 +64,7 @@ enum ModelVendor {
   mimo('MiMo'),
   gpt('GPT'),
   senseNova('SenseNova'),
+  hunyuan('混元'),
   spark('Spark'),
   minicpm('MiniCPM'),
   other('其它');
@@ -96,6 +97,10 @@ const List<(String, ModelVendor)> _vendorPrefixes = [
   ('sensenova', ModelVendor.senseNova),
   ('minimax', ModelVendor.minimax),
   ('minicpm', ModelVendor.minicpm),
+  // 混元:`hunyuan-image-alpha`(全名)与转售站的 `hy4std` / `hy4flash` 缩写。
+  // 放在 glm 之前不影响任何既有前缀,两者不重叠。
+  ('hunyuan', ModelVendor.hunyuan),
+  ('hy4', ModelVendor.hunyuan),
   ('glm', ModelVendor.glm),
   ('kimi', ModelVendor.kimi),
   ('qwen', ModelVendor.qwen),
