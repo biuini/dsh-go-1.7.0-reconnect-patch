@@ -197,7 +197,8 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
 | 含补丁 | `0001` 断连恢复 + `0003` root 后端 + `0004` 模型厂商分组；**不含** `0002` |
 | 动效 | 与上游 1.8.2 完全一致，120 Hz 满帧 |
-| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
+| 大小 | 240,064,286 字节 |
+| SHA-256 | `64dcf90307e16a0f3cde89c79f77de47b71b5fcdfc361f0747988b2ca37f948e` |
 
 ### v1.8.2-r2（推荐·无 root，含 `0001 + 0004`）
 
@@ -213,7 +214,8 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 含补丁 | `0001` 断连恢复 + `0004` 模型厂商分组；**不含** `0002`、**不含** `0003` |
 | Android Shell | 只有 Shizuku 与自连 ADB 两条通道 |
 | 动效 | 与上游 1.8.2 完全一致，120 Hz 满帧 |
-| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
+| 大小 | 240,060,190 字节 |
+| SHA-256 | `2e30842d6a84237b2ade19c6d6816bfb22b99b571bd70dfa2d709b42ccdb18d7` |
 
 ### v1.8.1-r1（已弃用，含 `0001 + 0002 + 0003`）
 
