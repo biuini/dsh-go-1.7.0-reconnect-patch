@@ -3,6 +3,26 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v1.8.2-r1 / r2 — 基线换到上游 1.8.2
+
+- **基线**：`v1.8.1` → `v1.8.2`（源码包 SHA-256
+  `117928e71cfabcf87f01ddd2ff68c12f9034643f02eaa8a727ccb97260b5f9a1`，388,022,879 字节）。
+- **四个补丁一行未改**：在 1.8.2 源码上逐个 `--fuzz=0` 应用，全部干净落地、无 `.rej`；
+  两条链路（`0001+0003+0004`、`0001+0004`）实打后与 `changed-files/` 的 9 个参照件
+  逐字节一致。
+- **目标文件全部未变**：逐文件比对 1.8.1 ↔ 1.8.2，`close_semantics.dart`、
+  `control_close_test.dart`、`PhonePlugin.kt`、`AndroidShellController.kt`、`ShellLink.kt`、
+  `ShellProtocol.kt`、`android_shell_*.arb`、`android_shell_channel.dart`、
+  `android_shell_page.dart`、`android_shell/*_test.dart`、`support.dart`、`model_sheet.dart`
+  以及 `metal_shader.dart` / `voice_beam.dart` **全部逐字节相同**——上游这一版没碰这些文件。
+- **工具链未变**：Flutter 3.47.7 / Gradle 9.3.1，`check_runtime_bundle.py` 与 1.8.1 相同，
+  运行时包结构（schema 1、5 个文件）不变，提取式构建照旧。
+- **版本**：`v1.8.2-r1` = `0001 + 0003 + 0004`（含 root）；`v1.8.2-r2` = `0001 + 0004`（无 root）。
+  两者都不含 `0002`（动效掉帧，见 r3 条目）。
+- **构建流程加固**：`upstream.env` 的 `UPSTREAM_TARBALL_SHA256` 若仍是 `PLACEHOLDER`，
+  工作流会打印实际哈希并以错误退出，不会静默接受未校验的源码包。
+- **产物**：见各自 Release 的 `SHA256SUMS`。
+
 ## v1.8.1-r5 / r6 — 选择模型按厂商分区（补丁 0004）
 
 **需求**：一个渠道下模型平铺，「码道 CodeArts」里 GLM / 盘古 / DeepSeek / Kimi 混在一起，

@@ -1,6 +1,6 @@
 # Builds the patched ARM64 APK without needing a self-hosted runner or the
-# upstream release secrets: upstream v1.8.1 source + the patches in this
-# repo, runtime bundle lifted from the official v1.8.1 APK, Flutter 3.47.7 on
+# upstream release secrets: upstream v1.8.2 source + the patches in this
+# repo, runtime bundle lifted from the official v1.8.2 APK, Flutter 3.47.7 on
 # a hosted runner, then bundletool for a universal signed APK.
 name: Build patched APK
 
@@ -43,21 +43,21 @@ jobs:
           # for 1.7.0 — upstream 1.8.x already throttles idle frames itself, so on
           # a 120 Hz screen that cap only read as stutter. Dropped on user report.
           - variant: r3
-            release_tag: v1.8.1-r5
-            apk_name: dsh-go-1.8.1-arm64-r5.apk
+            release_tag: v1.8.2-r1
+            apk_name: dsh-go-1.8.2-arm64-r1.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch'
             l10n: 'true'
-            notes_title: 'DSH Go 1.8.1-r5 断连恢复 + Root 通道 + 模型按厂商分组'
+            notes_title: 'DSH Go 1.8.2-r1 断连恢复 + Root 通道 + 模型按厂商分组'
             notes_extra: '- 选择模型：同一渠道内按模型厂商（GLM / Kimi / DeepSeek / MiniMax …）分区展示（0004）'
           # r6: same as r5 without the root backend. For phones on Shizuku / self-ADB.
           # Distinct filename: SHA256SUMS dedupes by name, so reusing the r2 name
           # would overwrite that row instead of adding a new artifact.
           - variant: noroot
-            release_tag: v1.8.1-r6
-            apk_name: dsh-go-1.8.1-arm64-r6-noroot.apk
+            release_tag: v1.8.2-r2
+            apk_name: dsh-go-1.8.2-arm64-r2-noroot.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch'
             l10n: 'false'
-            notes_title: 'DSH Go 1.8.1-r6 断连恢复 + 模型按厂商分组（无 Root）'
+            notes_title: 'DSH Go 1.8.2-r2 断连恢复 + 模型按厂商分组（无 Root）'
             notes_extra: '- 选择模型：同一渠道内按模型厂商分区展示（0004）；不含 0003 root 后端，Android Shell 仍只有 Shizuku 与自连 ADB'
           # r1/r2 stay published but are no longer rebuilt: both carry 0002 and
           # stutter on high-refresh screens. Rebuild them by hand from the tag if
@@ -70,11 +70,20 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Fetch and patch upstream v1.8.1
+      - name: Fetch and patch upstream v1.8.2
         run: |
           set -euo pipefail
           . ./upstream.env
           curl -fL --retry 5 --retry-delay 3 -o upstream.tar.gz "$UPSTREAM_TARBALL_URL"
+          # A pinned digest is authoritative. `PLACEHOLDER` means the pin has not
+          # been recorded yet (the tarball could not be fetched where the bump was
+          # made), so record what was downloaded and fail the job with the value to
+          # put in upstream.env — never silently accept an unverified tarball.
+          if [ "$UPSTREAM_TARBALL_SHA256" = "PLACEHOLDER" ]; then
+            actual=$(sha256sum upstream.tar.gz | cut -d' ' -f1)
+            echo "::error::upstream.env pins no digest for $UPSTREAM_TAG. Set UPSTREAM_TARBALL_SHA256=$actual"
+            exit 1
+          fi
           printf '%s  upstream.tar.gz\n' "$UPSTREAM_TARBALL_SHA256" | sha256sum -c -
           mkdir -p upstream
           tar -xzf upstream.tar.gz -C upstream --strip-components=1
@@ -84,13 +93,13 @@ jobs:
           done
 
       # The runtime bundle (proot rootfs + JNI libs) is version-bound to the
-      # app. Taking it from the official 1.8.1 APK guarantees the manifest
+      # app. Taking it from the official 1.8.2 APK guarantees the manifest
       # digests match, without running upstream's runtime build pipeline.
       - name: Extract runtime bundle from the official APK
         run: |
           set -euo pipefail
           curl -fL --retry 5 --retry-delay 3 -o official-arm64.apk \
-            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.8.1/dsh-go-1.8.1-arm64.apk
+            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.8.2/dsh-go-1.8.2-arm64.apk
           mkdir -p upstream/runtime/out/arm64-v8a/assets/runtime \
                    upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a \
                    upstream/runtime/out-tawcroot/jniLibs/arm64-v8a
@@ -182,8 +191,8 @@ jobs:
           max=3
           until flutter build appbundle --release --flavor arm64 \
               --target-platform android-arm64 \
-              --build-name 1.8.1 --build-number "$build_number" \
-              --dart-define="DSH_APP_VERSION=1.8.1+$build_number"; do
+              --build-name 1.8.2 --build-number "$build_number" \
+              --dart-define="DSH_APP_VERSION=1.8.2+$build_number"; do
             code=$?
             if [ "$attempt" -ge "$max" ]; then
               echo "bundle failed after $attempt attempts (last exit $code)" >&2
@@ -254,7 +263,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > RELEASE_NOTES.md <<EOF
-          DSH Go 1.8.1，基于上游 v1.8.1。
+          DSH Go 1.8.2，基于上游 v1.8.2。
 
           - 断连后自动重连（0001）
           - 常驻动效帧率节流：Metal 材质 30fps 上限、VoiceBeam 60fps 上限（0002）
@@ -323,5 +332,5 @@ jobs:
             exit 0
           fi
           git add SHA256SUMS
-          git commit -m "chore: SHA256SUMS for the v1.8.1 artifacts"
+          git commit -m "chore: SHA256SUMS for the v1.8.2 artifacts"
           git push origin "HEAD:${GITHUB_REF_NAME}"

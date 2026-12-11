@@ -1,6 +1,6 @@
-# DSH Go 1.8.1 非官方修补（断连恢复 + Root 通道 + 模型厂商分组）
+# DSH Go 1.8.2 非官方修补（断连恢复 + Root 通道 + 模型厂商分组）
 
-本仓库对 **DSH Go 1.8.1** 做三处修补，并提供据此构建的 ARM64 APK。
+本仓库对 **DSH Go 1.8.2** 做三处修补，并提供据此构建的 ARM64 APK。
 
 ## 装哪个
 
@@ -8,10 +8,10 @@
 
 | 版本 | 文件 | 含补丁 | 适用 |
 | --- | --- | --- | --- |
-| **`v1.8.1-r5`** | `...-r5.apk` | `0001 + 0003 + 0004` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
-| **`v1.8.1-r6`** | `...-r6-noroot.apk` | `0001 + 0004` | 只用 Shizuku / 自连 ADB，不需要 root 通道 |
+| **`v1.8.2-r1`** | `...-r1.apk` | `0001 + 0003 + 0004` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
+| **`v1.8.2-r2`** | `...-r2-noroot.apk` | `0001 + 0004` | 只用 Shizuku / 自连 ADB，不需要 root 通道 |
 
-两者的动效都与上游 1.8.1 完全一致，120 Hz 满帧；区别只在 Android Shell 的 root 后端。
+两者的动效都与上游 1.8.2 完全一致，120 Hz 满帧；区别只在 Android Shell 的 root 后端。
 两者都含 `0004`：选择模型时同一渠道内按模型厂商分区展示。
 
 已弃用：
@@ -20,8 +20,10 @@
 | --- | --- | --- |
 | `v1.8.1-r1` | `0001 + 0002 + 0003` | 含 `0002`，高刷屏掉帧 |
 | `v1.8.1-r2` | `0001 + 0002` | 含 `0002`，高刷屏掉帧 |
-| `v1.8.1-r3` | `0001 + 0003` | 已被 r5 取代（少了模型厂商分组） |
-| `v1.8.1-r4` | `0001` | 已被 r6 取代（少了模型厂商分组） |
+| `v1.8.1-r3` | `0001 + 0003` | 已被 `v1.8.1-r5` 取代（少了模型厂商分组） |
+| `v1.8.1-r4` | `0001` | 已被 `v1.8.1-r6` 取代（少了模型厂商分组） |
+| `v1.8.1-r5` | `0001 + 0003 + 0004` | 基线是上游 1.8.1，已被 `v1.8.2-r1` 取代 |
+| `v1.8.1-r6` | `0001 + 0004` | 基线是上游 1.8.1，已被 `v1.8.2-r2` 取代 |
 
 > **为什么砍掉 `0002`。** `0002` 把材质动画压到 30 fps、语音光晕压到 60 fps，是给
 > **1.7.0** 打的补丁——那时上游漏了这两个组件，120 Hz 上每帧重绘。**1.8.0 起上游已经
@@ -34,13 +36,13 @@
 - `0001` 断连恢复：解决「网络断开后客户端不再重连、会话永久卡死」；
 - `0002` 动效 GPU 优化：**仅 r1/r2 使用，已因掉帧弃用**，见上；
 - `0003` Android Shell root 后端：KernelSU / Magisk 用户不装 Shizuku、不开无线调试
-  也能执行系统命令；按命令调用，无常驻 root 进程。`v1.8.1-r5` 包含它。
+  也能执行系统命令；按命令调用，无常驻 root 进程。`v1.8.2-r1` 包含它。
 - `0004` 选择模型按厂商分区：目录协议只给 provider + 模型名，一个渠道下会平铺
   GLM / 盘古 / DeepSeek / Kimi 十几个模型；按名称前缀识别厂商后分区加标题，
-  单一厂商的渠道不加标题。`v1.8.1-r5` 与 `v1.8.1-r6` 都包含它。
+  单一厂商的渠道不加标题。`v1.8.2-r1` 与 `v1.8.2-r2` 都包含它。
 
-**历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r4` 已弃用（见上表）。
-当前推荐 `v1.8.1-r5`（含 root）与 `v1.8.1-r6`（无 root），由
+**历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
+当前推荐 `v1.8.2-r1`（含 root）与 `v1.8.2-r2`（无 root），由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -49,9 +51,9 @@
 | 项 | 值 |
 | --- | --- |
 | 上游项目 | https://github.com/ccch1mneyyy/dsh-go |
-| 基线版本 | `v1.8.1`（2026-12-10 发布） |
-| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v1.8.1` |
-| 源码包 SHA-256 | `51bd6cd86b7d3a3db67abc21419f3f70d784f35fa49bade699bad169b5b38b52` |
+| 基线版本 | `v1.8.2`（2026-12-10 发布） |
+| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v1.8.2` |
+| 源码包 SHA-256 | `117928e71cfabcf87f01ddd2ff68c12f9034643f02eaa8a727ccb97260b5f9a1` |
 | 上游许可 | GNU AGPL-3.0（见 [LICENSE](LICENSE)） |
 | 上游作者 | ccch1mneyyy 及贡献者 |
 
@@ -140,7 +142,7 @@ Android Shell 原本只有 Shizuku 和自连 ADB 两个后端。`0003` 增加 `r
 
 `0002`（动效优化）已用 `patch --dry-run` 验证两个 hunk 能干净应用；绘制节流需要在真机上
 按 [docs/PERFORMANCE.md](docs/PERFORMANCE.md) 的 GPU 占用方法验证。构建由 GitHub Actions
-完成：1.7.0 基线运行 `47610765308`、1.8.1 基线运行 `48478888107` 全部步骤通过。
+完成：1.7.0 基线运行 `47610765308`、1.8.1 基线运行 `48478888107` 全部步骤通过；1.8.2 见下。
 运行环境包清单摘要、APK 内的 manifest / resources.arsc / libapp.so 均已校验。
 1.8.1 首次构建被 Maven Central 的 429 限流卡住（`bcutil` 是动态版本区间，Gradle 会去
 Central 拉 metadata 且不重试），工作流已改为钉住 BouncyCastle 1.81 并把 Central 从该组
@@ -160,60 +162,58 @@ scripts/fetch-upstream.sh
 # 2. 在隔离包里验证关闭语义
 scripts/verify-patch.sh work/upstream-src
 
-# 3. 准备运行环境包（从官方 1.8.1 APK 提取，运行环境与 App 版本绑定，不能跨版本混用）
+# 3. 准备运行环境包（从官方 1.8.2 APK 提取，运行环境与 App 版本绑定，不能跨版本混用）
 #    见 docs/BUILD.md 的「运行环境包」一节
 
 # 4. 构建（flutter build apk --release 在 AGP 9.1.0 下会丢 manifest，走 AAB + bundletool，见 docs/BUILD.md）
 cd work/upstream-src/app
 flutter build appbundle --release --flavor arm64 --target-platform android-arm64 \
-  --build-name 1.8.1 --build-number 12100500 \
-  --dart-define=DSH_APP_VERSION=1.8.1+12100500
+  --build-name 1.8.2 --build-number 12120000 \
+  --dart-define=DSH_APP_VERSION=1.8.2+12120000
 ```
 
 ### 云端构建（推荐）
 
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 `ubuntu-24.04`
-上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 1.8.1 APK 提取
+上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 1.8.2 APK 提取
 运行环境包并校验摘要 → Flutter 3.47.7 / JDK 17 构建 AAB → bundletool 1.18.3 转通用 APK →
-校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v1.8.1-r1`。
+校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v1.8.2-r1`。
 本地化文件由 `python3 tool/l10n_merge.py` 在构建前重新生成，root 新增文案才能编译。
 推送 `main` 上的补丁/脚本/工作流变更会自动触发，也可在 Actions 页手动触发。
 不需要自托管构建机，也不需要上游的签名密钥。
 
 ## 产物
 
-### v1.8.1-r5（推荐，含 `0001 + 0003 + 0004`）
+### v1.8.2-r1（推荐，含 `0001 + 0003 + 0004`）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r5>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r1>
 
 | 项 | 值 |
 | --- | --- |
-| 文件名 | `dsh-go-1.8.1-arm64-r5.apk` |
+| 文件名 | `dsh-go-1.8.2-arm64-r1.apk` |
 | 包名 | `io.github.ccch1mneyyy.dsh_app` |
-| versionName | `1.8.1` |
+| versionName | `1.8.2` |
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
 | 含补丁 | `0001` 断连恢复 + `0003` root 后端 + `0004` 模型厂商分组；**不含** `0002` |
-| 动效 | 与上游 1.8.1 完全一致，120 Hz 满帧 |
-| 大小 | 239,411,551 字节 |
-| SHA-256 | `f897a9ac15db86970948693ca14803f911a86abf6ec5fb99e7ca2ece11a90220` |
+| 动效 | 与上游 1.8.2 完全一致，120 Hz 满帧 |
+| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
 
-### v1.8.1-r6（推荐·无 root，含 `0001 + 0004`）
+### v1.8.2-r2（推荐·无 root，含 `0001 + 0004`）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.1-r6>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r2>
 
 | 项 | 值 |
 | --- | --- |
-| 文件名 | `dsh-go-1.8.1-arm64-r6-noroot.apk` |
+| 文件名 | `dsh-go-1.8.2-arm64-r2-noroot.apk` |
 | 包名 | `io.github.ccch1mneyyy.dsh_app` |
-| versionName | `1.8.1` |
+| versionName | `1.8.2` |
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
 | 含补丁 | `0001` 断连恢复 + `0004` 模型厂商分组；**不含** `0002`、**不含** `0003` |
 | Android Shell | 只有 Shizuku 与自连 ADB 两条通道 |
-| 动效 | 与上游 1.8.1 完全一致，120 Hz 满帧 |
-| 大小 | 239,411,551 字节 |
-| SHA-256 | `3142772e764388d0f99908441a9e7d019ab349a8872d4ce8e406e1ac63b581b2` |
+| 动效 | 与上游 1.8.2 完全一致，120 Hz 满帧 |
+| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
 
 ### v1.8.1-r1（已弃用，含 `0001 + 0002 + 0003`）
 
@@ -228,7 +228,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
 | 大小 | 239,411,551 字节 |
 | SHA-256 | `96296b00754ccc828e55f922703befd91563ddb17bd612373616b73d15e96be6` |
-| 状态 | **已弃用** — 含 `0002`，高刷屏掉帧，请改用 `v1.8.1-r3` |
+| 状态 | **已弃用** — 含 `0002`，高刷屏掉帧，请改用 `v1.8.2-r1` |
 | APK 结构 | 含 `AndroidManifest.xml`、`resources.arsc`、`libapp.so`；与 `-noroot` 条目数相同（两者仅差 root 后端代码） |
 | 打包方式 | release AAB + bundletool 1.18.3 `build-apks --mode=universal` |
 | 更新日志 | 见 Release 说明；仓库内见 [CHANGELOG.md](CHANGELOG.md) |
@@ -248,12 +248,11 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 适用 | 只用 Shizuku / 自连 ADB 的手机；Android Shell 只有这两条通道 |
 | 大小 | 239,411,551 字节 |
 | SHA-256 | `fd7ecf0c78ec39b284a5a17d0717bc19218494213466ae6584e7800ac9b07c6a` |
-| 状态 | **已弃用** — 含 `0002`，高刷屏掉帧；无 root 需求请改用 `v1.8.1-r4` |
+| 状态 | **已弃用** — 含 `0002`，高刷屏掉帧；无 root 需求请改用 `v1.8.2-r2` |
 
-### v1.8.1-r3 / v1.8.1-r4（已弃用）
+### v1.8.1-r3 / r4 / r5 / r6（已弃用）
 
-被 `v1.8.1-r5`（含 root）与 `v1.8.1-r6`（无 root）取代，差别只有模型厂商分组（`0004`）。
-仍可从各自 Release 取回。
+基线都是上游 1.8.1，已被 `v1.8.2-r1` / `v1.8.2-r2` 取代。仍可从各自 Release 取回。
 
 ### v1.7.0-r3（含 `0001 + 0002 + 0003`，上游 1.7.0）
 
@@ -348,4 +347,4 @@ sh scripts/check-upstream.sh
 
 构建链路中的三处非标准绕行（aarch64 宿主上运行 x86_64 `gen_snapshot`、从官方 APK 提取运行环境包、
 AGP 9.1.0 的 APK 打包缺 manifest 而改走 AAB + bundletool）记录在 [docs/BUILD.md](docs/BUILD.md)。
-修改基于上游 `v1.8.1`，全部改动都在这三个补丁里，配合上游源码包即为完整的对应源码。
+修改基于上游 `v1.8.2`，全部改动都在这三个补丁里，配合上游源码包即为完整的对应源码。
