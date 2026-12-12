@@ -14,8 +14,13 @@ APK 发进**同一个 Release**，一个页面两个下载。
 - 新增 `Put the merged checksums into the release`：`checksums` job 合并两个包的摘要后，
   把完整 `SHA256SUMS` 覆盖回 Release 附件（以前 Release 里只有先构建那个包的一行）。
 
-**产物**：`dsh-go-1.8.2-arm64-r13-root.apk` 与 `dsh-go-1.8.2-arm64-r13-noroot.apk`，
-同属 Release `v1.8.2-r13`。
+**产物**：`dsh-go-1.8.2-arm64-r13-root.apk`（240,072,478 字节，
+`986fa2761ba8fc84…ac6b3193`）与 `dsh-go-1.8.2-arm64-r13-noroot.apk`（240,068,382 字节，
+`4c101757656667c2…3f24f391`），同属 Release `v1.8.2-r13`。
+
+**顺带修好**：先前一次多余的构建重建了 r9–r12，而它的 checksum 推送在分支上撞了车，
+于是表里四个摘要与实际 APK 对不上。已按 Release 里 APK 的真实摘要重建整张表（22 行，
+同时补上一直漏登记的四个 1.7.0 包），并覆盖回 Release 附件。
 
 ## v1.8.2-r11 / r12 — 启动提速第二步：空 l2s store 不再遍历 rootfs（补丁 0008）
 

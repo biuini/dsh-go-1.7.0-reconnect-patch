@@ -211,9 +211,10 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 含补丁 | `0001+0003+0004+0005+0006+0007+0008` | `0001+0004+0005+0006+0007+0008` |
 | Android Shell | Shizuku / 自连 ADB / KernelSU·Magisk | 只有 Shizuku / 自连 ADB |
 | 签名 | `CN=DSH Go Patched`（SHA-256 `44:0E:F4:87…33:21:AE`） | 同左 |
-| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` | 同左 |
+| 大小 | 240,072,478 字节 | 240,068,382 字节 |
+| SHA-256 | `986fa2761ba8fc84cffae9935c773b60e37f1ba46610a80ec7a85f6fac6b3193` | `4c101757656667c2f79d7d413bf3e665cc79ba1c221596a22c7bf6353f24f391` |
 
-两个 APK 挂在同一个 Release 下，`SHA256SUMS` 一行一个，都校验过再发布。
+两个 APK 挂在同一个 Release 下；附件里的 `SHA256SUMS` 覆盖仓库中全部 22 个现存 APK，一行一个。
 
 启动实测：24,775 ms → **10,290 ms**（`0007` 恢复 tawcroot、`0008` 跳过空的 l2s 遍历）。
 
