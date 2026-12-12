@@ -43,22 +43,22 @@ jobs:
           # for 1.7.0 — upstream 1.8.x already throttles idle frames itself, so on
           # a 120 Hz screen that cap only read as stutter. Dropped on user report.
           - variant: r3
-            release_tag: v1.8.2-r1
-            apk_name: dsh-go-1.8.2-arm64-r1.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch'
+            release_tag: v1.8.2-r3
+            apk_name: dsh-go-1.8.2-arm64-r3.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch'
             l10n: 'true'
-            notes_title: 'DSH Go 1.8.2-r1 断连恢复 + Root 通道 + 模型按厂商分组'
-            notes_extra: '- 选择模型：同一渠道内按模型厂商（GLM / Kimi / DeepSeek / MiniMax …）分区展示（0004）'
+            notes_title: 'DSH Go 1.8.2-r3 断连恢复 + Root 通道 + 模型厂商分区（可折叠）'
+            notes_extra: '- 选择模型：厂商分区可折叠，选中项所在区默认展开，一屏看全厂商名（0004 + 0005）'
           # r6: same as r5 without the root backend. For phones on Shizuku / self-ADB.
           # Distinct filename: SHA256SUMS dedupes by name, so reusing the r2 name
           # would overwrite that row instead of adding a new artifact.
           - variant: noroot
-            release_tag: v1.8.2-r2
-            apk_name: dsh-go-1.8.2-arm64-r2-noroot.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch'
+            release_tag: v1.8.2-r4
+            apk_name: dsh-go-1.8.2-arm64-r4-noroot.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch'
             l10n: 'false'
-            notes_title: 'DSH Go 1.8.2-r2 断连恢复 + 模型按厂商分组（无 Root）'
-            notes_extra: '- 选择模型：同一渠道内按模型厂商分区展示（0004）；不含 0003 root 后端，Android Shell 仍只有 Shizuku 与自连 ADB'
+            notes_title: 'DSH Go 1.8.2-r4 断连恢复 + 模型厂商分区（可折叠，无 Root）'
+            notes_extra: '- 选择模型：厂商分区可折叠（0004 + 0005）；不含 0003 root 后端，Android Shell 仍只有 Shizuku 与自连 ADB'
           # r1/r2 stay published but are no longer rebuilt: both carry 0002 and
           # stutter on high-refresh screens. Rebuild them by hand from the tag if
           # ever needed; patch 0002 is still in the repo for that.

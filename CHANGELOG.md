@@ -3,6 +3,37 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v1.8.2-r3 / r4 — 厂商分区可折叠（补丁 0005）
+
+**问题**：`0004` 分区之后，一个渠道代理十几家厂商时仍然太长。实测数据：`aill` 69 个模型
+/ 12 个厂商，两列铺开约 35 行，要滚五屏才看得到目标；而且打开选择器时看不出当前用的是哪个。
+
+**实现**（`0005-collapsible-vendor-sections.patch`，依赖 `0004`，仍只改
+`app/lib/ui/chat/model_sheet.dart`）：
+
+- `_VendorSections` 改成 StatefulWidget，持有展开的厂商集合。
+- **当前选中模型所在的区默认展开**，其余收起 —— 打开就有卡片，一屏能看到全部厂商名。
+- 点标题行展开/收起，箭头用 `AnimatedRotation` 在 `caretDown` 与「朝右」之间转。
+- **至少保留一个展开区**：全收起会变成一片空白，看不出这里能点开。
+- 收起动画复用上游 `ExpandReveal`（和 todo 清单等折叠处同一套时长与缓动），
+  完全收起后子树移出布局，不跑里面的动画。
+- 标题行显示模型数，触摸高度 44 dp（对齐渠道胶囊），读屏语义 `expanded` +
+  展开/收起提示。
+- 文案中英各两条：`viewModelVendorGroup` / `viewModelVendorExpand` /
+  `viewModelVendorCollapse`，都在 `view_zh.arb`、`view_en.arb` 里带 `placeholders` 声明。
+
+**换渠道时状态重置**：`_VendorSections` 的 key 是 `ValueKey(shown.id)`，换渠道即换 key，
+State 重建，展开集合重新按选中项计算。
+
+**版本**：`v1.8.2-r3` = `0001 + 0003 + 0004 + 0005`（含 root）；
+`v1.8.2-r4` = `0001 + 0004 + 0005`（无 root）。`v1.8.2-r1` / `r2` 因少了折叠被取代。
+
+**验证**：两条补丁链在 1.8.2 源码上 `--fuzz=0` 全部干净应用，0 个 `.rej`，落地结果与
+`changed-files/model_sheet.dart` 逐字节一致；`l10n_merge.py --check` 通过（85 parts /
+9742 keys）；代码符合项目 120 列格式（`dart format` 零差异）。
+**未验证**：本机没有 Flutter SDK，`flutter analyze` / `flutter test` 未运行，折叠的
+实际手感、动画时长、读屏播报需要真机确认。
+
 ## v1.8.2-r1 / r2 — 基线换到上游 1.8.2
 
 - **基线**：`v1.8.1` → `v1.8.2`（源码包 SHA-256

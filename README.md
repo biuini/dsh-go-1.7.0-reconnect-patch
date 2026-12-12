@@ -1,4 +1,4 @@
-# DSH Go 1.8.2 
+# DSH Go 1.8.2 非官方修补（断连恢复 + Root 通道 + 模型厂商分组）
 
 本仓库对 **DSH Go 1.8.2** 做三处修补，并提供据此构建的 ARM64 APK。
 
@@ -8,11 +8,11 @@
 
 | 版本 | 文件 | 含补丁 | 适用 |
 | --- | --- | --- | --- |
-| **`v1.8.2-r1`** | `...-r1.apk` | `0001 + 0003 + 0004` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
-| **`v1.8.2-r2`** | `...-r2-noroot.apk` | `0001 + 0004` | 只用 Shizuku / 自连 ADB，不需要 root 通道 |
+| **`v1.8.2-r3`** | `...-r3.apk` | `0001 + 0003 + 0004 + 0005` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
+| **`v1.8.2-r4`** | `...-r4-noroot.apk` | `0001 + 0004 + 0005` | 只用 Shizuku / 自连 ADB，不需要 root 通道 |
 
 两者的动效都与上游 1.8.2 完全一致，120 Hz 满帧；区别只在 Android Shell 的 root 后端。
-两者都含 `0004`：选择模型时同一渠道内按模型厂商分区展示。
+两者都含 `0004 + 0005`：选择模型时同一渠道内按厂商分区，分区可折叠，选中项所在区默认展开。
 
 已弃用：
 
@@ -39,10 +39,13 @@
   也能执行系统命令；按命令调用，无常驻 root 进程。`v1.8.2-r1` 包含它。
 - `0004` 选择模型按厂商分区：目录协议只给 provider + 模型名，一个渠道下会平铺
   GLM / 盘古 / DeepSeek / Kimi 十几个模型；按名称前缀识别厂商后分区加标题，
-  单一厂商的渠道不加标题。`v1.8.2-r1` 与 `v1.8.2-r2` 都包含它。
+  单一厂商的渠道不加标题。`v1.8.2-r3` 与 `v1.8.2-r4` 都包含它。
+- `0005` 厂商分区可折叠：当前选中模型所在区默认展开、其余收起，一屏能看到全部
+  厂商名；收起动画复用上游 `ExpandReveal`，完全收起后子树移出布局。
+  依赖 `0004`。`v1.8.2-r3` 与 `v1.8.2-r4` 都包含它。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
-当前推荐 `v1.8.2-r1`（含 root）与 `v1.8.2-r2`（无 root），由
+当前推荐 `v1.8.2-r3`（含 root）与 `v1.8.2-r4`（无 root），由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -184,38 +187,36 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 
 ## 产物
 
-### v1.8.2-r1（推荐，含 `0001 + 0003 + 0004`）
+### v1.8.2-r3（推荐，含 `0001 + 0003 + 0004 + 0005`）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r1>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r3>
 
 | 项 | 值 |
 | --- | --- |
-| 文件名 | `dsh-go-1.8.2-arm64-r1.apk` |
+| 文件名 | `dsh-go-1.8.2-arm64-r3.apk` |
 | 包名 | `io.github.ccch1mneyyy.dsh_app` |
 | versionName | `1.8.2` |
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
-| 含补丁 | `0001` 断连恢复 + `0003` root 后端 + `0004` 模型厂商分组；**不含** `0002` |
+| 含补丁 | `0001` + `0003` + `0004` + `0005`；**不含** `0002` |
 | 动效 | 与上游 1.8.2 完全一致，120 Hz 满帧 |
-| 大小 | 240,064,286 字节 |
-| SHA-256 | `64dcf90307e16a0f3cde89c79f77de47b71b5fcdfc361f0747988b2ca37f948e` |
+| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
 
-### v1.8.2-r2（推荐·无 root，含 `0001 + 0004`）
+### v1.8.2-r4（推荐·无 root，含 `0001 + 0004 + 0005`）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r2>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r4>
 
 | 项 | 值 |
 | --- | --- |
-| 文件名 | `dsh-go-1.8.2-arm64-r2-noroot.apk` |
+| 文件名 | `dsh-go-1.8.2-arm64-r4-noroot.apk` |
 | 包名 | `io.github.ccch1mneyyy.dsh_app` |
 | versionName | `1.8.2` |
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
-| 含补丁 | `0001` 断连恢复 + `0004` 模型厂商分组；**不含** `0002`、**不含** `0003` |
+| 含补丁 | `0001` + `0004` + `0005`；**不含** `0002`、**不含** `0003` |
 | Android Shell | 只有 Shizuku 与自连 ADB 两条通道 |
 | 动效 | 与上游 1.8.2 完全一致，120 Hz 满帧 |
-| 大小 | 240,060,190 字节 |
-| SHA-256 | `2e30842d6a84237b2ade19c6d6816bfb22b99b571bd70dfa2d709b42ccdb18d7` |
+| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
 
 ### v1.8.1-r1（已弃用，含 `0001 + 0002 + 0003`）
 
@@ -252,7 +253,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | SHA-256 | `fd7ecf0c78ec39b284a5a17d0717bc19218494213466ae6584e7800ac9b07c6a` |
 | 状态 | **已弃用** — 含 `0002`，高刷屏掉帧；无 root 需求请改用 `v1.8.2-r2` |
 
-### v1.8.1-r3 / r4 / r5 / r6（已弃用）
+### v1.8.1-r3–r6、v1.8.2-r1–r2（已弃用）
 
 基线都是上游 1.8.1，已被 `v1.8.2-r1` / `v1.8.2-r2` 取代。仍可从各自 Release 取回。
 

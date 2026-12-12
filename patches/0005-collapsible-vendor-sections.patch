@@ -1,0 +1,201 @@
+Subject: [PATCH 0005] 选择模型:厂商分区可折叠
+
+`0004` 把同一渠道内的模型按厂商分区后,一个渠道代理十几家厂商时仍然很长:
+aill 有 69 个模型 / 12 个厂商,铺开要滚五屏才看得到目标。
+
+本补丁让分区可折叠:
+- 当前选中模型所在的区默认展开,其余收起 —— 打开选择器第一眼就有卡片,
+  同时一屏内能看到全部厂商名;
+- 点标题行展开/收起,箭头随之旋转;
+- 至少保留一个展开区,避免全收起后变成一片空白;
+- 收起动画复用 `ExpandReveal`(和上游其它折叠处同一套时长与缓动),
+  完全收起后子树移出布局,不跑里面的动画;
+- 标题行加模型数,触摸高度对齐渠道胶囊的 44 dp;
+- 读屏语义:`expanded` + 展开/收起提示,文案中英各一条。
+
+依赖 `0004`(厂商分区)。
+--- a/app/lib/ui/chat/model_sheet.dart
++++ b/app/lib/ui/chat/model_sheet.dart
+@@ -17,6 +17,7 @@
+ import '../../state/settings_state.dart';
+ import '../common/app_sheet.dart';
+ import '../common/empty_view.dart';
++import '../common/expand_reveal.dart';
+ import '../common/pressable.dart';
+ import '../common/segmented_pill.dart';
+ import '../common/sheet_title_bar.dart';
+@@ -919,10 +920,15 @@
+   }
+ }
+ 
+-/// 两列等宽的模型卡,同一行等高、间距 12;单数时最后一张占满整行。
+-/// 一个渠道下的模型,按厂商分区展示。只有一个厂商时就是一整片卡片,
+-/// 不加标题 —— 单厂商的渠道(寻梦全是 GLM、星驰只有 GPT)加标题只是噪音。
+-class _VendorSections extends StatelessWidget {
++/// 一个渠道下的模型,按厂商分区展示,分区可折叠。
++///
++/// 一个渠道代理十几家厂商时(aill 在这台手机上有 69 个模型 / 12 个厂商),整片铺开
++/// 要滚五屏才看得到目标。折叠后打开选择器先看到全部厂商名,点哪个展开哪个;
++/// 当前选中模型所在的区默认展开,所以不用找。
++///
++/// 只有一个厂商的渠道(寻梦几乎全是 GLM、星驰只有 GPT)不分段也不折叠:
++/// 没有第二段可折叠,加标题只是噪音。
++class _VendorSections extends StatefulWidget {
+   const _VendorSections({super.key, required this.models, required this.selected, required this.onPick});
+ 
+   final List<ModelInfo> models;
+@@ -930,34 +936,141 @@
+   final ValueChanged<ModelInfo>? onPick;
+ 
+   @override
++  State<_VendorSections> createState() => _VendorSectionsState();
++}
++
++class _VendorSectionsState extends State<_VendorSections> {
++  /// 展开展着的厂商区。换渠道时整个 widget 换 key,状态跟着重建,
++  /// 所以每次打开都从「选中项所在区」重新开始,不记住上一次手动展开的别的区。
++  late Set<ModelVendor> _open = _initiallyOpen();
++
++  /// 当前选中模型所在的区默认展开;没有选中项就展开第一段 ——
++  /// 否则打开选择器会是一屏标题、一张卡片都看不见。
++  Set<ModelVendor> _initiallyOpen() {
++    final sections = groupByVendor(widget.models);
++    if (sections.length < 2) return const {};
++    final current = widget.selected;
++    if (current != null) {
++      for (final section in sections) {
++        if (section.models.any((m) => m.id == current.id && m.provider == current.provider)) {
++          return {section.vendor};
++        }
++      }
++    }
++    return {sections.first.vendor};
++  }
++
++  void _toggle(ModelVendor vendor) {
++    setState(() {
++      if (_open.contains(vendor)) {
++        // 至少留一个展开:全收起会变成一个空列表,看不出这里能点开。
++        if (_open.length > 1) _open = _open.difference({vendor});
++      } else {
++        _open = _open.union({vendor});
++      }
++    });
++  }
++
++  @override
+   Widget build(BuildContext context) {
+-    final sections = groupByVendor(models);
++    final sections = groupByVendor(widget.models);
+     if (sections.length < 2) {
+-      return _ModelGrid(models: models, selected: selected, onPick: onPick);
++      return _ModelGrid(models: widget.models, selected: widget.selected, onPick: widget.onPick);
+     }
+     return Column(
+       crossAxisAlignment: CrossAxisAlignment.stretch,
+       mainAxisSize: MainAxisSize.min,
+       children: [
+         for (var i = 0; i < sections.length; i++) ...[
+-          if (i > 0) const SizedBox(height: 16),
+-          // 卡片在 inset 内侧;SheetSectionLabel 自己还会再缩 8,所以把它的
+-          // inset 传成 inset-8,标题左缘正好和卡片左缘齐。
+-          SheetSectionLabel(
+-            sections[i].vendor.label,
+-            inset: SheetTitleBar.inset - 8,
++          if (i > 0) const SizedBox(height: 4),
++          _VendorHeader(
++            vendor: sections[i].vendor,
++            count: sections[i].models.length,
++            open: _open.contains(sections[i].vendor),
++            onTap: widget.onPick == null ? null : () => _toggle(sections[i].vendor),
+           ),
+-          _ModelGrid(
+-            key: ValueKey('vendor\u0000${sections[i].vendor.name}'),
+-            models: sections[i].models,
+-            selected: selected,
+-            onPick: onPick,
++          ExpandReveal(
++            open: _open.contains(sections[i].vendor),
++            child: Padding(
++              padding: const EdgeInsets.only(top: 4, bottom: 8),
++              child: _ModelGrid(
++                key: ValueKey('vendor\u0000${sections[i].vendor.name}'),
++                models: sections[i].models,
++                selected: widget.selected,
++                onPick: widget.onPick,
++              ),
++            ),
+           ),
+         ],
+       ],
+     );
+   }
+ }
++
++/// 一个厂商区的标题行:厂商名 + 模型数 + 展开箭头。整行可点,
++/// 读屏语义是「已展开/已收起的分组」。
++class _VendorHeader extends StatelessWidget {
++  const _VendorHeader({required this.vendor, required this.count, required this.open, this.onTap});
++
++  final ModelVendor vendor;
++  final int count;
++  final bool open;
++  final VoidCallback? onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    final l10n = context.l10n;
++    final dsh = DshColors.of(context);
++    final duration = AppMotion.of(context, AppMotion.quick);
++    final count_ = '$count';
++    return Semantics(
++      button: true,
++      expanded: open,
++      enabled: onTap != null,
++      label: l10n.viewModelVendorGroup(vendor.label, count_),
++      onTapHint: open
++          ? l10n.viewModelVendorCollapse(vendor.label)
++          : l10n.viewModelVendorExpand(vendor.label),
++      excludeSemantics: true,
++      child: Pressable(
++        onTap: onTap,
++        child: ConstrainedBox(
++          // 和渠道胶囊同一个 44 dp 最小高度:24 dp 的标题行用拇指点不准。
++          constraints: const BoxConstraints(minHeight: 44),
++          child: Padding(
++            padding: EdgeInsets.fromLTRB(SheetTitleBar.inset + 8, 4, SheetTitleBar.inset + 4, 4),
++            child: Row(
++              children: [
++                Expanded(
++                  child: Text(
++                    vendor.label,
++                    maxLines: 1,
++                    overflow: TextOverflow.ellipsis,
++                    style: groupTitleStyle(context),
++                  ),
++                ),
++                const SizedBox(width: 8),
++                Text(
++                  count_,
++                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: dsh.textTertiary),
++                ),
++                const SizedBox(width: 4),
++                // caretDown 收起时转 -90° 变成「朝右」,展开时朝下:
++                // 同一个字形,不必准备两套图标。
++                AnimatedRotation(
++                  turns: open ? 0 : -0.25,
++                  duration: duration,
++                  curve: AppMotion.std,
++                  child: Icon(AppIcons.expand, size: 16, color: dsh.textTertiary),
++                ),
++              ],
++            ),
++          ),
++        ),
++      ),
++    );
++  }
++}
+ 
+ class _ModelGrid extends StatelessWidget {
+   const _ModelGrid({super.key, required this.models, required this.selected, required this.onPick});

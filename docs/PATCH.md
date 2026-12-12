@@ -142,7 +142,32 @@ MiniMax 2 / MiniCPM 1；`deep` 1 个 → DeepSeek 1（单厂商）。
 **未验证**：`flutter analyze` / `flutter test` 需 Flutter SDK，本机没装（网络 ~35KB/s），
 所以 UI 层只做了语法与逻辑验证，没有 widget 测试结论。
 
-## 10. 未覆盖的部分
+## 10. 0005：厂商分区可折叠
+
+`0004` 只解决了「按厂商分开」，没解决「列表太长」。实测 `aill` 69 个模型 / 12 个厂商，
+两列铺开约 35 行 ≈ 五屏；打开选择器时也看不出当前用的是哪个模型。
+
+**改动**（`model_sheet.dart`，依赖 `0004`）：
+
+- `_VendorSections` → StatefulWidget，持 `Set<ModelVendor> _open`。
+- 初始集合 = 选中模型所在区（找不到就第一段）——保证打开就有内容。
+- `_toggle` 里**保留至少一个展开区**：否则全收起后列表一片空白，用户不知道能点开。
+- 折叠用上游现成的 `ExpandReveal`，不自己写 `AnimatedSize`：它已经处理了
+  「收起时内容先淡出、高度再收、完全收起后子树移出布局」。
+- 箭头复用 `AppIcons.expand`（`caretDown`），收起时 `AnimatedRotation` 转 -90°，
+  不新增图标字形（项目图标来自自建子集字体，加字形要重生成）。
+- 标题行 44 dp 最小高度，和渠道胶囊一致。
+- 文案三个 key，中英同步，ARB 里带 `placeholders` 声明。
+
+**为什么 key 用 `ValueKey(shown.id)`**：换渠道必须重置展开集合，否则从 aill 切到寻梦会
+带着上一个渠道的厂商枚举（枚举值可能不存在于新渠道，导致一段都不展开）。
+
+**验证**：`0001+0003+0004+0005` 与 `0001+0004+0005` 两条链在 1.8.2 上 `--fuzz=0`
+干净应用，落地逐字节等于 `changed-files/model_sheet.dart`；`l10n_merge.py --check` 通过。
+**未验证**：无 Flutter SDK，`flutter analyze`/`flutter test` 未跑；折叠动画手感、圆角
+对齐、读屏播报需要真机。
+
+## 11. 未覆盖的部分
 
 - 整包 `packages/dsh_remote` 的测试依赖 `sqlite3` 构建钩子，在 ARM64 容器内需要下载
   `libsqlite3.arm64.linux.so`，该下载在当前网络不可达，因此只跑了隔离包的关闭语义用例。
