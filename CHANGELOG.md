@@ -3,6 +3,29 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v1.8.2-r7 / r8 — 固定签名，不再一版一换
+
+**问题**：`Convert AAB to signed universal APK` 那一步每次都跑 `keytool -genkeypair`
+现场生成新密钥，所以每个构建的签名都不同 —— 每次更新都要先卸载旧版，否则报签名冲突，
+而且卸载会清掉本地会话数据。
+
+**改动**：
+
+- 生成一把长期密钥（`CN=DSH Go Patched`，RSA 2048，有效期至 2126-11-18），
+  证书 SHA-256 `44:0E:F4:87:38:A7:69:05:30:E5:64:70:AC:D6:A2:88:85:3A:D3:96:3F:82:AE:DA:E9:01:AD:8B:F5:33:21:AE`。
+- 存入仓库 Secrets：`DSHGO_KEYSTORE_B64`（base64 的 PKCS#12）、`DSHGO_KEYSTORE_PASS`、
+  `DSHGO_KEY_ALIAS`、`DSHGO_KEY_PASS`。
+- 工作流新增 `Materialize the release keystore`：从 Secret 还原到 `$RUNNER_TEMP`，
+  先用 `keytool -list -alias` 验证能读、并把证书 SHA-256 打进日志，再交给 bundletool。
+  缺失任何一个 Secret 都立即失败，不会退化成无签名包。
+- 备份一份在手机存储 `Download/DSH-Go/keystore/`，附说明（丢失后无法覆盖升级）。
+
+**升级路径**：`v1.8.2-r6` 及更早的版本各自签名不同，从它们升到 r7 **仍需卸载一次**；
+r7 之后的所有版本可以直接覆盖安装。上游正式包与本仓库签名不同，互装也要卸载。
+
+**版本**：`v1.8.2-r7` = `0001 + 0003 + 0004 + 0005 + 0006`（含 root）；
+`v1.8.2-r8` = `0001 + 0004 + 0005 + 0006`（无 root）。内容与 r5/r6 相同，只换签名。
+
 ## v1.8.2-r5 / r6 — 选择器跨渠道搜索（补丁 0006）
 
 **问题**：折叠（0005）解决了「一眼看到有哪些厂商」，没解决「我知道要 Kimi K3.1 Pro，
