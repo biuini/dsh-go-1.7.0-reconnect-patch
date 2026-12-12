@@ -3,6 +3,20 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v1.8.2-r13 — 两个变体合并到同一个 Release
+
+**改动**：以前 root 版和无 root 版各占一个 Release（r11 / r12），现在同一次构建把两个
+APK 发进**同一个 Release**，一个页面两个下载。
+
+- 工作流顶层新增 `RELEASE_TAG` / `RELEASE_TITLE`，矩阵只留变体、文件名与补丁集。
+- 矩阵串行（`max-parallel: 1`）：第一个变体创建 Release，第二个把 APK 传进去。
+- Release 说明改写成一张对照表，直接说清两个包的区别。
+- 新增 `Put the merged checksums into the release`：`checksums` job 合并两个包的摘要后，
+  把完整 `SHA256SUMS` 覆盖回 Release 附件（以前 Release 里只有先构建那个包的一行）。
+
+**产物**：`dsh-go-1.8.2-arm64-r13-root.apk` 与 `dsh-go-1.8.2-arm64-r13-noroot.apk`，
+同属 Release `v1.8.2-r13`。
+
 ## v1.8.2-r11 / r12 — 启动提速第二步：空 l2s store 不再遍历 rootfs（补丁 0008）
 
 **0007 生效后仍有 24.8 秒。** 日志显示 launch method 已经是 tawcroot，但前一行为：

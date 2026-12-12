@@ -26,6 +26,11 @@ env:
   DSH_MAVEN_MIRRORS: 1          # Maven Central 429s from shared runner IPs; use the upstream Aliyun mirrors
   FLUTTER_VERSION: 3.47.7
   GRADLE_VERSION: 9.3.1
+  # Both variants publish into this one release: one page, two APKs. The matrix
+  # runs serially (max-parallel: 1), so the first variant creates the release and
+  # the second uploads its APK into it.
+  RELEASE_TAG: v1.8.2-r13
+  RELEASE_TITLE: 'DSH Go 1.8.2-r13 断连恢复 + 厂商分区与搜索（含 Root / 无 Root 双包）'
 
 jobs:
   apk:
@@ -38,37 +43,16 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          # r5: recommended, with root. 0001 + 0003 + 0004, no motion throttle.
-          # 0002 capped the metal/voice repaint rate at 30/60 fps, which was a fix
-          # for 1.7.0 — upstream 1.8.x already throttles idle frames itself, so on
-          # a 120 Hz screen that cap only read as stutter. Dropped on user report.
-          - variant: r3
-            release_tag: v1.8.2-r11
-            apk_name: dsh-go-1.8.2-arm64-r11.apk
+          # With the KernelSU / Magisk root backend (0003).
+          - variant: root
+            apk_name: dsh-go-1.8.2-arm64-r13-root.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch'
             l10n: 'true'
-            notes_title: 'DSH Go 1.8.2-r11 断连恢复 + Root + 厂商分区与搜索（固定签名、启动提速）'
-            notes_extra: |-
-              - 选择模型：厂商分区可折叠（0004 + 0005），跨渠道搜索模型名/渠道名（0006）
-              - 启动：链接转换做完后不再永久跳过 tawcroot（0007）；空 l2s store 不再遍历整个 rootfs（0008）
-              - 签名固定（CN=DSH Go Patched）：r9 及之后的版本可直接覆盖升级
-          # r6: same as r5 without the root backend. For phones on Shizuku / self-ADB.
-          # Distinct filename: SHA256SUMS dedupes by name, so reusing the r2 name
-          # would overwrite that row instead of adding a new artifact.
+          # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            release_tag: v1.8.2-r12
-            apk_name: dsh-go-1.8.2-arm64-r12-noroot.apk
+            apk_name: dsh-go-1.8.2-arm64-r13-noroot.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch'
             l10n: 'true'
-            notes_title: 'DSH Go 1.8.2-r12 断连恢复 + 厂商分区与搜索（无 Root，固定签名、启动提速）'
-            notes_extra: |-
-              - 选择模型：厂商分区可折叠 + 跨渠道搜索（0004 + 0005 + 0006）
-              - 启动：链接转换做完后不再永久跳过 tawcroot（0007）；空 l2s store 不再遍历整个 rootfs（0008）
-              - 不含 0003 root 后端
-              - 签名固定（CN=DSH Go Patched）：r9 及之后的版本可直接覆盖升级
-          # r1/r2 stay published but are no longer rebuilt: both carry 0002 and
-          # stutter on high-refresh screens. Rebuild them by hand from the tag if
-          # ever needed; patch 0002 is still in the repo for that.
     steps:
       # persist-credentials stays on: the last step pushes the merged SHA256SUMS
       # back to the branch, and a token-less checkout fails with
@@ -301,21 +285,31 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          cat > RELEASE_NOTES.md <<EOF
-          DSH Go 1.8.2，基于上游 v1.8.2。
+          cat > RELEASE_NOTES.md <<'EOF'
+          DSH Go 1.8.2，基于上游 v1.8.2。同一版两个包，按手机的授权方式选一个装：
 
-          - 断连后自动重连（0001）
-          断连恢复之外，本构建包含：
-          ${{ matrix.notes_extra }}
+          | 包 | Android Shell 通道 |
+          | --- | --- |
+          | `-root.apk` | Shizuku / 自连 ADB / KernelSU·Magisk root |
+          | `-noroot.apk` | 只有 Shizuku / 自连 ADB |
 
-          APK 为 ARM64 通用包，签名与上游正式包不同；与上游互装需卸载。
-          本仓库 r9 及之后的版本签名相同，可以直接覆盖升级。
+          两个包内容相同，只差 0003 root 后端：
+
+          - 断连恢复：断网、锁屏、切网后自动重连（0001）
+          - 选择模型：厂商分区可折叠、跨渠道搜索模型名与渠道名（0004 + 0005 + 0006）
+          - 启动：链接转换做完后不再永久跳过 tawcroot（0007）；空 l2s store 不再遍历整个 rootfs（0008）
+
+          签名固定（CN=DSH Go Patched）：本仓库 r9 及之后的版本可直接覆盖升级，不必卸载。
+          与上游正式包签名不同，互装需卸载。
+
+          ARM64 通用包；SHA-256 见附件 SHA256SUMS。
           EOF
-          if gh release view "${{ matrix.release_tag }}" >/dev/null 2>&1; then
-            gh release upload "${{ matrix.release_tag }}" "${{ matrix.apk_name }}" SHA256SUMS --clobber
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            # Second variant: the release exists, add its APK next to the first.
+            gh release upload "$RELEASE_TAG" "${{ matrix.apk_name }}" --clobber
           else
-            gh release create "${{ matrix.release_tag }}" "${{ matrix.apk_name }}" SHA256SUMS \
-              --title '${{ matrix.notes_title }}' \
+            gh release create "$RELEASE_TAG" "${{ matrix.apk_name }}" \
+              --title "$RELEASE_TITLE" \
               --notes-file RELEASE_NOTES.md
           fi
 
@@ -361,6 +355,19 @@ jobs:
           current.write_text('\n'.join(rows) + '\n')
           print('\n'.join(rows))
           PY
+
+      # The release got the first variant's single-line SHA256SUMS when it was
+      # created; replace it with the merged file so both APKs are covered.
+      - name: Put the merged checksums into the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" SHA256SUMS --clobber
+          else
+            echo "::warning::release $RELEASE_TAG is missing; checksums only went into git"
+          fi
 
       - name: Commit if it changed
         run: |
