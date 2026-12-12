@@ -3,6 +3,28 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v1.8.2-r11 / r12 — 启动提速第二步：空 l2s store 不再遍历 rootfs（补丁 0008）
+
+**0007 生效后仍有 24.8 秒。** 日志显示 launch method 已经是 tawcroot，但前一行为：
+
+```
+direct: moved 78 PRoot links to real files in 18724 ms
+```
+
+78 个链接花了 18.7 秒。`L2sMigration.run()` 只在 **store 不存在**时提前返回；PRoot 搬完
+最后一个链接名后会留下空目录 `root/.l2s`（实测 0 个条目），于是判定为「有 store」，
+每次启动都完整遍历 rootfs 一遍 —— `/root/nuclei-templates` 有 14965 个文件。
+
+**修复**（只改 `L2sMigration.kt`）：store 目录存在但**为空**时也走快速路径。空 store 里
+没有任何条目，遍历能找回的链接数必然是 0，没有副作用。目录读不出来时仍返回 false，
+走原来的遍历，让真正的 IO 错误暴露出来。
+
+**版本**：`v1.8.2-r11` = `0001+0003+0004+0005+0006+0007+0008`（含 root）；
+`v1.8.2-r12` = `0001+0004+0005+0006+0007+0008`（无 root）。
+
+**验证**：补丁在 1.8.2 的原始 `L2sMigration.kt` 上 `--fuzz=0` 干净应用，落地逐字节一致。
+**未验证**：Kotlin 未编译；真机启动耗时需装 r11/r12 后看 `startup:` 行确认。
+
 ## v1.8.2-r9 / r10 — 启动修复：转换做完后不再永久跳过 tawcroot（补丁 0007）
 
 **现象**：启动要 26–51 秒。诊断里 `currentExecutionMode: proot`、

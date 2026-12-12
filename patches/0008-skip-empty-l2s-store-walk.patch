@@ -1,0 +1,40 @@
+Subject: [PATCH 0008] 启动:l2s store 已空时不必再遍历整个 rootfs
+
+`L2sMigration.run()` 只在 **store 不存在**时提前返回。PRoot 把最后一个链接名搬回真实
+文件后会留下空目录 `root/.l2s`,于是这个判定为假,每次启动都完整遍历 rootfs 一遍 ——
+在这台机器上 `/root/nuclei-templates` 有 14965 个文件,实测
+`direct: moved 78 PRoot links to real files in 18724 ms`:只为 78 个名字花了 18.7 秒。
+
+空 store 里没有任何条目,遍历能找回来的链接数必然是 0,不会有副作用。补丁补上这个
+快速路径;目录读不出来时仍返回 false,走原来的遍历并让真正的错误暴露出来。
+--- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/L2sMigration.kt
++++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/L2sMigration.kt
+@@ -58,6 +58,14 @@
+     private val rootPath = root.toString()
+     private val originalStore = root.resolve("root/.l2s")
+     private val store = relocatedStore?.toPath()?.toAbsolutePath()?.normalize() ?: originalStore
++
++    /** No entry sits directly in the store; a leftover directory alone holds nothing. */
++    private fun isEmptyStore(): Boolean = try {
++        Files.newDirectoryStream(store).use { !it.iterator().hasNext() }
++    } catch (_: IOException) {
++        false // cannot read it: fall through to the walk, which reports the real problem
++    }
++
+     private val random = SecureRandom()
+     private val binds: Set<Path> = guestBinds.filter { it.startsWith("/") }
+         .map { root.resolve(it.trimStart('/')).normalize() }
+@@ -72,7 +80,12 @@
+     fun run(onSlow: () -> Unit = {}, beforeRename: () -> Unit = {}): Result {
+         // A symlinked store would point the deletions below somewhere else.
+         val hasStore = Files.isDirectory(store, LinkOption.NOFOLLOW_LINKS)
+-        if (!hasStore && within == null) return Result.Done(0, 0)
++        // An empty store means nothing is pointing at it: the walk below could only ever
++        // come back with zero. PRoot leaves the directory behind after the last entry is
++        // moved, and on a rootfs with a large tree (15k files in nuclei-templates on this
++        // phone) that pointless walk cost 18.7 s on every start.
++        val storeEmpty = hasStore && isEmptyStore()
++        if ((!hasStore || storeEmpty) && within == null) return Result.Done(0, 0)
+         val started = System.nanoTime()
+         var slow = false
+         fun tick() {
