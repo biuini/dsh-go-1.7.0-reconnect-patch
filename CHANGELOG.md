@@ -3,6 +3,38 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v1.8.2-r9 / r10 — 启动修复：转换做完后不再永久跳过 tawcroot（补丁 0007）
+
+**现象**：启动要 26–51 秒。诊断里 `currentExecutionMode: proot`、
+`directEngineFallbackReason: tawcrootFailed`、`tawcEngineEnabled: false`。
+tawcroot 正常是 6–9 秒。
+
+**根因**（诊断日志逐条对上）：
+
+```
+start failed: .../rootfs/root/nuclei-templates          ← 首次失败
+tawcroot: turned 6682 linked names into files in 19389 ms  ← 迁移 19.4 秒
+tawcroot fallback: tawcroot failed to start before...   ← 之后每次直接跳过 tawcroot
+startup: dsh 26050 ms / 51628 ms                         ← 全程 PRoot
+```
+
+`/root/nuclei-templates` 有 **14965 个文件**。`TawcrootLinks` 把 tawcstore 里的链接名
+转回真实文件要 19 秒，跨过了启动截止时间，于是 App 把该运行时记进
+`tawcEngineFailedRuntime`，此后每次启动都用 PRoot。而转换**已经做完了**（
+`pending()` 为 false，链接仓库已删），那条记录早已没有要防的东西，却仍然生效。
+
+**修复**（只改 `RuntimeController.kt`）：读取这条记录时先判断转换是否还待完成 ——
+待完成就保留（原有行为不变），已完成就清掉并记录一行日志，本次重新试 tawcroot。
+任何探测失败都退回「保留记录」，不会因为读不出来而错误清除。
+
+**版本**：`v1.8.2-r9` = `0001 + 0003 + 0004 + 0005 + 0006 + 0007`（含 root）；
+`v1.8.2-r10` = `0001 + 0004 + 0005 + 0006 + 0007`（无 root）。
+
+**验证**：补丁在 1.8.2 的原始 `RuntimeController.kt` 上 `--fuzz=0` 干净应用；
+改动后括号平衡（389/389、1043/1043）。
+**未验证**：无 Flutter/Android 构建环境，Kotlin 未编译、未跑测试；真机启动耗时
+需要装 r9/r10 后看诊断里的 `startup` 行确认。
+
 ## v1.8.2-r9 / r10 — 固定签名，不再一版一换
 
 **问题**：`Convert AAB to signed universal APK` 那一步每次都跑 `keytool -genkeypair`

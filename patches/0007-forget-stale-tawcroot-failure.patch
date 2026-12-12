@@ -1,0 +1,55 @@
+Subject: [PATCH 0007] 启动:转换做完了就别再跳过 tawcroot
+
+一次 tawcroot 启动没在截止时间内把 DSH 拉起来,App 就把该运行时记进
+`tawcEngineFailedRuntime`,之后每次启动直接用 PRoot。若 rootfs 里有很大的目录
+(实测 `/root/nuclei-templates` 有 14965 个文件),`TawcrootLinks` 把链接名转回真实
+文件要 19 秒,正好跨过阈值 —— 于是这台机器永久停在 PRoot:启动 26 秒,
+而 tawcroot 只要 6 到 9 秒。
+
+记录本身是对的:切回 PRoot 前必须先完成转换,否则 PRoot 读不到那些名字。但转换
+做完后(`TawcrootLinks.pending` 为 false,链接仓库已删)这条记录就再没有要防的东西,
+却仍然每次生效。
+
+本补丁在读取这条记录时先判断转换是否还待完成:
+- 还待完成 → 保留记录,继续用 PRoot(原有行为不变);
+- 已完成 → 清掉记录并记一行日志,本次重新尝试 tawcroot。
+
+任何一步读不出来都退回「保留记录」,不会因为探测失败而错误地清掉它。
+--- a/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/RuntimeController.kt
++++ b/app/android/app/src/main/kotlin/io/github/ccch1mneyyy/dsh_app/runtime/RuntimeController.kt
+@@ -224,10 +224,34 @@
+             saved = if (prefs.contains(K_TAWC_ENGINE)) prefs.getBoolean(K_TAWC_ENGINE, false)
+                 else available && !prefs.getBoolean(K_DIRECT_ENGINE, false),
+             available = available,
+-            failedRuntime = prefs.getString(K_TAWC_FAILED, null),
++            failedRuntime = forgetStaleTawcFailure(prefs.getString(K_TAWC_FAILED, null)),
+             runtime = runCatching { manifest.runtimeVersion }.getOrNull(),
+         )
+     }
++    /**
++     * 记住的 tawcroot 失败只在「切回 PRoot 的转换还没做完」时才有意义。
++     *
++     * 有一次 tawcroot 启动没在截止时间内把 DSH 拉起来（这台机器上是因为 rootfs 里有 1.5 万个
++     * 文件的 nuclei-templates 目录，转换链接名用了 19 秒），于是记下 K_TAWC_FAILED，之后每次
++     * 启动都直接走 PRoot —— 那是 26 秒起步，而 tawcroot 只要 6 到 9 秒。
++     *
++     * 转换做完后 [TawcrootLinks.pending] 为 false，PRoot 已经能直接读那棵树，那条失败记录就
++     * 再没有要防的东西了：清掉它，让这一次重新试 tawcroot。转换仍待完成时保留原样 ——
++     * 那时绕过 tawcroot 是真的必要。
++     *
++     * @return 仍然需要跳过的运行时版本，或 null 表示可以再试。
++     */
++    private fun forgetStaleTawcFailure(failed: String?): String? {
++        if (failed == null) return null
++        val rootfs = runCatching { installer.rootfs }.getOrNull() ?: return failed
++        if (!runCatching { rootfs.isDirectory }.getOrDefault(false)) return failed
++        // Conversion still pending: skipping tawcroot is the point, keep the record.
++        if (runCatching { TawcrootLinks.pending(rootfs) }.getOrDefault(true)) return failed
++        prefs.edit().remove(K_TAWC_FAILED).apply()
++        log("[dsh-app] tawcroot: link conversion is done; forgetting the earlier failed launch", "system")
++        return null
++    }
++
+     private fun tawcEngineUnavailable(): String? =
+         TawcrootLaunch.unavailable(app.applicationInfo.nativeLibraryDir, android.os.Build.VERSION.SDK_INT)
+ 
