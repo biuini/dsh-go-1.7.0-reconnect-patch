@@ -51,7 +51,7 @@ jobs:
             notes_extra: |-
               - 选择模型：厂商分区可折叠（0004 + 0005），跨渠道搜索模型名/渠道名（0006）
               - 启动：链接转换做完后不再永久跳过 tawcroot（0007）；空 l2s store 不再遍历整个 rootfs（0008）
-              - 签名已固定：后续版本可直接覆盖安装，不必卸载
+              - 签名固定（CN=DSH Go Patched）：r9 及之后的版本可直接覆盖升级
           # r6: same as r5 without the root backend. For phones on Shizuku / self-ADB.
           # Distinct filename: SHA256SUMS dedupes by name, so reusing the r2 name
           # would overwrite that row instead of adding a new artifact.
@@ -65,7 +65,7 @@ jobs:
               - 选择模型：厂商分区可折叠 + 跨渠道搜索（0004 + 0005 + 0006）
               - 启动：链接转换做完后不再永久跳过 tawcroot（0007）；空 l2s store 不再遍历整个 rootfs（0008）
               - 不含 0003 root 后端
-              - 签名已固定：从 r9/r10 起后续版本可直接覆盖安装，不必卸载
+              - 签名固定（CN=DSH Go Patched）：r9 及之后的版本可直接覆盖升级
           # r1/r2 stay published but are no longer rebuilt: both carry 0002 and
           # stutter on high-refresh screens. Rebuild them by hand from the tag if
           # ever needed; patch 0002 is still in the repo for that.
@@ -308,7 +308,8 @@ jobs:
           断连恢复之外，本构建包含：
           ${{ matrix.notes_extra }}
 
-          APK 为 ARM64 通用包，签名与上游正式包不同，安装前需先卸载旧版。
+          APK 为 ARM64 通用包，签名与上游正式包不同；与上游互装需卸载。
+          本仓库 r9 及之后的版本签名相同，可以直接覆盖升级。
           EOF
           if gh release view "${{ matrix.release_tag }}" >/dev/null 2>&1; then
             gh release upload "${{ matrix.release_tag }}" "${{ matrix.apk_name }}" SHA256SUMS --clobber

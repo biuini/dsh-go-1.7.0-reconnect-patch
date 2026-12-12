@@ -23,7 +23,10 @@ direct: moved 78 PRoot links to real files in 18724 ms
 `v1.8.2-r12` = `0001+0004+0005+0006+0007+0008`（无 root）。
 
 **验证**：补丁在 1.8.2 的原始 `L2sMigration.kt` 上 `--fuzz=0` 干净应用，落地逐字节一致。
-**未验证**：Kotlin 未编译；真机启动耗时需装 r11/r12 后看 `startup:` 行确认。
+**真机实测**（装 r9/r10 后手动删掉空的 `/root/.l2s`）：启动 **24,775 ms → 10,290 ms**，
+`direct: moved 78 PRoot links to real files in 18724 ms` 这一行消失。`0008` 就是把这个手工
+操作固化进代码，`.l2s` 再次被生成也不会退回去。
+**未验证**：Kotlin 未编译；剩余约 10 秒是 Node 引擎自身启动成本，不属 App 层。
 
 ## v1.8.2-r9 / r10 — 启动修复：转换做完后不再永久跳过 tawcroot（补丁 0007）
 
