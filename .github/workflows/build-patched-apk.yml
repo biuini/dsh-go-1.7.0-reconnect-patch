@@ -43,22 +43,22 @@ jobs:
           # for 1.7.0 — upstream 1.8.x already throttles idle frames itself, so on
           # a 120 Hz screen that cap only read as stutter. Dropped on user report.
           - variant: r3
-            release_tag: v1.8.2-r7
-            apk_name: dsh-go-1.8.2-arm64-r7.apk
+            release_tag: v1.8.2-r9
+            apk_name: dsh-go-1.8.2-arm64-r9.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch'
             l10n: 'true'
-            notes_title: 'DSH Go 1.8.2-r7 断连恢复 + Root + 厂商分区与搜索（固定签名）'
-            notes_extra: '- 选择模型：厂商分区可折叠（0004 + 0005），跨渠道搜索模型名/渠道名（0006）\n- 签名已固定：从 r7/r8 起后续版本可直接覆盖安装，不必卸载'
+            notes_title: 'DSH Go 1.8.2-r9 断连恢复 + Root + 厂商分区与搜索（固定签名）'
+            notes_extra: '- 选择模型：厂商分区可折叠（0004 + 0005），跨渠道搜索模型名/渠道名（0006）\n- 签名已固定：从 r9/r10 起后续版本可直接覆盖安装，不必卸载'
           # r6: same as r5 without the root backend. For phones on Shizuku / self-ADB.
           # Distinct filename: SHA256SUMS dedupes by name, so reusing the r2 name
           # would overwrite that row instead of adding a new artifact.
           - variant: noroot
-            release_tag: v1.8.2-r8
-            apk_name: dsh-go-1.8.2-arm64-r8-noroot.apk
+            release_tag: v1.8.2-r10
+            apk_name: dsh-go-1.8.2-arm64-r10-noroot.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch'
             l10n: 'true'
-            notes_title: 'DSH Go 1.8.2-r8 断连恢复 + 厂商分区与搜索（无 Root，固定签名）'
-            notes_extra: '- 选择模型：厂商分区可折叠 + 跨渠道搜索（0004 + 0005 + 0006）；不含 0003 root 后端\n- 签名已固定：从 r7/r8 起后续版本可直接覆盖安装，不必卸载'
+            notes_title: 'DSH Go 1.8.2-r10 断连恢复 + 厂商分区与搜索（无 Root，固定签名）'
+            notes_extra: '- 选择模型：厂商分区可折叠 + 跨渠道搜索（0004 + 0005 + 0006）；不含 0003 root 后端\n- 签名已固定：从 r9/r10 起后续版本可直接覆盖安装，不必卸载'
           # r1/r2 stay published but are no longer rebuilt: both carry 0002 and
           # stutter on high-refresh screens. Rebuild them by hand from the tag if
           # ever needed; patch 0002 is still in the repo for that.

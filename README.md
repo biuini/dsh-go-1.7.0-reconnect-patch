@@ -8,8 +8,8 @@
 
 | 版本 | 文件 | 含补丁 | 适用 |
 | --- | --- | --- | --- |
-| **`v1.8.2-r7`** | `...-r7.apk` | `0001 + 0003 + 0004 + 0005 + 0006` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
-| **`v1.8.2-r8`** | `...-r8-noroot.apk` | `0001 + 0004 + 0005 + 0006` | 只用 Shizuku / 自连 ADB，不需要 root 通道 |
+| **`v1.8.2-r9`** | `...-r9.apk` | `0001 + 0003 + 0004 + 0005 + 0006` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
+| **`v1.8.2-r10`** | `...-r10-noroot.apk` | `0001 + 0004 + 0005 + 0006` | 只用 Shizuku / 自连 ADB，不需要 root 通道 |
 
 两者的动效都与上游 1.8.2 完全一致，120 Hz 满帧；区别只在 Android Shell 的 root 后端。
 两者都含 `0004 + 0005 + 0006`：选择模型时按厂商分区、分区可折叠、并可跨渠道搜索。
@@ -48,7 +48,7 @@
   依赖 `0005`。`v1.8.2-r5` 与 `v1.8.2-r6` 都包含它。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
-当前推荐 `v1.8.2-r7`（含 root）与 `v1.8.2-r8`（无 root），由
+当前推荐 `v1.8.2-r9`（含 root）与 `v1.8.2-r10`（无 root），由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -190,29 +190,28 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 
 ## 产物
 
-### v1.8.2-r7（推荐，含 `0001 + 0003 + 0004 + 0005 + 0006`）
+### v1.8.2-r9（推荐，含 `0001 + 0003 + 0004 + 0005 + 0006`）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r7>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r9>
 
 | 项 | 值 |
 | --- | --- |
-| 文件名 | `dsh-go-1.8.2-arm64-r7.apk` |
+| 文件名 | `dsh-go-1.8.2-arm64-r9.apk` |
 | 包名 | `io.github.ccch1mneyyy.dsh_app` |
 | versionName | `1.8.2` |
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
 | 签名 | `CN=DSH Go Patched`，长期固定密钥（SHA-256 `44:0E:F4:87…33:21:AE`），非上游正式签名 |
 | 含补丁 | `0001` + `0003` + `0004` + `0005` + `0006`；**不含** `0002` |
 | 动效 | 与上游 1.8.2 完全一致，120 Hz 满帧 |
-| 大小 | 240,068,382 字节 |
-| SHA-256 | `656432daff43fc4729a1fd1626b286eca13e1d4bea6cdff63c61c8db94218ac6` |
+| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
 
-### v1.8.2-r8（推荐·无 root，含 `0001 + 0004 + 0005 + 0006`）
+### v1.8.2-r10（推荐·无 root，含 `0001 + 0004 + 0005 + 0006`）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r8>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r10>
 
 | 项 | 值 |
 | --- | --- |
-| 文件名 | `dsh-go-1.8.2-arm64-r8-noroot.apk` |
+| 文件名 | `dsh-go-1.8.2-arm64-r10-noroot.apk` |
 | 包名 | `io.github.ccch1mneyyy.dsh_app` |
 | versionName | `1.8.2` |
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
@@ -220,8 +219,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | 含补丁 | `0001` + `0004` + `0005` + `0006`；**不含** `0002`、**不含** `0003` |
 | Android Shell | 只有 Shizuku 与自连 ADB 两条通道 |
 | 动效 | 与上游 1.8.2 完全一致，120 Hz 满帧 |
-| 大小 | 240,068,382 字节 |
-| SHA-256 | `eded3f80cfe83d03993d552003c27f368720746e072d0c91e20bb6d9d4a513c2` |
+| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
 
 ### v1.8.1-r1（已弃用，含 `0001 + 0002 + 0003`）
 
@@ -260,7 +258,11 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 
 ### v1.8.1-r3–r6、v1.8.2-r1–r6（已弃用）
 
-基线都是上游 1.8.1，已被 `v1.8.2-r1` / `v1.8.2-r2` 取代。仍可从各自 Release 取回。
+- `v1.8.1-r3`–`r6`：基线是上游 1.8.1。
+- `v1.8.2-r1`–`r6`：基线是上游 1.8.2，但**签名各不相同**（那时还没有固定密钥），
+  从它们升级到现在要卸载一次。
+
+两者都已被 `v1.8.2-r9` / `v1.8.2-r10` 取代。仍可从各自 Release 取回。
 
 ### v1.7.0-r3（含 `0001 + 0002 + 0003`，上游 1.7.0）
 
@@ -319,11 +321,11 @@ APK 作为 Release 附件发布，不进入 git 历史（超过 GitHub 单文件
 
 ## 安装
 
-**签名固定了**。从 `v1.8.2-r7` 起，本仓库所有构建共用一个长期签名密钥
+**签名固定了**。从 `v1.8.2-r9` 起，本仓库所有构建共用一个长期签名密钥
 （`CN=DSH Go Patched`，SHA-256 `44:0E:F4:87…33:21:AE`，有效期至 2126 年），
 所以**同一仓库的新版本可以直接覆盖安装**，不用再卸载。
 
-例外：`v1.8.2-r6` 及更早的版本各自用了不同的临时签名，从那些版本升级到 r7 仍需卸载一次；
+例外：`v1.8.2-r6` 及更早的版本各自用了不同的临时签名，从那些版本升级到 r9 仍需卸载一次；
 之后再升级就不用。上游正式包的签名与这里不同，互装也要先卸载。
 
 卸载会清除本地会话数据；内置运行环境会在首次启动时从 APK 内解压，无需另装。
