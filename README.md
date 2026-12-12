@@ -8,11 +8,11 @@
 
 | 版本 | 文件 | 含补丁 | 适用 |
 | --- | --- | --- | --- |
-| **`v1.8.2-r3`** | `...-r3.apk` | `0001 + 0003 + 0004 + 0005` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
-| **`v1.8.2-r4`** | `...-r4-noroot.apk` | `0001 + 0004 + 0005` | 只用 Shizuku / 自连 ADB，不需要 root 通道 |
+| **`v1.8.2-r5`** | `...-r5.apk` | `0001 + 0003 + 0004 + 0005 + 0006` | 用 KernelSU / Magisk，想不装 Shizuku 也能跑系统命令 |
+| **`v1.8.2-r6`** | `...-r6-noroot.apk` | `0001 + 0004 + 0005 + 0006` | 只用 Shizuku / 自连 ADB，不需要 root 通道 |
 
 两者的动效都与上游 1.8.2 完全一致，120 Hz 满帧；区别只在 Android Shell 的 root 后端。
-两者都含 `0004 + 0005`：选择模型时同一渠道内按厂商分区，分区可折叠，选中项所在区默认展开。
+两者都含 `0004 + 0005 + 0006`：选择模型时按厂商分区、分区可折叠、并可跨渠道搜索。
 
 已弃用：
 
@@ -42,10 +42,13 @@
   单一厂商的渠道不加标题。`v1.8.2-r3` 与 `v1.8.2-r4` 都包含它。
 - `0005` 厂商分区可折叠：当前选中模型所在区默认展开、其余收起，一屏能看到全部
   厂商名；收起动画复用上游 `ExpandReveal`，完全收起后子树移出布局。
-  依赖 `0004`。`v1.8.2-r3` 与 `v1.8.2-r4` 都包含它。
+  依赖 `0004`。`v1.8.2-r5` 与 `v1.8.2-r6` 都包含它。
+- `0006` 跨渠道搜索：选择器顶部加搜索框，匹配模型名、id 和渠道名，忽略大小写与
+  空格/连字符（`glm 5.3` 命中 `glm-5.3`）；有搜索词时不看渠道筛选、结果平铺不折叠。
+  依赖 `0005`。`v1.8.2-r5` 与 `v1.8.2-r6` 都包含它。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
-当前推荐 `v1.8.2-r3`（含 root）与 `v1.8.2-r4`（无 root），由
+当前推荐 `v1.8.2-r5`（含 root）与 `v1.8.2-r6`（无 root），由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -187,33 +190,33 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 
 ## 产物
 
-### v1.8.2-r3（推荐，含 `0001 + 0003 + 0004 + 0005`）
+### v1.8.2-r5（推荐，含 `0001 + 0003 + 0004 + 0005 + 0006`）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r3>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r5>
 
 | 项 | 值 |
 | --- | --- |
-| 文件名 | `dsh-go-1.8.2-arm64-r3.apk` |
+| 文件名 | `dsh-go-1.8.2-arm64-r5.apk` |
 | 包名 | `io.github.ccch1mneyyy.dsh_app` |
 | versionName | `1.8.2` |
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
-| 含补丁 | `0001` + `0003` + `0004` + `0005`；**不含** `0002` |
+| 含补丁 | `0001` + `0003` + `0004` + `0005` + `0006`；**不含** `0002` |
 | 动效 | 与上游 1.8.2 完全一致，120 Hz 满帧 |
 | 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
 
-### v1.8.2-r4（推荐·无 root，含 `0001 + 0004 + 0005`）
+### v1.8.2-r6（推荐·无 root，含 `0001 + 0004 + 0005 + 0006`）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r4>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v1.8.2-r6>
 
 | 项 | 值 |
 | --- | --- |
-| 文件名 | `dsh-go-1.8.2-arm64-r4-noroot.apk` |
+| 文件名 | `dsh-go-1.8.2-arm64-r6-noroot.apk` |
 | 包名 | `io.github.ccch1mneyyy.dsh_app` |
 | versionName | `1.8.2` |
 | 架构 | `arm64-v8a`（minSdk 26，targetSdk 28） |
 | 签名 | Android debug key（`CN=Android Debug`），非上游正式签名 |
-| 含补丁 | `0001` + `0004` + `0005`；**不含** `0002`、**不含** `0003` |
+| 含补丁 | `0001` + `0004` + `0005` + `0006`；**不含** `0002`、**不含** `0003` |
 | Android Shell | 只有 Shizuku 与自连 ADB 两条通道 |
 | 动效 | 与上游 1.8.2 完全一致，120 Hz 满帧 |
 | 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS` |
@@ -253,7 +256,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | SHA-256 | `fd7ecf0c78ec39b284a5a17d0717bc19218494213466ae6584e7800ac9b07c6a` |
 | 状态 | **已弃用** — 含 `0002`，高刷屏掉帧；无 root 需求请改用 `v1.8.2-r2` |
 
-### v1.8.1-r3–r6、v1.8.2-r1–r2（已弃用）
+### v1.8.1-r3–r6、v1.8.2-r1–r4（已弃用）
 
 基线都是上游 1.8.1，已被 `v1.8.2-r1` / `v1.8.2-r2` 取代。仍可从各自 Release 取回。
 

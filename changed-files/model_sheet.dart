@@ -17,6 +17,7 @@ import '../../state/models_state.dart';
 import '../../state/settings_state.dart';
 import '../common/app_sheet.dart';
 import '../common/empty_view.dart';
+import '../common/search_capsule.dart';
 import '../common/expand_reveal.dart';
 import '../common/pressable.dart';
 import '../common/segmented_pill.dart';
@@ -573,12 +574,18 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
   /// The channel being browsed; null follows the selected model's.
   String? _channel;
 
+  /// 搜索词。非空时跨渠道搜索并平铺结果(不看渠道筛选,也不分区) ——
+  /// 用户往往记得模型名而不记得它在哪个渠道。
+  String _query = '';
+  final TextEditingController _search = TextEditingController();
+
   /// Closes the sheet once the effort thumb has landed.
   Timer? _close;
 
   @override
   void dispose() {
     _close?.cancel();
+    _search.dispose();
     super.dispose();
   }
 
@@ -597,6 +604,11 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     setState(() {
       _selection = next;
       _channel = model.provider;
+      // 搜索选中后回到该渠道的正常视图:留在搜索结果里会让「已经选好了」看不出来。
+      if (_query.isNotEmpty) {
+        _search.clear();
+        _query = '';
+      }
     });
     if (!widget.confirmSelection) widget.onSelected(next);
   }
@@ -708,6 +720,51 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     return UiTrace(scope: 'models', child: sheet);
   }
 
+  /// 跨渠道搜索。匹配模型名、id 和渠道名 —— 搜「kimi」出 Kimi 系列,搜「码道」也能
+  /// 把那一路模型捞出来。大小写不敏感,并且忽略 `vendor/` 路径前缀、
+  /// 空格的差异(`glm 5.3` 能命中 `glm-5.3`)。
+  ///
+  /// 结果按「名字开头命中」优先,其次保持目录顺序:搜 `kimi` 时
+  /// `kimi-k3` 不会排在 `glm-5.2-kimi-lora` 后面。
+  List<ModelInfo> _matches(List<ProviderGroup> groups) {
+    final raw = _query.trim().toLowerCase();
+    if (raw.isEmpty) return const [];
+    final needle = raw.replaceAll(RegExp(r'[\s_-]+'), '');
+    final hits = <(int, ModelInfo)>[];
+    for (final group in groups) {
+      final groupName = group.name.toLowerCase();
+      for (final model in group.models) {
+        final name = model.name.toLowerCase();
+        final id = model.id.toLowerCase();
+        final flatName = name.replaceAll(RegExp(r'[\s_-]+'), '');
+        final flatId = id.replaceAll(RegExp(r'[\s_-]+'), '');
+        final rank = flatName.startsWith(needle) || flatId.startsWith(needle)
+            ? 0
+            : flatName.contains(needle) || flatId.contains(needle)
+                ? 1
+                : groupName.contains(raw)
+                    ? 2
+                    : -1;
+        if (rank >= 0) hits.add((rank, model));
+      }
+    }
+    if (hits.isEmpty) return const [];
+    // 同 rank 内保持目录顺序(稳定排序:先按原下标排,再按 rank 排)。
+    final order = <ModelInfo, int>{};
+    var i = 0;
+    for (final group in groups) {
+      for (final model in group.models) {
+        order[model] = i++;
+      }
+    }
+    hits.sort((a, b) {
+      final byRank = a.$1.compareTo(b.$1);
+      if (byRank != 0) return byRank;
+      return (order[a.$2] ?? 0).compareTo(order[b.$2] ?? 0);
+    });
+    return [for (final hit in hits) hit.$2];
+  }
+
   Widget _picker(List<ProviderGroup> groups, ModelInfo? selected, {required bool readOnly}) {
     final shownId = _channel ?? selected?.provider;
     final shown = groups.firstWhere((g) => g.id == shownId, orElse: () => groups.first);
@@ -715,17 +772,33 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
     final quick = AppMotion.of(context, AppMotion.quick);
     const inset = SheetTitleBar.inset;
 
+    final searching = _query.trim().isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (groups.length > 1)
-          Padding(
-            padding: const EdgeInsets.only(top: 4, bottom: 16),
-            child: _ChannelBar(groups: groups, shown: shown.id, onChanged: (id) => setState(() => _channel = id)),
-          )
-        else
-          SheetSectionLabel(shown.name),
+        // 搜索框放在渠道筛选上面:一眼就能看到可以搜,不用先选渠道。
+        Padding(
+          padding: EdgeInsets.fromLTRB(inset, 4, inset, groups.length > 1 ? 12 : 16),
+          child: SearchCapsule(
+            controller: _search,
+            hint: appL10n.viewModelSearchHint,
+            onChanged: (value) => setState(() => _query = value),
+            onClear: () => setState(() {
+              _search.clear();
+              _query = '';
+            }),
+          ),
+        ),
+        if (!searching) ...[
+          if (groups.length > 1)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: _ChannelBar(groups: groups, shown: shown.id, onChanged: (id) => setState(() => _channel = id)),
+            )
+          else
+            SheetSectionLabel(shown.name),
+        ],
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: inset),
           child: SmoothSize(
@@ -738,12 +811,22 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
               switchOutCurve: AppMotion.exit,
               layoutBuilder: (current, previous) =>
                   Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
-              child: _VendorSections(
-                key: ValueKey(shown.id),
-                models: shown.models,
-                selected: selected,
-                onPick: readOnly ? null : _pickModel,
-              ),
+              // 搜到的东西直接铺开:分区的意义是按厂商浏览,搜索已经是精确定位,
+              // 再套一层折叠只会多点一次。
+              child: searching
+                  ? _SearchResults(
+                      key: const ValueKey('search'),
+                      models: _matches(groups),
+                      query: _query.trim(),
+                      selected: selected,
+                      onPick: readOnly ? null : _pickModel,
+                    )
+                  : _VendorSections(
+                      key: ValueKey(shown.id),
+                      models: shown.models,
+                      selected: selected,
+                      onPick: readOnly ? null : _pickModel,
+                    ),
             ),
           ),
         ),
@@ -917,6 +1000,36 @@ class _ChannelChip extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+/// 搜索结果:平铺的卡片,没有厂商标题。命中为空时给一句说明而不是一片空白。
+class _SearchResults extends StatelessWidget {
+  const _SearchResults({
+    super.key,
+    required this.models,
+    required this.query,
+    required this.selected,
+    required this.onPick,
+  });
+
+  final List<ModelInfo> models;
+  final String query;
+  final ModelInfo? selected;
+  final ValueChanged<ModelInfo>? onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    if (models.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(SheetTitleBar.inset, 8, SheetTitleBar.inset, 24),
+        child: Text(
+          appL10n.viewModelSearchEmpty(query),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: DshColors.of(context).textTertiary),
+        ),
+      );
+    }
+    return _ModelGrid(models: models, selected: selected, onPick: onPick);
   }
 }
 

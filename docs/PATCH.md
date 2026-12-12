@@ -167,7 +167,33 @@ MiniMax 2 / MiniCPM 1；`deep` 1 个 → DeepSeek 1（单厂商）。
 **未验证**：无 Flutter SDK，`flutter analyze`/`flutter test` 未跑；折叠动画手感、圆角
 对齐、读屏播报需要真机。
 
-## 11. 未覆盖的部分
+## 11. 0006：选择器跨渠道搜索
+
+`0005` 让列表变矮了，但「知道模型名、不知道在哪个渠道」时仍要四步：选渠道 → 找厂商 →
+展开 → 翻卡。搜索一步到位。
+
+**改动**（依赖 `0005`，三个文件）：
+
+- `model_sheet.dart`：`_query` + `TextEditingController`，`SearchCapsule` 放渠道筛选上方；
+  有搜索词时跳过渠道筛选，渲染 `_SearchResults`（平铺、无分区标题）。
+- `view_zh.arb` / `view_en.arb`：`viewModelSearchHint`、`viewModelSearchEmpty`（带 `{query}`）。
+
+**归一化**：`toLowerCase()` 后把所有 `空格 / _ / -` 删掉再比较，两侧都归一 ——
+所以 `glm 5.3`、`glm-5.3`、`GLM_5.3` 等价。**不要**对原始串直接 `contains`，
+不然带连字符的 id 搜不到。
+
+**排序**：先按 rank（0 开头命中 / 1 包含 / 2 渠道名命中），同 rank 用**目录原下标**
+而不是名字，搜 `kimi` 时 `kimi-k3` 不会掉到 `xx-kimi-lora` 后面。
+
+**为什么搜完清空**：选中后如果还停在搜索结果，用户会以为没选上。清空并切到该模型
+所在渠道，界面回到正常折叠视图，选中的卡就在展开区里。
+
+**验证**：真实清单（5 渠道 / 91 模型）跑过 9 组查询；两条链 `--fuzz=0` 零 `.rej`，
+落地逐字节等于 `changed-files/model_sheet.dart`；`l10n_merge.py --check` 通过。
+**未验证**：`flutter analyze` / widget 测试未跑（无 Flutter SDK）；键盘弹出时列表是否
+被挤压、清空按钮与光标行为需真机。
+
+## 12. 未覆盖的部分
 
 - 整包 `packages/dsh_remote` 的测试依赖 `sqlite3` 构建钩子，在 ARM64 容器内需要下载
   `libsqlite3.arm64.linux.so`，该下载在当前网络不可达，因此只跑了隔离包的关闭语义用例。

@@ -43,22 +43,22 @@ jobs:
           # for 1.7.0 — upstream 1.8.x already throttles idle frames itself, so on
           # a 120 Hz screen that cap only read as stutter. Dropped on user report.
           - variant: r3
-            release_tag: v1.8.2-r3
-            apk_name: dsh-go-1.8.2-arm64-r3.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch'
+            release_tag: v1.8.2-r5
+            apk_name: dsh-go-1.8.2-arm64-r5.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch'
             l10n: 'true'
-            notes_title: 'DSH Go 1.8.2-r3 断连恢复 + Root 通道 + 模型厂商分区（可折叠）'
-            notes_extra: '- 选择模型：厂商分区可折叠，选中项所在区默认展开，一屏看全厂商名（0004 + 0005）'
+            notes_title: 'DSH Go 1.8.2-r5 断连恢复 + Root 通道 + 模型厂商分区与搜索'
+            notes_extra: '- 选择模型：厂商分区可折叠（0004 + 0005），跨渠道搜索模型名/渠道名（0006）'
           # r6: same as r5 without the root backend. For phones on Shizuku / self-ADB.
           # Distinct filename: SHA256SUMS dedupes by name, so reusing the r2 name
           # would overwrite that row instead of adding a new artifact.
           - variant: noroot
-            release_tag: v1.8.2-r4
-            apk_name: dsh-go-1.8.2-arm64-r4-noroot.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch'
+            release_tag: v1.8.2-r6
+            apk_name: dsh-go-1.8.2-arm64-r6-noroot.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch'
             l10n: 'true'
-            notes_title: 'DSH Go 1.8.2-r4 断连恢复 + 模型厂商分区（可折叠，无 Root）'
-            notes_extra: '- 选择模型：厂商分区可折叠（0004 + 0005）；不含 0003 root 后端，Android Shell 仍只有 Shizuku 与自连 ADB'
+            notes_title: 'DSH Go 1.8.2-r6 断连恢复 + 模型厂商分区与搜索（无 Root）'
+            notes_extra: '- 选择模型：厂商分区可折叠 + 跨渠道搜索（0004 + 0005 + 0006）；不含 0003 root 后端'
           # r1/r2 stay published but are no longer rebuilt: both carry 0002 and
           # stutter on high-refresh screens. Rebuild them by hand from the tag if
           # ever needed; patch 0002 is still in the repo for that.
@@ -161,8 +161,10 @@ jobs:
           # A patch that adds a string but forgets its ARB change compiles locally
           # only by accident of a stale gen/ tree; catch it here with the getter
           # the UI actually calls.
-          grep -q 'viewModelVendorGroup' lib/l10n/gen/app_localizations.dart \
-            || { echo '::error::L10n is missing viewModelVendorGroup — does the patch carry its ARB change?' >&2; exit 1; }
+          for key in viewModelVendorGroup viewModelSearchHint; do
+            grep -q "$key" lib/l10n/gen/app_localizations.dart \
+              || { echo "::error::L10n is missing $key — does the patch carry its ARB change?" >&2; exit 1; }
+          done
           build_number=$(python3 ../tooling/build_number.py)
           echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
           # bcpkix 1.81 depends on bcutil [1.81,1.82) — a *dynamic* version, so Gradle
