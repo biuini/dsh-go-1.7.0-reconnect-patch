@@ -199,3 +199,75 @@ aill 有 69 个模型 / 12 个厂商,铺开要滚五屏才看得到目标。
  
  class _ModelGrid extends StatelessWidget {
    const _ModelGrid({super.key, required this.models, required this.selected, required this.onPick});
+--- a/app/lib/l10n/parts/view_zh.arb
++++ b/app/lib/l10n/parts/view_zh.arb
+@@ -799,6 +799,33 @@
+     }
+   },
+   "viewModelSelect": "选择模型",
++  "viewModelVendorGroup": "{vendor}，{count} 个模型",
++  "viewModelVendorExpand": "展开 {vendor} 厂商分组",
++  "viewModelVendorCollapse": "收起 {vendor} 厂商分组",
++  "@viewModelVendorGroup": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorExpand": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorCollapse": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
+   "viewModelThinkingOff": "不思考",
+   "viewModelThinkingMinimal": "极少",
+   "viewModelThinkingLow": "低",
+--- a/app/lib/l10n/parts/view_en.arb
++++ b/app/lib/l10n/parts/view_en.arb
+@@ -227,6 +227,33 @@
+   "viewScheduleSingleLabel": "Automation: {title}",
+   "viewScheduleCountLabel": "{count, plural, =1{1 automation} other{{count} automations}}",
+   "viewModelSelect": "Choose model",
++  "viewModelVendorGroup": "{vendor}, {count} models",
++  "viewModelVendorExpand": "Expand the {vendor} group",
++  "viewModelVendorCollapse": "Collapse the {vendor} group",
++  "@viewModelVendorGroup": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorExpand": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorCollapse": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
+   "viewModelThinkingOff": "Off",
+   "viewModelThinkingMinimal": "Minimal",
+   "viewModelThinkingLow": "Low",

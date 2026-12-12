@@ -56,7 +56,7 @@ jobs:
             release_tag: v1.8.2-r4
             apk_name: dsh-go-1.8.2-arm64-r4-noroot.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch'
-            l10n: 'false'
+            l10n: 'true'
             notes_title: 'DSH Go 1.8.2-r4 断连恢复 + 模型厂商分区（可折叠，无 Root）'
             notes_extra: '- 选择模型：厂商分区可折叠（0004 + 0005）；不含 0003 root 后端，Android Shell 仍只有 Shizuku 与自连 ADB'
           # r1/r2 stay published but are no longer rebuilt: both carry 0002 and
@@ -154,9 +154,15 @@ jobs:
           set -euo pipefail
           flutter pub get --enforce-lockfile
           printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
-          # The l10n getters are generated. Only the root backend adds new strings,
-          # so the no-root variant does not need to regenerate them.
+          # Both variants now add l10n keys (0005 writes the vendor-group labels),
+          # so every build must regenerate the getters. Keep the flag so a future
+          # variant that adds no strings can still skip it.
           if [ '${{ matrix.l10n }}' = 'true' ]; then python3 tool/l10n_merge.py; fi
+          # A patch that adds a string but forgets its ARB change compiles locally
+          # only by accident of a stale gen/ tree; catch it here with the getter
+          # the UI actually calls.
+          grep -q 'viewModelVendorGroup' lib/l10n/gen/app_localizations.dart \
+            || { echo '::error::L10n is missing viewModelVendorGroup — does the patch carry its ARB change?' >&2; exit 1; }
           build_number=$(python3 ../tooling/build_number.py)
           echo "BUILD_NUMBER=$build_number" >> "$GITHUB_ENV"
           # bcpkix 1.81 depends on bcutil [1.81,1.82) — a *dynamic* version, so Gradle
