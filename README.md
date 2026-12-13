@@ -319,6 +319,77 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 
 APK 作为 Release 附件发布，不进入 git 历史（超过 GitHub 单文件 100 MB 限制）。
 
+## 启动速度：先量插件体积，再怀疑补丁
+
+引擎慢的时候，先分清是 **App 的启动链路** 还是 **node_modules 的体积**。本机上实测的
+完整链条（同一台一加 PJZ110，Android 17，`tawcroot` 模式，`startup: ... dsh ??? ms`）：
+
+| 阶段 | `dsh` 耗时 | 当时的改动 |
+| --- | --- | --- |
+| 最初 | 26,050 ms | 每次启动被永久跳过 tawcroot（补丁 `0007` 修） |
+| `v1.8.2-r9` / `r10` | 24,775 ms | tawcroot 回来了，但空 `.l2s` 目录触发全盘遍历（补丁 `0008` 修） |
+| `v1.8.2-r11` / `r12` | 10,290 ms | 手工删掉空的 `/root/.l2s` |
+| 插件装到 39 个 | 17,825 / 18,687 / 21,056 / 30,518 ms | —— |
+| **删掉 `@openai` 后** | **4,092 ms** | 见下 |
+
+### 元凶：`@openai/codex-linux-arm64`
+
+`@deepseek-ai/dsh-subagent-codex` 插件带一个 278.4 MB 的 Codex CLI 二进制
+（`@openai/codex-linux-arm64`），而整个 `node_modules` 才 368 MB —— 它一个人占了 76%，
+比引擎本体（89 MB）还重三倍。它在 `dsh.profile.bundles` 里，每次启动都会加载，
+冷启动要把它从闪存读一遍。
+
+热态几乎免费，冷态就是 20 秒以上。**这是最容易误判的地方**：在已运行的容器里
+`dsh web` 只要 3.6 秒（page cache 全热），于是容易得出「插件不是主因」的错误结论。
+
+### 排查
+
+```sh
+# 谁最占地方
+du -sh ~/.dsh/profiles/web/node_modules/*/ | sort -rh | head -10
+
+# 某个大包是谁的依赖（scoped 包占两层目录，用 -r）
+grep -rl '"@openai/' ~/.dsh/profiles/web/node_modules --include=package.json \
+  | grep -v '/@openai/'
+```
+
+### 卸载
+
+```sh
+cd ~/.dsh/profiles/web
+cp package.json /tmp/package.json.bak          # 先备份
+
+# 从 dependencies 和 dsh.profile.bundles 各删一处
+python3 - <<'EOF'
+import json
+p = 'package.json'
+d = json.load(open(p))
+d['dependencies'].pop('@deepseek-ai/dsh-subagent-codex', None)
+b = d['dsh']['profile']['bundles']
+if '@deepseek-ai/dsh-subagent-codex' in b: b.remove('@deepseek-ai/dsh-subagent-codex')
+json.dump(d, open(p, 'w'), ensure_ascii=False, indent=2)
+EOF
+
+# 删目录（rm -rf 可能被安全插件拦，用 python）
+python3 -c "
+import shutil
+for t in ['node_modules/@openai', 'node_modules/@deepseek-ai/dsh-subagent-codex']:
+    shutil.rmtree(t, ignore_errors=True)
+"
+```
+
+代价是 `subagent_codex` 工具没了（用 Codex 当子代理的那个）；其他功能不受影响。
+**别重装这个插件**，它会把 278 MB 一起带回来。
+
+### 排除了的嫌疑
+
+| 嫌疑 | 实测 |
+| --- | --- |
+| 技能扫描 | 185 个 `SKILL.md` 全读一遍 0.47 秒，不是瓶颈 |
+| `--patch` 覆盖文件 | 带全部 5 个 `--patch` 与裸跑同速（3.8 s vs 3.6 s） |
+| CPU 调度被限 | `DshService` 已在 spawn **之前** `startForeground` + `PARTIAL_WAKE_LOCK`；普通 App 也设不了负 nice（`setpriority` 会 EPERM） |
+| Node 编译缓存（`NODE_COMPILE_CACHE`） | 热态实测无收益甚至更慢；冷态未验证，**不要**当成优化项 |
+
 ## 安装
 
 **签名固定了**。从 `v1.8.2-r9` 起，本仓库所有构建共用一个长期签名密钥
