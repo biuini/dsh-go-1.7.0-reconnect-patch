@@ -686,6 +686,12 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
           mainAxisSize: MainAxisSize.min,
           children: [
             SheetTitleBar(catalog == null ? l10n.viewModelSelect : readListHeading(l10n.viewModelSelect, view.status)),
+            if (active && catalog != null && !view.readOnly && officialCatalogUnavailable(catalog))
+              TextButton.icon(
+                onPressed: () => ref.invalidate(modelCatalogProvider),
+                icon: const Icon(AppIcons.retry),
+                label: Text('OpenAI · ${l10n.engineSubscriptionModelsFailed} · ${l10n.commonRetry}'),
+              ),
             body,
             if (picking && widget.confirmSelection && !isValidModelSelection(catalog, _selection))
               Padding(
@@ -1003,6 +1009,9 @@ class _ChannelChip extends StatelessWidget {
   }
 }
 
+/// 两列等宽的模型卡,同一行等高、间距 12;单数时最后一张占满整行。
+/// 一个渠道下的模型,按厂商分区展示。只有一个厂商时就是一整片卡片,
+/// 不加标题 —— 单厂商的渠道(寻梦全是 GLM、星驰只有 GPT)加标题只是噪音。
 /// 搜索结果:平铺的卡片,没有厂商标题。命中为空时给一句说明而不是一片空白。
 class _SearchResults extends StatelessWidget {
   const _SearchResults({

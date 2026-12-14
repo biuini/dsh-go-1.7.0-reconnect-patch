@@ -1,30 +1,34 @@
+Subject: [PATCH 0001] 断连恢复:传输层关闭码一律重连
+
+上游只把 1000/1001/1006/1011/1012/1013 当作可重连,其余关闭码直接终止隧道。
+但 WebSocket 层常见的 1002(协议错)、1003(不接受的数据)、1008(策略违规)、1015(TLS 握手)
+以及 dart:io 在 socket 被挂起时给出的空关闭(code == null)都属于传输层原因,
+不该判成"应用层主动拒绝"。判据改成:关闭码为空、或落在 1000–3999 的传输层区间,都重连;
+4000 以上的应用层码仍然终止(除非是 shutdown / heartbeat)。
+
 diff --git a/packages/dsh_remote/lib/src/protocol/close_semantics.dart b/packages/dsh_remote/lib/src/protocol/close_semantics.dart
-index beb18bd..2f7f86f 100644
+index 707a2a7..1ed2f30 100644
 --- a/packages/dsh_remote/lib/src/protocol/close_semantics.dart
 +++ b/packages/dsh_remote/lib/src/protocol/close_semantics.dart
-@@ -23,10 +23,15 @@ ControlCloseClassification classifyControlClose(int? code, String? reason) {
-   final shutdown = const [4009, 4001, 1013].contains(code) && normalized == 'server shutdown';
-   final heartbeat =
-       (code == 4009 && normalized == 'heartbeat timeout') || (code == 4001 && normalized == 'CONNECTION_FAILED');
-+  // A bare WebSocket-level close carries no application verdict: protocol error,
-+  // dropped socket and the empty close that dart:io reports for a suspended
-+  // socket all have to re-enter the reconnect path. Codes in the application
-+  // range stay terminal unless they name a shutdown or a heartbeat.
-+  final transportClose = code == null || (code >= 1000 && code < 4000);
-   return ControlCloseClassification(
+@@ -29,7 +29,11 @@ ControlCloseClassification classifyControlClose(int? code, String? reason) {
      serverShutdown: shutdown,
      heartbeatTimeout: heartbeat,
+     rediscoverGateway: code == 1013 && reason == 'rediscover gateway',
 -    retryable: shutdown || heartbeat || const [1000, 1001, 1006, 1011, 1012, 1013].contains(code ?? 1006),
-+    retryable: shutdown || heartbeat || transportClose,
++    // A bare WebSocket-level close carries no application verdict: protocol error,
++    // dropped socket and the empty close that dart:io reports for a suspended
++    // socket all have to re-enter the reconnect path. Codes in the application
++    // range stay terminal unless they name a shutdown or a heartbeat.
++    retryable: shutdown || heartbeat || code == null || (code >= 1000 && code < 4000),
      replaced: code == 4003,
    );
  }
 diff --git a/packages/dsh_remote/test/control_close_test.dart b/packages/dsh_remote/test/control_close_test.dart
-index 94603f3..d83bf8c 100644
+index 0ef25b3..5410460 100644
 --- a/packages/dsh_remote/test/control_close_test.dart
 +++ b/packages/dsh_remote/test/control_close_test.dart
-@@ -20,13 +20,17 @@ void main() {
-     }
+@@ -27,13 +27,17 @@ void main() {
+     expect(classifyControlClose(1013, 'server shutdown').rediscoverGateway, isFalse);
    });
  
 -  test('replacement, auth and unknown application codes do not retain tunnels', () {

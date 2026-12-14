@@ -14,6 +14,7 @@ aill 有 69 个模型 / 12 个厂商,铺开要滚五屏才看得到目标。
 - 读屏语义:`expanded` + 展开/收起提示,文案中英各一条。
 
 依赖 `0004`(厂商分区)。
+diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 --- a/app/lib/ui/chat/model_sheet.dart
 +++ b/app/lib/ui/chat/model_sheet.dart
 @@ -17,6 +17,7 @@
@@ -24,13 +25,10 @@ aill 有 69 个模型 / 12 个厂商,铺开要滚五屏才看得到目标。
  import '../common/pressable.dart';
  import '../common/segmented_pill.dart';
  import '../common/sheet_title_bar.dart';
-@@ -919,10 +920,15 @@
-   }
- }
- 
--/// 两列等宽的模型卡,同一行等高、间距 12;单数时最后一张占满整行。
--/// 一个渠道下的模型,按厂商分区展示。只有一个厂商时就是一整片卡片,
--/// 不加标题 —— 单厂商的渠道(寻梦全是 GLM、星驰只有 GPT)加标题只是噪音。
+@@ -928,7 +929,15 @@
+ /// 两列等宽的模型卡,同一行等高、间距 12;单数时最后一张占满整行。
+ /// 一个渠道下的模型,按厂商分区展示。只有一个厂商时就是一整片卡片,
+ /// 不加标题 —— 单厂商的渠道(寻梦全是 GLM、星驰只有 GPT)加标题只是噪音。
 -class _VendorSections extends StatelessWidget {
 +/// 一个渠道下的模型,按厂商分区展示,分区可折叠。
 +///
@@ -44,7 +42,7 @@ aill 有 69 个模型 / 12 个厂商,铺开要滚五屏才看得到目标。
    const _VendorSections({super.key, required this.models, required this.selected, required this.onPick});
  
    final List<ModelInfo> models;
-@@ -930,34 +936,141 @@
+@@ -936,34 +945,141 @@
    final ValueChanged<ModelInfo>? onPick;
  
    @override
@@ -199,6 +197,8 @@ aill 有 69 个模型 / 12 个厂商,铺开要滚五屏才看得到目标。
  
  class _ModelGrid extends StatelessWidget {
    const _ModelGrid({super.key, required this.models, required this.selected, required this.onPick});
+
+diff --git a/app/lib/l10n/parts/view_zh.arb b/app/lib/l10n/parts/view_zh.arb
 --- a/app/lib/l10n/parts/view_zh.arb
 +++ b/app/lib/l10n/parts/view_zh.arb
 @@ -799,6 +799,33 @@
@@ -235,6 +235,8 @@ aill 有 69 个模型 / 12 个厂商,铺开要滚五屏才看得到目标。
    "viewModelThinkingOff": "不思考",
    "viewModelThinkingMinimal": "极少",
    "viewModelThinkingLow": "低",
+
+diff --git a/app/lib/l10n/parts/view_en.arb b/app/lib/l10n/parts/view_en.arb
 --- a/app/lib/l10n/parts/view_en.arb
 +++ b/app/lib/l10n/parts/view_en.arb
 @@ -227,6 +227,33 @@
