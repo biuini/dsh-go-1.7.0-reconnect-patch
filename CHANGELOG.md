@@ -36,7 +36,10 @@
 **未验证**：本机无 Flutter SDK，`flutter analyze` / `flutter test` / 实际编译都没跑，
 依赖 CI 编译把关。
 
-**版本**：`v1.9.2-r14`，一个 Release 两个包（`-root` / `-noroot`）。
+**版本**：`v1.9.2-r14`，一个 Release 两个包：
+`-root.apk` 285,301,850 字节 / `8df5c6df7e15ff17…6881b801`，
+`-noroot.apk` 285,297,754 字节 / `a5c3a28949710f8d…7287e97c`。
+构建运行 `49235425175`，root、noroot、checksums 三个 job 全部成功。
 
 ## v1.8.2-r13 — 两个变体合并到同一个 Release
 
