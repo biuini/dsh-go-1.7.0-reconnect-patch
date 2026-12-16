@@ -17,22 +17,25 @@ aill 有 69 个模型 / 12 个厂商,铺开要滚五屏才看得到目标。
 diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 --- a/app/lib/ui/chat/model_sheet.dart
 +++ b/app/lib/ui/chat/model_sheet.dart
-@@ -17,6 +17,7 @@
- import '../../state/settings_state.dart';
+@@ -18,6 +18,7 @@
  import '../common/app_sheet.dart';
+ import '../common/edge_fade.dart';
  import '../common/empty_view.dart';
 +import '../common/expand_reveal.dart';
  import '../common/pressable.dart';
  import '../common/segmented_pill.dart';
  import '../common/sheet_title_bar.dart';
-@@ -928,7 +929,15 @@
- /// 两列等宽的模型卡,同一行等高、间距 12;单数时最后一张占满整行。
- /// 一个渠道下的模型,按厂商分区展示。只有一个厂商时就是一整片卡片,
- /// 不加标题 —— 单厂商的渠道(寻梦全是 GLM、星驰只有 GPT)加标题只是噪音。
--class _VendorSections extends StatelessWidget {
+@@ -810,12 +811,15 @@
+   }
+ }
+ 
+-/// 一个渠道下的模型,按厂商分区展示。
 +/// 一个渠道下的模型,按厂商分区展示,分区可折叠。
-+///
-+/// 一个渠道代理十几家厂商时(aill 在这台手机上有 69 个模型 / 12 个厂商),整片铺开
+ ///
+ /// 一个渠道代理十几家厂商时(aill 在这台手机上有 69 个模型 / 12 个厂商),整片铺开
+-/// 要滚五屏才看得到目标。分区后先看到全部厂商名;
+-/// 只有一个厂商的渠道(寻梦几乎全是 GLM、星驰只有 GPT)不分段也不加标题。
+-class _VendorSections extends StatelessWidget {
 +/// 要滚五屏才看得到目标。折叠后打开选择器先看到全部厂商名,点哪个展开哪个;
 +/// 当前选中模型所在的区默认展开,所以不用找。
 +///
@@ -42,7 +45,7 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
    const _VendorSections({super.key, required this.models, required this.selected, required this.onPick});
  
    final List<ModelInfo> models;
-@@ -936,34 +945,141 @@
+@@ -823,10 +827,79 @@
    final ValueChanged<ModelInfo>? onPick;
  
    @override
@@ -50,7 +53,7 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 +}
 +
 +class _VendorSectionsState extends State<_VendorSections> {
-+  /// 展开展着的厂商区。换渠道时整个 widget 换 key,状态跟着重建,
++  /// 当前展开着的厂商区。换渠道时整个 widget 换 key,状态跟着重建,
 +  /// 所以每次打开都从「选中项所在区」重新开始,不记住上一次手动展开的别的区。
 +  late Set<ModelVendor> _open = _initiallyOpen();
 +
@@ -86,49 +89,71 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 -    final sections = groupByVendor(models);
 +    final sections = groupByVendor(widget.models);
      if (sections.length < 2) {
--      return _ModelGrid(models: models, selected: selected, onPick: onPick);
-+      return _ModelGrid(models: widget.models, selected: widget.selected, onPick: widget.onPick);
-     }
-     return Column(
-       crossAxisAlignment: CrossAxisAlignment.stretch,
-       mainAxisSize: MainAxisSize.min,
-       children: [
-         for (var i = 0; i < sections.length; i++) ...[
--          if (i > 0) const SizedBox(height: 16),
--          // 卡片在 inset 内侧;SheetSectionLabel 自己还会再缩 8,所以把它的
--          // inset 传成 inset-8,标题左缘正好和卡片左缘齐。
--          SheetSectionLabel(
--            sections[i].vendor.label,
--            inset: SheetTitleBar.inset - 8,
+-      return ModelCardGrid<ModelInfo>(
++      return _grid(widget.models, widget.selected, widget.onPick);
++    }
++    return Column(
++      crossAxisAlignment: CrossAxisAlignment.stretch,
++      mainAxisSize: MainAxisSize.min,
++      children: [
++        for (var i = 0; i < sections.length; i++) ...[
 +          if (i > 0) const SizedBox(height: 4),
 +          _VendorHeader(
 +            vendor: sections[i].vendor,
 +            count: sections[i].models.length,
 +            open: _open.contains(sections[i].vendor),
 +            onTap: widget.onPick == null ? null : () => _toggle(sections[i].vendor),
-           ),
--          _ModelGrid(
--            key: ValueKey('vendor\u0000${sections[i].vendor.name}'),
--            models: sections[i].models,
--            selected: selected,
--            onPick: onPick,
++          ),
 +          ExpandReveal(
 +            open: _open.contains(sections[i].vendor),
 +            child: Padding(
 +              padding: const EdgeInsets.only(top: 4, bottom: 8),
-+              child: _ModelGrid(
++              child: _grid(
++                sections[i].models,
++                widget.selected,
++                widget.onPick,
 +                key: ValueKey('vendor\u0000${sections[i].vendor.name}'),
-+                models: sections[i].models,
-+                selected: widget.selected,
-+                onPick: widget.onPick,
 +              ),
 +            ),
-           ),
-         ],
-       ],
-     );
-   }
- }
++          ),
++        ],
++      ],
++    );
++  }
++
++  Widget _grid(List<ModelInfo> models, ModelInfo? selected, ValueChanged<ModelInfo>? onPick, {Key? key}) =>
++      ModelCardGrid<ModelInfo>(
++        key: key,
+         entries: [
+           for (final model in models)
+             (
+@@ -839,35 +912,69 @@
+         selected: selected == null ? null : _cardKey(selected),
+         onPick: onPick,
+       );
+-    }
+-    return Column(
+-      crossAxisAlignment: CrossAxisAlignment.stretch,
+-      mainAxisSize: MainAxisSize.min,
+-      children: [
+-        for (var i = 0; i < sections.length; i++) ...[
+-          if (i > 0) const SizedBox(height: 16),
+-          // 卡片在 inset 内侧;SheetSectionLabel 自己还会再缩 8,所以把它的
+-          // inset 传成 inset-8,标题左缘正好和卡片左缘齐。
+-          SheetSectionLabel(
+-            sections[i].vendor.label,
+-            inset: SheetTitleBar.inset - 8,
+-          ),
+-          ModelCardGrid<ModelInfo>(
+-            key: ValueKey('vendor\u0000${sections[i].vendor.name}'),
+-            entries: [
+-              for (final model in sections[i].models)
+-                (
+-                  value: model,
+-                  key: _cardKey(model),
+-                  name: shortModelName(model.name),
+-                  description: model.description?.trim(),
++}
 +
 +/// 一个厂商区的标题行:厂商名 + 模型数 + 展开箭头。整行可点,
 +/// 读屏语义是「已展开/已收起的分组」。
@@ -171,7 +196,10 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 +                    overflow: TextOverflow.ellipsis,
 +                    style: groupTitleStyle(context),
 +                  ),
-+                ),
+                 ),
+-            ],
+-            selected: selected == null ? null : _cardKey(selected),
+-            onPick: onPick,
 +                const SizedBox(width: 8),
 +                Text(
 +                  count_,
@@ -188,15 +216,14 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 +                ),
 +              ],
 +            ),
-+          ),
+           ),
+-        ],
+-      ],
 +        ),
 +      ),
-+    );
-+  }
-+}
- 
- class _ModelGrid extends StatelessWidget {
-   const _ModelGrid({super.key, required this.models, required this.selected, required this.onPick});
+     );
+   }
+ }
 
 diff --git a/app/lib/l10n/parts/view_zh.arb b/app/lib/l10n/parts/view_zh.arb
 --- a/app/lib/l10n/parts/view_zh.arb

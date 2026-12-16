@@ -1,6 +1,6 @@
 # Builds the patched ARM64 APK without needing a self-hosted runner or the
-# upstream release secrets: upstream v1.9.2 source + the patches in this
-# repo, runtime bundle lifted from the official v1.9.2 APK, Flutter 3.47.7 on
+# upstream release secrets: upstream v2.0.0 source + the patches in this
+# repo, runtime bundle lifted from the official v2.0.0 APK, Flutter 3.47.7 on
 # a hosted runner, then bundletool for a universal signed APK.
 name: Build patched APK
 
@@ -29,8 +29,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v1.9.2-r14
-  RELEASE_TITLE: 'DSH Go 1.9.2-r14 断连恢复 + 厂商分区与搜索（含 Root / 无 Root 双包）'
+  RELEASE_TAG: v2.0.0-r15
+  RELEASE_TITLE: 'DSH Go 2.0.0-r15 断连恢复 + 厂商分区与搜索（含 Root / 无 Root 双包）'
 
 jobs:
   apk:
@@ -45,12 +45,12 @@ jobs:
         include:
           # With the KernelSU / Magisk root backend (0003).
           - variant: root
-            apk_name: dsh-go-1.9.2-arm64-r14-root.apk
+            apk_name: dsh-go-2.0.0-arm64-r15-root.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-1.9.2-arm64-r14-noroot.apk
+            apk_name: dsh-go-2.0.0-arm64-r15-noroot.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch'
             l10n: 'true'
     steps:
@@ -61,7 +61,7 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Fetch and patch upstream v1.9.2
+      - name: Fetch and patch upstream v2.0.0
         run: |
           set -euo pipefail
           . ./upstream.env
@@ -84,13 +84,13 @@ jobs:
           done
 
       # The runtime bundle (proot rootfs + JNI libs) is version-bound to the
-      # app. Taking it from the official 1.9.2 APK guarantees the manifest
+      # app. Taking it from the official 2.0.0 APK guarantees the manifest
       # digests match, without running upstream's runtime build pipeline.
       - name: Extract runtime bundle from the official APK
         run: |
           set -euo pipefail
           curl -fL --retry 5 --retry-delay 3 -o official-arm64.apk \
-            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v1.9.2/dsh-go-1.9.2-arm64.apk
+            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.0.0/dsh-go-2.0.0-arm64.apk
           mkdir -p upstream/runtime/out/arm64-v8a/assets/runtime \
                    upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a \
                    upstream/runtime/out-tawcroot/jniLibs/arm64-v8a
@@ -190,8 +190,8 @@ jobs:
           max=3
           until flutter build appbundle --release --flavor arm64 \
               --target-platform android-arm64 \
-              --build-name 1.9.2 --build-number "$build_number" \
-              --dart-define="DSH_APP_VERSION=1.9.2+$build_number"; do
+              --build-name 2.0.0 --build-number "$build_number" \
+              --dart-define="DSH_APP_VERSION=2.0.0+$build_number"; do
             code=$?
             if [ "$attempt" -ge "$max" ]; then
               echo "bundle failed after $attempt attempts (last exit $code)" >&2
@@ -286,7 +286,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > RELEASE_NOTES.md <<'EOF'
-          DSH Go 1.9.2，基于上游 v1.9.2。同一版两个包，按手机的授权方式选一个装：
+          DSH Go 2.0.0，基于上游 v2.0.0。同一版两个包，按手机的授权方式选一个装：
 
           | 包 | Android Shell 通道 |
           | --- | --- |
@@ -379,5 +379,5 @@ jobs:
             exit 0
           fi
           git add SHA256SUMS
-          git commit -m "chore: SHA256SUMS for the v1.9.2 artifacts"
+          git commit -m "chore: SHA256SUMS for the v2.0.0 artifacts"
           git push origin "HEAD:${GITHUB_REF_NAME}"

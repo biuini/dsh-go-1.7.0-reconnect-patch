@@ -17,15 +17,15 @@ Subject: [PATCH 0006] 选择模型:跨渠道搜索
 diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 --- a/app/lib/ui/chat/model_sheet.dart
 +++ b/app/lib/ui/chat/model_sheet.dart
-@@ -17,6 +17,7 @@
- import '../../state/settings_state.dart';
+@@ -18,6 +18,7 @@
  import '../common/app_sheet.dart';
+ import '../common/edge_fade.dart';
  import '../common/empty_view.dart';
 +import '../common/search_capsule.dart';
  import '../common/expand_reveal.dart';
  import '../common/pressable.dart';
  import '../common/segmented_pill.dart';
-@@ -573,12 +574,18 @@
+@@ -585,12 +586,18 @@
    /// The channel being browsed; null follows the selected model's.
    String? _channel;
  
@@ -44,7 +44,7 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
      super.dispose();
    }
  
-@@ -597,6 +604,11 @@
+@@ -609,6 +616,11 @@
      setState(() {
        _selection = next;
        _channel = model.provider;
@@ -56,13 +56,12 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
      });
      if (!widget.confirmSelection) widget.onSelected(next);
    }
-@@ -714,6 +726,51 @@
+@@ -726,6 +738,49 @@
      return UiTrace(scope: 'models', child: sheet);
    }
  
 +  /// 跨渠道搜索。匹配模型名、id 和渠道名 —— 搜「kimi」出 Kimi 系列,搜「码道」也能
-+  /// 把那一路模型捞出来。大小写不敏感,并且忽略 `vendor/` 路径前缀、
-+  /// 空格的差异(`glm 5.3` 能命中 `glm-5.3`)。
++  /// 把那一路模型捞出来。大小写不敏感,并且忽略空格的差异(`glm 5.3` 能命中 `glm-5.3`)。
 +  ///
 +  /// 结果按「名字开头命中」优先,其次保持目录顺序:搜 `kimi` 时
 +  /// `kimi-k3` 不会排在 `glm-5.2-kimi-lora` 后面。
@@ -89,7 +88,6 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 +      }
 +    }
 +    if (hits.isEmpty) return const [];
-+    // 同 rank 内保持目录顺序(稳定排序:先按原下标排,再按 rank 排)。
 +    final order = <ModelInfo, int>{};
 +    var i = 0;
 +    for (final group in groups) {
@@ -108,7 +106,7 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
    Widget _picker(List<ProviderGroup> groups, ModelInfo? selected, {required bool readOnly}) {
      final shownId = _channel ?? selected?.provider;
      final shown = groups.firstWhere((g) => g.id == shownId, orElse: () => groups.first);
-@@ -721,17 +778,33 @@
+@@ -733,17 +788,33 @@
      final quick = AppMotion.of(context, AppMotion.quick);
      const inset = SheetTitleBar.inset;
  
@@ -149,7 +147,7 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
          Padding(
            padding: const EdgeInsets.symmetric(horizontal: inset),
            child: SmoothSize(
-@@ -744,12 +817,22 @@
+@@ -756,12 +827,22 @@
                switchOutCurve: AppMotion.exit,
                layoutBuilder: (current, previous) =>
                    Stack(alignment: Alignment.topCenter, children: [...previous, ?current]),
@@ -178,10 +176,11 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
              ),
            ),
          ),
-@@ -929,6 +1012,36 @@
- /// 两列等宽的模型卡,同一行等高、间距 12;单数时最后一张占满整行。
- /// 一个渠道下的模型,按厂商分区展示。只有一个厂商时就是一整片卡片,
- /// 不加标题 —— 单厂商的渠道(寻梦全是 GLM、星驰只有 GPT)加标题只是噪音。
+@@ -810,6 +891,48 @@
+     );
+   }
+ }
++
 +/// 搜索结果:平铺的卡片,没有厂商标题。命中为空时给一句说明而不是一片空白。
 +class _SearchResults extends StatelessWidget {
 +  const _SearchResults({
@@ -208,64 +207,61 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 +        ),
 +      );
 +    }
-+    return _ModelGrid(models: models, selected: selected, onPick: onPick);
++    return ModelCardGrid<ModelInfo>(
++      entries: [
++        for (final model in models)
++          (
++            value: model,
++            key: _cardKey(model),
++            name: shortModelName(model.name),
++            description: model.description?.trim(),
++          ),
++      ],
++      selected: selected == null ? null : _cardKey(selected),
++      onPick: onPick,
++    );
 +  }
 +}
-+
+ 
  /// 一个渠道下的模型,按厂商分区展示,分区可折叠。
  ///
- /// 一个渠道代理十几家厂商时(aill 在这台手机上有 69 个模型 / 12 个厂商),整片铺开
 
 diff --git a/app/lib/l10n/parts/view_zh.arb b/app/lib/l10n/parts/view_zh.arb
 --- a/app/lib/l10n/parts/view_zh.arb
 +++ b/app/lib/l10n/parts/view_zh.arb
-@@ -802,6 +802,8 @@
+@@ -802,6 +802,15 @@
    "viewModelVendorGroup": "{vendor}，{count} 个模型",
    "viewModelVendorExpand": "展开 {vendor} 厂商分组",
    "viewModelVendorCollapse": "收起 {vendor} 厂商分组",
 +  "viewModelSearchHint": "搜索模型或渠道",
 +  "viewModelSearchEmpty": "没有匹配「{query}」的模型",
-   "@viewModelVendorGroup": {
-     "placeholders": {
-       "vendor": {
-@@ -818,6 +820,13 @@
-         "type": "String"
-       }
-     }
-+  },
 +  "@viewModelSearchEmpty": {
 +    "placeholders": {
 +      "query": {
 +        "type": "String"
 +      }
 +    }
-   },
-   "@viewModelVendorCollapse": {
++  },
+   "@viewModelVendorGroup": {
      "placeholders": {
+       "vendor": {
 
 diff --git a/app/lib/l10n/parts/view_en.arb b/app/lib/l10n/parts/view_en.arb
 --- a/app/lib/l10n/parts/view_en.arb
 +++ b/app/lib/l10n/parts/view_en.arb
-@@ -230,6 +230,8 @@
+@@ -230,6 +230,15 @@
    "viewModelVendorGroup": "{vendor}, {count} models",
    "viewModelVendorExpand": "Expand the {vendor} group",
    "viewModelVendorCollapse": "Collapse the {vendor} group",
 +  "viewModelSearchHint": "Search models or providers",
 +  "viewModelSearchEmpty": "No model matches \u201c{query}\u201d",
-   "@viewModelVendorGroup": {
-     "placeholders": {
-       "vendor": {
-@@ -246,6 +248,13 @@
-         "type": "String"
-       }
-     }
-+  },
 +  "@viewModelSearchEmpty": {
 +    "placeholders": {
 +      "query": {
 +        "type": "String"
 +      }
 +    }
-   },
-   "@viewModelVendorCollapse": {
++  },
+   "@viewModelVendorGroup": {
      "placeholders": {
+       "vendor": {

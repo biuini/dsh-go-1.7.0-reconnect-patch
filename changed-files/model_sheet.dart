@@ -16,6 +16,7 @@ import '../../l10n/l10n.dart';
 import '../../state/models_state.dart';
 import '../../state/settings_state.dart';
 import '../common/app_sheet.dart';
+import '../common/edge_fade.dart';
 import '../common/empty_view.dart';
 import '../common/search_capsule.dart';
 import '../common/expand_reveal.dart';
@@ -51,10 +52,7 @@ String shortModelName(String raw) {
   return words.isEmpty ? raw : words;
 }
 
-/// 模型厂商:只用于「选择模型」里把同一渠道下的模型按厂商分区展示。
-///
-/// 目录协议(`session/modelCatalog`)只给 provider + 模型名,没有厂商字段;这里的
-/// 名称前缀是唯一稳定的线索。匹配不到任何已知前缀的落到 [ModelVendor.other],不猜测。
+/// 模型所属厂商。按模型名前缀归类,用于同一渠道内分区展示。
 enum ModelVendor {
   deepseek('DeepSeek'),
   glm('GLM'),
@@ -79,11 +77,8 @@ enum ModelVendor {
 /// 再按前缀表匹配(长前缀在前,`minicpm` 先于 `mini`)。
 ModelVendor vendorOf(ModelInfo model) {
   final raw = (model.name.isNotEmpty ? model.name : model.id).toLowerCase();
-  // 去掉 `vendor/model` 的路径段,只看模型自身名字。
   var name = raw.contains('/') ? raw.substring(raw.lastIndexOf('/') + 1) : raw;
-  // 中转站的别名:`raccoon/sn-qwen4-max` 里的 `sn-` 是转售前缀,不是厂商名。
   if (name.startsWith('sn-')) name = name.substring(3);
-  // 价格/档位后缀:`glm-5.3-flash:free` 只取冒号前。
   final colon = name.indexOf(':');
   if (colon > 0) name = name.substring(0, colon);
   for (final entry in _vendorPrefixes) {
@@ -99,8 +94,6 @@ const List<(String, ModelVendor)> _vendorPrefixes = [
   ('sensenova', ModelVendor.senseNova),
   ('minimax', ModelVendor.minimax),
   ('minicpm', ModelVendor.minicpm),
-  // 混元:`hunyuan-image-alpha`(全名)与转售站的 `hy4std` / `hy4flash` 缩写。
-  // 放在 glm 之前不影响任何既有前缀,两者不重叠。
   ('hunyuan', ModelVendor.hunyuan),
   ('hy4', ModelVendor.hunyuan),
   ('glm', ModelVendor.glm),
@@ -158,8 +151,6 @@ class ComposerModelPill extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final catalog = ref.watch(currentModelCatalogProvider);
     final effective = selection ?? catalog?.defaultSelection;
     final effort = effective?.reasoningEffort;
@@ -170,19 +161,40 @@ class ComposerModelPill extends ConsumerWidget {
       showModelSheet(context, current: effective, onSelected: onSelected);
     }
 
-    return Semantics(
-      button: true,
-      label: [
+    return ComposerFootPill(
+      label: label,
+      semanticsLabel: [
         l10n.viewModelLabel(name),
         if (effort != null) l10n.viewModelEffortLabel(effortLabel(effort)),
       ].join(l10n.viewListSeparator),
-      excludeSemantics: true,
       onTap: open,
+    );
+  }
+}
+
+/// The model's words at the composer's foot on a phone, as wide as they are;
+/// DSH's model and an external agent's look the same here.
+class ComposerFootPill extends StatelessWidget {
+  const ComposerFootPill({super.key, required this.label, required this.semanticsLabel, required this.onTap});
+
+  final String label;
+  final String semanticsLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Semantics(
+      button: true,
+      label: semanticsLabel,
+      excludeSemantics: true,
+      onTap: onTap,
       child: Pressable(
         behavior: HitTestBehavior.translucent,
         child: InkResponse(
           key: const ValueKey('composer-model'),
-          onTap: open,
+          onTap: onTap,
           highlightShape: BoxShape.rectangle,
           borderRadius: AppShape.radiusLg,
           child: Container(
@@ -727,8 +739,7 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
   }
 
   /// 跨渠道搜索。匹配模型名、id 和渠道名 —— 搜「kimi」出 Kimi 系列,搜「码道」也能
-  /// 把那一路模型捞出来。大小写不敏感,并且忽略 `vendor/` 路径前缀、
-  /// 空格的差异(`glm 5.3` 能命中 `glm-5.3`)。
+  /// 把那一路模型捞出来。大小写不敏感,并且忽略空格的差异(`glm 5.3` 能命中 `glm-5.3`)。
   ///
   /// 结果按「名字开头命中」优先,其次保持目录顺序:搜 `kimi` 时
   /// `kimi-k3` 不会排在 `glm-5.2-kimi-lora` 后面。
@@ -755,7 +766,6 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
       }
     }
     if (hits.isEmpty) return const [];
-    // 同 rank 内保持目录顺序(稳定排序:先按原下标排,再按 rank 排)。
     final order = <ModelInfo, int>{};
     var i = 0;
     for (final group in groups) {
@@ -882,136 +892,6 @@ class _ModelSheetState extends ConsumerState<_ModelSheet> {
   }
 }
 
-/// 选择模型底部的「管理模型 ›」:居中的文字键,去 设置 › 模型。
-class ManageModelsLink extends StatelessWidget {
-  const ManageModelsLink({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Center(
-      child: TextButton(
-        onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ProvidersPage())),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(l10n.nearbyManageModels),
-            const SizedBox(width: 2),
-            const Icon(AppIcons.disclosure, size: 14),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// 渠道筛选:放得下就是一条整宽的 [SegmentedPill];渠道多、放不下时换成
-/// 横向可滑的一排胶囊(两端与内容对齐,滑动时可以出到弹层边缘)。
-class _ChannelBar extends StatelessWidget {
-  const _ChannelBar({required this.groups, required this.shown, required this.onChanged});
-
-  final List<ProviderGroup> groups;
-  final String shown;
-  final ValueChanged<String> onChanged;
-
-  static const height = 40.0;
-
-  @override
-  Widget build(BuildContext context) {
-    const inset = SheetTitleBar.inset;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final room = constraints.maxWidth - 2 * inset;
-        final natural = SegmentedPill.naturalWidth(context, [for (final g in groups) g.name]);
-        if (natural <= room) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: inset),
-            child: SegmentedPill<String>(
-              height: height,
-              segments: [for (final g in groups) PillSegment(g.id, g.name)],
-              selected: shown,
-              onChanged: onChanged,
-            ),
-          );
-        }
-        final style = SegmentedPill.labelStyle(context);
-        final rowHeight = MediaQuery.textScalerOf(context).scale(height);
-        return SizedBox(
-          height: rowHeight,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: inset),
-            itemCount: groups.length,
-            separatorBuilder: (_, _) => const SizedBox(width: 8),
-            itemBuilder: (context, i) => _ChannelChip(
-              label: groups[i].name,
-              selected: groups[i].id == shown,
-              style: style,
-              onTap: () => onChanged(groups[i].id),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-/// 一颗渠道胶囊:选中的和 [SegmentedPill] 的滑块同一种料(浅色白、深色亮灰,
-/// 带一点投影),没选中的是底槽色。
-class _ChannelChip extends StatelessWidget {
-  const _ChannelChip({required this.label, required this.selected, required this.style, required this.onTap});
-
-  final String label;
-  final bool selected;
-  final TextStyle style;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final dark = theme.brightness == Brightness.dark;
-    final track = dark ? Colors.white.withValues(alpha: 0.07) : colors.onSurface.withValues(alpha: 0.06);
-    final thumb = dark ? Colors.white.withValues(alpha: 0.2) : Colors.white;
-    final quick = AppMotion.of(context, AppMotion.quick);
-    return Semantics(
-      button: true,
-      selected: selected,
-      inMutuallyExclusiveGroup: true,
-      label: label,
-      onTap: onTap,
-      excludeSemantics: true,
-      child: Pressable(
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: quick,
-          curve: AppMotion.std,
-          padding: const EdgeInsets.symmetric(horizontal: 18),
-          alignment: Alignment.center,
-          decoration: ShapeDecoration(
-            color: selected ? thumb : track,
-            shape: const StadiumBorder(),
-            shadows: selected && !dark
-                ? [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 6, offset: const Offset(0, 1))]
-                : null,
-          ),
-          child: AnimatedDefaultTextStyle(
-            duration: quick,
-            style: style.copyWith(
-              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-              color: selected ? colors.onSurface : colors.onSurfaceVariant,
-            ),
-            child: Text(label, maxLines: 1, softWrap: false),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// 两列等宽的模型卡,同一行等高、间距 12;单数时最后一张占满整行。
-/// 一个渠道下的模型,按厂商分区展示。只有一个厂商时就是一整片卡片,
-/// 不加标题 —— 单厂商的渠道(寻梦全是 GLM、星驰只有 GPT)加标题只是噪音。
 /// 搜索结果:平铺的卡片,没有厂商标题。命中为空时给一句说明而不是一片空白。
 class _SearchResults extends StatelessWidget {
   const _SearchResults({
@@ -1038,7 +918,19 @@ class _SearchResults extends StatelessWidget {
         ),
       );
     }
-    return _ModelGrid(models: models, selected: selected, onPick: onPick);
+    return ModelCardGrid<ModelInfo>(
+      entries: [
+        for (final model in models)
+          (
+            value: model,
+            key: _cardKey(model),
+            name: shortModelName(model.name),
+            description: model.description?.trim(),
+          ),
+      ],
+      selected: selected == null ? null : _cardKey(selected),
+      onPick: onPick,
+    );
   }
 }
 
@@ -1062,7 +954,7 @@ class _VendorSections extends StatefulWidget {
 }
 
 class _VendorSectionsState extends State<_VendorSections> {
-  /// 展开展着的厂商区。换渠道时整个 widget 换 key,状态跟着重建,
+  /// 当前展开着的厂商区。换渠道时整个 widget 换 key,状态跟着重建,
   /// 所以每次打开都从「选中项所在区」重新开始,不记住上一次手动展开的别的区。
   late Set<ModelVendor> _open = _initiallyOpen();
 
@@ -1097,7 +989,7 @@ class _VendorSectionsState extends State<_VendorSections> {
   Widget build(BuildContext context) {
     final sections = groupByVendor(widget.models);
     if (sections.length < 2) {
-      return _ModelGrid(models: widget.models, selected: widget.selected, onPick: widget.onPick);
+      return _grid(widget.models, widget.selected, widget.onPick);
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1115,11 +1007,11 @@ class _VendorSectionsState extends State<_VendorSections> {
             open: _open.contains(sections[i].vendor),
             child: Padding(
               padding: const EdgeInsets.only(top: 4, bottom: 8),
-              child: _ModelGrid(
+              child: _grid(
+                sections[i].models,
+                widget.selected,
+                widget.onPick,
                 key: ValueKey('vendor\u0000${sections[i].vendor.name}'),
-                models: sections[i].models,
-                selected: widget.selected,
-                onPick: widget.onPick,
               ),
             ),
           ),
@@ -1127,6 +1019,22 @@ class _VendorSectionsState extends State<_VendorSections> {
       ],
     );
   }
+
+  Widget _grid(List<ModelInfo> models, ModelInfo? selected, ValueChanged<ModelInfo>? onPick, {Key? key}) =>
+      ModelCardGrid<ModelInfo>(
+        key: key,
+        entries: [
+          for (final model in models)
+            (
+              value: model,
+              key: _cardKey(model),
+              name: shortModelName(model.name),
+              description: model.description?.trim(),
+            ),
+        ],
+        selected: selected == null ? null : _cardKey(selected),
+        onPick: onPick,
+      );
 }
 
 /// 一个厂商区的标题行:厂商名 + 模型数 + 展开箭头。整行可点,
@@ -1194,22 +1102,161 @@ class _VendorHeader extends StatelessWidget {
   }
 }
 
-class _ModelGrid extends StatelessWidget {
-  const _ModelGrid({super.key, required this.models, required this.selected, required this.onPick});
+/// 选择模型底部的「管理模型 ›」:居中的文字键,去 设置 › 模型。
+class ManageModelsLink extends StatelessWidget {
+  const ManageModelsLink({super.key});
 
-  final List<ModelInfo> models;
-  final ModelInfo? selected;
-  final ValueChanged<ModelInfo>? onPick;
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Center(
+      child: TextButton(
+        onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ProvidersPage())),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l10n.nearbyManageModels),
+            const SizedBox(width: 2),
+            const Icon(AppIcons.disclosure, size: 14),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 渠道筛选:放得下就是一条整宽的 [SegmentedPill];渠道多、放不下时换成
+/// 横向可滑的一排胶囊(两端与内容对齐,滑动时可以出到弹层边缘)。
+class _ChannelBar extends StatelessWidget {
+  const _ChannelBar({required this.groups, required this.shown, required this.onChanged});
+
+  final List<ProviderGroup> groups;
+  final String shown;
+  final ValueChanged<String> onChanged;
+
+  static const height = 40.0;
+
+  @override
+  Widget build(BuildContext context) {
+    const inset = SheetTitleBar.inset;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final room = constraints.maxWidth - 2 * inset;
+        final natural = SegmentedPill.naturalWidth(context, [for (final g in groups) g.name]);
+        if (natural <= room) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: inset),
+            child: SegmentedPill<String>(
+              height: height,
+              segments: [for (final g in groups) PillSegment(g.id, g.name)],
+              selected: shown,
+              onChanged: onChanged,
+            ),
+          );
+        }
+        final style = SegmentedPill.labelStyle(context);
+        final rowHeight = MediaQuery.textScalerOf(context).scale(height);
+        return SizedBox(
+          height: rowHeight,
+          child: HorizontalEdgeFade(
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: inset),
+              itemCount: groups.length,
+              separatorBuilder: (_, _) => const SizedBox(width: 8),
+              itemBuilder: (context, i) => _ChannelChip(
+                label: groups[i].name,
+                selected: groups[i].id == shown,
+                style: style,
+                onTap: () => onChanged(groups[i].id),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// 一颗渠道胶囊:选中的和 [SegmentedPill] 的滑块同一种料(浅色白、深色亮灰,
+/// 带一点投影),没选中的是底槽色。
+class _ChannelChip extends StatelessWidget {
+  const _ChannelChip({required this.label, required this.selected, required this.style, required this.onTap});
+
+  final String label;
+  final bool selected;
+  final TextStyle style;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final dark = theme.brightness == Brightness.dark;
+    final track = dark ? Colors.white.withValues(alpha: 0.07) : colors.onSurface.withValues(alpha: 0.06);
+    final thumb = dark ? Colors.white.withValues(alpha: 0.2) : Colors.white;
+    final quick = AppMotion.of(context, AppMotion.quick);
+    return Semantics(
+      button: true,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      label: label,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: Pressable(
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: quick,
+          curve: AppMotion.std,
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          alignment: Alignment.center,
+          decoration: ShapeDecoration(
+            color: selected ? thumb : track,
+            shape: const StadiumBorder(),
+            shadows: selected && !dark
+                ? [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 6, offset: const Offset(0, 1))]
+                : null,
+          ),
+          child: AnimatedDefaultTextStyle(
+            duration: quick,
+            style: style.copyWith(
+              fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
+              color: selected ? colors.onSurface : colors.onSurfaceVariant,
+            ),
+            child: Text(label, maxLines: 1, softWrap: false),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+Key _cardKey(ModelInfo model) => ValueKey('${model.provider}\u0000${model.id}');
+
+/// One card of a [ModelCardGrid]: [name] as shown, [description] its one line.
+typedef ModelCardEntry<T> = ({T value, Key key, String name, String? description});
+
+/// 两列等宽的模型卡,同一行等高、间距 12;单数时最后一张占满整行。An external
+/// agent's model sheet lays out its models with it too.
+class ModelCardGrid<T> extends StatelessWidget {
+  const ModelCardGrid({super.key, required this.entries, required this.selected, required this.onPick});
+
+  final List<ModelCardEntry<T>> entries;
+
+  /// The [ModelCardEntry.key] of the selected card.
+  final Key? selected;
+  final ValueChanged<T>? onPick;
 
   static const gap = 12.0;
 
   @override
   Widget build(BuildContext context) {
-    Widget card(ModelInfo model) => _ModelCard(
-      key: ValueKey('${model.provider}\u0000${model.id}'),
-      model: model,
-      selected: selected?.id == model.id && selected?.provider == model.provider,
-      onTap: onPick == null ? null : () => onPick!(model),
+    Widget card(ModelCardEntry<T> entry) => _ModelCard(
+      key: entry.key,
+      name: entry.name,
+      description: entry.description,
+      selected: entry.key == selected,
+      onTap: onPick == null ? null : () => onPick!(entry.value),
     );
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -1221,7 +1268,7 @@ class _ModelGrid extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
-              for (var i = 0; i < models.length; i++) ...[if (i > 0) const SizedBox(height: gap), card(models[i])],
+              for (var i = 0; i < entries.length; i++) ...[if (i > 0) const SizedBox(height: gap), card(entries[i])],
             ],
           );
         }
@@ -1242,8 +1289,8 @@ class _ModelGrid extends StatelessWidget {
       var style = _ModelCard.nameStyle(Theme.of(context));
       // As [Text] draws it under the system's bold text.
       if (MediaQuery.boldTextOf(context)) style = style?.merge(const TextStyle(fontWeight: FontWeight.bold));
-      for (final model in models) {
-        painter.text = TextSpan(text: shortModelName(model.name), style: style);
+      for (final entry in entries) {
+        painter.text = TextSpan(text: entry.name, style: style);
         painter.layout(maxWidth: room);
         if (painter.didExceedMaxLines) return false;
       }
@@ -1253,26 +1300,26 @@ class _ModelGrid extends StatelessWidget {
     }
   }
 
-  Widget _pairs(Widget Function(ModelInfo) card) {
+  Widget _pairs(Widget Function(ModelCardEntry<T>) card) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        for (var i = 0; i < models.length; i += 2) ...[
+        for (var i = 0; i < entries.length; i += 2) ...[
           if (i > 0) const SizedBox(height: gap),
-          if (i + 1 < models.length)
+          if (i + 1 < entries.length)
             IntrinsicHeight(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(child: card(models[i])),
+                  Expanded(child: card(entries[i])),
                   const SizedBox(width: gap),
-                  Expanded(child: card(models[i + 1])),
+                  Expanded(child: card(entries[i + 1])),
                 ],
               ),
             )
           else
-            card(models[i]),
+            card(entries[i]),
         ],
       ],
     );
@@ -1282,9 +1329,16 @@ class _ModelGrid extends StatelessWidget {
 /// 一张模型卡:短名(最多两行)+ 一行描述,右上角选择圈。选中时卡面染一层
 /// 很淡的主色、描一圈主色细边、圈里是实心对勾 —— 这一屏唯一的实心主色。
 class _ModelCard extends StatelessWidget {
-  const _ModelCard({super.key, required this.model, required this.selected, required this.onTap});
+  const _ModelCard({
+    super.key,
+    required this.name,
+    required this.description,
+    required this.selected,
+    required this.onTap,
+  });
 
-  final ModelInfo model;
+  final String name;
+  final String? description;
   final bool selected;
   final VoidCallback? onTap;
 
@@ -1300,8 +1354,7 @@ class _ModelCard extends StatelessWidget {
     final colors = theme.colorScheme;
     final dsh = DshColors.of(context);
     final dark = theme.brightness == Brightness.dark;
-    final description = model.description?.trim();
-    final name = shortModelName(model.name);
+    final description = this.description;
     final duration = AppMotion.of(context, AppMotion.quick);
     return Semantics(
       button: true,

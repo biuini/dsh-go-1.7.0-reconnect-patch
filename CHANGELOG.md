@@ -3,6 +3,40 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.0.0-r15 — 同步上游 v2.0.0（双包）
+
+**基线**：`v1.9.2` → **`v2.0.0`**（2026-12-15）。tarball
+`8b8f77707c77bc0292d7521489ee07cc7f37555ba19827b609f082cf63859abf`（380 MB）。
+
+上游 2.0.0 是大版本：引擎升到 DSH `0.3.0-rc.2`、Android runtime `r17`，
+新增多 Agent 后端（Claude Code / Codex / ACP）、电脑端独立主机部署、灵动岛通知。
+
+### 补丁在新基线上的状态
+
+| 补丁 | 状态 |
+| --- | --- |
+| `0001` 断连恢复 | 原样可用 |
+| `0003` root 后端 | 原样可用 |
+| `0004` 厂商分区 | **重做**。上游把 `_ModelGrid` 重构成泛型 `ModelCardGrid<T>`，`_VendorSections` 已不存在 |
+| `0005` 折叠 | **重做**（依赖 0004） |
+| `0006` 跨渠道搜索 | **重做**（依赖 0005） |
+| `0007` 启动修复 | 原样可用 |
+| `0008` l2s 快路径 | 原样可用 |
+
+`0004/0005/0006` 全部按 `ModelCardGrid<ModelInfo>` 的新接口手工重写，
+没有用 fuzz 强套（上一轮 fuzz 曾产生重复类定义）。
+
+### 验证
+
+两条链在纯净 v2.0.0 上 `--fuzz=0` **全部零冲突、零 `.rej`**：
+含 root `0001+0003+0004+0005+0006+0007+0008`，无 root 去掉 `0003`。
+两链 `model_sheet.dart` 逐字节一致；括号/小括号/方括号平衡；两个 ARB `json.load` 通过；
+`groupTitleStyle` / `Pressable` / `AppIcons.expand` / `ExpandReveal` / `SearchCapsule` 等引用符号均存在。
+
+**未验证**：本机无 Flutter SDK，`flutter analyze`、`flutter test`、实际编译都没跑，靠 CI 把关。
+
+**版本**：`v2.0.0-r15`，一个 Release 两个包（`-root` / `-noroot`）。
+
 ## v1.9.2-r14 — 同步上游 v1.9.2（双包）
 
 **基线**：`v1.8.2` → **`v1.9.2`**（2026-12-13）。tarball
