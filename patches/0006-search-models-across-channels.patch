@@ -176,7 +176,7 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
              ),
            ),
          ),
-@@ -810,6 +891,48 @@
+@@ -810,6 +891,49 @@
      );
    }
  }
@@ -207,6 +207,7 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 +        ),
 +      );
 +    }
++    final current = selected;
 +    return ModelCardGrid<ModelInfo>(
 +      entries: [
 +        for (final model in models)
@@ -217,7 +218,7 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 +            description: model.description?.trim(),
 +          ),
 +      ],
-+      selected: selected == null ? null : _cardKey(selected),
++      selected: current == null ? null : _cardKey(current),
 +      onPick: onPick,
 +    );
 +  }

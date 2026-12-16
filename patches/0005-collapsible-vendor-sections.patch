@@ -45,7 +45,7 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
    const _VendorSections({super.key, required this.models, required this.selected, required this.onPick});
  
    final List<ModelInfo> models;
-@@ -823,10 +827,79 @@
+@@ -823,53 +827,160 @@
    final ValueChanged<ModelInfo>? onPick;
  
    @override
@@ -90,20 +90,51 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 +    final sections = groupByVendor(widget.models);
      if (sections.length < 2) {
 -      return ModelCardGrid<ModelInfo>(
+-        entries: [
+-          for (final model in models)
+-            (
+-              value: model,
+-              key: _cardKey(model),
+-              name: shortModelName(model.name),
+-              description: model.description?.trim(),
+-            ),
+-        ],
+-        selected: selected == null ? null : _cardKey(selected),
+-        onPick: onPick,
+-      );
 +      return _grid(widget.models, widget.selected, widget.onPick);
-+    }
-+    return Column(
-+      crossAxisAlignment: CrossAxisAlignment.stretch,
-+      mainAxisSize: MainAxisSize.min,
-+      children: [
-+        for (var i = 0; i < sections.length; i++) ...[
+     }
+     return Column(
+       crossAxisAlignment: CrossAxisAlignment.stretch,
+       mainAxisSize: MainAxisSize.min,
+       children: [
+         for (var i = 0; i < sections.length; i++) ...[
+-          if (i > 0) const SizedBox(height: 16),
+-          // 卡片在 inset 内侧;SheetSectionLabel 自己还会再缩 8,所以把它的
+-          // inset 传成 inset-8,标题左缘正好和卡片左缘齐。
+-          SheetSectionLabel(
+-            sections[i].vendor.label,
+-            inset: SheetTitleBar.inset - 8,
 +          if (i > 0) const SizedBox(height: 4),
 +          _VendorHeader(
 +            vendor: sections[i].vendor,
 +            count: sections[i].models.length,
 +            open: _open.contains(sections[i].vendor),
 +            onTap: widget.onPick == null ? null : () => _toggle(sections[i].vendor),
-+          ),
+           ),
+-          ModelCardGrid<ModelInfo>(
+-            key: ValueKey('vendor\u0000${sections[i].vendor.name}'),
+-            entries: [
+-              for (final model in sections[i].models)
+-                (
+-                  value: model,
+-                  key: _cardKey(model),
+-                  name: shortModelName(model.name),
+-                  description: model.description?.trim(),
+-                ),
+-            ],
+-            selected: selected == null ? null : _cardKey(selected),
+-            onPick: onPick,
 +          ExpandReveal(
 +            open: _open.contains(sections[i].vendor),
 +            child: Padding(
@@ -115,44 +146,31 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 +                key: ValueKey('vendor\u0000${sections[i].vendor.name}'),
 +              ),
 +            ),
+           ),
+         ],
+       ],
+     );
+   }
++
++  Widget _grid(List<ModelInfo> models, ModelInfo? selected, ValueChanged<ModelInfo>? onPick, {Key? key}) {
++    // 局部变量:public 字段不能类型提升,直接写 `selected == null ? ... : _cardKey(selected)`
++    // 在这里编译不过(argument type 'ModelInfo?' can't be assigned to 'ModelInfo')。
++    final current = selected;
++    return ModelCardGrid<ModelInfo>(
++      key: key,
++      entries: [
++        for (final model in models)
++          (
++            value: model,
++            key: _cardKey(model),
++            name: shortModelName(model.name),
++            description: model.description?.trim(),
 +          ),
-+        ],
 +      ],
++      selected: current == null ? null : _cardKey(current),
++      onPick: onPick,
 +    );
 +  }
-+
-+  Widget _grid(List<ModelInfo> models, ModelInfo? selected, ValueChanged<ModelInfo>? onPick, {Key? key}) =>
-+      ModelCardGrid<ModelInfo>(
-+        key: key,
-         entries: [
-           for (final model in models)
-             (
-@@ -839,35 +912,69 @@
-         selected: selected == null ? null : _cardKey(selected),
-         onPick: onPick,
-       );
--    }
--    return Column(
--      crossAxisAlignment: CrossAxisAlignment.stretch,
--      mainAxisSize: MainAxisSize.min,
--      children: [
--        for (var i = 0; i < sections.length; i++) ...[
--          if (i > 0) const SizedBox(height: 16),
--          // 卡片在 inset 内侧;SheetSectionLabel 自己还会再缩 8,所以把它的
--          // inset 传成 inset-8,标题左缘正好和卡片左缘齐。
--          SheetSectionLabel(
--            sections[i].vendor.label,
--            inset: SheetTitleBar.inset - 8,
--          ),
--          ModelCardGrid<ModelInfo>(
--            key: ValueKey('vendor\u0000${sections[i].vendor.name}'),
--            entries: [
--              for (final model in sections[i].models)
--                (
--                  value: model,
--                  key: _cardKey(model),
--                  name: shortModelName(model.name),
--                  description: model.description?.trim(),
 +}
 +
 +/// 一个厂商区的标题行:厂商名 + 模型数 + 展开箭头。整行可点,
@@ -196,10 +214,7 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 +                    overflow: TextOverflow.ellipsis,
 +                    style: groupTitleStyle(context),
 +                  ),
-                 ),
--            ],
--            selected: selected == null ? null : _cardKey(selected),
--            onPick: onPick,
++                ),
 +                const SizedBox(width: 8),
 +                Text(
 +                  count_,
@@ -216,14 +231,14 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 +                ),
 +              ],
 +            ),
-           ),
--        ],
--      ],
++          ),
 +        ),
 +      ),
-     );
-   }
++    );
++  }
  }
+ 
+ /// 选择模型底部的「管理模型 ›」:居中的文字键,去 设置 › 模型。
 
 diff --git a/app/lib/l10n/parts/view_zh.arb b/app/lib/l10n/parts/view_zh.arb
 --- a/app/lib/l10n/parts/view_zh.arb

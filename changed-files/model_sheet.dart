@@ -918,6 +918,7 @@ class _SearchResults extends StatelessWidget {
         ),
       );
     }
+    final current = selected;
     return ModelCardGrid<ModelInfo>(
       entries: [
         for (final model in models)
@@ -928,7 +929,7 @@ class _SearchResults extends StatelessWidget {
             description: model.description?.trim(),
           ),
       ],
-      selected: selected == null ? null : _cardKey(selected),
+      selected: current == null ? null : _cardKey(current),
       onPick: onPick,
     );
   }
@@ -1020,21 +1021,25 @@ class _VendorSectionsState extends State<_VendorSections> {
     );
   }
 
-  Widget _grid(List<ModelInfo> models, ModelInfo? selected, ValueChanged<ModelInfo>? onPick, {Key? key}) =>
-      ModelCardGrid<ModelInfo>(
-        key: key,
-        entries: [
-          for (final model in models)
-            (
-              value: model,
-              key: _cardKey(model),
-              name: shortModelName(model.name),
-              description: model.description?.trim(),
-            ),
-        ],
-        selected: selected == null ? null : _cardKey(selected),
-        onPick: onPick,
-      );
+  Widget _grid(List<ModelInfo> models, ModelInfo? selected, ValueChanged<ModelInfo>? onPick, {Key? key}) {
+    // 局部变量:public 字段不能类型提升,直接写 `selected == null ? ... : _cardKey(selected)`
+    // 在这里编译不过(argument type 'ModelInfo?' can't be assigned to 'ModelInfo')。
+    final current = selected;
+    return ModelCardGrid<ModelInfo>(
+      key: key,
+      entries: [
+        for (final model in models)
+          (
+            value: model,
+            key: _cardKey(model),
+            name: shortModelName(model.name),
+            description: model.description?.trim(),
+          ),
+      ],
+      selected: current == null ? null : _cardKey(current),
+      onPick: onPick,
+    );
+  }
 }
 
 /// 一个厂商区的标题行:厂商名 + 模型数 + 展开箭头。整行可点,
