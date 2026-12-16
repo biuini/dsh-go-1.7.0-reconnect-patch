@@ -35,7 +35,16 @@
 
 **未验证**：本机无 Flutter SDK，`flutter analyze`、`flutter test`、实际编译都没跑，靠 CI 把关。
 
-**版本**：`v2.0.0-r15`，一个 Release 两个包（`-root` / `-noroot`）。
+**版本**：`v2.0.0-r15`，一个 Release 两个包：
+`-root.apk` 287,747,796 字节 / `f9685e413ed8659e…d75967386`，
+`-noroot.apk` 287,747,796 字节 / `fe244323ef9831be…2dd87085`。
+两个包大小相同是正常的：`0003` 只改 Kotlin 代码、不增删 native 库。
+
+构建运行 `49750806697`，root / noroot / checksums 三个 job 全部成功。
+root 日志确认应用了 7 个补丁（含 `0003`），noroot 应用 6 个（不含）。
+
+**上游 tarball 摘要**：`0bfda2a19f642247a820695510653b2c28fec489cee47cf0469042172693f85e`
+（本机 codeload 不可达，由 CI 首次构建算出后回填 `upstream.env`）。
 
 ## v1.9.2-r14 — 同步上游 v1.9.2（双包）
 
