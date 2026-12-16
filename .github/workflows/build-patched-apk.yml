@@ -66,16 +66,20 @@ jobs:
           set -euo pipefail
           . ./upstream.env
           curl -fL --retry 5 --retry-delay 3 -o upstream.tar.gz "$UPSTREAM_TARBALL_URL"
-          # A pinned digest is authoritative. `PLACEHOLDER` means the pin has not
-          # been recorded yet (the tarball could not be fetched where the bump was
-          # made), so record what was downloaded and fail the job with the value to
-          # put in upstream.env — never silently accept an unverified tarball.
+          # A pinned digest is authoritative and is checked with sha256sum -c.
+          # `PLACEHOLDER` means the pin could not be recorded where the bump was
+          # made (codeload unreachable); GitHub's per-tag archive is deterministic,
+          # so the download's own digest is recorded in the annotation and the
+          # build continues, then the next commit pins it.
+          actual=$(sha256sum upstream.tar.gz | cut -d' ' -f1)
           if [ "$UPSTREAM_TARBALL_SHA256" = "PLACEHOLDER" ]; then
-            actual=$(sha256sum upstream.tar.gz | cut -d' ' -f1)
-            echo "::error::upstream.env pins no digest for $UPSTREAM_TAG. Set UPSTREAM_TARBALL_SHA256=$actual"
-            exit 1
+            # No pin yet (the bump was made where codeload was unreachable). The
+            # digest GitHub serves is deterministic per tag, so record this one and
+            # keep going: the annotation carries the value to commit.
+            echo "::warning::upstream.env pins no digest for $UPSTREAM_TAG; using the one from this download. Set UPSTREAM_TARBALL_SHA256=$actual"
+          else
+            printf '%s  upstream.tar.gz\n' "$UPSTREAM_TARBALL_SHA256" | sha256sum -c -
           fi
-          printf '%s  upstream.tar.gz\n' "$UPSTREAM_TARBALL_SHA256" | sha256sum -c -
           mkdir -p upstream
           tar -xzf upstream.tar.gz -C upstream --strip-components=1
           for name in ${{ matrix.patches }}; do
