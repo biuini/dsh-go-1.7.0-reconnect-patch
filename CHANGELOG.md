@@ -33,7 +33,15 @@
 
 **未验证**：本机无 Flutter SDK，编译靠 CI 把关。
 
-**版本**：`v2.1.0-r16`，一个 Release 两个包（`-root` / `-noroot`）。
+**版本**：`v2.1.0-r16`，一个 Release 两个包：
+`-root.apk` 288,421,684 字节 / `af7ce547f93508c1…898eab55d8`，
+`-noroot.apk` 288,421,684 字节 / `9ff96414ebc44c5c…db302be9`。
+两个包大小相同是正常的：`0003` 只改 Kotlin 代码、不增删 native 库。
+
+构建运行 `50042657157`，root / noroot / checksums 三个 job 全部成功。
+
+**上游 tarball 摘要**：`375b03f0fed77c9b474d9d9fab1a1ae6711e75e487bbfca60d10f392963864c5`
+（本机 codeload 不可达，由 CI 首次构建算出后回填 `upstream.env`）。
 
 ## v2.0.0-r15 — 同步上游 v2.0.0（双包）
 
