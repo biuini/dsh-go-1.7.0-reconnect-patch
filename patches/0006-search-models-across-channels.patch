@@ -14,6 +14,126 @@ Subject: [PATCH 0006] 选择模型:跨渠道搜索
 - 选中后清空搜索词并回到该模型所在渠道:留在搜索结果里会让人以为没生效。
 
 依赖 `0005`(复用其结果视图的滚动与卡片实现)。
+diff --git a/app/lib/l10n/parts/view_en.arb b/app/lib/l10n/parts/view_en.arb
+--- a/app/lib/l10n/parts/view_en.arb
++++ b/app/lib/l10n/parts/view_en.arb
+@@ -230,6 +230,15 @@
+   "viewModelVendorGroup": "{vendor}, {count} models",
+   "viewModelVendorExpand": "Expand the {vendor} group",
+   "viewModelVendorCollapse": "Collapse the {vendor} group",
++  "viewModelSearchHint": "Search models or providers",
++  "viewModelSearchEmpty": "No model matches \u201c{query}\u201d",
++  "@viewModelSearchEmpty": {
++    "placeholders": {
++      "query": {
++        "type": "String"
++      }
++    }
++  },
+   "@viewModelVendorGroup": {
+     "placeholders": {
+       "vendor": {
+
+diff --git a/app/lib/l10n/parts/view_es.arb b/app/lib/l10n/parts/view_es.arb
+--- a/app/lib/l10n/parts/view_es.arb
++++ b/app/lib/l10n/parts/view_es.arb
+@@ -230,6 +230,15 @@
+   "viewModelVendorGroup": "{vendor}, {count} modelos",
+   "viewModelVendorExpand": "Expandir el grupo {vendor}",
+   "viewModelVendorCollapse": "Contraer el grupo {vendor}",
++  "viewModelSearchHint": "Buscar modelos o proveedores",
++  "viewModelSearchEmpty": "Ningún modelo coincide con «{query}»",
++  "@viewModelSearchEmpty": {
++    "placeholders": {
++      "query": {
++        "type": "String"
++      }
++    }
++  },
+   "@viewModelVendorGroup": {
+     "placeholders": {
+       "vendor": {
+
+diff --git a/app/lib/l10n/parts/view_ja.arb b/app/lib/l10n/parts/view_ja.arb
+--- a/app/lib/l10n/parts/view_ja.arb
++++ b/app/lib/l10n/parts/view_ja.arb
+@@ -230,6 +230,15 @@
+   "viewModelVendorGroup": "{vendor}、{count} モデル",
+   "viewModelVendorExpand": "{vendor} グループを展開",
+   "viewModelVendorCollapse": "{vendor} グループを折りたたむ",
++  "viewModelSearchHint": "モデルまたはプロバイダーを検索",
++  "viewModelSearchEmpty": "「{query}」に一致するモデルがありません",
++  "@viewModelSearchEmpty": {
++    "placeholders": {
++      "query": {
++        "type": "String"
++      }
++    }
++  },
+   "@viewModelVendorGroup": {
+     "placeholders": {
+       "vendor": {
+
+diff --git a/app/lib/l10n/parts/view_ko.arb b/app/lib/l10n/parts/view_ko.arb
+--- a/app/lib/l10n/parts/view_ko.arb
++++ b/app/lib/l10n/parts/view_ko.arb
+@@ -230,6 +230,15 @@
+   "viewModelVendorGroup": "{vendor}, 모델 {count}개",
+   "viewModelVendorExpand": "{vendor} 그룹 펼치기",
+   "viewModelVendorCollapse": "{vendor} 그룹 접기",
++  "viewModelSearchHint": "모델 또는 제공자 검색",
++  "viewModelSearchEmpty": "‘{query}’와 일치하는 모델이 없어요",
++  "@viewModelSearchEmpty": {
++    "placeholders": {
++      "query": {
++        "type": "String"
++      }
++    }
++  },
+   "@viewModelVendorGroup": {
+     "placeholders": {
+       "vendor": {
+
+diff --git a/app/lib/l10n/parts/view_ru.arb b/app/lib/l10n/parts/view_ru.arb
+--- a/app/lib/l10n/parts/view_ru.arb
++++ b/app/lib/l10n/parts/view_ru.arb
+@@ -230,6 +230,15 @@
+   "viewModelVendorGroup": "{vendor}, моделей: {count}",
+   "viewModelVendorExpand": "Развернуть группу {vendor}",
+   "viewModelVendorCollapse": "Свернуть группу {vendor}",
++  "viewModelSearchHint": "Поиск моделей или провайдеров",
++  "viewModelSearchEmpty": "Нет моделей, соответствующих «{query}»",
++  "@viewModelSearchEmpty": {
++    "placeholders": {
++      "query": {
++        "type": "String"
++      }
++    }
++  },
+   "@viewModelVendorGroup": {
+     "placeholders": {
+       "vendor": {
+
+diff --git a/app/lib/l10n/parts/view_zh.arb b/app/lib/l10n/parts/view_zh.arb
+--- a/app/lib/l10n/parts/view_zh.arb
++++ b/app/lib/l10n/parts/view_zh.arb
+@@ -802,6 +802,15 @@
+   "viewModelVendorGroup": "{vendor}，{count} 个模型",
+   "viewModelVendorExpand": "展开 {vendor} 厂商分组",
+   "viewModelVendorCollapse": "收起 {vendor} 厂商分组",
++  "viewModelSearchHint": "搜索模型或渠道",
++  "viewModelSearchEmpty": "没有匹配「{query}」的模型",
++  "@viewModelSearchEmpty": {
++    "placeholders": {
++      "query": {
++        "type": "String"
++      }
++    }
++  },
+   "@viewModelVendorGroup": {
+     "placeholders": {
+       "vendor": {
+
 diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 --- a/app/lib/ui/chat/model_sheet.dart
 +++ b/app/lib/ui/chat/model_sheet.dart
@@ -227,42 +347,3 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
  /// 一个渠道下的模型,按厂商分区展示,分区可折叠。
  ///
 
-diff --git a/app/lib/l10n/parts/view_zh.arb b/app/lib/l10n/parts/view_zh.arb
---- a/app/lib/l10n/parts/view_zh.arb
-+++ b/app/lib/l10n/parts/view_zh.arb
-@@ -802,6 +802,15 @@
-   "viewModelVendorGroup": "{vendor}，{count} 个模型",
-   "viewModelVendorExpand": "展开 {vendor} 厂商分组",
-   "viewModelVendorCollapse": "收起 {vendor} 厂商分组",
-+  "viewModelSearchHint": "搜索模型或渠道",
-+  "viewModelSearchEmpty": "没有匹配「{query}」的模型",
-+  "@viewModelSearchEmpty": {
-+    "placeholders": {
-+      "query": {
-+        "type": "String"
-+      }
-+    }
-+  },
-   "@viewModelVendorGroup": {
-     "placeholders": {
-       "vendor": {
-
-diff --git a/app/lib/l10n/parts/view_en.arb b/app/lib/l10n/parts/view_en.arb
---- a/app/lib/l10n/parts/view_en.arb
-+++ b/app/lib/l10n/parts/view_en.arb
-@@ -230,6 +230,15 @@
-   "viewModelVendorGroup": "{vendor}, {count} models",
-   "viewModelVendorExpand": "Expand the {vendor} group",
-   "viewModelVendorCollapse": "Collapse the {vendor} group",
-+  "viewModelSearchHint": "Search models or providers",
-+  "viewModelSearchEmpty": "No model matches \u201c{query}\u201d",
-+  "@viewModelSearchEmpty": {
-+    "placeholders": {
-+      "query": {
-+        "type": "String"
-+      }
-+    }
-+  },
-   "@viewModelVendorGroup": {
-     "placeholders": {
-       "vendor": {

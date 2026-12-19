@@ -14,6 +14,234 @@ aill 有 69 个模型 / 12 个厂商,铺开要滚五屏才看得到目标。
 - 读屏语义:`expanded` + 展开/收起提示,文案中英各一条。
 
 依赖 `0004`(厂商分区)。
+diff --git a/app/lib/l10n/parts/view_en.arb b/app/lib/l10n/parts/view_en.arb
+--- a/app/lib/l10n/parts/view_en.arb
++++ b/app/lib/l10n/parts/view_en.arb
+@@ -227,6 +227,33 @@
+   "viewScheduleSingleLabel": "Automation: {title}",
+   "viewScheduleCountLabel": "{count, plural, =1{1 automation} other{{count} automations}}",
+   "viewModelSelect": "Choose model",
++  "viewModelVendorGroup": "{vendor}, {count} models",
++  "viewModelVendorExpand": "Expand the {vendor} group",
++  "viewModelVendorCollapse": "Collapse the {vendor} group",
++  "@viewModelVendorGroup": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorExpand": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorCollapse": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
+   "viewModelThinkingOff": "Off",
+   "viewModelThinkingMinimal": "Minimal",
+   "viewModelThinkingLow": "Low",
+
+diff --git a/app/lib/l10n/parts/view_es.arb b/app/lib/l10n/parts/view_es.arb
+--- a/app/lib/l10n/parts/view_es.arb
++++ b/app/lib/l10n/parts/view_es.arb
+@@ -227,6 +227,33 @@
+   "viewScheduleSingleLabel": "Automatización: {title}",
+   "viewScheduleCountLabel": "{count, plural, one{1 automatización} other{{count} automatizaciones}}",
+   "viewModelSelect": "Elegir modelo",
++  "viewModelVendorGroup": "{vendor}, {count} modelos",
++  "viewModelVendorExpand": "Expandir el grupo {vendor}",
++  "viewModelVendorCollapse": "Contraer el grupo {vendor}",
++  "@viewModelVendorGroup": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorExpand": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorCollapse": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
+   "viewModelThinkingOff": "Desactivado",
+   "viewModelThinkingMinimal": "Mínimo",
+   "viewModelThinkingLow": "Bajo",
+
+diff --git a/app/lib/l10n/parts/view_ja.arb b/app/lib/l10n/parts/view_ja.arb
+--- a/app/lib/l10n/parts/view_ja.arb
++++ b/app/lib/l10n/parts/view_ja.arb
+@@ -227,6 +227,33 @@
+   "viewScheduleSingleLabel": "自動化タスク：{title}",
+   "viewScheduleCountLabel": "{count}件の自動化タスク",
+   "viewModelSelect": "モデルを選択",
++  "viewModelVendorGroup": "{vendor}、{count} モデル",
++  "viewModelVendorExpand": "{vendor} グループを展開",
++  "viewModelVendorCollapse": "{vendor} グループを折りたたむ",
++  "@viewModelVendorGroup": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorExpand": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorCollapse": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
+   "viewModelThinkingOff": "オフ",
+   "viewModelThinkingMinimal": "最小",
+   "viewModelThinkingLow": "低",
+
+diff --git a/app/lib/l10n/parts/view_ko.arb b/app/lib/l10n/parts/view_ko.arb
+--- a/app/lib/l10n/parts/view_ko.arb
++++ b/app/lib/l10n/parts/view_ko.arb
+@@ -227,6 +227,33 @@
+   "viewScheduleSingleLabel": "자동화 작업: {title}",
+   "viewScheduleCountLabel": "자동화 작업 {count}개",
+   "viewModelSelect": "모델 선택",
++  "viewModelVendorGroup": "{vendor}, 모델 {count}개",
++  "viewModelVendorExpand": "{vendor} 그룹 펼치기",
++  "viewModelVendorCollapse": "{vendor} 그룹 접기",
++  "@viewModelVendorGroup": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorExpand": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorCollapse": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
+   "viewModelThinkingOff": "끔",
+   "viewModelThinkingMinimal": "최소",
+   "viewModelThinkingLow": "낮음",
+
+diff --git a/app/lib/l10n/parts/view_ru.arb b/app/lib/l10n/parts/view_ru.arb
+--- a/app/lib/l10n/parts/view_ru.arb
++++ b/app/lib/l10n/parts/view_ru.arb
+@@ -227,6 +227,33 @@
+   "viewScheduleSingleLabel": "Автоматизация: {title}",
+   "viewScheduleCountLabel": "{count, plural, one{{count} автоматизация} few{{count} автоматизации} many{{count} автоматизаций} other{{count} автоматизации}}",
+   "viewModelSelect": "Выбрать модель",
++  "viewModelVendorGroup": "{vendor}, моделей: {count}",
++  "viewModelVendorExpand": "Развернуть группу {vendor}",
++  "viewModelVendorCollapse": "Свернуть группу {vendor}",
++  "@viewModelVendorGroup": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorExpand": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorCollapse": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
+   "viewModelThinkingOff": "Выкл.",
+   "viewModelThinkingMinimal": "Минимальный",
+   "viewModelThinkingLow": "Низкий",
+
+diff --git a/app/lib/l10n/parts/view_zh.arb b/app/lib/l10n/parts/view_zh.arb
+--- a/app/lib/l10n/parts/view_zh.arb
++++ b/app/lib/l10n/parts/view_zh.arb
+@@ -799,6 +799,33 @@
+     }
+   },
+   "viewModelSelect": "选择模型",
++  "viewModelVendorGroup": "{vendor}，{count} 个模型",
++  "viewModelVendorExpand": "展开 {vendor} 厂商分组",
++  "viewModelVendorCollapse": "收起 {vendor} 厂商分组",
++  "@viewModelVendorGroup": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorExpand": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
++  "@viewModelVendorCollapse": {
++    "placeholders": {
++      "vendor": {
++        "type": "String"
++      }
++    }
++  },
+   "viewModelThinkingOff": "不思考",
+   "viewModelThinkingMinimal": "极少",
+   "viewModelThinkingLow": "低",
+
 diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
 --- a/app/lib/ui/chat/model_sheet.dart
 +++ b/app/lib/ui/chat/model_sheet.dart
@@ -240,78 +468,3 @@ diff --git a/app/lib/ui/chat/model_sheet.dart b/app/lib/ui/chat/model_sheet.dart
  
  /// 选择模型底部的「管理模型 ›」:居中的文字键,去 设置 › 模型。
 
-diff --git a/app/lib/l10n/parts/view_zh.arb b/app/lib/l10n/parts/view_zh.arb
---- a/app/lib/l10n/parts/view_zh.arb
-+++ b/app/lib/l10n/parts/view_zh.arb
-@@ -799,6 +799,33 @@
-     }
-   },
-   "viewModelSelect": "选择模型",
-+  "viewModelVendorGroup": "{vendor}，{count} 个模型",
-+  "viewModelVendorExpand": "展开 {vendor} 厂商分组",
-+  "viewModelVendorCollapse": "收起 {vendor} 厂商分组",
-+  "@viewModelVendorGroup": {
-+    "placeholders": {
-+      "vendor": {
-+        "type": "String"
-+      },
-+      "count": {
-+        "type": "String"
-+      }
-+    }
-+  },
-+  "@viewModelVendorExpand": {
-+    "placeholders": {
-+      "vendor": {
-+        "type": "String"
-+      }
-+    }
-+  },
-+  "@viewModelVendorCollapse": {
-+    "placeholders": {
-+      "vendor": {
-+        "type": "String"
-+      }
-+    }
-+  },
-   "viewModelThinkingOff": "不思考",
-   "viewModelThinkingMinimal": "极少",
-   "viewModelThinkingLow": "低",
-
-diff --git a/app/lib/l10n/parts/view_en.arb b/app/lib/l10n/parts/view_en.arb
---- a/app/lib/l10n/parts/view_en.arb
-+++ b/app/lib/l10n/parts/view_en.arb
-@@ -227,6 +227,33 @@
-   "viewScheduleSingleLabel": "Automation: {title}",
-   "viewScheduleCountLabel": "{count, plural, =1{1 automation} other{{count} automations}}",
-   "viewModelSelect": "Choose model",
-+  "viewModelVendorGroup": "{vendor}, {count} models",
-+  "viewModelVendorExpand": "Expand the {vendor} group",
-+  "viewModelVendorCollapse": "Collapse the {vendor} group",
-+  "@viewModelVendorGroup": {
-+    "placeholders": {
-+      "vendor": {
-+        "type": "String"
-+      },
-+      "count": {
-+        "type": "String"
-+      }
-+    }
-+  },
-+  "@viewModelVendorExpand": {
-+    "placeholders": {
-+      "vendor": {
-+        "type": "String"
-+      }
-+    }
-+  },
-+  "@viewModelVendorCollapse": {
-+    "placeholders": {
-+      "vendor": {
-+        "type": "String"
-+      }
-+    }
-+  },
-   "viewModelThinkingOff": "Off",
-   "viewModelThinkingMinimal": "Minimal",
-   "viewModelThinkingLow": "Low",
