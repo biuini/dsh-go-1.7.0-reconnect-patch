@@ -3,6 +3,55 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.1.2-r20 — 同步上游 v2.1.2（双包）
+
+**基线**：`v2.1.1` → **`v2.1.2`**（2026-12-19）。
+
+上游 2.1.2 是体验精修与底层解耦更新：Windows 桌面端补齐一键安装器、四步首启向导与
+应用内自更新；Agent 扫描与连接控制面从 `dsh web` 解耦；双端可在「设置 → Agent」里给每台
+主机单独指定默认启动引擎；蜂巢群管支持解散房间、移出成员与成员改名；单环水晶成员轮盘
+重做（浅色模式去暗角、右键秒开、滚轮切人、`Esc` 收起）。同时修掉了 Windows 退出残留
+`node.exe`、偶发崩溃（`0xc0000005`/`0xc000041d`）与桌面构建未透传 `DSH_APP_VERSION`
+导致本机 `~/.dsh-go/host` 跳过热更新的问题。
+
+**补丁链不变**（root / 无 root 两链，只换基线）：
+
+- root：`0001+0003+0004+0005+0006+0007+0008+0009+0010`
+- 无 root：`0001+0004+0005+0006+0007+0008+0009+0010`
+
+### 本机核验（在 v2.1.2 源码上实跑，不是复述上一版）
+
+- 源码包：`https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v2.1.2`，
+  SHA-256 `0d45721fc822765ed1ccf94660f23c8b5d11dc28665b1ee523ff6363311192da`
+  （405,295,457 字节，13,708 个条目）。
+- 补丁可应用性：两条链**顺序实打**（不是各自单独 dry-run），`patch -p1 --fuzz=0`
+  全部 OK，零 `.rej`；只有 `RuntimeController.kt.orig` 与 `chat_screen.dart.orig`
+  两个备份文件（`patch` 的正常副产物）。
+- 关闭语义：上游 v2.1.2 的 `close_semantics.dart` 仍是原来的固定白名单
+  （`retryable: shutdown || heartbeat || const [1000, 1001, 1006, 1011, 1012, 1013].contains(code ?? 1006)`），
+  `0001` 仍有必要；打完补丁后为
+  `shutdown || heartbeat || code == null || (code >= 1000 && code < 4000)`。
+- 本地化：`python3 app/tool/l10n_merge.py --check` 通过（110 parts / 11498 keys）；
+  `viewModelVendorGroup` / `viewModelSearchHint` / `chatEnhancePrompt` 三个键在
+  6 个 locale 的 ARB 里都在。
+- 括号平衡：`chat_screen.dart`、`model_sheet.dart`、`prompt_enhance_button.dart`、
+  `thinking_mode_pill.dart`、`prompt_enhance.dart` 五个文件的 `{}`/`()`/`[]` 均配平。
+- 运行环境包：官方 `dsh-go-2.1.2-arm64.apk`（291,138,237 字节，
+  SHA-256 `34af068cfd002d331047fbce7b9b8ff5cb54a04a39e80580a40e750edc9d54e4`）解出
+  `assets/runtime/*` 与 4 个 JNI 库放进 `runtime/out/arm64-v8a/`，
+  `libtawcroot.so` 放进 `runtime/out-tawcroot/jniLibs/arm64-v8a/`，
+  `python3 tooling/check_runtime_bundle.py arm64` 通过
+  （`runtime verified: arm64 (arm64-v8a), schema 1, 5 files`）。
+
+**未验证**：本机无 Flutter SDK，编译靠 CI；真机安装与启动表现需装包后确认。
+
+### 构建产物
+
+构建 run 与两个 APK 的大小 / SHA-256 见该 Release 的 `SHA256SUMS` 附件；
+本节在构建完成后回填。
+
+**版本**：`v2.1.2-r20`，一个 Release 两个包（`-root` / `-noroot`）。
+
 ## v2.1.1-r19 — 提示词增强（补丁 0010）+ 0009 文件名修复
 
 ### 提示词增强（0010）

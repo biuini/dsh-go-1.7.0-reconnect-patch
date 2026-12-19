@@ -1,6 +1,6 @@
-# DSH Go 2.1.1 非官方修补（断连恢复 + Root 通道 + 模型厂商分组 + 启动提速）
+# DSH Go 2.1.2 非官方修补（断连恢复 + Root 通道 + 模型厂商分组 + 启动提速）
 
-本仓库对 **DSH Go 2.1.1** 做若干修补，并提供据此构建的 ARM64 APK。
+本仓库对 **DSH Go 2.1.2** 做若干修补，并提供据此构建的 ARM64 APK。
 
 ## 装哪个
 
@@ -11,7 +11,7 @@
 | `-root.apk` | `0001+0003+0004+0005+0006+0007+0008+0009+0010` | Shizuku / 自连 ADB / KernelSU·Magisk |
 | `-noroot.apk` | `0001+0004+0005+0006+0007+0008+0009+0010` | 只有 Shizuku / 自连 ADB |
 
-两者内容相同，只差 `0003` root 后端；动效都与上游 2.1.1 一致（120 Hz 满帧）。
+两者内容相同，只差 `0003` root 后端；动效都与上游 2.1.2 一致（120 Hz 满帧）。
 
 已弃用：
 
@@ -47,20 +47,20 @@
   依赖 `0005`。`v1.8.2-r5` 与 `v1.8.2-r6` 都包含它。
 - `0008` **启动提速**：l2s store 目录存在但为空时也走快速路径。PRoot 搬完最后一个链接名会
   留下空目录 `root/.l2s`，旧判定只要目录存在就完整遍历 rootfs —— 实测 78 个链接花 18.7 秒
-  （`nuclei-templates` 有 14965 个文件）。`v2.1.1-r19` 包含它。
+  （`nuclei-templates` 有 14965 个文件）。`v2.1.2-r20` 包含它。
 - `0007` **启动修复**：tawcroot 的失败记录只在「切回 PRoot 的链接转换还没做完」时生效；
   转换做完后清掉它、重新尝试 tawcroot。解决 rootfs 里有大目录（实测 14965 个文件的
   `nuclei-templates`）时转换耗时 19 秒、之后永久停在 PRoot 的问题
   （PRoot 开盘 26 秒，tawcroot 只要 6–9 秒）。`v1.8.2-r9` 与 `v1.8.2-r10` 包含它。
 - `0009` **思考模式胶囊**：输入框上方胶囊行里加一颗「思考深度 · 高」胶囊，
   只在当前模型有 ≥2 档思考深度时出现；点开弹出分段胶囊直接换档，
-  不用进模型选择器。`v2.1.1-r19` 包含它。
+  不用进模型选择器。`v2.1.2-r20` 包含它。
 - `0010` **提示词增强**：输入框旁（发送键左边）加一颗增强按钮，用当前会话选中的
   模型把草稿改写成清晰、自包含、可直接执行的提示词并回填输入框（不发送）；
-  请求中显示转圈并防连点，失败/超时保留原文并可重试。`v2.1.1-r19` 包含它。
+  请求中显示转圈并防连点，失败/超时保留原文并可重试。`v2.1.2-r20` 包含它。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
-最新版本 `v2.1.1-r19`（同版双包）由
+最新版本 `v2.1.2-r20`（同版双包）由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -69,9 +69,9 @@
 | 项 | 值 |
 | --- | --- |
 | 上游项目 | https://github.com/ccch1mneyyy/dsh-go |
-| 基线版本 | `v2.1.1`（2026-12-18 发布） |
-| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v2.1.1` |
-| 源码包 SHA-256 | `117928e71cfabcf87f01ddd2ff68c12f9034643f02eaa8a727ccb97260b5f9a1` |
+| 基线版本 | `v2.1.2`（2026-12-19 发布） |
+| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v2.1.2` |
+| 源码包 SHA-256 | `0d45721fc822765ed1ccf94660f23c8b5d11dc28665b1ee523ff6363311192da` |
 | 上游许可 | GNU AGPL-3.0（见 [LICENSE](LICENSE)） |
 | 上游作者 | ccch1mneyyy 及贡献者 |
 
@@ -180,22 +180,22 @@ scripts/fetch-upstream.sh
 # 2. 在隔离包里验证关闭语义
 scripts/verify-patch.sh work/upstream-src
 
-# 3. 准备运行环境包（从官方 1.8.2 APK 提取，运行环境与 App 版本绑定，不能跨版本混用）
+# 3. 准备运行环境包（从官方 2.1.2 APK 提取，运行环境与 App 版本绑定，不能跨版本混用）
 #    见 docs/BUILD.md 的「运行环境包」一节
 
 # 4. 构建（flutter build apk --release 在 AGP 9.1.0 下会丢 manifest，走 AAB + bundletool，见 docs/BUILD.md）
 cd work/upstream-src/app
 flutter build appbundle --release --flavor arm64 --target-platform android-arm64 \
-  --build-name 1.8.2 --build-number 12120000 \
-  --dart-define=DSH_APP_VERSION=1.8.2+12120000
+  --build-name 2.1.2 --build-number 12192101 \
+  --dart-define=DSH_APP_VERSION=2.1.2+12192101
 ```
 
 ### 云端构建（推荐）
 
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 `ubuntu-24.04`
-上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 1.8.2 APK 提取
+上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 2.1.2 APK 提取
 运行环境包并校验摘要 → Flutter 3.47.7 / JDK 17 构建 AAB → bundletool 1.18.3 转通用 APK →
-校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v1.8.2-r1`。
+校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.1.2-r20`。
 本地化文件由 `python3 tool/l10n_merge.py` 在构建前重新生成，root 新增文案才能编译。
 推送 `main` 上的补丁/脚本/工作流变更会自动触发，也可在 Actions 页手动触发。
 不需要自托管构建机，也不需要上游的签名密钥。
@@ -207,17 +207,17 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 > 现在仓库里**最新可用**的是 `v1.8.2-r5`（含 root）与 `v1.8.2-r6`（无 root）。
 > 两者签名各不相同，互相升级要卸载一次。
 
-### v2.1.1-r19（当前推荐，一个 Release 两个包）
+### v2.1.2-r20（当前推荐，一个 Release 两个包）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.1.1-r19>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.1.2-r20>
 
 | 项 | `-root` | `-noroot` |
 | --- | --- | --- |
-| 文件名 | `dsh-go-2.1.1-arm64-r19-root.apk` | `dsh-go-2.1.1-arm64-r19-noroot.apk` |
+| 文件名 | `dsh-go-2.1.2-arm64-r20-root.apk` | `dsh-go-2.1.2-arm64-r20-noroot.apk` |
 | 含补丁 | `0001+0003+0004+0005+0006+0007+0008+0009+0010` | `0001+0004+0005+0006+0007+0008+0009+0010` |
 | Android Shell | Shizuku / 自连 ADB / KernelSU·Magisk | 只有 Shizuku / 自连 ADB |
 | 签名 | `CN=DSH Go Patched`（SHA-256 `44:0E:F4:87…33:21:AE`） | 同左 |
-| 大小 / SHA-256 | 291,043,933 字节 / `6140b77882d832d2e3e59c0b0c18868c834118a25bb60ac53dc0fb5b96c71686` | 291,039,837 字节 / `860c5c50e8cbd07b457320c14ccd0106c52768b3ae7d9f3b0c7b2f26f265b152` |
+| 大小 / SHA-256 | 见该 Release 的 'SHA256SUMS'（构建后回填） | 同左 |
 
 两个 APK 挂在同一个 Release 下。
 
@@ -258,7 +258,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | SHA-256 | `fd7ecf0c78ec39b284a5a17d0717bc19218494213466ae6584e7800ac9b07c6a` |
 | 状态 | **已弃用** — 含 `0002`，高刷屏掉帧；无 root 需求请改用 `v1.8.2-r2` |
 
-### v1.8.1-r3–r6、v1.8.2-r1–r6、v1.8.2-r9–r13、v1.9.2-r14、v2.0.0-r15、v2.1.0-r16、v2.1.1-r17、v2.1.1-r18（已弃用）
+### v1.8.1-r3–r6、v1.8.2-r1–r6、v1.8.2-r9–r13、v1.9.2-r14、v2.0.0-r15、v2.1.0-r16、v2.1.1-r17、v2.1.1-r18、v2.1.1-r19（已弃用）
 
 - `v1.8.1-r3`–`r6`：基线是上游 1.8.1。
 - `v1.8.2-r1`–`r6`：基线是上游 1.8.2，但**签名各不相同**（那时还没有固定密钥），
@@ -437,4 +437,4 @@ sh scripts/check-upstream.sh
 
 构建链路中的三处非标准绕行（aarch64 宿主上运行 x86_64 `gen_snapshot`、从官方 APK 提取运行环境包、
 AGP 9.1.0 的 APK 打包缺 manifest 而改走 AAB + bundletool）记录在 [docs/BUILD.md](docs/BUILD.md)。
-修改基于上游 `v1.8.2`，全部改动都在这三个补丁里，配合上游源码包即为完整的对应源码。
+修改基于上游 `v2.1.2`，全部改动都在这几个补丁里，配合上游源码包即为完整的对应源码。

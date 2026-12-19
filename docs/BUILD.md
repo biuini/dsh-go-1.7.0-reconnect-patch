@@ -75,10 +75,11 @@ file libapp.so
 
 内置运行环境与 App 版本绑定，**不能跨版本混用**：manifest 里记着 rootfs 与各 JNI 库的
 大小和 SHA-256，版本对不上会在启动阶段被摘要校验拦下，界面提示「运行环境包不完整」。
-1.8.1 的 rootfs 为 `rootfs-arm64-v8a.tar.xz`（155,595,888 字节），
-`runtimeVersion` 是 `r15-dsh0.2.2-rc.1-node24.22.1-ubuntu24.04.5-131e0cae737e`。
+2.1.2 的 rootfs 为 `rootfs-arm64-v8a.tar.xz`（201,202,480 字节），
+`runtimeVersion` 是 `r17-dsh0.3.0-rc.2-node24.22.3-ubuntu24.04.5-72739893f2a6`，
+manifest 为 schema 1（`rootfs` / `rootfsBytes` / `rootfsSha256` + `jniLibs` 四项）。
 
-因此从官方 `dsh-go-1.8.1-arm64.apk` 里取出对应文件，放到构建期望的位置：
+因此从官方 `dsh-go-2.1.2-arm64.apk` 里取出对应文件，放到构建期望的位置：
 
 ```
 runtime/out/arm64-v8a/assets/runtime/{manifest.json, rootfs-arm64-v8a.tar.xz, licenses/*}
