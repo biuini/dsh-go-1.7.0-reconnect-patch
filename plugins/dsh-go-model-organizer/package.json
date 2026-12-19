@@ -28,7 +28,9 @@
           },
           "icon": "list",
           "placement": [
-            "plugin"
+            "plugin",
+            "chat.panel",
+            "features"
           ]
         },
         {
@@ -39,7 +41,9 @@
           },
           "icon": "translate",
           "placement": [
-            "plugin"
+            "plugin",
+            "chat.panel",
+            "features"
           ]
         }
       ],

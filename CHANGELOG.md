@@ -3,6 +3,24 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.1.2-r22 — 模型管理/技能管理加「插件」胶囊快捷入口（双包）
+
+**基线**：上游 `v2.1.2` 不变；补丁链与 r21 相同。
+
+r21 的两个预装插件面板只在「设置 › 插件」页（`placement = ["plugin"]`），进去要点好几层。
+r22 给每个面板的 placement 加上 `chat.panel` 和 `features`：
+
+- `chat.panel` → 输入框上方那一行最末的「插件」胶囊（App 自带，占 8 个 quickAction 之外的
+  位置，胶囊行可横向滚动）→ 点一下弹出本会话的插件面板列表，模型管理 / 技能管理直接进。
+- `features` → 「全部功能」页也会列出来。
+- 面板在对话详情页的「插件」页签里同样可见（该页列所有非 `plugin`-only 的面板）。
+
+改的是 `plugins/*/package.json` 的 `dshGo.contributes.panels[].placement`：
+`["plugin"]` → `["plugin", "chat.panel", "features"]`。
+workflow 的 push paths 增加 `plugins/**`（改插件清单即可触发构建），release tag → `v2.1.2-r22`。
+
+**未验证**：真机点按后的面板渲染需装 r22 包后确认。
+
 ## v2.1.2-r21 — 预装「模型管理」「技能管理」原生插件（双包）
 
 **基线**：上游 `v2.1.2` 不变；补丁链 `0001+…+0010` 不变。

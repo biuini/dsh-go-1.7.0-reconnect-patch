@@ -29,7 +29,9 @@
           },
           "icon": "skill",
           "placement": [
-            "plugin"
+            "plugin",
+            "chat.panel",
+            "features"
           ]
         },
         {
@@ -40,7 +42,9 @@
           },
           "icon": "archive",
           "placement": [
-            "plugin"
+            "plugin",
+            "chat.panel",
+            "features"
           ]
         },
         {
@@ -51,7 +55,9 @@
           },
           "icon": "document",
           "placement": [
-            "plugin"
+            "plugin",
+            "chat.panel",
+            "features"
           ]
         }
       ]
