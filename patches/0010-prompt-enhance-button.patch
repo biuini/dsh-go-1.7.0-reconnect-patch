@@ -1,0 +1,419 @@
+Subject: [PATCH 0010] 提示词增强：输入框旁的增强按钮，点一下把草稿改写成可执行提示词
+
+在输入框旁（发送键左边那颗 40dp 小件）加一颗「增强提示词」按钮：
+
+- 草稿为空时禁用；点一下用**当前会话的模型**（provider / model / reasoningEffort）
+  把草稿改写成清晰、自包含、可直接执行的提示词，并回填到输入框 —— 不发送。
+- 请求期间按钮变转圈并挡住重复点击；成功后保留输入框焦点，草稿随输入框监听自动保存。
+- 失败或超时：原草稿一个字不动，弹出错误提示（带「重试」按钮），可原地重试。
+- 切换了会话/草稿后返回的结果直接丢弃，不会写进别的输入框。
+
+模型调用走 DSH 自己：建一个临时会话（`session/create`）→ 设成当前选中的模型
+（`session/selectModel`）→ 发增强指令（`session/prompt`）→ 等它说完
+（`session/wait`）→ 取最新一条带文本的助手消息 → 把临时会话删掉（不行就归档）。
+当前对话不受影响，也不新建任何模型配置。
+
+增强规则（写进指令里）：保留原意、语言和所有具体事实（名称、路径、数字、版本、
+要求）；补全目标、约束、步骤与期望输出格式；不编造原稿没有的信息，缺失的关键
+信息用 <占位符> 标出；只输出增强后的提示词文本（外层代码围栏会被剥掉）。
+
+新增六语文案：chatEnhancePrompt / chatEnhancePromptFailed / chatEnhancePromptTimeout。
+
+diff --git a/app/lib/l10n/parts/chat_en.arb b/app/lib/l10n/parts/chat_en.arb
+--- a/app/lib/l10n/parts/chat_en.arb
++++ b/app/lib/l10n/parts/chat_en.arb
+@@ -624,5 +624,8 @@
+         "type": "String"
+       }
+     }
+-  }
++  },
++  "chatEnhancePrompt": "Enhance prompt",
++  "chatEnhancePromptFailed": "Prompt enhancement failed. Try again.",
++  "chatEnhancePromptTimeout": "Prompt enhancement timed out. Try again."
+ }
+
+diff --git a/app/lib/l10n/parts/chat_es.arb b/app/lib/l10n/parts/chat_es.arb
+--- a/app/lib/l10n/parts/chat_es.arb
++++ b/app/lib/l10n/parts/chat_es.arb
+@@ -444,5 +444,8 @@
+   "chatRetrying": "Reintentando…",
+   "chatContinuing": "Continuando…",
+   "chatHtmlPage": "Página web",
+-  "chatHtmlFixMessage": "La página «{title}» tuvo errores:\n{errors}\nCorrígelos y devuelve el HTML completo de nuevo."
++  "chatHtmlFixMessage": "La página «{title}» tuvo errores:\n{errors}\nCorrígelos y devuelve el HTML completo de nuevo.",
++  "chatEnhancePrompt": "Mejorar mensaje",
++  "chatEnhancePromptFailed": "No se pudo mejorar el mensaje. Inténtalo de nuevo.",
++  "chatEnhancePromptTimeout": "Se agotó el tiempo para mejorar el mensaje. Inténtalo de nuevo."
+ }
+
+diff --git a/app/lib/l10n/parts/chat_ja.arb b/app/lib/l10n/parts/chat_ja.arb
+--- a/app/lib/l10n/parts/chat_ja.arb
++++ b/app/lib/l10n/parts/chat_ja.arb
+@@ -444,5 +444,8 @@
+   "chatRetrying": "再試行中…",
+   "chatContinuing": "続行中…",
+   "chatHtmlPage": "ウェブページ",
+-  "chatHtmlFixMessage": "ウェブページ「{title}」の実行中にエラーが発生しました：\n{errors}\n修正した完全なHTMLをもう一度出力してください。"
++  "chatHtmlFixMessage": "ウェブページ「{title}」の実行中にエラーが発生しました：\n{errors}\n修正した完全なHTMLをもう一度出力してください。",
++  "chatEnhancePrompt": "プロンプトを強化",
++  "chatEnhancePromptFailed": "プロンプトの強化に失敗しました。もう一度お試しください。",
++  "chatEnhancePromptTimeout": "プロンプトの強化がタイムアウトしました。もう一度お試しください。"
+ }
+
+diff --git a/app/lib/l10n/parts/chat_ko.arb b/app/lib/l10n/parts/chat_ko.arb
+--- a/app/lib/l10n/parts/chat_ko.arb
++++ b/app/lib/l10n/parts/chat_ko.arb
+@@ -444,5 +444,8 @@
+   "chatRetrying": "다시 시도 중…",
+   "chatContinuing": "계속 진행 중…",
+   "chatHtmlPage": "웹페이지",
+-  "chatHtmlFixMessage": "웹페이지 '{title}' 실행 중 오류가 발생했어요:\n{errors}\n오류를 수정한 뒤 전체 HTML을 다시 보내 주세요."
++  "chatHtmlFixMessage": "웹페이지 '{title}' 실행 중 오류가 발생했어요:\n{errors}\n오류를 수정한 뒤 전체 HTML을 다시 보내 주세요.",
++  "chatEnhancePrompt": "프롬프트 강화",
++  "chatEnhancePromptFailed": "프롬프트 강화에 실패했어요. 다시 시도하세요.",
++  "chatEnhancePromptTimeout": "프롬프트 강화 시간이 초과됐어요. 다시 시도하세요."
+ }
+
+diff --git a/app/lib/l10n/parts/chat_ru.arb b/app/lib/l10n/parts/chat_ru.arb
+--- a/app/lib/l10n/parts/chat_ru.arb
++++ b/app/lib/l10n/parts/chat_ru.arb
+@@ -444,5 +444,8 @@
+   "chatRetrying": "Повтор…",
+   "chatContinuing": "Продолжение…",
+   "chatHtmlPage": "Веб-страница",
+-  "chatHtmlFixMessage": "На странице «{title}» возникли ошибки:\n{errors}\nИсправьте их и снова выдайте полный HTML."
++  "chatHtmlFixMessage": "На странице «{title}» возникли ошибки:\n{errors}\nИсправьте их и снова выдайте полный HTML.",
++  "chatEnhancePrompt": "Улучшить запрос",
++  "chatEnhancePromptFailed": "Не удалось улучшить запрос. Попробуйте ещё раз.",
++  "chatEnhancePromptTimeout": "Время улучшения запроса истекло. Попробуйте ещё раз."
+ }
+
+diff --git a/app/lib/l10n/parts/chat_zh.arb b/app/lib/l10n/parts/chat_zh.arb
+--- a/app/lib/l10n/parts/chat_zh.arb
++++ b/app/lib/l10n/parts/chat_zh.arb
+@@ -1089,5 +1089,8 @@
+         "type": "String"
+       }
+     }
+-  }
++  },
++  "chatEnhancePrompt": "增强提示词",
++  "chatEnhancePromptFailed": "提示词增强失败，请重试",
++  "chatEnhancePromptTimeout": "提示词增强超时，请重试"
+ }
+
+diff --git a/app/lib/ui/chat/chat_screen.dart b/app/lib/ui/chat/chat_screen.dart
+--- a/app/lib/ui/chat/chat_screen.dart
++++ b/app/lib/ui/chat/chat_screen.dart
+@@ -52,6 +52,7 @@
+ import '../../state/models_state.dart';
+ import '../../state/new_chat_modes.dart';
+ import '../../state/notify_state.dart' show isViewedChat, viewedChatProvider;
++import '../../state/prompt_enhance.dart';
+ import '../../state/session_search.dart' show folderLabel;
+ import '../../state/reply_versions_state.dart';
+ import '../../state/safe_mode_state.dart';
+@@ -121,6 +122,7 @@
+ import 'widgets/attachments.dart';
+ import 'widgets/notice_row.dart';
+ import 'widgets/permission_pill.dart';
++import 'widgets/prompt_enhance_button.dart';
+ import 'widgets/thinking_mode_pill.dart';
+ import 'widgets/plus_panel.dart';
+ import 'widgets/quote_chip.dart';
+@@ -244,6 +246,8 @@
+   double? _keyboardInset;
+   final _composerGroup = Object();
+   bool _fullscreenDraft = false;
++  /// 正在等模型返回增强后的提示词。
++  bool _enhancingPrompt = false;
+ 
+   void _setDraftEditor(bool open) {
+     if (open && _voice.active) return;
+@@ -1734,6 +1738,42 @@
+     _focus.requestFocus();
+   }
+ 
++  /// 提示词增强：把输入框里的草稿交给当前模型改写成可直接执行的提示词，
++  /// 成功只回填输入框（不发送）；失败保留原文并给出重试。
++  Future<void> _enhancePrompt() async {
++    if (_enhancingPrompt) return;
++    final draft = _input.text;
++    if (draft.trim().isEmpty) return;
++    final client = ref.read(activeConnectionProvider).value?.client;
++    final sessionId = ref.read(currentSessionProvider);
++    final selection = sessionId == null ? ref.read(pendingModelProvider) : ref.read(chatProvider(sessionId)).model;
++    final effective = selection ?? ref.read(currentModelCatalogProvider)?.defaultSelection;
++    if (client == null || effective == null) {
++      _composerToast(appL10n.chatEnhancePromptFailed);
++      return;
++    }
++    final draftKey = _draftKey;
++    setState(() => _enhancingPrompt = true);
++    try {
++      final enhanced = await enhancePromptWithModel(client, draft: draft, selection: effective);
++      if (!mounted || _draftKey != draftKey) return;
++      _input.value = TextEditingValue(text: enhanced, selection: TextSelection.collapsed(offset: enhanced.length));
++      _focus.requestFocus();
++    } on PromptEnhanceException catch (e) {
++      if (!mounted) return;
++      _composerToast(
++        e.failure == PromptEnhanceFailure.timeout ? appL10n.chatEnhancePromptTimeout : appL10n.chatEnhancePromptFailed,
++        actionLabel: appL10n.commonRetry,
++        onAction: _enhancePrompt,
++      );
++    } on Object catch (_) {
++      if (!mounted) return;
++      _composerToast(appL10n.chatEnhancePromptFailed, actionLabel: appL10n.commonRetry, onAction: _enhancePrompt);
++    } finally {
++      if (mounted) setState(() => _enhancingPrompt = false);
++    }
++  }
++
+   Future<void> _showModelSheet() {
+     final sessionId = ref.read(currentSessionProvider);
+     final selection = sessionId == null ? ref.read(pendingModelProvider) : ref.read(chatProvider(sessionId)).model;
+@@ -2552,6 +2592,11 @@
+                               isDesktop && connected ? () => ref.read(desktopClipboardProvider).hasAttachment() : null,
+                           onStop: _stop,
+                           hasAttachments: _drafts.isNotEmpty,
++                          accessory: PromptEnhanceButton(
++                            controller: _input,
++                            busy: _enhancingPrompt,
++                            onPressed: _enhancePrompt,
++                          ),
+                           leading: TextFieldTapRegion(
+                             groupId: _composerGroup,
+                             child: AttachButton(
+
+diff --git a/app/lib/ui/theme/app_icons.dart b/app/lib/ui/theme/app_icons.dart
+--- a/app/lib/ui/theme/app_icons.dart
++++ b/app/lib/ui/theme/app_icons.dart
+@@ -323,6 +323,9 @@
+   /// 文件还在生成。
+   static const generating = DshGlyphs.sparkle;
+ 
++  /// 输入框旁的「增强提示词」按钮。
++  static const enhancePrompt = DshGlyphs.magicWand;
++
+   // ── 图像与视频生成(docs/design/media-generation.md)──────────────
+   /// ＋ 面板的「生成」磁贴、设置 › 图像与视频。
+   static const generateMedia = DshGlyphs.magicWand;
+
+diff --git a/app/lib/state/prompt_enhance.dart b/app/lib/state/prompt_enhance.dart
+new file mode 100644
+--- /dev/null
++++ b/app/lib/state/prompt_enhance.dart
+@@ -0,0 +1,143 @@
++// 提示词增强：把输入框里的草稿改写成清晰、自包含、可直接执行的提示词。
++//
++// 模型调用走 DSH 本身：建一个临时会话，设成当前会话选中的
++// provider / model / reasoningEffort，发增强指令，等它回复，然后把临时会话删掉。
++// 当前对话不受影响 —— 增强结果只回填输入框，不发送。
++
++import 'dart:async';
++
++import 'package:dsh_client/dsh_client.dart';
++
++/// 增强指令：保留原意、语言与所有具体事实；补全目标、约束、步骤与输出格式；
++/// 缺失的关键信息用占位符标出；只输出提示词本身。
++const promptEnhanceInstructions = '''
++你是提示词增强助手。用户会给你一段「草稿」，请把它改写成一条清晰、自包含、可直接执行的提示词。
++
++规则：
++1. 保留原意与语言（原文是什么语言就用什么语言），不要翻译。
++2. 原稿里的所有具体事实必须原样保留：名称、路径、数字、版本、标识符、要求。
++3. 补全目标、约束、步骤与期望的输出格式；原稿隐含的可以写明，但不得凭空编造。
++4. 原稿没有提供的关键信息用尖括号占位符标出，例如 <目标文件路径>、<端口>。
++5. 只输出增强后的提示词文本：不要解释、不要前言、不要代码围栏、不要额外评论。
++6. 这是纯文本改写任务，不要调用任何工具。
++
++草稿：
++''';
++
++/// 把 [draft] 包进增强指令。
++String buildPromptEnhanceMessage(String draft) => '$promptEnhanceInstructions\n$draft\n';
++
++/// 增强失败的原因。
++enum PromptEnhanceFailure { timeout, empty, unavailable }
++
++/// [enhancePromptWithModel] 失败时抛出。
++class PromptEnhanceException implements Exception {
++  const PromptEnhanceException(this.failure);
++  final PromptEnhanceFailure failure;
++  @override
++  String toString() => 'PromptEnhanceException(${failure.name})';
++}
++
++/// 用 [selection] 的模型（provider / model / reasoningEffort）增强 [draft]，
++/// 返回增强后的提示词文本。
++///
++/// 通过临时会话调用 DSH 宿主上的模型：建会话 → 设成当前模型 → 发指令 →
++/// 等回复 → 删会话。当前对话不受影响。
++Future<String> enhancePromptWithModel(
++  DshClient client, {
++  required String draft,
++  required ModelSelection selection,
++  Duration timeout = const Duration(seconds: 90),
++}) async {
++  final created = await client.createSession();
++  final tempId = created.sessionId;
++  if (tempId.isEmpty) throw const PromptEnhanceException(PromptEnhanceFailure.unavailable);
++  try {
++    await client.setModelResult(
++      tempId,
++      provider: selection.provider,
++      model: selection.model,
++      reasoningEffort: selection.reasoningEffort,
++    );
++    await client.prompt(tempId, buildPromptEnhanceMessage(draft));
++    Object? waited;
++    try {
++      waited = await client
++          .rpc
++          .call(
++            'session/wait',
++            {
++              'request': {'sessionId': tempId, 'timeoutMs': timeout.inMilliseconds, 'maxMessages': 12},
++            },
++            timeout + const Duration(seconds: 10),
++          )
++          .timeout(timeout + const Duration(seconds: 20));
++    } on TimeoutException {
++      throw const PromptEnhanceException(PromptEnhanceFailure.timeout);
++    }
++    if (promptEnhanceTimedOut(waited)) {
++      throw const PromptEnhanceException(PromptEnhanceFailure.timeout);
++    }
++    final text = promptEnhanceResultText(waited);
++    if (text == null) throw const PromptEnhanceException(PromptEnhanceFailure.empty);
++    return text;
++  } finally {
++    unawaited(discardTempSession(client, tempId));
++  }
++}
++
++/// `session/wait` 的结果是不是超时（reason 为 `timeout`）。
++bool promptEnhanceTimedOut(Object? waited) => _map(waited)['reason'] == 'timeout';
++
++/// 从 `session/wait` 的 `output.records` 里取最新一条带文本的助手消息。
++///
++/// records 是新到旧排列（服务端从高 seq 往低走）；跳过只有工具调用的消息。
++String? promptEnhanceResultText(Object? waited) {
++  final value = _map(waited);
++  if (value['reason'] != 'idle') return null;
++  final output = _map(value['output']);
++  for (final record in _list(output['records'])) {
++    final event = SessionLogEvent.fromJson(_map(record)['event']);
++    if (event is! AssistantMessageEvent) continue;
++    final text = stripPromptEnhanceFence(event.message.text);
++    if (text.isNotEmpty) return text;
++  }
++  return null;
++}
++
++/// 去掉模型包住整段回复的代码围栏（``` 或 ```markdown）。
++String stripPromptEnhanceFence(String raw) {
++  var text = raw.trim();
++  if (text.length > 6 && text.startsWith('```') && text.endsWith('```')) {
++    final newline = text.indexOf('\n');
++    if (newline > 0) text = text.substring(newline + 1, text.length - 3).trim();
++  }
++  return text;
++}
++
++/// 用完丢掉临时会话：先停掉可能还在跑的回合，再删；删不了就归档。
++Future<void> discardTempSession(DshClient client, String sessionId) async {
++  try {
++    await client.cancel(sessionId);
++  } on Object catch (_) {
++    // 已经结束或已消失：继续走删除。
++  }
++  for (var attempt = 0; attempt < 4; attempt++) {
++    try {
++      await client.deleteSessionPermanently(sessionId);
++      return;
++    } on Object catch (_) {
++      await Future<void>.delayed(const Duration(milliseconds: 400));
++    }
++  }
++  try {
++    await client.archiveSession(sessionId, stopActivity: true);
++  } on Object catch (_) {
++    // 清理失败不影响增强结果。
++  }
++}
++
++Map<String, Object?> _map(Object? value) =>
++    value is Map ? value.cast<String, Object?>() : const <String, Object?>{};
++
++List<Object?> _list(Object? value) => value is List ? value : const <Object?>[];
+diff --git a/app/lib/ui/chat/widgets/prompt_enhance_button.dart b/app/lib/ui/chat/widgets/prompt_enhance_button.dart
+new file mode 100644
+--- /dev/null
++++ b/app/lib/ui/chat/widgets/prompt_enhance_button.dart
+@@ -0,0 +1,63 @@
++// 输入框旁那颗「增强提示词」按钮：把草稿改写成清晰、自包含、可直接执行的提示词。
++
++import 'package:flutter/material.dart';
++
++import '../../../l10n/l10n.dart';
++import '../../theme/app_icons.dart';
++
++/// 输入框旁 40×40 的「增强提示词」按钮。
++///
++/// 草稿为空时禁用；请求期间显示进度并挡住重复点击。
++class PromptEnhanceButton extends StatelessWidget {
++  const PromptEnhanceButton({
++    super.key,
++    required this.controller,
++    required this.busy,
++    required this.onPressed,
++  });
++
++  final TextEditingController controller;
++  final bool busy;
++  final VoidCallback? onPressed;
++
++  static const size = 40.0;
++
++  @override
++  Widget build(BuildContext context) {
++    final l10n = context.l10n;
++    final scheme = Theme.of(context).colorScheme;
++    return ValueListenableBuilder<TextEditingValue>(
++      valueListenable: controller,
++      builder: (context, value, _) {
++        final enabled = !busy && onPressed != null && value.text.trim().isNotEmpty;
++        return Semantics(
++          button: true,
++          enabled: enabled,
++          label: l10n.chatEnhancePrompt,
++          child: Tooltip(
++            message: l10n.chatEnhancePrompt,
++            child: InkResponse(
++              onTap: enabled ? onPressed : null,
++              radius: size / 2,
++              child: SizedBox.square(
++                dimension: size,
++                child: Center(
++                  child: busy
++                      ? const SizedBox.square(
++                          dimension: 18,
++                          child: CircularProgressIndicator(strokeWidth: 2),
++                        )
++                      : Icon(
++                          AppIcons.enhancePrompt,
++                          size: 20,
++                          color: scheme.onSurface.withValues(alpha: enabled ? 0.72 : 0.28),
++                        ),
++                ),
++              ),
++            ),
++          ),
++        );
++      },
++    );
++  }
++}

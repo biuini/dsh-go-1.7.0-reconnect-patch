@@ -22,7 +22,7 @@ diff --git a/app/lib/ui/chat/chat_screen.dart b/app/lib/ui/chat/chat_screen.dart
  import 'widgets/attachments.dart';
  import 'widgets/notice_row.dart';
  import 'widgets/permission_pill.dart';
-+import 'widgets/thinking_pill.dart';
++import 'widgets/thinking_mode_pill.dart';
  import 'widgets/plus_panel.dart';
  import 'widgets/quote_chip.dart';
  import 'widgets/send_mode.dart';
@@ -85,10 +85,10 @@ diff --git a/app/lib/ui/chat/chat_screen.dart b/app/lib/ui/chat/chat_screen.dart
    }
 
 
-diff --git a/app/lib/ui/chat/widgets/thinking_pill.dart b/app/lib/ui/chat/widgets/thinking_pill.dart
+diff --git a/app/lib/ui/chat/widgets/thinking_mode_pill.dart b/app/lib/ui/chat/widgets/thinking_mode_pill.dart
 new file mode 100644
 --- /dev/null
-+++ b/app/lib/ui/chat/widgets/thinking_pill.dart
++++ b/app/lib/ui/chat/widgets/thinking_mode_pill.dart
 @@ -0,0 +1,149 @@
 +// SPDX-FileCopyrightText: 2026 CikeSeven
 +// SPDX-License-Identifier: MIT

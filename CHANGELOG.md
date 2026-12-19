@@ -3,7 +3,47 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
-## v2.1.1-r18 — 思考模式胶囊（补丁 0009）
+## v2.1.1-r19 — 提示词增强（补丁 0010）+ 0009 文件名修复
+
+### 提示词增强（0010）
+
+输入框旁（发送键左边那颗 40dp 小件）加一颗「增强提示词」按钮：
+
+- 草稿为空时禁用；点一下用**当前会话的模型**（provider / model / reasoningEffort）
+  把草稿改写成清晰、自包含、可直接执行的提示词，并回填到输入框 —— **不发送**。
+- 请求期间按钮变转圈并挡住重复点击；成功后输入框拿到焦点，草稿随输入框监听自动保存。
+- 失败或超时：原草稿一个字不动，弹出带「重试」的错误提示，可原地重试。
+- 请求返回时若已切走会话/草稿，结果丢弃。
+
+模型调用走 DSH 自己：建一个临时会话（`session/create`）→ 设成当前选中的模型
+（`session/selectModel`）→ 发增强指令（`session/prompt`）→ 等它说完
+（`session/wait`）→ 取最新一条带文本的助手消息 → 把临时会话删掉（删不了就归档）。
+当前对话不受影响，也不新建任何模型配置。
+
+改动：新增 `app/lib/state/prompt_enhance.dart`、
+`app/lib/ui/chat/widgets/prompt_enhance_button.dart`；`chat_screen.dart`（按钮入口 +
+请求状态 + 回填）、`app_icons.dart`（图标）、6 个 `chat_*.arb`（三条新文案：
+`chatEnhancePrompt` / `chatEnhancePromptFailed` / `chatEnhancePromptTimeout`）。
+
+### 0009 改名修复
+
+r18 构建在 `Fetch and patch` 步骤失败：`app/lib/ui/chat/widgets/thinking_pill.dart`
+这个文件名**上游 v2.1.1 已经有**（它是「思考过程」的展示组件）。r18 的 0009 被 CI 报
+`would create the file ... which already exists` 而跳过。本版把 0009 的新文件改名为
+`thinking_mode_pill.dart` 并同步 import，补丁照常应用。
+
+### 验证
+
+两条链（含 root `0001+0003+0004+0005+0006+0007+0008+0009+0010`，无 root 去掉 `0003`）
+在 v2.1.1 源码上 `--fuzz=0` 零冲突、零 `.rej`；`l10n_merge.py --check` 通过
+（3 parts / 944 keys）；括号平衡。**未验证**：本机无 Flutter SDK，编译靠 CI。
+
+**版本**：`v2.1.1-r19`，一个 Release 两个包（`-root` / `-noroot`）。
+
+## v2.1.1-r18 — 思考模式胶囊（补丁 0009，未出包：文件名与上游冲突）
+
+> 构建在 Fetch and patch 步骤失败（`thinking_pill.dart` 已存在于上游）。见 r19。
+
 
 **新功能**：在输入框上方的胶囊行里加了一颗**思考模式胶囊**。
 

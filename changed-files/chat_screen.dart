@@ -52,6 +52,7 @@ import '../../state/mention_state.dart';
 import '../../state/models_state.dart';
 import '../../state/new_chat_modes.dart';
 import '../../state/notify_state.dart' show isViewedChat, viewedChatProvider;
+import '../../state/prompt_enhance.dart';
 import '../../state/session_search.dart' show folderLabel;
 import '../../state/reply_versions_state.dart';
 import '../../state/safe_mode_state.dart';
@@ -121,7 +122,8 @@ import 'widgets/activity_strip.dart';
 import 'widgets/attachments.dart';
 import 'widgets/notice_row.dart';
 import 'widgets/permission_pill.dart';
-import 'widgets/thinking_pill.dart';
+import 'widgets/prompt_enhance_button.dart';
+import 'widgets/thinking_mode_pill.dart';
 import 'widgets/plus_panel.dart';
 import 'widgets/quote_chip.dart';
 import 'widgets/send_mode.dart';
@@ -244,6 +246,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
   double? _keyboardInset;
   final _composerGroup = Object();
   bool _fullscreenDraft = false;
+  /// 正在等模型返回增强后的提示词。
+  bool _enhancingPrompt = false;
 
   void _setDraftEditor(bool open) {
     if (open && _voice.active) return;
@@ -1734,6 +1738,42 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     _focus.requestFocus();
   }
 
+  /// 提示词增强：把输入框里的草稿交给当前模型改写成可直接执行的提示词，
+  /// 成功只回填输入框（不发送）；失败保留原文并给出重试。
+  Future<void> _enhancePrompt() async {
+    if (_enhancingPrompt) return;
+    final draft = _input.text;
+    if (draft.trim().isEmpty) return;
+    final client = ref.read(activeConnectionProvider).value?.client;
+    final sessionId = ref.read(currentSessionProvider);
+    final selection = sessionId == null ? ref.read(pendingModelProvider) : ref.read(chatProvider(sessionId)).model;
+    final effective = selection ?? ref.read(currentModelCatalogProvider)?.defaultSelection;
+    if (client == null || effective == null) {
+      _composerToast(appL10n.chatEnhancePromptFailed);
+      return;
+    }
+    final draftKey = _draftKey;
+    setState(() => _enhancingPrompt = true);
+    try {
+      final enhanced = await enhancePromptWithModel(client, draft: draft, selection: effective);
+      if (!mounted || _draftKey != draftKey) return;
+      _input.value = TextEditingValue(text: enhanced, selection: TextSelection.collapsed(offset: enhanced.length));
+      _focus.requestFocus();
+    } on PromptEnhanceException catch (e) {
+      if (!mounted) return;
+      _composerToast(
+        e.failure == PromptEnhanceFailure.timeout ? appL10n.chatEnhancePromptTimeout : appL10n.chatEnhancePromptFailed,
+        actionLabel: appL10n.commonRetry,
+        onAction: _enhancePrompt,
+      );
+    } on Object catch (_) {
+      if (!mounted) return;
+      _composerToast(appL10n.chatEnhancePromptFailed, actionLabel: appL10n.commonRetry, onAction: _enhancePrompt);
+    } finally {
+      if (mounted) setState(() => _enhancingPrompt = false);
+    }
+  }
+
   Future<void> _showModelSheet() {
     final sessionId = ref.read(currentSessionProvider);
     final selection = sessionId == null ? ref.read(pendingModelProvider) : ref.read(chatProvider(sessionId)).model;
@@ -2552,6 +2592,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
                               isDesktop && connected ? () => ref.read(desktopClipboardProvider).hasAttachment() : null,
                           onStop: _stop,
                           hasAttachments: _drafts.isNotEmpty,
+                          accessory: PromptEnhanceButton(
+                            controller: _input,
+                            busy: _enhancingPrompt,
+                            onPressed: _enhancePrompt,
+                          ),
                           leading: TextFieldTapRegion(
                             groupId: _composerGroup,
                             child: AttachButton(

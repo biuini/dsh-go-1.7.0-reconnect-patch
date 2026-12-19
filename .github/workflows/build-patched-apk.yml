@@ -29,8 +29,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.1.1-r18
-  RELEASE_TITLE: 'DSH Go 2.1.1-r18 断连恢复 + 厂商分区与搜索 + 思考模式胶囊（含 Root / 无 Root 双包）'
+  RELEASE_TAG: v2.1.1-r19
+  RELEASE_TITLE: 'DSH Go 2.1.1-r19 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强（含 Root / 无 Root 双包）'
 
 jobs:
   apk:
@@ -45,13 +45,13 @@ jobs:
         include:
           # With the KernelSU / Magisk root backend (0003).
           - variant: root
-            apk_name: dsh-go-2.1.1-arm64-r18-root.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch'
+            apk_name: dsh-go-2.1.1-arm64-r19-root.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.1.1-arm64-r18-noroot.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch'
+            apk_name: dsh-go-2.1.1-arm64-r19-noroot.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch'
             l10n: 'true'
     steps:
       # persist-credentials stays on: the last step pushes the merged SHA256SUMS
@@ -156,7 +156,7 @@ jobs:
           # A patch that adds a string but forgets its ARB change compiles locally
           # only by accident of a stale gen/ tree; catch it here with the getter
           # the UI actually calls.
-          for key in viewModelVendorGroup viewModelSearchHint; do
+          for key in viewModelVendorGroup viewModelSearchHint chatEnhancePrompt; do
             grep -q "$key" lib/l10n/gen/app_localizations.dart \
               || { echo "::error::L10n is missing $key — does the patch carry its ARB change?" >&2; exit 1; }
           done
@@ -303,6 +303,7 @@ jobs:
           - 选择模型：厂商分区可折叠、跨渠道搜索模型名与渠道名（0004 + 0005 + 0006）
           - 启动：链接转换做完后不再永久跳过 tawcroot（0007）；空 l2s store 不再遍历整个 rootfs（0008）
           - 思考模式：输入框上方胶囊行加一颗「思考模式」胶囊，点开直接换档（0009）
+          - 提示词增强：输入框旁一颗增强按钮，用当前模型把草稿改写成可直接执行的提示词（0010）
 
           签名固定（CN=DSH Go Patched）：本仓库 r9 及之后的版本可直接覆盖升级，不必卸载。
           与上游正式包签名不同，互装需卸载。
