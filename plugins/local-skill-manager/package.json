@@ -1,0 +1,60 @@
+{
+  "name": "local-skill-manager",
+  "version": "0.4.4",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "技能管理",
+      "en": "Skill Manager"
+    },
+    "icon": "skill",
+    "contributes": {
+      "panels": [
+        {
+          "id": "skills",
+          "title": {
+            "zh": "技能管理",
+            "en": "Skills"
+          },
+          "icon": "skill",
+          "placement": [
+            "plugin"
+          ]
+        },
+        {
+          "id": "dupes",
+          "title": {
+            "zh": "重复技能",
+            "en": "Duplicates"
+          },
+          "icon": "archive",
+          "placement": [
+            "plugin"
+          ]
+        },
+        {
+          "id": "skill",
+          "title": {
+            "zh": "技能详情",
+            "en": "Skill Detail"
+          },
+          "icon": "document",
+          "placement": [
+            "plugin"
+          ]
+        }
+      ]
+    }
+  }
+}

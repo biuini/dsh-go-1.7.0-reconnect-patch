@@ -29,8 +29,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.1.2-r20
-  RELEASE_TITLE: 'DSH Go 2.1.2-r20 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强（含 Root / 无 Root 双包）'
+  RELEASE_TAG: v2.1.2-r21
+  RELEASE_TITLE: 'DSH Go 2.1.2-r21 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 预装模型管理/技能管理（含 Root / 无 Root 双包）'
 
 jobs:
   apk:
@@ -45,12 +45,12 @@ jobs:
         include:
           # With the KernelSU / Magisk root backend (0003).
           - variant: root
-            apk_name: dsh-go-2.1.2-arm64-r20-root.apk
+            apk_name: dsh-go-2.1.2-arm64-r21-root.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.1.2-arm64-r20-noroot.apk
+            apk_name: dsh-go-2.1.2-arm64-r21-noroot.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch'
             l10n: 'true'
     steps:
@@ -119,6 +119,17 @@ jobs:
           else
             echo 'companion pack: absent (build without it)'
           fi
+          ( cd upstream && python3 tooling/check_runtime_bundle.py arm64 )
+
+      # The two native plugins ride in the runtime rootfs itself: the files live
+      # under opt/dsh-go/plugins/ and the app overlay inserts them by path, so
+      # they load on every profile (fresh install and upgrade alike) without a
+      # marketplace round trip. Their manifests are pinned to the plugin page
+      # only (no composer capsule / plus-panel entry).
+      - name: Preinstall native plugins into runtime rootfs
+        run: |
+          set -euo pipefail
+          python3 scripts/inject-plugins.py upstream/runtime/out/arm64-v8a
           ( cd upstream && python3 tooling/check_runtime_bundle.py arm64 )
 
       - uses: actions/setup-java@v4
@@ -252,7 +263,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - "${{ matrix.apk_name }}" <<'PY'
-          import sys, zipfile
+          import json, sys, zipfile
           apk = sys.argv[1]
           with zipfile.ZipFile(apk) as z:
               names = z.namelist()
@@ -262,6 +273,10 @@ jobs:
                   assert required in names, f'missing {required}'
               libs = [n for n in names if n.endswith('/libapp.so')]
               assert libs and z.getinfo(libs[0]).file_size > 10_000_000, 'libapp.so missing/too small'
+              manifest = json.loads(z.read('assets/runtime/manifest.json'))
+              assert manifest.get('preinstalledPlugins') == [
+                  'dsh-go-model-organizer', 'local-skill-manager',
+              ], 'preinstalled plugins missing from runtime manifest'
               print(f'APK verified: {len(names)} entries, libapp.so={z.getinfo(libs[0]).file_size}')
           PY
           "$ANDROID_HOME/build-tools/36.0.0/aapt2" dump badging "${{ matrix.apk_name }}" | sed -n '1p'
@@ -304,6 +319,8 @@ jobs:
           - 启动：链接转换做完后不再永久跳过 tawcroot（0007）；空 l2s store 不再遍历整个 rootfs（0008）
           - 思考模式：输入框上方胶囊行加一颗「思考模式」胶囊，点开直接换档（0009）
           - 提示词增强：输入框旁一颗增强按钮，用当前模型把草稿改写成可直接执行的提示词（0010）
+          - 预装「模型管理」：五大类模型列表、渠道筛选/启停/排序、通断测试、批量清理、报错翻译（插件页）
+          - 预装「技能管理」：技能分类、一键启用、更新检查、重复技能清理（插件页）
 
           签名固定（CN=DSH Go Patched）：本仓库 r9 及之后的版本可直接覆盖升级，不必卸载。
           与上游正式包签名不同，互装需卸载。

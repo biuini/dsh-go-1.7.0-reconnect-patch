@@ -3,6 +3,45 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.1.2-r21 — 预装「模型管理」「技能管理」原生插件（双包）
+
+**基线**：上游 `v2.1.2` 不变；补丁链 `0001+…+0010` 不变。
+
+两个 dsh-go 原生插件直接打进 runtime rootfs，不依赖插件市场，装包即用。入口只在
+「插件」页（`panels[].placement = ["plugin"]`），不占用输入框上方胶囊行和「＋」面板：
+
+- **模型管理** `dsh-go-model-organizer@0.4.4`（MIT，来源
+  [FXT8-8-8/dsh-go-model-organizer](https://github.com/FXT8-8-8/dsh-go-model-organizer)，
+  npm tarball SHA-256 `4ddbe6517f27d41397e47520510fb0b6493636b36dc4025051df1d3fabdbf050`）：
+  五大类分组、渠道筛选/启停/排序、一键切换、通断测试、批量清理、报错翻译。
+  manifest 去掉 `composer.actions`，`models` / `err` 两个面板 placement 固定 `["plugin"]`。
+- **技能管理** `local-skill-manager@0.4.4`（本仓库 `plugins/local-skill-manager/`）：
+  技能分类、一键启用、更新检查、重复技能清理。manifest 去掉 `composer.tools`，
+  `skills` / `dupes` / `skill` 三个面板 placement 固定 `["plugin"]`。
+
+落地方式：`scripts/inject-plugins.py` 在 CI 提取官方 runtime 后流式重写
+`rootfs-arm64-v8a.tar.xz`：
+
+- 插件文件放到 `opt/dsh-go/plugins/<name>/`
+- `etc/dsh-app/dsh-web.patch.yml` 的 `- insert:` 追加两条按路径加载的条目
+  （与 `dsh-go-bridge` 同一机制，每次启动生效，不依赖用户 profile）
+- 更新 `manifest.json` 的 `rootfsBytes` / `rootfsSha256` / `tarBytes` / `tarSha256` /
+  `uncompressedBytes` / `entries`，并写入 `preinstalledPlugins`
+
+### 本机核验（对官方 2.1.2 APK 的 runtime 实跑）
+
+- `python3 scripts/inject-plugins.py <runtime/out/arm64-v8a>`：rootfs 201,202,480 →
+  201,266,228 字节；条目 dir 6724→6729、file 31444→31453、symlink 1681 不变
+- `python3 tooling/check_runtime_bundle.py arm64`：
+  `runtime verified: arm64 (arm64-v8a), schema 1, 5 files`
+- 改后的 `dsh-web.patch.yml` 用 YAML 解析 0 错误，insert 列表含
+  `dsh-go-model-organizer`、`local-skill-manager`
+- 两个插件 `package.json` 经 dsh-go-bridge `parseManifest()` 校验 `valid=true`，
+  panels 全部为 `plugin`，`composer.actions` / `composer.tools` 为空
+- 重复执行脚本为 no-op（`already injected`）
+
+**未验证**：本机无 Flutter SDK，APK 由 CI 构建；真机安装与插件面板渲染需装包后确认。
+
 ## v2.1.2-r20 — 同步上游 v2.1.2（双包）
 
 **基线**：`v2.1.1` → **`v2.1.2`**（2026-12-19）。
