@@ -38,6 +38,14 @@ r18 构建在 `Fetch and patch` 步骤失败：`app/lib/ui/chat/widgets/thinking
 在 v2.1.1 源码上 `--fuzz=0` 零冲突、零 `.rej`；`l10n_merge.py --check` 通过
 （3 parts / 944 keys）；括号平衡。**未验证**：本机无 Flutter SDK，编译靠 CI。
 
+### 构建产物
+
+构建 run `50430149961`：两个 APK job 都成功；checksums job 的「Commit if it changed」
+因 main 被后续提交领先而非快进失败，已手动把 release 的合并 `SHA256SUMS` 提交回仓库。
+
+- `-root.apk`：291,043,933 字节 / `6140b77882d832d2e3e59c0b0c18868c834118a25bb60ac53dc0fb5b96c71686`
+- `-noroot.apk`：291,039,837 字节 / `860c5c50e8cbd07b457320c14ccd0106c52768b3ae7d9f3b0c7b2f26f265b152`
+
 **版本**：`v2.1.1-r19`，一个 Release 两个包（`-root` / `-noroot`）。
 
 ## v2.1.1-r18 — 思考模式胶囊（补丁 0009，未出包：文件名与上游冲突）
@@ -121,8 +129,8 @@ Agent 后端、新增日/俄/西/韩四语界面、Windows 桌面端剪贴板与
 **未验证**：本机无 Flutter SDK，编译靠 CI 把关。
 
 **版本**：`v2.1.0-r16`，一个 Release 两个包：
-`-root.apk` 288,421,684 字节 / `af7ce547f93508c1…898eab55d8`，
-`-noroot.apk` 288,421,684 字节 / `9ff96414ebc44c5c…db302be9`。
+`-root.apk` 288,421,684 字节 / `816ecebfbeec6f88…66b62032f`，
+`-noroot.apk` 288,421,684 字节 / `0a5805c8f54885c7…16c2c4fc0`。
 两个包大小相同是正常的：`0003` 只改 Kotlin 代码、不增删 native 库。
 
 构建运行 `50042657157`，root / noroot / checksums 三个 job 全部成功。
