@@ -1,6 +1,6 @@
-# DSH Go 2.1.0 非官方修补（断连恢复 + Root 通道 + 模型厂商分组 + 启动提速）
+# DSH Go 2.1.1 非官方修补（断连恢复 + Root 通道 + 模型厂商分组 + 启动提速）
 
-本仓库对 **DSH Go 2.1.0** 做若干修补，并提供据此构建的 ARM64 APK。
+本仓库对 **DSH Go 2.1.1** 做若干修补，并提供据此构建的 ARM64 APK。
 
 ## 装哪个
 
@@ -11,7 +11,7 @@
 | `-root.apk` | `0001+0003+0004+0005+0006+0007+0008` | Shizuku / 自连 ADB / KernelSU·Magisk |
 | `-noroot.apk` | `0001+0004+0005+0006+0007+0008` | 只有 Shizuku / 自连 ADB |
 
-两者内容相同，只差 `0003` root 后端；动效都与上游 2.1.0 一致（120 Hz 满帧）。
+两者内容相同，只差 `0003` root 后端；动效都与上游 2.1.1 一致（120 Hz 满帧）。
 
 已弃用：
 
@@ -47,14 +47,14 @@
   依赖 `0005`。`v1.8.2-r5` 与 `v1.8.2-r6` 都包含它。
 - `0008` **启动提速**：l2s store 目录存在但为空时也走快速路径。PRoot 搬完最后一个链接名会
   留下空目录 `root/.l2s`，旧判定只要目录存在就完整遍历 rootfs —— 实测 78 个链接花 18.7 秒
-  （`nuclei-templates` 有 14965 个文件）。`v2.1.0-r16` 包含它。
+  （`nuclei-templates` 有 14965 个文件）。`v2.1.1-r17` 包含它。
 - `0007` **启动修复**：tawcroot 的失败记录只在「切回 PRoot 的链接转换还没做完」时生效；
   转换做完后清掉它、重新尝试 tawcroot。解决 rootfs 里有大目录（实测 14965 个文件的
   `nuclei-templates`）时转换耗时 19 秒、之后永久停在 PRoot 的问题
   （PRoot 开盘 26 秒，tawcroot 只要 6–9 秒）。`v1.8.2-r9` 与 `v1.8.2-r10` 包含它。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
-最新版本 `v2.1.0-r16`（同版双包）由
+最新版本 `v2.1.1-r17`（同版双包）由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -63,8 +63,8 @@
 | 项 | 值 |
 | --- | --- |
 | 上游项目 | https://github.com/ccch1mneyyy/dsh-go |
-| 基线版本 | `v2.1.0`（2026-12-17 发布） |
-| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v2.1.0` |
+| 基线版本 | `v2.1.1`（2026-12-18 发布） |
+| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v2.1.1` |
 | 源码包 SHA-256 | `117928e71cfabcf87f01ddd2ff68c12f9034643f02eaa8a727ccb97260b5f9a1` |
 | 上游许可 | GNU AGPL-3.0（见 [LICENSE](LICENSE)） |
 | 上游作者 | ccch1mneyyy 及贡献者 |
@@ -201,18 +201,17 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 > 现在仓库里**最新可用**的是 `v1.8.2-r5`（含 root）与 `v1.8.2-r6`（无 root）。
 > 两者签名各不相同，互相升级要卸载一次。
 
-### v2.1.0-r16（当前推荐，一个 Release 两个包）
+### v2.1.1-r17（当前推荐，一个 Release 两个包）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.1.0-r16>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.1.1-r17>
 
 | 项 | `-root` | `-noroot` |
 | --- | --- | --- |
-| 文件名 | `dsh-go-2.1.0-arm64-r16-root.apk` | `dsh-go-2.1.0-arm64-r16-noroot.apk` |
+| 文件名 | `dsh-go-2.1.1-arm64-r17-root.apk` | `dsh-go-2.1.1-arm64-r17-noroot.apk` |
 | 含补丁 | `0001+0003+0004+0005+0006+0007+0008` | `0001+0004+0005+0006+0007+0008` |
 | Android Shell | Shizuku / 自连 ADB / KernelSU·Magisk | 只有 Shizuku / 自连 ADB |
 | 签名 | `CN=DSH Go Patched`（SHA-256 `44:0E:F4:87…33:21:AE`） | 同左 |
-| 大小 | 288,421,684 字节 | 288,421,684 字节 |
-| SHA-256 | `af7ce547f93508c160b421f1457e93070f872dc3dc6138ab03035d898eab55d8` | `9ff96414ebc44c5cc47c0aae90b6128075440c0737c00998d779bdafdb302be9` |
+| 大小 / SHA-256 | 见该 Release 的 `SHA256SUMS`（构建后回填） | 同左 |
 
 两个 APK 挂在同一个 Release 下。
 
@@ -253,7 +252,7 @@ Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v
 | SHA-256 | `fd7ecf0c78ec39b284a5a17d0717bc19218494213466ae6584e7800ac9b07c6a` |
 | 状态 | **已弃用** — 含 `0002`，高刷屏掉帧；无 root 需求请改用 `v1.8.2-r2` |
 
-### v1.8.1-r3–r6、v1.8.2-r1–r6、v1.8.2-r9–r13、v1.9.2-r14、v2.0.0-r15（已弃用）
+### v1.8.1-r3–r6、v1.8.2-r1–r6、v1.8.2-r9–r13、v1.9.2-r14、v2.0.0-r15、v2.1.0-r16（已弃用）
 
 - `v1.8.1-r3`–`r6`：基线是上游 1.8.1。
 - `v1.8.2-r1`–`r6`：基线是上游 1.8.2，但**签名各不相同**（那时还没有固定密钥），
