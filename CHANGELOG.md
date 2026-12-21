@@ -3,6 +3,15 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## 未发布 — 0012 AI 对话控制基础层
+
+- 新增 `SourceRef`、`ContextProfile`、`ContextSnapshot`、`ModelComparisonRun`、`MemoryItem`、
+  `ActionItem` 客户端领域模型，并从 `dsh_client.dart` 导出。
+- 上下文快照排除指定消息、将固定消息排在候选来源前并按来源键去重；多个模型请求引用同一快照 ID。
+- 记忆及行动项初始为 `proposed`，仅调用 `confirm()` 后进入 `active` / `confirmed`。
+- 验证：补丁在干净 v2.2.0 客户端源码副本上以 `patch -p1 --fuzz=0` 应用；结果与 `changed-files/` 参照件逐字节一致。
+- Dart 测试未运行：当前环境没有 Dart/Flutter SDK。补丁不包含 App UI、Host RPC、持久化或模型执行器。
+
 ## v2.2.0-r24 — 修复 Agent 卸载（unknown op uninstall）+ 卸载时清空聊天与凭据（双包）
 
 **问题**：r23 的卸载请求返回 `unknown op uninstall`。原因：APK 里打包的 runtime rootfs
