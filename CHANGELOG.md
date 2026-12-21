@@ -3,6 +3,46 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.2.0-r23 — 同步上游 v2.2.0 + Agent 可卸载（双包）
+
+**基线**：`v2.1.2` → **`v2.2.0`**（2026-12-20）。补丁链：
+
+- root：`0001+0003+0004+0005+0006+0007+0008+0009+0010+0011`
+- 无 root：`0001+0004+0005+0006+0007+0008+0009+0010+0011`
+
+上游 2.2.0 是一次跨网协同与插件生态升级：蜂巢自建盲中继、WebRTC P2P 直连、内置
+DSH Remote 接入与桌面端 SSH 蜂巢；原生插件协议升级到 NA v1.5，外部 Agent 对话页
+UI 平权；多后端 MCP 共享与插件门控的 Android 底层能力基建。上游已内置 Android
+Shell 的 `root` 后端，因此旧 `0003-root-shell-backend.patch` 被新的
+`0003-root-gate-unlock.patch` 取代：只解锁 `RootAccessGate`，让 root 包无需另装
+`host-root` 插件即可使用，安全模式与运行维护仍会锁定。
+
+新增 **0011 Agent 可卸载**：
+
+- 主机端：`agent-install.js` 增加 `uninstallAgent`（Claude SDK 删 `claude-sdk/`，
+  Codex/Pi 走 `npm uninstall --global`，agy 删单个二进制）；`hub.uninstall` 与
+  `commands.js` 的 `uninstall` op 复用 `install-progress` 推送进度；两套共享副本
+  （`runtime/bridge/dsh-go-bridge/lib/agents/` 与 `runtime/agent-host/lib/agents/`）
+  同步更新。
+- 客户端：`AgentChannel.uninstallBackend`、`uninstallAgentBackend`、
+  `AgentInstalls.uninstall`；Agent 设置页版本卡片增加「卸载」（带确认、进度、错误提示），
+  六个 locale 的 ARB 文案同步补齐。
+- 测试：`runtime/tests/agent-host-install.test.mjs` 新增 6 条卸载用例（npm-global
+  Codex/Pi、Claude SDK、agy、不支持的 backend），23 条全部通过。
+
+### 本机核验（v2.2.0 源码 + 官方 APK 实跑）
+
+- 源码包 SHA-256：`ccecd978746be821311d0b2c50b032644cac2c586d48f2613f8d6af310a33a`
+  （406,326,348 字节，13,892 个条目）。
+- 两条补丁链顺序 `patch -p1 --fuzz=0` 全部 OK，零 `.rej`。
+- `python3 app/tool/l10n_merge.py --check`：112 parts / 11713 keys。
+- 官方 `dsh-go-2.2.0-arm64.apk` 的 runtime 注入：`check_runtime_bundle.py arm64`
+  通过；rootfs 201,266,976 → 201,340,276 字节。
+- 新增运行时依赖：v2.2.0 的 `runtime/out-root-pty/jniLibs/arm64-v8a/libdsh-pty.so`
+  已加入 CI 提取步骤。
+
+**未验证**：APK 由 CI 构建；真机安装、Agent 卸载面板与 root 解锁表现需装包后确认。
+
 ## v2.1.2-r22 — 模型管理/技能管理加「插件」胶囊快捷入口（双包）
 
 **基线**：上游 `v2.1.2` 不变；补丁链与 r21 相同。

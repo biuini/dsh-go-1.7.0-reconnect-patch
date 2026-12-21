@@ -1,0 +1,762 @@
+diff -ruN base220/app/lib/l10n/parts/agent_backends_en.arb u220/app/lib/l10n/parts/agent_backends_en.arb
+--- a/app/lib/l10n/parts/agent_backends_en.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/agent_backends_en.arb	2026-12-21 12:01:42.922591985 +0800
+@@ -283,5 +283,16 @@
+   "agentStartupNote": "Saved per host. Switching chats or opening history won't overwrite this.",
+   "agentStartupLastUsed": "Follow last used",
+   "agentStartupLastUsedSubtitle": "Reopen whichever engine you used last",
+-  "agentStartupUnavailable": "Not currently detected"
++  "agentStartupUnavailable": "Not currently detected",
++  "agentBackendUninstall": "Uninstall",
++  "agentBackendUninstalling": "Uninstalling…",
++  "agentBackendUninstallFailed": "Uninstall failed: {detail}",
++  "@agentBackendUninstallFailed": {"placeholders": {"detail": {"type": "String"}}},
++  "agentBackendUninstalled": "{name} was uninstalled",
++  "@agentBackendUninstalled": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallTitle": "Uninstall {name}?",
++  "@agentBackendUninstallTitle": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallBody": "Removes the {name} component this app installed from this host. Chats and sign-in stay.",
++  "agentBackendUninstallNotOwned": "{name} can't be uninstalled: this app did not install it on this host.",
++  "@agentBackendUninstallNotOwned": {"placeholders": {"name": {"type": "String"}}}
+ }
+diff -ruN base220/app/lib/l10n/parts/agent_backends_es.arb u220/app/lib/l10n/parts/agent_backends_es.arb
+--- a/app/lib/l10n/parts/agent_backends_es.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/agent_backends_es.arb	2026-12-21 12:01:42.930591985 +0800
+@@ -162,5 +162,16 @@
+   "agentStartupNote": "Se guarda por host. Cambiar de chat o abrir el historial no sobrescribe este ajuste.",
+   "agentStartupLastUsed": "Seguir el último usado",
+   "agentStartupLastUsedSubtitle": "Reabrir el motor que usaste la última vez",
+-  "agentStartupUnavailable": "No detectado actualmente"
++  "agentStartupUnavailable": "No detectado actualmente",
++  "agentBackendUninstall": "Desinstalar",
++  "agentBackendUninstalling": "Desinstalando…",
++  "agentBackendUninstallFailed": "Error al desinstalar: {detail}",
++  "@agentBackendUninstallFailed": {"placeholders": {"detail": {"type": "String"}}},
++  "agentBackendUninstalled": "{name} se desinstaló",
++  "@agentBackendUninstalled": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallTitle": "¿Desinstalar {name}?",
++  "@agentBackendUninstallTitle": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallBody": "Elimina el componente {name} instalado por esta app en este host. Los chats y el inicio de sesión se conservan.",
++  "agentBackendUninstallNotOwned": "No se puede desinstalar {name}: esta app no lo instaló en este host.",
++  "@agentBackendUninstallNotOwned": {"placeholders": {"name": {"type": "String"}}}
+ }
+diff -ruN base220/app/lib/l10n/parts/agent_backends_ja.arb u220/app/lib/l10n/parts/agent_backends_ja.arb
+--- a/app/lib/l10n/parts/agent_backends_ja.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/agent_backends_ja.arb	2026-12-21 12:01:42.934591985 +0800
+@@ -162,5 +162,16 @@
+   "agentStartupNote": "ホストごとに保存されます。チャット切替や履歴の閲覧では上書きされません。",
+   "agentStartupLastUsed": "前回を継続",
+   "agentStartupLastUsedSubtitle": "前回使っていたエンジンを開き直す",
+-  "agentStartupUnavailable": "現在は未検出です"
++  "agentStartupUnavailable": "現在は未検出です",
++  "agentBackendUninstall": "アンインストール",
++  "agentBackendUninstalling": "アンインストール中…",
++  "agentBackendUninstallFailed": "アンインストールに失敗しました：{detail}",
++  "@agentBackendUninstallFailed": {"placeholders": {"detail": {"type": "String"}}},
++  "agentBackendUninstalled": "{name} をアンインストールしました",
++  "@agentBackendUninstalled": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallTitle": "{name} をアンインストールしますか？",
++  "@agentBackendUninstallTitle": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallBody": "このアプリがホストにインストールした {name} コンポーネントを削除します。チャットとログイン情報は残ります。",
++  "agentBackendUninstallNotOwned": "{name} はアンインストールできません：このアプリがこのホストにインストールしたものではありません。",
++  "@agentBackendUninstallNotOwned": {"placeholders": {"name": {"type": "String"}}}
+ }
+diff -ruN base220/app/lib/l10n/parts/agent_backends_ko.arb u220/app/lib/l10n/parts/agent_backends_ko.arb
+--- a/app/lib/l10n/parts/agent_backends_ko.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/agent_backends_ko.arb	2026-12-21 12:01:42.942591985 +0800
+@@ -162,5 +162,16 @@
+   "agentStartupNote": "호스트별로 저장되며, 채팅을 전환하거나 기록을 열어도 덮어쓰지 않습니다.",
+   "agentStartupLastUsed": "이전 사용 유지",
+   "agentStartupLastUsedSubtitle": "마지막으로 사용한 엔진으로 시작",
+-  "agentStartupUnavailable": "현재 감지되지 않음"
++  "agentStartupUnavailable": "현재 감지되지 않음",
++  "agentBackendUninstall": "제거",
++  "agentBackendUninstalling": "제거하는 중…",
++  "agentBackendUninstallFailed": "제거 실패: {detail}",
++  "@agentBackendUninstallFailed": {"placeholders": {"detail": {"type": "String"}}},
++  "agentBackendUninstalled": "{name}을(를) 제거했습니다",
++  "@agentBackendUninstalled": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallTitle": "{name}을(를) 제거할까요?",
++  "@agentBackendUninstallTitle": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallBody": "이 앱이 호스트에 설치한 {name} 구성 요소를 제거합니다. 채팅과 로그인 정보는 유지됩니다.",
++  "agentBackendUninstallNotOwned": "{name}을(를) 제거할 수 없어요: 이 앱이 이 호스트에 설치한 것이 아닙니다.",
++  "@agentBackendUninstallNotOwned": {"placeholders": {"name": {"type": "String"}}}
+ }
+diff -ruN base220/app/lib/l10n/parts/agent_backends_ru.arb u220/app/lib/l10n/parts/agent_backends_ru.arb
+--- a/app/lib/l10n/parts/agent_backends_ru.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/agent_backends_ru.arb	2026-12-21 12:01:42.946591985 +0800
+@@ -162,5 +162,16 @@
+   "agentStartupNote": "Сохраняется для каждого хоста. Смена чата или открытие истории не перезапишут настройку.",
+   "agentStartupLastUsed": "Как в прошлый раз",
+   "agentStartupLastUsedSubtitle": "Открывать последний использованный движок",
+-  "agentStartupUnavailable": "Сейчас не обнаружен"
++  "agentStartupUnavailable": "Сейчас не обнаружен",
++  "agentBackendUninstall": "Удалить",
++  "agentBackendUninstalling": "Удаление…",
++  "agentBackendUninstallFailed": "Не удалось удалить: {detail}",
++  "@agentBackendUninstallFailed": {"placeholders": {"detail": {"type": "String"}}},
++  "agentBackendUninstalled": "{name} удалён",
++  "@agentBackendUninstalled": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallTitle": "Удалить {name}?",
++  "@agentBackendUninstallTitle": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallBody": "Удаляет компонент {name}, установленный этим приложением на хосте. Чаты и вход сохраняются.",
++  "agentBackendUninstallNotOwned": "Нельзя удалить {name}: это приложение не устанавливало его на этом хосте.",
++  "@agentBackendUninstallNotOwned": {"placeholders": {"name": {"type": "String"}}}
+ }
+diff -ruN base220/app/lib/l10n/parts/agent_backends_zh.arb u220/app/lib/l10n/parts/agent_backends_zh.arb
+--- a/app/lib/l10n/parts/agent_backends_zh.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/agent_backends_zh.arb	2026-12-21 12:01:42.950591985 +0800
+@@ -283,5 +283,16 @@
+   "agentStartupNote": "按主机单独保存；临时切换聊天或打开历史会话不会覆盖此设置。",
+   "agentStartupLastUsed": "跟随上次",
+   "agentStartupLastUsedSubtitle": "启动时回到上次使用的引擎",
+-  "agentStartupUnavailable": "当前未检测到，可保留或重新选择"
++  "agentStartupUnavailable": "当前未检测到，可保留或重新选择",
++  "agentBackendUninstall": "卸载",
++  "agentBackendUninstalling": "正在卸载…",
++  "agentBackendUninstallFailed": "卸载失败：{detail}",
++  "@agentBackendUninstallFailed": {"placeholders": {"detail": {"type": "String"}}},
++  "agentBackendUninstalled": "{name} 已卸载",
++  "@agentBackendUninstalled": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallTitle": "卸载 {name}？",
++  "@agentBackendUninstallTitle": {"placeholders": {"name": {"type": "String"}}},
++  "agentBackendUninstallBody": "会从这台主机上移除已安装的 {name} 组件，聊天记录和登录凭据保留。",
++  "agentBackendUninstallNotOwned": "无法卸载 {name}：这台主机没有通过本应用安装它。",
++  "@agentBackendUninstallNotOwned": {"placeholders": {"name": {"type": "String"}}}
+ }
+diff -ruN base220/app/lib/state/agent_install_state.dart u220/app/lib/state/agent_install_state.dart
+--- a/app/lib/state/agent_install_state.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/state/agent_install_state.dart	2026-12-21 12:00:50.406592005 +0800
+@@ -1,6 +1,7 @@
+-// Agent installs running on the active Host. Kept here rather than in a page
+-// so an install outlives the sheet or page that started it (agy is a 100 MB
+-// download) and every surface listing the agent shows the same progress.
++// Agent installs / uninstalls running on the active Host. Kept here rather
++// than in a page so a job outlives the sheet or page that started it (agy is
++// a 100 MB download) and every surface listing the agent shows the same
++// progress.
+ 
+ import 'package:dsh_client/dsh_client.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+@@ -50,6 +51,32 @@
+     if (identical(host, _host)) ref.read(agentBackendsRefreshProvider.notifier).refresh();
+     return failure;
+   }
++  /// Uninstalls [backend] and looks for it again. Null when it is gone
++  /// afterwards, else what went wrong in a line ('' when the Host gave none).
++  Future<String?> uninstall(AgentBackendInfo backend) async {
++    final connection = ref.read(agentBackendsConnectionProvider);
++    if (connection == null || state.containsKey(backend.id)) return null;
++    final host = _host;
++    void put(String? line) {
++      if (!identical(host, _host)) return;
++      state = line == null ? ({...state}..remove(backend.id)) : {...state, backend.id: line};
++    }
++
++    put('');
++    String? failure;
++    try {
++      failure = await uninstallAgentBackend(connection.client, backend.id, onLine: put);
++    } catch (error) {
++      failure = switch (error) {
++        DshRemoteException(code: 'agent-backends/unsupported') => appL10n.agentSettingsUpdateUnsupported(backend.label),
++        DshException(:final message) => message,
++        _ => '$error',
++      };
++    }
++    put(null);
++    if (identical(host, _host)) ref.read(agentBackendsRefreshProvider.notifier).refresh();
++    return failure;
++  }
+ }
+ 
+-final agentInstallsProvider = NotifierProvider<AgentInstalls, Map<String, String>>(AgentInstalls.new);
++final agentInstallsProvider = NotifierProvider<AgentInstalls, Map<String, String>>(AgentInstalls.new);
+\ No newline at end of file
+diff -ruN base220/app/lib/state/agent_settings_state.dart u220/app/lib/state/agent_settings_state.dart
+--- a/app/lib/state/agent_settings_state.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/state/agent_settings_state.dart	2026-12-21 12:00:50.410592005 +0800
+@@ -66,6 +66,24 @@
+   }
+ }
+ 
++/// Uninstalls [backend] from the Host. [onLine] gets the uninstaller's latest
++/// output line. Null when it worked, else the last thing it said; throws when
++/// the Host would not run it.
++Future<String?> uninstallAgentBackend(DshClient client, String backend, {required ValueChanged<String> onLine}) async {
++  final channel = client.openAgentChannel();
++  final progress = channel.installProgress.listen((update) {
++    final line = update.text?.trim();
++    if (update.backend == backend && line != null && line.isNotEmpty) onLine(line);
++  });
++  try {
++    final result = await channel.uninstallBackend(backend);
++    return result.ok ? null : (result.tail.isEmpty ? '' : result.tail.last);
++  } finally {
++    unawaited(progress.cancel());
++    unawaited(channel.dispose());
++  }
++}
++
+ /// What new chats with one agent start with; null picks leave it to the agent.
+ @immutable
+ class AgentChatDefaults {
+diff -ruN base220/app/lib/ui/remote/agent_settings_page.dart u220/app/lib/ui/remote/agent_settings_page.dart
+--- a/app/lib/ui/remote/agent_settings_page.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/ui/remote/agent_settings_page.dart	2026-12-21 12:00:50.414592005 +0800
+@@ -32,6 +32,7 @@
+ import '../../state/agent_install_state.dart';
+ import '../../state/agent_settings_state.dart';
+ import '../../state/model_channels_state.dart';
++import '../bots/bot_sheets.dart' show confirmDelete;
+ import '../bots/bots_page.dart' show BotTag;
+ import '../chat/agent/agent_mark.dart';
+ import '../chat/agent/agent_mode_sheet.dart' show agentModeSubtitle;
+@@ -94,6 +95,30 @@
+   );
+ }
+ 
++/// Uninstalls [backend] on the active Host after a confirmation, and says how
++/// it went. Chats and sign-in stay; only the component this app installed is
++/// removed.
++Future<void> uninstallAgentWithNotice(BuildContext context, WidgetRef ref, AgentBackendInfo backend) async {
++  final l10n = context.l10n;
++  final messenger = ScaffoldMessenger.maybeOf(context);
++  final sure = await confirmDelete(
++    context,
++    title: l10n.agentBackendUninstallTitle(backend.label),
++    body: l10n.agentBackendUninstallBody,
++  );
++  if (!sure || !context.mounted) return;
++  final failure = await ref.read(agentInstallsProvider.notifier).uninstall(backend);
++  if (!context.mounted) return;
++  if (failure == null) Feel.thud();
++  messenger?.showSnackBar(
++    SnackBar(
++      content: Text(
++        failure == null ? l10n.agentBackendUninstalled(backend.label) : l10n.agentBackendUninstallFailed(failure),
++      ),
++    ),
++  );
++}
++
+ class AgentSettingsPage extends ConsumerStatefulWidget {
+   const AgentSettingsPage({super.key, required this.backendId});
+ 
+@@ -391,6 +416,17 @@
+                       chevron: false,
+                       onTap: installing ? null : () => unawaited(installAgentWithNotice(context, ref, backend)),
+                     ),
++                  if (_installable.contains(_id))
++                    ListPageRow(
++                      key: ValueKey('agent-uninstall-$_id'),
++                      icon: AppIcons.delete,
++                      title: installing ? l10n.agentBackendUninstalling : l10n.agentBackendUninstall,
++                      subtitle: installing && progress.isNotEmpty ? progress : l10n.agentBackendUninstallBody,
++                      trailing: installing ? const AgentRowSpinner() : null,
++                      danger: true,
++                      chevron: false,
++                      onTap: installing ? null : () => unawaited(uninstallAgentWithNotice(context, ref, backend)),
++                    ),
+                 ],
+               ),
+               gap,
+diff -ruN base220/packages/dsh_client/lib/src/agent_backends_api.dart u220/packages/dsh_client/lib/src/agent_backends_api.dart
+--- a/packages/dsh_client/lib/src/agent_backends_api.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/packages/dsh_client/lib/src/agent_backends_api.dart	2026-12-21 12:00:50.418592005 +0800
+@@ -1231,6 +1231,9 @@
+   Future<AgentInstallResult> installBackend(String backend) async =>
+       AgentInstallResult.fromJson(await request('install', {'backend': backend}, timeout: const Duration(minutes: 10)));
+ 
++  Future<AgentInstallResult> uninstallBackend(String backend) async =>
++      AgentInstallResult.fromJson(await request('uninstall', {'backend': backend}, timeout: const Duration(minutes: 10)));
++
+   Future<Object?> request(
+     String op,
+     Map<String, Object?> args, {
+diff -ruN base220/runtime/agent-host/lib/agents/agent-install.js u220/runtime/agent-host/lib/agents/agent-install.js
+--- a/runtime/agent-host/lib/agents/agent-install.js	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/agent-host/lib/agents/agent-install.js	2026-12-21 12:00:50.422592005 +0800
+@@ -9,9 +9,9 @@
+ import { join } from 'node:path';
+ import { Readable } from 'node:stream';
+ import { pipeline } from 'node:stream/promises';
+-import { installClaudeSdk } from './claude-sdk.js';
++import { claudeSdkDir, installClaudeSdk } from './claude-sdk.js';
+ import { cleanAgentDiagnostic } from './diagnostics.js';
+-import { installPackages, runManager } from './package-install.js';
++import { installPackages, runManager, uninstallPackages } from './package-install.js';
+ 
+ const CODEX_VERSION = '0.177.4';
+ const PI_VERSION = '1.10.0';
+@@ -152,6 +152,44 @@
+     onProgress?.({ stage: ok ? 'complete' : 'failed', manager });
+     return ok ? { ok: true } : { ok: false, tail: result.tail.slice(-20) };
+   } catch (error) {
++    onProgress?.({ stage: 'failed', manager });
++    return { ok: false, tail: [cleanAgentDiagnostic(error.message)] };
++  }
++}
++
++
++/** What uninstalling `id` removes, when the bridge installed it. */
++export function uninstallOf(id, module) {
++  return installationOf(id, module);
++}
++
++/**
++ * Removes an agent component the bridge installed. The Claude SDK lives in
++ * the bridge's data directory; Codex / Pi are global npm packages; agy is a
++ * single binary. The caller re-detects the backend afterwards.
++ */
++export async function uninstallAgent(id, module, dataRoot, { signal: shutdown, onProgress, env } = {}) {
++  const spec = installationOf(id, module);
++  if (!spec) return { ok: false, tail: [`${id} has nothing to uninstall`] };
++  const signal = shutdown;
++  const manager = spec.kind === 'agy-release' ? 'agy' : 'npm';
++  try {
++    if (id === 'claude') {
++      rmSync(claudeSdkDir(dataRoot), { recursive: true, force: true });
++      onProgress?.({ stage: 'complete', manager });
++      return { ok: true };
++    }
++    if (spec.kind === 'agy-release') {
++      rmSync(join(agyRelease.dir, 'agy'), { force: true });
++      onProgress?.({ stage: 'complete', manager });
++      return { ok: true };
++    }
++    const result = await uninstallPackages(spec.packages, { global: true, signal, onProgress, env });
++    const ok = result.code === 0 && !signal?.aborted;
++    if (signal?.aborted) result.tail.push('Agent uninstall was cancelled.');
++    onProgress?.({ stage: ok ? 'complete' : 'failed', manager });
++    return ok ? { ok: true } : { ok: false, tail: result.tail.slice(-20) };
++  } catch (error) {
+     onProgress?.({ stage: 'failed', manager });
+     return { ok: false, tail: [cleanAgentDiagnostic(error.message)] };
+   }
+diff -ruN base220/runtime/agent-host/lib/agents/commands.js u220/runtime/agent-host/lib/agents/commands.js
+--- a/runtime/agent-host/lib/agents/commands.js	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/agent-host/lib/agents/commands.js	2026-12-21 12:00:50.430592005 +0800
+@@ -326,6 +326,10 @@
+       const backend = str(message.backend, 128) ?? '';
+       return hub.install(backend, progress => push({ op: 'install-progress', backend, requestId: message.id, ...progress }));
+     },
++    async uninstall(message) {
++      const backend = str(message.backend, 128) ?? '';
++      return hub.uninstall(backend, progress => push({ op: 'install-progress', backend, requestId: message.id, ...progress }));
++    },
+     async auth(message) {
+       // With a backend: sign that CLI in on the host. With a key: a live session's own sign-in.
+       if (message.backend !== undefined) {
+diff -ruN base220/runtime/agent-host/lib/agents/hub.js u220/runtime/agent-host/lib/agents/hub.js
+--- a/runtime/agent-host/lib/agents/hub.js	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/agent-host/lib/agents/hub.js	2026-12-21 12:02:56.330591957 +0800
+@@ -35,7 +35,7 @@
+ import { CliEnvironmentManager, fallbackLocateExecutable, normalizeEnv, pathKeyOf, splitPathEnv } from './cli-env.js';
+ import { CliPaths } from './cli-paths.js';
+ import { WslScanner, indexWslMatches } from './wsl-scan.js';
+-import { installationOf, installAgent } from './agent-install.js';
++import { installationOf, installAgent, uninstallAgent } from './agent-install.js';
+ import { CustomAcpAgents, customAgentRow } from './custom-acp.js';
+ import { cleanAgentDiagnostic } from './diagnostics.js';
+ import { activeApiKey, agyApiKeyEnv, API_KEY_BACKENDS, listApiKeys, removeApiKey, saveApiKey, useApiKey } from './api-keys.js';
+@@ -184,6 +184,7 @@
+   #uncleaned = new Set(); // StagedImages of retired sessions whose removal failed
+   #uncleanedUploads = new Set();
+   #installing = new Map();
++  #uninstalling = new Map();
+   #installTimeoutMs;
+   #stopInstall = new AbortController();
+   #login = new AgentLogin({
+@@ -1125,6 +1126,49 @@
+     finally { job.listeners.delete(onProgress); }
+   }
+ 
++  /** Each backend owns one uninstall job; joining callers share only that job's progress. */
++  async uninstall(backendId, onProgress) {
++    const { module, backends } = await this.#backends();
++    const backend = backends.get(backendId);
++    if (!backend || !installationOf(backendId, module)) throw new AgentError('unsupported', `${backendId} has nothing to uninstall`);
++    if (this.#disposed) throw new AgentError('disposed', 'agent hub is closed');
++    let job = this.#uninstalling.get(backendId);
++    if (!job) {
++      job = { listeners: new Set(), progress: undefined };
++      this.#uninstalling.set(backendId, job);
++      job.promise = this.#uninstallBackend(backend, module, job).finally(() => {
++        this.#invalidateDetection(backendId);
++        this.#catalogs.delete(backendId);
++        this.#uninstalling.delete(backendId);
++      });
++    }
++    if (onProgress) {
++      job.listeners.add(onProgress);
++      if (job.progress) onProgress(job.progress);
++    }
++    try { return await job.promise; }
++    finally { job.listeners.delete(onProgress); }
++  }
++
++  async #uninstallBackend(backend, module, job) {
++    const envSnapshot = await this.#cliEnv.resolve().catch(() => undefined);
++    const result = await uninstallAgent(backend.id, module, this.#dataRoot, {
++      env: envSnapshot?.env,
++      signal: this.#stopInstall.signal,
++      onProgress: progress => {
++        if (progress.stage === 'output') this.#logger?.debug?.(`agents[${backend.id}] uninstall: ${progress.text}`);
++        job.progress = progress;
++        for (const listener of job.listeners) listener(progress);
++      },
++    });
++    if (result.ok) {
++      this.#cliEnv.invalidate();
++      module.invalidateScanCache?.();
++      if (backend.id === 'claude') module.useClaudeSdkModule?.();
++    }
++    return result;
++  }
++
+   async #installBackend(backend, module, job) {
+     const envSnapshot = await this.#cliEnv.resolve().catch(() => undefined);
+     const result = await installAgent(backend.id, module, this.#dataRoot, {
+@@ -1484,7 +1528,7 @@
+ 
+   /** Whether an install or host sign-in is actively running and should not be interrupted by restart-idle. */
+   busy() {
+-    return this.#installing.size > 0 || this.#login.busy;
++    return this.#installing.size > 0 || this.#uninstalling.size > 0 || this.#login.busy;
+   }
+ 
+   async settings(update) {
+@@ -1951,7 +1995,7 @@
+           new Promise(resolve => { probeTimer = setTimeout(resolve, 5_000); probeTimer.unref?.(); }),
+         ]).finally(() => clearTimeout(probeTimer))
+       : undefined;
+-    await Promise.all([this.#opening, this.#channelOps, this.#settings.pending, this.#cliPaths.pending, this.#sessionModes.pending, this.#peerDefaults?.pending, probeGrace, ...[...this.#installing.values()].map(job => job.promise.catch(() => {})), this.#login.dispose(), ...[...this.#live.keys()].map(key => this.close(key))]);
++    await Promise.all([this.#opening, this.#channelOps, this.#settings.pending, this.#cliPaths.pending, this.#sessionModes.pending, this.#peerDefaults?.pending, probeGrace, ...[...this.#installing.values()].map(job => job.promise.catch(() => {})), ...[...this.#uninstalling.values()].map(job => job.promise.catch(() => {})), this.#login.dispose(), ...[...this.#live.keys()].map(key => this.close(key))]);
+     await Promise.all(this.#closing);
+     await this.#gateway?.close().catch(() => {});
+     await this.#peerServer?.close();
+diff -ruN base220/runtime/agent-host/lib/agents/package-install.js u220/runtime/agent-host/lib/agents/package-install.js
+--- a/runtime/agent-host/lib/agents/package-install.js	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/agent-host/lib/agents/package-install.js	2026-12-21 12:00:50.442592005 +0800
+@@ -164,6 +164,20 @@
+   return registry.code === 0 && registry.stdout.replace(/\/?$/, '/') === NPMJS;
+ }
+ 
++/** Removes globally installed packages; completion is checked by the caller. */
++export async function uninstallPackages(packages, { global = false, signal, onProgress, env = process.env } = {}) {
++  const manager = managerCommand('npm', { env });
++  if (!manager) return { code: null, tail: ['npm was not found on this host.'] };
++  const progress = (stage, details = {}) => onProgress?.({ stage, manager: manager.name, ...details });
++  progress('starting');
++  const names = packages.map(pkg => pkg.name);
++  const args = global
++    ? ['uninstall', '--global', '--no-audit', '--no-fund', ...names]
++    : ['uninstall', '--no-audit', '--no-fund', ...names];
++  const result = await runManager(manager, args, { ...{ cwd: undefined, signal, env }, onLine: text => progress('output', { text }) });
++  return { ...result, manager };
++}
++
+ /** Completion is reported by the caller after checking its installed component. */
+ export async function installPackages(packages, { directory, global = false, signal, onProgress, env = process.env } = {}) {
+   const manager = managerCommand('npm', { env }) ?? (global ? undefined : managerCommand('pnpm', { env }));
+diff -ruN base220/runtime/agent-host/lib/vendor/agent-backends/agent-backends.mjs u220/runtime/agent-host/lib/vendor/agent-backends/agent-backends.mjs
+--- a/runtime/agent-host/lib/vendor/agent-backends/agent-backends.mjs	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/agent-host/lib/vendor/agent-backends/agent-backends.mjs	2026-12-21 12:02:56.318591957 +0800
+@@ -16225,6 +16225,11 @@
+ var loading;
+ var hostModule;
+ function useClaudeSdkModule(url, version) {
++  if (!url) {
++    hostModule = void 0;
++    loading = void 0;
++    return;
++  }
+   hostModule = { url, version };
+   loading = void 0;
+ }
+diff -ruN base220/runtime/bridge/dsh-go-bridge/lib/agents/agent-install.js u220/runtime/bridge/dsh-go-bridge/lib/agents/agent-install.js
+--- a/runtime/bridge/dsh-go-bridge/lib/agents/agent-install.js	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/bridge/dsh-go-bridge/lib/agents/agent-install.js	2026-12-21 12:00:50.446592005 +0800
+@@ -9,9 +9,9 @@
+ import { join } from 'node:path';
+ import { Readable } from 'node:stream';
+ import { pipeline } from 'node:stream/promises';
+-import { installClaudeSdk } from './claude-sdk.js';
++import { claudeSdkDir, installClaudeSdk } from './claude-sdk.js';
+ import { cleanAgentDiagnostic } from './diagnostics.js';
+-import { installPackages, runManager } from './package-install.js';
++import { installPackages, runManager, uninstallPackages } from './package-install.js';
+ 
+ const CODEX_VERSION = '0.177.4';
+ const PI_VERSION = '1.10.0';
+@@ -152,6 +152,44 @@
+     onProgress?.({ stage: ok ? 'complete' : 'failed', manager });
+     return ok ? { ok: true } : { ok: false, tail: result.tail.slice(-20) };
+   } catch (error) {
++    onProgress?.({ stage: 'failed', manager });
++    return { ok: false, tail: [cleanAgentDiagnostic(error.message)] };
++  }
++}
++
++
++/** What uninstalling `id` removes, when the bridge installed it. */
++export function uninstallOf(id, module) {
++  return installationOf(id, module);
++}
++
++/**
++ * Removes an agent component the bridge installed. The Claude SDK lives in
++ * the bridge's data directory; Codex / Pi are global npm packages; agy is a
++ * single binary. The caller re-detects the backend afterwards.
++ */
++export async function uninstallAgent(id, module, dataRoot, { signal: shutdown, onProgress, env } = {}) {
++  const spec = installationOf(id, module);
++  if (!spec) return { ok: false, tail: [`${id} has nothing to uninstall`] };
++  const signal = shutdown;
++  const manager = spec.kind === 'agy-release' ? 'agy' : 'npm';
++  try {
++    if (id === 'claude') {
++      rmSync(claudeSdkDir(dataRoot), { recursive: true, force: true });
++      onProgress?.({ stage: 'complete', manager });
++      return { ok: true };
++    }
++    if (spec.kind === 'agy-release') {
++      rmSync(join(agyRelease.dir, 'agy'), { force: true });
++      onProgress?.({ stage: 'complete', manager });
++      return { ok: true };
++    }
++    const result = await uninstallPackages(spec.packages, { global: true, signal, onProgress, env });
++    const ok = result.code === 0 && !signal?.aborted;
++    if (signal?.aborted) result.tail.push('Agent uninstall was cancelled.');
++    onProgress?.({ stage: ok ? 'complete' : 'failed', manager });
++    return ok ? { ok: true } : { ok: false, tail: result.tail.slice(-20) };
++  } catch (error) {
+     onProgress?.({ stage: 'failed', manager });
+     return { ok: false, tail: [cleanAgentDiagnostic(error.message)] };
+   }
+diff -ruN base220/runtime/bridge/dsh-go-bridge/lib/agents/commands.js u220/runtime/bridge/dsh-go-bridge/lib/agents/commands.js
+--- a/runtime/bridge/dsh-go-bridge/lib/agents/commands.js	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/bridge/dsh-go-bridge/lib/agents/commands.js	2026-12-21 12:00:50.450592005 +0800
+@@ -326,6 +326,10 @@
+       const backend = str(message.backend, 128) ?? '';
+       return hub.install(backend, progress => push({ op: 'install-progress', backend, requestId: message.id, ...progress }));
+     },
++    async uninstall(message) {
++      const backend = str(message.backend, 128) ?? '';
++      return hub.uninstall(backend, progress => push({ op: 'install-progress', backend, requestId: message.id, ...progress }));
++    },
+     async auth(message) {
+       // With a backend: sign that CLI in on the host. With a key: a live session's own sign-in.
+       if (message.backend !== undefined) {
+diff -ruN base220/runtime/bridge/dsh-go-bridge/lib/agents/hub.js u220/runtime/bridge/dsh-go-bridge/lib/agents/hub.js
+--- a/runtime/bridge/dsh-go-bridge/lib/agents/hub.js	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/bridge/dsh-go-bridge/lib/agents/hub.js	2026-12-21 12:02:56.326591957 +0800
+@@ -35,7 +35,7 @@
+ import { CliEnvironmentManager, fallbackLocateExecutable, normalizeEnv, pathKeyOf, splitPathEnv } from './cli-env.js';
+ import { CliPaths } from './cli-paths.js';
+ import { WslScanner, indexWslMatches } from './wsl-scan.js';
+-import { installationOf, installAgent } from './agent-install.js';
++import { installationOf, installAgent, uninstallAgent } from './agent-install.js';
+ import { CustomAcpAgents, customAgentRow } from './custom-acp.js';
+ import { cleanAgentDiagnostic } from './diagnostics.js';
+ import { activeApiKey, agyApiKeyEnv, API_KEY_BACKENDS, listApiKeys, removeApiKey, saveApiKey, useApiKey } from './api-keys.js';
+@@ -184,6 +184,7 @@
+   #uncleaned = new Set(); // StagedImages of retired sessions whose removal failed
+   #uncleanedUploads = new Set();
+   #installing = new Map();
++  #uninstalling = new Map();
+   #installTimeoutMs;
+   #stopInstall = new AbortController();
+   #login = new AgentLogin({
+@@ -1125,6 +1126,49 @@
+     finally { job.listeners.delete(onProgress); }
+   }
+ 
++  /** Each backend owns one uninstall job; joining callers share only that job's progress. */
++  async uninstall(backendId, onProgress) {
++    const { module, backends } = await this.#backends();
++    const backend = backends.get(backendId);
++    if (!backend || !installationOf(backendId, module)) throw new AgentError('unsupported', `${backendId} has nothing to uninstall`);
++    if (this.#disposed) throw new AgentError('disposed', 'agent hub is closed');
++    let job = this.#uninstalling.get(backendId);
++    if (!job) {
++      job = { listeners: new Set(), progress: undefined };
++      this.#uninstalling.set(backendId, job);
++      job.promise = this.#uninstallBackend(backend, module, job).finally(() => {
++        this.#invalidateDetection(backendId);
++        this.#catalogs.delete(backendId);
++        this.#uninstalling.delete(backendId);
++      });
++    }
++    if (onProgress) {
++      job.listeners.add(onProgress);
++      if (job.progress) onProgress(job.progress);
++    }
++    try { return await job.promise; }
++    finally { job.listeners.delete(onProgress); }
++  }
++
++  async #uninstallBackend(backend, module, job) {
++    const envSnapshot = await this.#cliEnv.resolve().catch(() => undefined);
++    const result = await uninstallAgent(backend.id, module, this.#dataRoot, {
++      env: envSnapshot?.env,
++      signal: this.#stopInstall.signal,
++      onProgress: progress => {
++        if (progress.stage === 'output') this.#logger?.debug?.(`agents[${backend.id}] uninstall: ${progress.text}`);
++        job.progress = progress;
++        for (const listener of job.listeners) listener(progress);
++      },
++    });
++    if (result.ok) {
++      this.#cliEnv.invalidate();
++      module.invalidateScanCache?.();
++      if (backend.id === 'claude') module.useClaudeSdkModule?.();
++    }
++    return result;
++  }
++
+   async #installBackend(backend, module, job) {
+     const envSnapshot = await this.#cliEnv.resolve().catch(() => undefined);
+     const result = await installAgent(backend.id, module, this.#dataRoot, {
+@@ -1484,7 +1528,7 @@
+ 
+   /** Whether an install or host sign-in is actively running and should not be interrupted by restart-idle. */
+   busy() {
+-    return this.#installing.size > 0 || this.#login.busy;
++    return this.#installing.size > 0 || this.#uninstalling.size > 0 || this.#login.busy;
+   }
+ 
+   async settings(update) {
+@@ -1951,7 +1995,7 @@
+           new Promise(resolve => { probeTimer = setTimeout(resolve, 5_000); probeTimer.unref?.(); }),
+         ]).finally(() => clearTimeout(probeTimer))
+       : undefined;
+-    await Promise.all([this.#opening, this.#channelOps, this.#settings.pending, this.#cliPaths.pending, this.#sessionModes.pending, this.#peerDefaults?.pending, probeGrace, ...[...this.#installing.values()].map(job => job.promise.catch(() => {})), this.#login.dispose(), ...[...this.#live.keys()].map(key => this.close(key))]);
++    await Promise.all([this.#opening, this.#channelOps, this.#settings.pending, this.#cliPaths.pending, this.#sessionModes.pending, this.#peerDefaults?.pending, probeGrace, ...[...this.#installing.values()].map(job => job.promise.catch(() => {})), ...[...this.#uninstalling.values()].map(job => job.promise.catch(() => {})), this.#login.dispose(), ...[...this.#live.keys()].map(key => this.close(key))]);
+     await Promise.all(this.#closing);
+     await this.#gateway?.close().catch(() => {});
+     await this.#peerServer?.close();
+diff -ruN base220/runtime/bridge/dsh-go-bridge/lib/agents/package-install.js u220/runtime/bridge/dsh-go-bridge/lib/agents/package-install.js
+--- a/runtime/bridge/dsh-go-bridge/lib/agents/package-install.js	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/bridge/dsh-go-bridge/lib/agents/package-install.js	2026-12-21 12:00:50.454592005 +0800
+@@ -164,6 +164,20 @@
+   return registry.code === 0 && registry.stdout.replace(/\/?$/, '/') === NPMJS;
+ }
+ 
++/** Removes globally installed packages; completion is checked by the caller. */
++export async function uninstallPackages(packages, { global = false, signal, onProgress, env = process.env } = {}) {
++  const manager = managerCommand('npm', { env });
++  if (!manager) return { code: null, tail: ['npm was not found on this host.'] };
++  const progress = (stage, details = {}) => onProgress?.({ stage, manager: manager.name, ...details });
++  progress('starting');
++  const names = packages.map(pkg => pkg.name);
++  const args = global
++    ? ['uninstall', '--global', '--no-audit', '--no-fund', ...names]
++    : ['uninstall', '--no-audit', '--no-fund', ...names];
++  const result = await runManager(manager, args, { ...{ cwd: undefined, signal, env }, onLine: text => progress('output', { text }) });
++  return { ...result, manager };
++}
++
+ /** Completion is reported by the caller after checking its installed component. */
+ export async function installPackages(packages, { directory, global = false, signal, onProgress, env = process.env } = {}) {
+   const manager = managerCommand('npm', { env }) ?? (global ? undefined : managerCommand('pnpm', { env }));
+diff -ruN base220/runtime/bridge/dsh-go-bridge/lib/vendor/agent-backends/agent-backends.mjs u220/runtime/bridge/dsh-go-bridge/lib/vendor/agent-backends/agent-backends.mjs
+--- a/runtime/bridge/dsh-go-bridge/lib/vendor/agent-backends/agent-backends.mjs	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/bridge/dsh-go-bridge/lib/vendor/agent-backends/agent-backends.mjs	2026-12-21 12:02:56.314591957 +0800
+@@ -16225,6 +16225,11 @@
+ var loading;
+ var hostModule;
+ function useClaudeSdkModule(url, version) {
++  if (!url) {
++    hostModule = void 0;
++    loading = void 0;
++    return;
++  }
+   hostModule = { url, version };
+   loading = void 0;
+ }
+diff -ruN base220/runtime/tests/agent-host-install.test.mjs u220/runtime/tests/agent-host-install.test.mjs
+--- a/runtime/tests/agent-host-install.test.mjs	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/tests/agent-host-install.test.mjs	2026-12-21 12:00:50.462592005 +0800
+@@ -29,6 +29,16 @@
+   return;
+ }
+ if (args[0] === 'root') { console.log(path.join(root, 'global', 'node_modules')); return; }
++if (args[0] === 'uninstall') {
++  const names = args.slice(1).filter(arg => !arg.startsWith('-'));
++  for (const name of names) {
++    fs.rmSync(path.join(root, 'global', 'node_modules', name), {recursive:true, force:true});
++    const command = name === '@openai/codex' ? 'codex' : name === 'pi-acp' ? 'pi-acp' : name === '@earendil-works/pi-coding-agent' ? 'pi' : undefined;
++    if (command) fs.rmSync(path.join(root, 'bin', command + (process.platform === 'win32' ? '.cmd' : '')), {force:true});
++  }
++  console.log('uninstalled:' + names.join(','));
++  return;
++}
+ const packages = args.filter(arg => ['@openai/codex@', '@earendil-works/pi-coding-agent@', 'pi-acp@'].some(prefix => arg.startsWith(prefix)));
+ const id = packages.some(p => p.startsWith('@openai/')) ? 'codex' : 'pi';
+ if (process.env.STUBBORN) {
+@@ -311,3 +321,63 @@
+     assert.deepEqual([r.installed, r.temp], [false, []]);
+   });
+ }
++
++
++for (const bridge of [false, true]) {
++  const name = bridge ? 'bridge' : 'host';
++  test(`${name} uninstalls globally installed Codex and Pi and refreshes detection`, async () => {
++    const result = await fixture(`
++      await hub.install('codex');
++      await hub.install('acp:pi');
++      const before = await hub.list();
++      const events=[];
++      const codex = await hub.uninstall('codex', event => events.push(event));
++      const pi = await hub.uninstall('acp:pi');
++      const after = await hub.list();
++      const codexGone = !fs.existsSync(command('codex'));
++      const piGone = !fs.existsSync(command('pi'));
++      console.log(JSON.stringify({before,codex,pi,events,after,codexGone,piGone}));
++    `, { bridge });
++    assert.equal(result.codex.ok, true);
++    assert.equal(result.pi.ok, true);
++    assert.ok(result.events.some(event => event.stage === 'complete' && event.manager === 'npm'));
++    assert.equal(result.codexGone, true);
++    assert.equal(result.piGone, true);
++    assert.ok(result.before.filter(row => ['codex', 'acp:pi'].includes(row.id)).every(row => row.installed));
++    assert.ok(result.after.filter(row => ['codex', 'acp:pi'].includes(row.id)).every(row => !row.installed));
++    assert.ok(result.calls.some(call => call.args[0] === 'uninstall' && call.args.includes('@openai/codex')));
++    assert.ok(result.calls.some(call => call.args[0] === 'uninstall' && call.args.includes('pi-acp')));
++  });
++
++  test(`${name} uninstall refuses a backend the bridge does not install`, async () => {
++    await assert.rejects(() => fixture(`await hub.uninstall('acp:custom-x');`, { bridge }), /nothing to uninstall|unsupported/i);
++  });
++}
++
++test('uninstall removes the Claude SDK directory and refreshes detection', async () => {
++  const result = await fixture(`
++    const sdkDir = join(dataRoot, 'claude-sdk');
++    fs.mkdirSync(join(sdkDir, 'node_modules', '@anthropic-ai', 'claude-agent-sdk'), {recursive:true});
++    fs.writeFileSync(join(sdkDir, 'node_modules', '@anthropic-ai', 'claude-agent-sdk', 'package.json'), JSON.stringify({name:'@anthropic-ai/claude-agent-sdk', version:'0.3.346'}));
++    const before = fs.existsSync(sdkDir);
++    const result = await hub.uninstall('claude');
++    const after = fs.existsSync(sdkDir);
++    console.log(JSON.stringify({before,result,after}));
++  `, { bridge: true });
++  assert.equal(result.before, true);
++  assert.equal(result.result.ok, true);
++  assert.equal(result.after, false);
++});
++
++test('uninstall removes the agy binary', async t => {
++  const r = await fixture(`
++    await hub.install('acp:agy');
++    const installed = fs.existsSync(join(agyDir, 'agy'));
++    const result = await hub.uninstall('acp:agy');
++    console.log(JSON.stringify({installed,result,after:fs.existsSync(join(agyDir,'agy')),row:(await hub.list()).find(row=>row.id==='acp:agy')}));
++  `, { bridge: true, agy: await agyServer(t) });
++  assert.equal(r.installed, true);
++  assert.equal(r.result.ok, true);
++  assert.equal(r.after, false);
++  assert.equal(r.row.installed, false);
++});

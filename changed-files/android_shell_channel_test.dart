@@ -31,17 +31,19 @@ void main() {
     expect(status.limits['maxCommandBytes'], 2048);
   });
 
-  test('root backend parses its availability without a second status shape', () async {
-    ShellNative(
-      status: {
-        ...shellStatus(backend: 'root'),
-        'root': {'available': true},
-      },
-    )..install();
-    final status = await channel.status();
-    expect(status.backend, AndroidShellBackend.root);
-    expect(status.root.available, isTrue);
-    expect(status.shizuku.installed, isTrue);
+  test('root backend parses; Root is unavailable unless the native side reports it', () {
+    final legacy = AndroidShellStatus.fromMap({...shellStatus(), 'backend': 'root'});
+    expect(legacy.supported, isTrue);
+    expect(legacy.backend, AndroidShellBackend.root);
+    expect(legacy.root.available, isFalse);
+    final unlocked = AndroidShellStatus.fromMap({
+      ...shellStatus(backend: 'root'),
+      'rootUnlocked': true,
+      'root': {'available': true, 'connected': true, 'starting': false},
+    });
+    expect(unlocked.root.available, isTrue);
+    expect(unlocked.root.connected, isTrue);
+    expect(unlocked.root.starting, isFalse);
   });
 
   test('absent, malformed or unknown protocols fail closed without fallback', () {
@@ -49,7 +51,7 @@ void main() {
       {},
       {...shellStatus(), 'v': 2},
       {...shellStatus(), 'v': 1.0},
-      {...shellStatus(), 'backend': 'future'},
+      {...shellStatus(), 'backend': 'unknown'},
       {...shellStatus(), 'enabled': 1},
       {...shellStatus(), 'ready': 'yes'},
     ]) {

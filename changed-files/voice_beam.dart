@@ -178,18 +178,12 @@ class VoiceBeam extends StatefulWidget {
 }
 
 class _VoiceBeamState extends State<VoiceBeam> with SingleTickerProviderStateMixin {
-  /// The glow is several blurred layers stacked in offscreen buffers; on a
-  /// 120 Hz screen a repaint per vsync doubles that cost for no visible gain.
-  /// Like VoiceRing, keep the engine on every tick but paint at 60 Hz.
-  static const _paintInterval = Duration(microseconds: 16667);
-
   final _engine = VoiceGlowEngine();
   final _renderer = VoiceGlowRenderer();
   final _repaint = _Repaint();
   late final Ticker _ticker = createTicker(_tick);
   late VoiceGlowConfig _config;
   Duration? _last;
-  Duration? _lastPaint;
   bool _reduced = false;
   ValueListenable<double>? _levelHeard;
   ValueListenable<VoiceBeamMotion>? _motionHeard;
@@ -268,7 +262,6 @@ class _VoiceBeamState extends State<VoiceBeam> with SingleTickerProviderStateMix
     final run = widget.active ? !widget.paused : _engine.visible;
     if (run && !_ticker.isActive) {
       _last = null;
-      _lastPaint = null;
       _ticker.start();
     } else if (!run && _ticker.isActive) {
       _ticker.stop();
@@ -297,11 +290,7 @@ class _VoiceBeamState extends State<VoiceBeam> with SingleTickerProviderStateMix
       active: widget.active,
       frozen: widget.paused,
     );
-    final lastPaint = _lastPaint;
-    if (lastPaint == null || elapsed - lastPaint >= _paintInterval) {
-      _lastPaint = elapsed;
-      _repaint.notify();
-    }
+    _repaint.notify();
     if (!widget.active && !_engine.visible) _ticker.stop();
   }
 

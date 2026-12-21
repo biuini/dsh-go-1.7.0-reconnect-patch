@@ -1,6 +1,6 @@
-# DSH Go 2.1.2 非官方修补（断连恢复 + Root 通道 + 模型厂商分组 + 启动提速 + 预装模型/技能管理）
+# DSH Go 2.2.0 非官方修补（断连恢复 + Root 通道 + 模型厂商分组 + 启动提速 + 预装模型/技能管理 + Agent 可卸载）
 
-本仓库对 **DSH Go 2.1.2** 做若干修补，并提供据此构建的 ARM64 APK。
+本仓库对 **DSH Go 2.2.0** 做若干修补，并提供据此构建的 ARM64 APK。
 
 ## 装哪个
 
@@ -8,10 +8,10 @@
 
 | 包 | 含补丁 | Android Shell 通道 |
 | --- | --- | --- |
-| `-root.apk` | `0001+0003+0004+0005+0006+0007+0008+0009+0010` | Shizuku / 自连 ADB / KernelSU·Magisk |
-| `-noroot.apk` | `0001+0004+0005+0006+0007+0008+0009+0010` | 只有 Shizuku / 自连 ADB |
+| `-root.apk` | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011` | Shizuku / 自连 ADB / KernelSU·Magisk |
+| `-noroot.apk` | `0001+0004+0005+0006+0007+0008+0009+0010+0011` | 只有 Shizuku / 自连 ADB |
 
-两者内容相同，只差 `0003` root 后端；动效都与上游 2.1.2 一致（120 Hz 满帧）。
+两者内容相同，只差 `0003` root 通道；动效都与上游 2.2.0 一致（120 Hz 满帧）。
 
 两个包都预装了两个原生插件。快捷入口是输入框上方那一行最末的「插件」胶囊（点开就是两个面板）；
 「设置 › 插件」页、「全部功能」页和对话详情「插件」页签里也都能进：
@@ -41,8 +41,9 @@
 
 - `0001` 断连恢复：解决「网络断开后客户端不再重连、会话永久卡死」；
 - `0002` 动效 GPU 优化：**仅 r1/r2 使用，已因掉帧弃用**，见上；
-- `0003` Android Shell root 后端：KernelSU / Magisk 用户不装 Shizuku、不开无线调试
-  也能执行系统命令；按命令调用，无常驻 root 进程。`v1.8.2-r1` 包含它。
+- `0003` Root 通道：v2.2.0 起上游已内置 Android Shell root 后端，本补丁只把
+  `RootAccessGate` 解锁（无需另装 `host-root` 插件），KernelSU / Magisk 用户不装 Shizuku、
+  不开无线调试也能执行系统命令；安全模式与运行维护仍会锁定。
 - `0004` 选择模型按厂商分区：目录协议只给 provider + 模型名，一个渠道下会平铺
   GLM / 盘古 / DeepSeek / Kimi 十几个模型；按名称前缀识别厂商后分区加标题，
   单一厂商的渠道不加标题。`v1.8.2-r3` 与 `v1.8.2-r4` 都包含它。
@@ -65,9 +66,11 @@
 - `0010` **提示词增强**：输入框旁（发送键左边）加一颗增强按钮，用当前会话选中的
   模型把草稿改写成清晰、自包含、可直接执行的提示词并回填输入框（不发送）；
   请求中显示转圈并防连点，失败/超时保留原文并可重试。`v2.1.2-r20` 包含它。
+- `0011` **Agent 可卸载**：Agent 设置页版本卡片里加「卸载」按钮（带确认），移除本应用
+  安装的 Claude SDK、Codex、Pi、Antigravity 组件；聊天记录和登录凭据保留。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
-最新版本 `v2.1.2-r22`（同版双包，预装模型管理/技能管理）由
+最新版本 `v2.2.0-r23`（同版双包，预装模型管理/技能管理，Agent 可卸载）由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -76,9 +79,9 @@
 | 项 | 值 |
 | --- | --- |
 | 上游项目 | https://github.com/ccch1mneyyy/dsh-go |
-| 基线版本 | `v2.1.2`（2026-12-19 发布） |
-| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v2.1.2` |
-| 源码包 SHA-256 | `0d45721fc822765ed1ccf94660f23c8b5d11dc28665b1ee523ff6363311192da` |
+| 基线版本 | `v2.2.0`（2026-12-20 发布） |
+| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v2.2.0` |
+| 源码包 SHA-256 | `ccecd978746be821311d0b2c50b032644cac2c586d48f2613f8d6af310a33a` |
 | 上游许可 | GNU AGPL-3.0（见 [LICENSE](LICENSE)） |
 | 上游作者 | ccch1mneyyy 及贡献者 |
 
@@ -144,7 +147,7 @@ Android Shell 原本只有 Shizuku 和自连 ADB 两个后端。`0003` 增加 `r
 - 每条命令仍需原生确认卡，root 不绕过 `PhoneAndroidShell` 的授权逻辑；
 - root 不可用时返回 `rootMissing`，不影响 Shizuku / ADB。
 
-完整补丁：[patches/0003-root-shell-backend.patch](patches/0003-root-shell-backend.patch)
+完整补丁：[patches/0003-root-gate-unlock.patch](patches/0003-root-gate-unlock.patch)（旧的 v2.1.2 root 后端补丁已归档到 `patches/legacy/`）
 设计、生命周期与构建注意：[docs/ROOT.md](docs/ROOT.md)
 
 构建链路记录（含 ARM64 宿主上的 AOT 交叉执行）：[docs/BUILD.md](docs/BUILD.md)
@@ -188,22 +191,22 @@ scripts/fetch-upstream.sh
 # 2. 在隔离包里验证关闭语义
 scripts/verify-patch.sh work/upstream-src
 
-# 3. 准备运行环境包（从官方 2.1.2 APK 提取，运行环境与 App 版本绑定，不能跨版本混用）
+# 3. 准备运行环境包（从官方 2.2.0 APK 提取，运行环境与 App 版本绑定，不能跨版本混用）
 #    见 docs/BUILD.md 的「运行环境包」一节
 
 # 4. 构建（flutter build apk --release 在 AGP 9.1.0 下会丢 manifest，走 AAB + bundletool，见 docs/BUILD.md）
 cd work/upstream-src/app
 flutter build appbundle --release --flavor arm64 --target-platform android-arm64 \
-  --build-name 2.1.2 --build-number 12192101 \
-  --dart-define=DSH_APP_VERSION=2.1.2+12192101
+  --build-name 2.2.0 --build-number 12212101 \
+  --dart-define=DSH_APP_VERSION=2.2.0+12212101
 ```
 
 ### 云端构建（推荐）
 
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 `ubuntu-24.04`
-上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 2.1.2 APK 提取
+上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 2.2.0 APK 提取
 运行环境包并校验摘要 → Flutter 3.47.7 / JDK 17 构建 AAB → bundletool 1.18.3 转通用 APK →
-校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.1.2-r20`。
+校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.2.0-r23`。
 本地化文件由 `python3 tool/l10n_merge.py` 在构建前重新生成，root 新增文案才能编译。
 推送 `main` 上的补丁/脚本/工作流变更会自动触发，也可在 Actions 页手动触发。
 不需要自托管构建机，也不需要上游的签名密钥。
@@ -215,14 +218,14 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 > 现在仓库里**最新可用**的是 `v1.8.2-r5`（含 root）与 `v1.8.2-r6`（无 root）。
 > 两者签名各不相同，互相升级要卸载一次。
 
-### v2.1.2-r20（当前推荐，一个 Release 两个包）
+### v2.2.0-r23（当前推荐，一个 Release 两个包）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.1.2-r20>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.2.0-r23>
 
 | 项 | `-root` | `-noroot` |
 | --- | --- | --- |
-| 文件名 | `dsh-go-2.1.2-arm64-r20-root.apk` | `dsh-go-2.1.2-arm64-r20-noroot.apk` |
-| 含补丁 | `0001+0003+0004+0005+0006+0007+0008+0009+0010` | `0001+0004+0005+0006+0007+0008+0009+0010` |
+| 文件名 | `dsh-go-2.2.0-arm64-r23-root.apk` | `dsh-go-2.2.0-arm64-r23-noroot.apk` |
+| 含补丁 | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011` | `0001+0004+0005+0006+0007+0008+0009+0010+0011` |
 | Android Shell | Shizuku / 自连 ADB / KernelSU·Magisk | 只有 Shizuku / 自连 ADB |
 | 签名 | `CN=DSH Go Patched`（SHA-256 `44:0E:F4:87…33:21:AE`） | 同左 |
 | 大小 / SHA-256 | 见该 Release 的 'SHA256SUMS'（构建后回填） | 同左 |
@@ -445,4 +448,4 @@ sh scripts/check-upstream.sh
 
 构建链路中的三处非标准绕行（aarch64 宿主上运行 x86_64 `gen_snapshot`、从官方 APK 提取运行环境包、
 AGP 9.1.0 的 APK 打包缺 manifest 而改走 AAB + bundletool）记录在 [docs/BUILD.md](docs/BUILD.md)。
-修改基于上游 `v2.1.2`，全部改动都在这几个补丁里，配合上游源码包即为完整的对应源码。
+修改基于上游 `v2.2.0`，全部改动都在这几个补丁里，配合上游源码包即为完整的对应源码。

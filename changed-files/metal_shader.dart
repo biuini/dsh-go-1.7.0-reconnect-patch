@@ -91,19 +91,10 @@ abstract class MetalState<T extends StatefulWidget> extends State<T> with Single
   /// reduced motion shows.
   static const stillSeconds = 2.0;
 
-  /// Ambient material motion (the slow wander and flow) has nothing to show at
-  /// 120 Hz: its pixels barely change between two adjacent frames, while each
-  /// repaint runs the fragment shader over the whole element. Capping its
-  /// repaints is the largest GPU saving on a high-refresh screen. A finger
-  /// driven bend ([busy]) still paints every frame, so interaction stays
-  /// display-rate smooth.
-  static const ambientFrameInterval = Duration(microseconds: 33333);
-
   final repaint = _Repaint();
   final shading = MetalShading();
   late final Ticker _ticker = createTicker(_tick);
   Duration _last = Duration.zero;
-  Duration? _lastPaint;
 
   /// Animation time since mount, ms. Holds while paused or under reduced motion.
   double clockMs = 0;
@@ -150,7 +141,6 @@ abstract class MetalState<T extends StatefulWidget> extends State<T> with Single
     final run = _animating || busy;
     if (run && !_ticker.isActive) {
       _last = Duration.zero;
-      _lastPaint = null;
       _ticker.start();
     } else if (!run && _ticker.isActive) {
       _ticker.stop();
@@ -162,11 +152,7 @@ abstract class MetalState<T extends StatefulWidget> extends State<T> with Single
     _last = elapsed;
     wallMs += dt;
     if (_animating) clockMs += dt;
-    final lastPaint = _lastPaint;
-    if (lastPaint == null || busy || elapsed - lastPaint >= ambientFrameInterval) {
-      _lastPaint = elapsed;
-      repaint.notify();
-    }
+    repaint.notify();
     if (!_animating && !busy) _ticker.stop();
   }
 

@@ -1,6 +1,6 @@
 # Builds the patched ARM64 APK without needing a self-hosted runner or the
-# upstream release secrets: upstream v2.1.2 source + the patches in this
-# repo, runtime bundle lifted from the official v2.1.2 APK, Flutter 3.47.7 on
+# upstream release secrets: upstream v2.2.0 source + the patches in this
+# repo, runtime bundle lifted from the official v2.2.0 APK, Flutter 3.47.7 on
 # a hosted runner, then bundletool for a universal signed APK.
 name: Build patched APK
 
@@ -30,8 +30,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.1.2-r22
-  RELEASE_TITLE: 'DSH Go 2.1.2-r22 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 预装模型管理/技能管理（含 Root / 无 Root 双包）'
+  RELEASE_TAG: v2.2.0-r23
+  RELEASE_TITLE: 'DSH Go 2.2.0-r23 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 预装模型管理/技能管理 + Agent 可卸载（含 Root / 无 Root 双包）'
 
 jobs:
   apk:
@@ -44,15 +44,15 @@ jobs:
       max-parallel: 1
       matrix:
         include:
-          # With the KernelSU / Magisk root backend (0003).
+          # RootAccessGate unlocked for the root variant (0003).
           - variant: root
-            apk_name: dsh-go-2.1.2-arm64-r22-root.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-shell-backend.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch'
+            apk_name: dsh-go-2.2.0-arm64-r23-root.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.1.2-arm64-r22-noroot.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch'
+            apk_name: dsh-go-2.2.0-arm64-r23-noroot.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch'
             l10n: 'true'
     steps:
       # persist-credentials stays on: the last step pushes the merged SHA256SUMS
@@ -62,7 +62,7 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Fetch and patch upstream v2.1.2
+      - name: Fetch and patch upstream v2.2.0
         run: |
           set -euo pipefail
           . ./upstream.env
@@ -89,16 +89,17 @@ jobs:
           done
 
       # The runtime bundle (proot rootfs + JNI libs) is version-bound to the
-      # app. Taking it from the official 2.1.2 APK guarantees the manifest
+      # app. Taking it from the official 2.2.0 APK guarantees the manifest
       # digests match, without running upstream's runtime build pipeline.
       - name: Extract runtime bundle from the official APK
         run: |
           set -euo pipefail
           curl -fL --retry 5 --retry-delay 3 -o official-arm64.apk \
-            https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.1.2/dsh-go-2.1.2-arm64.apk
+            https://github.com/ccch1mneyyy/dsh-go/releases/download/v2.2.0/dsh-go-2.2.0-arm64.apk
           mkdir -p upstream/runtime/out/arm64-v8a/assets/runtime \
                    upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a \
-                   upstream/runtime/out-tawcroot/jniLibs/arm64-v8a
+                   upstream/runtime/out-tawcroot/jniLibs/arm64-v8a \
+                   upstream/runtime/out-root-pty/jniLibs/arm64-v8a
           unzip -q -o official-arm64.apk 'assets/runtime/*' \
             -d upstream/runtime/out/arm64-v8a
           mkdir -p jni-extract
@@ -111,6 +112,8 @@ jobs:
           mv jni-extract/lib/arm64-v8a/*.so upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a/
           unzip -q -o official-arm64.apk 'lib/arm64-v8a/libtawcroot.so' -d jni-extract
           mv jni-extract/lib/arm64-v8a/libtawcroot.so upstream/runtime/out-tawcroot/jniLibs/arm64-v8a/
+          unzip -q -o official-arm64.apk 'lib/arm64-v8a/libdsh-pty.so' -d jni-extract
+          mv jni-extract/lib/arm64-v8a/libdsh-pty.so upstream/runtime/out-root-pty/jniLibs/arm64-v8a/
           if unzip -Z1 official-arm64.apk | grep -qx 'assets/flutter_assets/assets/companion/whale-girl.zip'; then
             mkdir -p upstream/app/assets/companion
             unzip -p official-arm64.apk \
@@ -206,8 +209,8 @@ jobs:
           max=3
           until flutter build appbundle --release --flavor arm64 \
               --target-platform android-arm64 \
-              --build-name 2.1.2 --build-number "$build_number" \
-              --dart-define="DSH_APP_VERSION=2.1.2+$build_number"; do
+              --build-name 2.2.0 --build-number "$build_number" \
+              --dart-define="DSH_APP_VERSION=2.2.0+$build_number"; do
             code=$?
             if [ "$attempt" -ge "$max" ]; then
               echo "bundle failed after $attempt attempts (last exit $code)" >&2
@@ -306,14 +309,14 @@ jobs:
         run: |
           set -euo pipefail
           cat > RELEASE_NOTES.md <<'EOF'
-          DSH Go 2.1.2，基于上游 v2.1.2。同一版两个包，按手机的授权方式选一个装：
+          DSH Go 2.2.0，基于上游 v2.2.0。同一版两个包，按手机的授权方式选一个装：
 
           | 包 | Android Shell 通道 |
           | --- | --- |
           | `-root.apk` | Shizuku / 自连 ADB / KernelSU·Magisk root |
           | `-noroot.apk` | 只有 Shizuku / 自连 ADB |
 
-          两个包内容相同，只差 0003 root 后端：
+          两个包内容相同，只差 0003 root 通道：
 
           - 断连恢复：断网、锁屏、切网后自动重连（0001）
           - 选择模型：厂商分区可折叠、跨渠道搜索模型名与渠道名（0004 + 0005 + 0006）
@@ -323,6 +326,7 @@ jobs:
           - 预装「模型管理」：五大类模型列表、渠道筛选/启停/排序、通断测试、批量清理、报错翻译
           - 预装「技能管理」：技能分类、一键启用、更新检查、重复技能清理
           - 快捷入口：输入框上方「插件」胶囊里直接开两张面板；对话详情「插件」页与「全部功能」页也可进
+          - Agent 可卸载：Agent 设置页 / 版本卡片里一键卸载本应用安装的 Claude SDK、Codex、Pi、Antigravity；聊天和登录凭据保留
 
           签名固定（CN=DSH Go Patched）：本仓库 r9 及之后的版本可直接覆盖升级，不必卸载。
           与上游正式包签名不同，互装需卸载。
@@ -404,5 +408,5 @@ jobs:
             exit 0
           fi
           git add SHA256SUMS
-          git commit -m "chore: SHA256SUMS for the v2.1.2 artifacts"
+          git commit -m "chore: SHA256SUMS for the v2.2.0 artifacts"
           git push origin "HEAD:${GITHUB_REF_NAME}"
