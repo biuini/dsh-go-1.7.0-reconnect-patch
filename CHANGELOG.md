@@ -3,6 +3,37 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.2.0-r25 — 归档会话强制删除 + 存储空间清理（双包）
+
+**新增**
+
+- `0012` 归档会话强制删除：
+  - 归档会话操作面板新增「强制删除」；普通删除因运行状态/活动目标/定时任务/归档中
+    被拒后，失败弹窗里也能直接转「强制删除」。
+  - 桥接 `/dsh-go/v1/sessions/delete` 接受 `{sessionId, force: true}`，且仅当会话在
+    `workspaceRegistry.archivedSessionIds` 中才放行（否则 409 `not-archived`）；
+    force 模式跳过 `dshGoValidateForDeletion`、活动目标与定时任务检查，先停该会话的
+    定时任务并尽力 dispose 运行中 agent，再删除日志与子代理树。
+  - 引擎删除接缝 `runtime/session-deletion/core.mjs` 支持 `{force: true}`；
+    `inject-plugins.py` 同步把 core.mjs 注入 rootfs 的
+    `opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs`，
+    并把桥接 `lib/session-deletion.js` 一并替换；runtimeVersion 追加 `-r25`。
+  - App 端删除控制器/客户端支持 `force`，测试覆盖 route/core/状态与归档页 UI。
+- `0013` 存储空间清理：
+  - 设置 › 通用新增「存储空间清理」，并在设置搜索登记「存储空间清理」（六语言文案）。
+  - 分类统计与一键清理：应用缓存、临时文件、图片快照缓存、市场目录/工坊目录缓存、
+    引擎缓存、引擎追踪日志与诊断快照；对话、附件、技能、备份、设置和运行环境不动。
+  - 清理前弹出确认框，显示合计与逐项大小，完成后提示释放空间并刷新列表。
+
+### 本机核验
+
+- 完整补丁链 `0001+0003+0004..0013` 在 v2.2.0 源码上 `--fuzz=0` 零 `.rej`。
+- `node --test`：session-deletion-route + core 47/47 通过，agent-host-install 24/24 通过。
+- `python3 app/tool/l10n_merge.py --check`：113 parts / 11743 keys。
+- 注入测试：rootfs 内 `dsh-go-deletion.mjs` 与 `core.mjs`、`session-deletion.js`
+  与源码 SHA-256 一致；manifest 与 rootfs runtime.json 均为 `-r25`；第二次运行 no-op；
+  `check_runtime_bundle.py arm64` 通过。
+
 ## v2.2.0-r24 — 修复 Agent 卸载（unknown op uninstall）+ 卸载时清空聊天与凭据（双包）
 
 **问题**：r23 的卸载请求返回 `unknown op uninstall`。原因：APK 里打包的 runtime rootfs

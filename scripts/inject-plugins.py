@@ -14,6 +14,7 @@ bundle has been extracted into it.  The script:
   * appends insert entries to `etc/dsh-app/dsh-web.patch.yml`,
   * replaces the prebuilt bridge under `opt/dsh-go/dsh-go-bridge/lib/` with the
     patched source tree (`runtime/bridge/dsh-go-bridge/` next to the flavor),
+    and the engine's bundled deletion seam with `runtime/session-deletion/core.mjs`,
   * bumps `runtimeVersion` (so upgraded devices re-extract this rootfs) in the
     manifest and in the rootfs `etc/dsh-app/runtime.json`,
   * rewrites the derived fields of `assets/runtime/manifest.json`.
@@ -26,6 +27,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -38,8 +40,9 @@ PLUGINS_DIR = ROOT / "plugins"
 TARGET_DIR = "opt/dsh-go/plugins"
 OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
+ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r24"
+PATCH_SUFFIX = "-r25"
 # 2026-12-20T00:00:00Z; keeps the injected members deterministic.
 FIXED_MTIME = 1766188800
 SKIP_DIRS = {"test", ".git", "data", "node_modules", "__pycache__"}
@@ -112,9 +115,21 @@ def bridge_files(source):
             if not path.is_file() or path.suffix not in (".js", ".mjs"):
                 continue
             out[path.relative_to(source).as_posix()] = path.read_bytes()
+    for rel in ("lib/session-deletion.js",):
+        path = source / rel
+        if path.is_file():
+            out[rel] = path.read_bytes()
     if not out:
         raise SystemExit("inject-plugins: no bridge files under %s" % source)
     return out
+
+
+def engine_deletion_file(flavor):
+    # <upstream>/runtime/out/arm64-v8a -> <upstream>/runtime/session-deletion/core.mjs
+    candidate = flavor.resolve().parents[2] / "runtime" / "session-deletion" / "core.mjs"
+    if not candidate.is_file():
+        raise SystemExit("inject-plugins: missing deletion seam source: %s" % candidate)
+    return candidate.read_bytes()
 
 
 def bridge_digest(files):
@@ -189,16 +204,18 @@ def main(argv):
     source = bridge_source_dir(flavor)
     bridge = bridge_files(source)
     bridge_sha = bridge_digest(bridge)
+    engine_deletion = engine_deletion_file(flavor)
+    engine_deletion_sha = hashlib.sha256(engine_deletion).hexdigest()
     if (list(manifest.get("preinstalledPlugins", [])) == list(PLUGIN_NAMES)
-            and manifest.get("patchedBridge") == bridge_sha):
+            and manifest.get("patchedBridge") == bridge_sha
+            and manifest.get("patchedEngineDeletion") == engine_deletion_sha):
         print("inject-plugins: already injected (%s)" % ", ".join(PLUGIN_NAMES))
         return 0
 
     version = manifest.get("runtimeVersion", "")
     if not version:
         raise SystemExit("inject-plugins: manifest has no runtimeVersion")
-    if not version.endswith(PATCH_SUFFIX):
-        version += PATCH_SUFFIX
+    version = re.sub(r"-r\d+$", "", version) + PATCH_SUFFIX
 
     expected_sha = manifest.get("rootfsSha256")
     expected_bytes = manifest.get("rootfsBytes")
@@ -214,6 +231,7 @@ def main(argv):
     uncompressed = 0
     overlay_seen = False
     replaced = set()
+    engine_replaced = False
     skipped_prefixes = tuple("%s/%s" % (TARGET_DIR, name) for name in PLUGIN_NAMES)
 
     try:
@@ -238,6 +256,10 @@ def main(argv):
                     data = (json.dumps(runtime, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
                     member.size = len(data)
                     tar_out.addfile(member, io.BytesIO(data))
+                elif member.name == ENGINE_DELETION:
+                    member.size = len(engine_deletion)
+                    tar_out.addfile(member, io.BytesIO(engine_deletion))
+                    engine_replaced = True
                 elif member.name.startswith(BRIDGE_PREFIX + "/") and member.isfile():
                     rel = member.name[len(BRIDGE_PREFIX) + 1:]
                     payload = bridge.get(rel)
@@ -263,6 +285,8 @@ def main(argv):
             missing = sorted(set(bridge) - replaced)
             if missing:
                 raise SystemExit("inject-plugins: rootfs is missing bridge files: %s" % ", ".join(missing[:5]))
+            if not engine_replaced:
+                raise SystemExit("inject-plugins: rootfs is missing %s" % ENGINE_DELETION)
             added_counts, added_size = add_plugins(tar_out)
             for key in counts:
                 counts[key] += added_counts[key]
@@ -299,6 +323,7 @@ def main(argv):
     manifest["preinstalledPlugins"] = list(PLUGIN_NAMES)
     manifest["runtimeVersion"] = version
     manifest["patchedBridge"] = bridge_sha
+    manifest["patchedEngineDeletion"] = engine_deletion_sha
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print("inject-plugins: injected %s + %d bridge files (runtime %s)" % (", ".join(PLUGIN_NAMES), len(replaced), version))

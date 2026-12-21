@@ -1,0 +1,833 @@
+diff -ruN r25s12/app/lib/l10n/parts/search_en.arb r25work/app/lib/l10n/parts/search_en.arb
+--- a/app/lib/l10n/parts/search_en.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/search_en.arb	2026-12-21 23:43:44.062836632 +0800
+@@ -134,5 +134,6 @@
+   "searchNeedsSlimShown": "Put away in Simple mode",
+   "searchKwSlimMode": "simple,simplify,hide,declutter,too many features,bloat,companion,room,tavern,pet,whale island,community,forum",
+   "searchKwAgents": "agents,Claude,Codex,Antigravity,agy,external agent,agent sign-in,permission mode",
+-  "searchKwAgentChannels": "custom channel,third-party channel,relay,aggregator,API key,official sign-in,OAuth,local gateway,switch channel"
++  "searchKwAgentChannels": "custom channel,third-party channel,relay,aggregator,API key,official sign-in,OAuth,local gateway,switch channel",
++  "searchKwStorageCleanup": "storage,cleanup,cache,temp,files,space,junk"
+ }
+diff -ruN r25s12/app/lib/l10n/parts/search_es.arb r25work/app/lib/l10n/parts/search_es.arb
+--- a/app/lib/l10n/parts/search_es.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/search_es.arb	2026-12-21 23:43:44.066836632 +0800
+@@ -127,5 +127,6 @@
+   "searchNeedsSlimShown": "Oculto en modo simple",
+   "searchKwSlimMode": "simple,simplificar,ocultar,reducir,demasiadas funciones,compañero,sala,taberna,mascota,Isla de la Ballena,comunidad,foro",
+   "searchKwAgents": "agentes,Claude,Codex,Antigravity,agy,agente externo,inicio de sesión de agente,modo de permisos",
+-  "searchKwAgentChannels": "canal personalizado,canal de terceros,retransmisor,agregador,clave API,inicio de sesión oficial,OAuth,puerta de enlace local,cambiar canal"
++  "searchKwAgentChannels": "canal personalizado,canal de terceros,retransmisor,agregador,clave API,inicio de sesión oficial,OAuth,puerta de enlace local,cambiar canal",
++  "searchKwStorageCleanup": "almacenamiento,limpieza,caché,temporales,espacio,basura"
+ }
+diff -ruN r25s12/app/lib/l10n/parts/search_ja.arb r25work/app/lib/l10n/parts/search_ja.arb
+--- a/app/lib/l10n/parts/search_ja.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/search_ja.arb	2026-12-21 23:43:44.066836632 +0800
+@@ -127,5 +127,6 @@
+   "searchNeedsSlimShown": "シンプルモードで非表示になっています",
+   "searchKwSlimMode": "シンプル,簡潔,非表示,機能が多い,コンパニオン,ルーム,タバーン,デスクトップペット,クジラ島,コミュニティ,フォーラム",
+   "searchKwAgents": "エージェント,Claude,Codex,Antigravity,agy,外部エージェント,エージェントログイン,権限モード",
+-  "searchKwAgentChannels": "カスタムチャンネル,サードパーティチャンネル,リレー,APIキー,公式ログイン,OAuth,ローカルゲートウェイ,チャンネル切替"
++  "searchKwAgentChannels": "カスタムチャンネル,サードパーティチャンネル,リレー,APIキー,公式ログイン,OAuth,ローカルゲートウェイ,チャンネル切替",
++  "searchKwStorageCleanup": "ストレージ,整理,キャッシュ,一時ファイル,容量,ゴミ"
+ }
+diff -ruN r25s12/app/lib/l10n/parts/search_ko.arb r25work/app/lib/l10n/parts/search_ko.arb
+--- a/app/lib/l10n/parts/search_ko.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/search_ko.arb	2026-12-21 23:43:44.066836632 +0800
+@@ -127,5 +127,6 @@
+   "searchNeedsSlimShown": "간편 모드에서 숨겨져 있어요",
+   "searchKwSlimMode": "간편,간단히,숨기기,정리,기능 많음,컴패니언,하우스,태번,데스크톱 펫,펫,고래섬,커뮤니티,포럼,simple mode",
+   "searchKwAgents": "에이전트,Agent,Claude,Codex,Antigravity,agy,외부 에이전트,에이전트 로그인,권한 모드,권한 건너뛰기",
+-  "searchKwAgentChannels": "사용자 지정 채널,서드파티 채널,릴레이,집계 서비스,API 키,공식 로그인,OAuth,로컬 게이트웨이,채널 전환"
++  "searchKwAgentChannels": "사용자 지정 채널,서드파티 채널,릴레이,집계 서비스,API 키,공식 로그인,OAuth,로컬 게이트웨이,채널 전환",
++  "searchKwStorageCleanup": "저장 공간,정리,캐시,임시 파일,용량,쓰레기"
+ }
+diff -ruN r25s12/app/lib/l10n/parts/search_ru.arb r25work/app/lib/l10n/parts/search_ru.arb
+--- a/app/lib/l10n/parts/search_ru.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/search_ru.arb	2026-12-21 23:43:44.066836632 +0800
+@@ -127,5 +127,6 @@
+   "searchNeedsSlimShown": "Скрыто в простом режиме",
+   "searchKwSlimMode": "простой,упростить,скрыть,лишнее,компаньон,комната,таверна,питомец,остров китов,сообщество,форум",
+   "searchKwAgents": "агенты,Claude,Codex,Antigravity,agy,внешний агент,вход агента,режим доступа",
+-  "searchKwAgentChannels": "свой канал,сторонний канал,ретранслятор,агрегатор,API-ключ,официальный вход,OAuth,локальный шлюз,сменить канал"
++  "searchKwAgentChannels": "свой канал,сторонний канал,ретранслятор,агрегатор,API-ключ,официальный вход,OAuth,локальный шлюз,сменить канал",
++  "searchKwStorageCleanup": "память,очистка,кэш,временные файлы,место,мусор"
+ }
+diff -ruN r25s12/app/lib/l10n/parts/search_zh.arb r25work/app/lib/l10n/parts/search_zh.arb
+--- a/app/lib/l10n/parts/search_zh.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/search_zh.arb	2026-12-21 23:43:44.062836632 +0800
+@@ -134,5 +134,6 @@
+   "searchNeedsSlimShown": "已在精简模式里收起",
+   "searchKwSlimMode": "精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛",
+   "searchKwAgents": "Agent,Claude,Codex,Antigravity,agy,外部 Agent,登录 Agent,权限模式,跳过权限",
+-  "searchKwAgentChannels": "自定义渠道,第三方渠道,第三方中转,中转站,聚合站,API Key,官方登录,OAuth,本地网关,切换渠道"
++  "searchKwAgentChannels": "自定义渠道,第三方渠道,第三方中转,中转站,聚合站,API Key,官方登录,OAuth,本地网关,切换渠道",
++  "searchKwStorageCleanup": "存储,清理,缓存,临时文件,空间,垃圾"
+ }
+diff -ruN r25s12/app/lib/l10n/parts/storage_cleanup_en.arb r25work/app/lib/l10n/parts/storage_cleanup_en.arb
+--- a/app/lib/l10n/parts/storage_cleanup_en.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/storage_cleanup_en.arb	2026-12-21 23:43:44.062836632 +0800
+@@ -0,0 +1,34 @@
++{
++  "storageCleanupTitle": "Storage cleanup",
++  "storageCleanupSubtitle": "Only this app's cache and temporary files are cleaned. Conversations, attachments, skills, backups, settings and the runtime are untouched.",
++  "storageCleanupSection": "Cleanable items",
++  "storageCleanupTotal": "Total cleanable",
++  "storageCleanupClear": "Clean up",
++  "storageCleanupClearHint": "Delete the cache and temporary files below; they rebuild on demand",
++  "storageCleanupClearConfirmTitle": "Clean cache and temporary files?",
++  "storageCleanupClearConfirmBody": "This deletes the cleanable cache and temporary files. Conversations, attachments, skills, backups and settings are untouched, and anything needed rebuilds on demand.",
++  "storageCleanupDone": "Cleaned {size}",
++  "@storageCleanupDone": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupFailed": "Cleanup did not finish. Try again later.",
++  "storageCleanupEmpty": "Nothing to clean",
++  "storageCleanupScanning": "Calculating…",
++  "storageCleanupRefresh": "Refresh",
++  "storageCleanupCategoryCache": "App cache",
++  "storageCleanupCategoryCacheHint": "Temporary cache for images, sounds and chats",
++  "storageCleanupCategoryTemp": "Temporary files",
++  "storageCleanupCategoryTempHint": "Downloads, update packages, diagnostics and import temp files",
++  "storageCleanupCategorySnapshots": "Image snapshot cache",
++  "storageCleanupCategorySnapshotsHint": "Snapshots of images inside chats",
++  "storageCleanupCategoryMarket": "Market catalog cache",
++  "storageCleanupCategoryMarketHint": "Plugin and Workshop catalog cache",
++  "storageCleanupCategoryEngineCache": "Engine cache",
++  "storageCleanupCategoryEngineCacheHint": "Cache directory of the local engine",
++  "storageCleanupCategoryEngineLogs": "Engine logs",
++  "storageCleanupCategoryEngineLogsHint": "Trace log and diagnostics snapshot"
++}
+diff -ruN r25s12/app/lib/l10n/parts/storage_cleanup_es.arb r25work/app/lib/l10n/parts/storage_cleanup_es.arb
+--- a/app/lib/l10n/parts/storage_cleanup_es.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/storage_cleanup_es.arb	2026-12-21 23:43:44.062836632 +0800
+@@ -0,0 +1,34 @@
++{
++  "storageCleanupTitle": "Limpieza de almacenamiento",
++  "storageCleanupSubtitle": "Solo se limpian la caché y los archivos temporales de esta aplicación. Las conversaciones, archivos adjuntos, aptitudes, copias de seguridad, ajustes y el entorno de ejecución no se tocan.",
++  "storageCleanupSection": "Elementos limpiables",
++  "storageCleanupTotal": "Total limpiable",
++  "storageCleanupClear": "Limpiar",
++  "storageCleanupClearHint": "Elimina la caché y los archivos temporales de abajo; se regeneran cuando hagan falta",
++  "storageCleanupClearConfirmTitle": "¿Limpiar caché y archivos temporales?",
++  "storageCleanupClearConfirmBody": "Se eliminarán la caché y los archivos temporales limpiables. Las conversaciones, archivos adjuntos, aptitudes, copias de seguridad y ajustes no se tocan, y lo necesario se regenera cuando haga falta.",
++  "storageCleanupDone": "Limpiado {size}",
++  "@storageCleanupDone": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupFailed": "La limpieza no terminó. Inténtalo más tarde",
++  "storageCleanupEmpty": "No hay nada que limpiar",
++  "storageCleanupScanning": "Calculando…",
++  "storageCleanupRefresh": "Actualizar",
++  "storageCleanupCategoryCache": "Caché de la aplicación",
++  "storageCleanupCategoryCacheHint": "Caché temporal de imágenes, sonidos y conversaciones",
++  "storageCleanupCategoryTemp": "Archivos temporales",
++  "storageCleanupCategoryTempHint": "Descargas, paquetes de actualización, diagnóstico e importación",
++  "storageCleanupCategorySnapshots": "Caché de instantáneas de imágenes",
++  "storageCleanupCategorySnapshotsHint": "Instantáneas de imágenes dentro de las conversaciones",
++  "storageCleanupCategoryMarket": "Caché del catálogo del mercado",
++  "storageCleanupCategoryMarketHint": "Caché del catálogo de plugins y del taller",
++  "storageCleanupCategoryEngineCache": "Caché del motor",
++  "storageCleanupCategoryEngineCacheHint": "Directorio de caché del motor local",
++  "storageCleanupCategoryEngineLogs": "Registros del motor",
++  "storageCleanupCategoryEngineLogsHint": "Registro de traza e instantánea de diagnóstico"
++}
+diff -ruN r25s12/app/lib/l10n/parts/storage_cleanup_ja.arb r25work/app/lib/l10n/parts/storage_cleanup_ja.arb
+--- a/app/lib/l10n/parts/storage_cleanup_ja.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/storage_cleanup_ja.arb	2026-12-21 23:43:44.062836632 +0800
+@@ -0,0 +1,34 @@
++{
++  "storageCleanupTitle": "ストレージの整理",
++  "storageCleanupSubtitle": "このアプリのキャッシュと一時ファイルだけを整理します。会話、添付、スキル、バックアップ、設定、実行環境は影響を受けません。",
++  "storageCleanupSection": "整理できる項目",
++  "storageCleanupTotal": "整理可能な合計",
++  "storageCleanupClear": "整理",
++  "storageCleanupClearHint": "下のキャッシュと一時ファイルを削除します。必要に応じて再生成されます",
++  "storageCleanupClearConfirmTitle": "キャッシュと一時ファイルを整理しますか？",
++  "storageCleanupClearConfirmBody": "整理可能なキャッシュと一時ファイルを削除します。会話、添付、スキル、バックアップ、設定は影響を受けず、必要なものは再生成されます。",
++  "storageCleanupDone": "{size} を整理しました",
++  "@storageCleanupDone": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupFailed": "整理が完了しませんでした。後でもう一度お試しください",
++  "storageCleanupEmpty": "整理できるキャッシュはありません",
++  "storageCleanupScanning": "計算中…",
++  "storageCleanupRefresh": "更新",
++  "storageCleanupCategoryCache": "アプリのキャッシュ",
++  "storageCleanupCategoryCacheHint": "画像・音声・チャットの一時キャッシュ",
++  "storageCleanupCategoryTemp": "一時ファイル",
++  "storageCleanupCategoryTempHint": "ダウンロード、更新パッケージ、診断、インポートの一時ファイル",
++  "storageCleanupCategorySnapshots": "画像スナップショットのキャッシュ",
++  "storageCleanupCategorySnapshotsHint": "チャット内画像のスナップショット",
++  "storageCleanupCategoryMarket": "マーケット目録のキャッシュ",
++  "storageCleanupCategoryMarketHint": "プラグインとワークショップ目録のキャッシュ",
++  "storageCleanupCategoryEngineCache": "エンジンのキャッシュ",
++  "storageCleanupCategoryEngineCacheHint": "ローカルエンジンのキャッシュディレクトリ",
++  "storageCleanupCategoryEngineLogs": "エンジンのログ",
++  "storageCleanupCategoryEngineLogsHint": "トレースログと診断スナップショット"
++}
+diff -ruN r25s12/app/lib/l10n/parts/storage_cleanup_ko.arb r25work/app/lib/l10n/parts/storage_cleanup_ko.arb
+--- a/app/lib/l10n/parts/storage_cleanup_ko.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/storage_cleanup_ko.arb	2026-12-21 23:43:44.062836632 +0800
+@@ -0,0 +1,34 @@
++{
++  "storageCleanupTitle": "저장 공간 정리",
++  "storageCleanupSubtitle": "이 앱의 캐시와 임시 파일만 정리합니다. 대화, 첨부, 스킬, 백업, 설정, 실행 환경은 영향받지 않습니다.",
++  "storageCleanupSection": "정리 가능한 항목",
++  "storageCleanupTotal": "총 정리 가능",
++  "storageCleanupClear": "정리",
++  "storageCleanupClearHint": "아래 캐시와 임시 파일을 삭제합니다. 필요하면 다시 생성됩니다",
++  "storageCleanupClearConfirmTitle": "캐시와 임시 파일을 정리할까요?",
++  "storageCleanupClearConfirmBody": "정리 가능한 캐시와 임시 파일을 삭제합니다. 대화, 첨부, 스킬, 백업, 설정은 영향받지 않으며 필요한 것은 다시 생성됩니다.",
++  "storageCleanupDone": "{size} 정리됨",
++  "@storageCleanupDone": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupFailed": "정리를 완료하지 못했어요. 나중에 다시 시도해 주세요",
++  "storageCleanupEmpty": "정리할 캐시가 없어요",
++  "storageCleanupScanning": "계산 중…",
++  "storageCleanupRefresh": "새로고침",
++  "storageCleanupCategoryCache": "앱 캐시",
++  "storageCleanupCategoryCacheHint": "이미지, 소리, 대화 임시 캐시",
++  "storageCleanupCategoryTemp": "임시 파일",
++  "storageCleanupCategoryTempHint": "다운로드, 업데이트 패키지, 진단, 가져오기 임시 파일",
++  "storageCleanupCategorySnapshots": "이미지 스냅샷 캐시",
++  "storageCleanupCategorySnapshotsHint": "대화 속 이미지 스냅샷",
++  "storageCleanupCategoryMarket": "마켓 목록 캐시",
++  "storageCleanupCategoryMarketHint": "플러그인 및 워크숍 목록 캐시",
++  "storageCleanupCategoryEngineCache": "엔진 캐시",
++  "storageCleanupCategoryEngineCacheHint": "로컬 엔진 캐시 디렉터리",
++  "storageCleanupCategoryEngineLogs": "엔진 로그",
++  "storageCleanupCategoryEngineLogsHint": "추적 로그와 진단 스냅샷"
++}
+diff -ruN r25s12/app/lib/l10n/parts/storage_cleanup_ru.arb r25work/app/lib/l10n/parts/storage_cleanup_ru.arb
+--- a/app/lib/l10n/parts/storage_cleanup_ru.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/storage_cleanup_ru.arb	2026-12-21 23:43:44.062836632 +0800
+@@ -0,0 +1,34 @@
++{
++  "storageCleanupTitle": "Очистка памяти",
++  "storageCleanupSubtitle": "Очищаются только кэш и временные файлы приложения. Беседы, вложения, навыки, резервные копии, настройки и среда выполнения не затрагиваются.",
++  "storageCleanupSection": "Что можно очистить",
++  "storageCleanupTotal": "Всего очистимо",
++  "storageCleanupClear": "Очистить",
++  "storageCleanupClearHint": "Удалить перечисленные кэш и временные файлы; при необходимости они создадутся заново",
++  "storageCleanupClearConfirmTitle": "Очистить кэш и временные файлы?",
++  "storageCleanupClearConfirmBody": "Будут удалены очищаемые кэш и временные файлы. Беседы, вложения, навыки, резервные копии и настройки не затрагиваются, а нужное создастся заново.",
++  "storageCleanupDone": "Очищено: {size}",
++  "@storageCleanupDone": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupFailed": "Очистка не завершена. Попробуйте позже",
++  "storageCleanupEmpty": "Нечего очищать",
++  "storageCleanupScanning": "Подсчёт…",
++  "storageCleanupRefresh": "Обновить",
++  "storageCleanupCategoryCache": "Кэш приложения",
++  "storageCleanupCategoryCacheHint": "Временный кэш изображений, звуков и бесед",
++  "storageCleanupCategoryTemp": "Временные файлы",
++  "storageCleanupCategoryTempHint": "Загрузки, пакеты обновлений, диагностика и импорт",
++  "storageCleanupCategorySnapshots": "Кэш снимков изображений",
++  "storageCleanupCategorySnapshotsHint": "Снимки изображений в беседах",
++  "storageCleanupCategoryMarket": "Кэш каталога рынка",
++  "storageCleanupCategoryMarketHint": "Кэш каталога плагинов и мастерской",
++  "storageCleanupCategoryEngineCache": "Кэш движка",
++  "storageCleanupCategoryEngineCacheHint": "Каталог кэша локального движка",
++  "storageCleanupCategoryEngineLogs": "Журналы движка",
++  "storageCleanupCategoryEngineLogsHint": "Трассировочный журнал и диагностический снимок"
++}
+diff -ruN r25s12/app/lib/l10n/parts/storage_cleanup_zh.arb r25work/app/lib/l10n/parts/storage_cleanup_zh.arb
+--- a/app/lib/l10n/parts/storage_cleanup_zh.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/storage_cleanup_zh.arb	2026-12-21 23:43:44.062836632 +0800
+@@ -0,0 +1,34 @@
++{
++  "storageCleanupTitle": "存储空间清理",
++  "storageCleanupSubtitle": "只清理本软件的缓存和临时文件；对话记录、附件、技能、备份、设置和运行环境不会受影响。",
++  "storageCleanupSection": "可清理项目",
++  "storageCleanupTotal": "共可清理",
++  "storageCleanupClear": "清理",
++  "storageCleanupClearHint": "删除下面列出的缓存和临时文件，需要时会自动重新生成",
++  "storageCleanupClearConfirmTitle": "清理缓存和临时文件？",
++  "storageCleanupClearConfirmBody": "将删除可清理的缓存和临时文件。对话记录、附件、技能、备份和设置不会受影响；需要时会自动重新生成。",
++  "storageCleanupDone": "已清理 {size}",
++  "@storageCleanupDone": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupFailed": "清理未完成，稍后再试",
++  "storageCleanupEmpty": "没有可清理的缓存",
++  "storageCleanupScanning": "正在计算…",
++  "storageCleanupRefresh": "刷新",
++  "storageCleanupCategoryCache": "应用缓存",
++  "storageCleanupCategoryCacheHint": "图片、音效与对话的临时缓存",
++  "storageCleanupCategoryTemp": "临时文件",
++  "storageCleanupCategoryTempHint": "下载、更新包、诊断与导入临时文件",
++  "storageCleanupCategorySnapshots": "图片快照缓存",
++  "storageCleanupCategorySnapshotsHint": "对话内图片的快照缓存",
++  "storageCleanupCategoryMarket": "市场目录缓存",
++  "storageCleanupCategoryMarketHint": "插件与创意工坊目录缓存",
++  "storageCleanupCategoryEngineCache": "引擎缓存",
++  "storageCleanupCategoryEngineCacheHint": "本机引擎的缓存目录",
++  "storageCleanupCategoryEngineLogs": "引擎日志",
++  "storageCleanupCategoryEngineLogsHint": "跟踪日志与诊断快照"
++}
+diff -ruN r25s12/app/lib/state/storage_cleanup.dart r25work/app/lib/state/storage_cleanup.dart
+--- a/app/lib/state/storage_cleanup.dart	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/state/storage_cleanup.dart	2026-12-21 23:41:49.562836675 +0800
+@@ -0,0 +1,191 @@
++// Storage cleanup for the app's own cache and temporary files.
++//
++// Only regenerable data is listed: the app cache and temp directories, the
++// image-snapshot cache, market catalog caches, and the local engine's cache,
++// trace log and diagnostics snapshot. Conversations, attachments, skills,
++// backups, installed packs, settings and the engine runtime are never touched.
++
++import 'dart:io';
++
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:path_provider/path_provider.dart';
++
++import '../share_code/guest_fs.dart';
++
++/// One cleanable category. The UI names and explains each in the current
++/// language; this enum only selects paths.
++enum StorageCleanupKind { cache, temp, snapshots, market, engineCache, engineLogs }
++
++class StorageCleanupEntry {
++  const StorageCleanupEntry(this.kind, this.bytes);
++
++  final StorageCleanupKind kind;
++  final int bytes;
++}
++
++class StorageCleanupReport {
++  const StorageCleanupReport(this.entries);
++
++  final List<StorageCleanupEntry> entries;
++
++  int get totalBytes => entries.fold(0, (sum, entry) => sum + entry.bytes);
++
++  int bytesOf(StorageCleanupKind kind) =>
++      entries.where((entry) => entry.kind == kind).fold(0, (sum, entry) => sum + entry.bytes);
++}
++
++/// Scans and clears the app's cache and temporary files. Every path comes from
++/// an injectable root so tests never touch the real app directories.
++class StorageCleanupService {
++  StorageCleanupService({
++    Future<Directory> Function()? cacheRoot,
++    Future<Directory> Function()? tempRoot,
++    Future<Directory> Function()? supportRoot,
++    Future<GuestFs?> Function()? guestFs,
++  }) : _cacheRoot = cacheRoot ?? getApplicationCacheDirectory,
++       _tempRoot = tempRoot ?? getTemporaryDirectory,
++       _supportRoot = supportRoot ?? getApplicationSupportDirectory,
++       _guestFs = guestFs ?? GuestFs.local;
++
++  final Future<Directory> Function() _cacheRoot;
++  final Future<Directory> Function() _tempRoot;
++  final Future<Directory> Function() _supportRoot;
++  final Future<GuestFs?> Function() _guestFs;
++
++  /// Bytes per category. Missing directories and unreadable files count zero.
++  Future<StorageCleanupReport> scan() async {
++    final cache = await _cacheRoot();
++    final temp = await _tempRoot();
++    final support = await _supportRoot();
++    final guest = await _safeGuest();
++    final entries = <StorageCleanupEntry>[];
++    for (final kind in StorageCleanupKind.values) {
++      final paths = await _paths(kind, cache: cache, temp: temp, support: support, guest: guest);
++      var bytes = 0;
++      for (final path in paths) {
++        bytes += await _sizeOf(path);
++      }
++      entries.add(StorageCleanupEntry(kind, bytes));
++    }
++    return StorageCleanupReport(List.unmodifiable(entries));
++  }
++
++  /// Deletes the chosen categories and returns the bytes actually freed.
++  Future<int> clear(Set<StorageCleanupKind> kinds) async {
++    if (kinds.isEmpty) return 0;
++    final cache = await _cacheRoot();
++    final temp = await _tempRoot();
++    final support = await _supportRoot();
++    final guest = await _safeGuest();
++    var freed = 0;
++    for (final kind in kinds) {
++      final paths = await _paths(kind, cache: cache, temp: temp, support: support, guest: guest);
++      for (final path in paths) {
++        freed += await _clearPath(path);
++      }
++    }
++    return freed;
++  }
++
++  Future<GuestFs?> _safeGuest() async {
++    try {
++      return await _guestFs();
++    } catch (_) {
++      return null;
++    }
++  }
++
++  /// Paths for one category. Cache and temp roots list children so the roots
++  /// themselves survive; the others are removed whole and recreated on demand.
++  Future<List<String>> _paths(
++    StorageCleanupKind kind, {
++    required Directory cache,
++    required Directory temp,
++    required Directory support,
++    required GuestFs? guest,
++  }) async {
++    switch (kind) {
++      case StorageCleanupKind.cache:
++        return _children(cache.path);
++      case StorageCleanupKind.temp:
++        return _children(temp.path);
++      case StorageCleanupKind.snapshots:
++        return ['${support.path}/image-snapshots'];
++      case StorageCleanupKind.market:
++        return [
++          '${support.path}/market',
++          '${support.path}/workshop/catalog.json',
++          '${support.path}/workshop/exports',
++        ];
++      case StorageCleanupKind.engineCache:
++        if (guest == null) return const [];
++        return [guest.dir('${GuestFs.dshHome}/cache').path];
++      case StorageCleanupKind.engineLogs:
++        if (guest == null) return const [];
++        return [
++          guest.file('${GuestFs.dshHome}/dsh-infinite-gen-n-trace.log').path,
++          guest.file('${GuestFs.dshHome}/dsh-app/diagnostics.md').path,
++        ];
++    }
++  }
++
++  Future<List<String>> _children(String path) async {
++    final dir = Directory(path);
++    try {
++      if (!await dir.exists()) return const [];
++      return [await for (final entity in dir.list(followLinks: false)) entity.path];
++    } on FileSystemException {
++      return const [];
++    }
++  }
++
++  Future<int> _sizeOf(String path) async {
++    try {
++      final type = await FileSystemEntity.type(path, followLinks: false);
++      if (type == FileSystemEntityType.file) return await File(path).length();
++      if (type != FileSystemEntityType.directory) return 0;
++      var total = 0;
++      await for (final entity in Directory(path).list(recursive: true, followLinks: false)) {
++        if (entity is! File) continue;
++        try {
++          total += await entity.length();
++        } on FileSystemException {
++          // Gone or locked while counting: it contributes nothing.
++        }
++      }
++      return total;
++    } on FileSystemException {
++      return 0;
++    }
++  }
++
++  Future<int> _clearPath(String path) async {
++    final before = await _sizeOf(path);
++    try {
++      final type = await FileSystemEntity.type(path, followLinks: false);
++      if (type == FileSystemEntityType.notFound) return 0;
++      if (type == FileSystemEntityType.directory) {
++        await for (final entity in Directory(path).list(followLinks: false)) {
++          try {
++            await entity.delete(recursive: true);
++          } on FileSystemException {
++            // Keep clearing the rest; the remaining bytes are counted below.
++          }
++        }
++      } else if (type == FileSystemEntityType.file) {
++        await File(path).delete();
++      }
++    } on FileSystemException {
++      // Fall through to the remaining-bytes calculation.
++    }
++    final after = await _sizeOf(path);
++    final freed = before - after;
++    return freed < 0 ? 0 : freed;
++  }
++}
++
++final storageCleanupServiceProvider = Provider<StorageCleanupService>((ref) => StorageCleanupService());
++
++final storageCleanupReportProvider = FutureProvider.autoDispose<StorageCleanupReport>((ref) async {
++  return ref.watch(storageCleanupServiceProvider).scan();
++});
+diff -ruN r25s12/app/lib/ui/settings/index/settings_pages.dart r25work/app/lib/ui/settings/index/settings_pages.dart
+--- a/app/lib/ui/settings/index/settings_pages.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/ui/settings/index/settings_pages.dart	2026-12-21 23:43:50.606836629 +0800
+@@ -38,6 +38,7 @@
+ import '../performance_page.dart';
+ import '../personalization_page.dart';
+ import '../privacy_page.dart';
++import '../storage_cleanup_page.dart';
+ import '../linux_environment_page.dart';
+ import '../reply_prefs_page.dart';
+ import '../settings_screen.dart';
+@@ -92,6 +93,7 @@
+   SettingsPageId.personalization => const PersonalizationPage(),
+   SettingsPageId.interface => const InterfacePage(),
+   SettingsPageId.privacy => const PrivacyPage(),
++  SettingsPageId.storageCleanup => const StorageCleanupPage(),
+   SettingsPageId.about => const AboutPage(),
+ };
+ 
+diff -ruN r25s12/app/lib/ui/settings/index/spots.dart r25work/app/lib/ui/settings/index/spots.dart
+--- a/app/lib/ui/settings/index/spots.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/ui/settings/index/spots.dart	2026-12-21 23:43:50.606836629 +0800
+@@ -98,6 +98,7 @@
+   systemAccess,
+   privacy,
+   sharedLinks,
++  storageCleanup,
+   engine,
+   remote,
+   engineParams,
+@@ -617,6 +618,14 @@
+     keywords: (l) => l.searchKwSharedLinks,
+     links: const ['shared-links'],
+   ),
++  SettingsPageMeta(
++    SettingsPageId.storageCleanup,
++    title: (l) => l.storageCleanupTitle,
++    group: _general,
++    keywords: (l) => l.searchKwStorageCleanup,
++    freq: Freq.medium,
++    links: const ['storage-cleanup'],
++  ),
+   // 主机
+   SettingsPageMeta(
+     SettingsPageId.engine,
+diff -ruN r25s12/app/lib/ui/settings/settings_screen.dart r25work/app/lib/ui/settings/settings_screen.dart
+--- a/app/lib/ui/settings/settings_screen.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/ui/settings/settings_screen.dart	2026-12-21 23:43:50.606836629 +0800
+@@ -76,6 +76,7 @@
+ import 'index/spot_anchor.dart' show SpotFocus;
+ import 'search/settings_search_page.dart';
+ import 'settings_widgets.dart';
++import 'storage_cleanup_page.dart';
+ import 'system_access_page.dart';
+ import 'voice_settings_page.dart';
+ 
+@@ -370,6 +371,12 @@
+               spot: SettingsIndex.entry(SettingsPageId.privacy),
+               onTap: () => _push(context, const PrivacyPage()),
+             ),
++            SettingsTile(
++              icon: AppIcons.clearAll,
++              tint: SettingsHues.general,
++              spot: SettingsIndex.entry(SettingsPageId.storageCleanup),
++              onTap: () => _push(context, const StorageCleanupPage()),
++            ),
+             ...nativeSettingsItems(context, ref, groups: const ['general'], tint: SettingsHues.general),
+           ],
+         ),
+diff -ruN r25s12/app/lib/ui/settings/storage_cleanup_page.dart r25work/app/lib/ui/settings/storage_cleanup_page.dart
+--- a/app/lib/ui/settings/storage_cleanup_page.dart	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/ui/settings/storage_cleanup_page.dart	2026-12-21 23:43:50.606836629 +0800
+@@ -0,0 +1,165 @@
++// 存储空间清理: shows regenerable app cache and temporary files by category
++// and lets the person clear them. Conversations, attachments, skills, backups,
++// settings and the engine runtime are never listed or deleted.
++
++import 'dart:async';
++
++import 'package:flutter/material.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++
++import '../../feel/feel.dart';
++import '../../l10n/l10n.dart';
++import '../../state/storage_cleanup.dart';
++import '../common/app_dialog.dart';
++import '../shell/page_frame.dart';
++import '../theme/app_icons.dart';
++import 'settings_widgets.dart';
++
++String _formatBytes(int bytes) {
++  if (bytes < 1024) return '$bytes B';
++  if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(bytes < 10 * 1024 ? 1 : 0)} KB';
++  if (bytes < 1024 * 1024 * 1024) return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
++  return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} GB';
++}
++
++String storageCleanupCategoryLabel(L10n l10n, StorageCleanupKind kind) => switch (kind) {
++  StorageCleanupKind.cache => l10n.storageCleanupCategoryCache,
++  StorageCleanupKind.temp => l10n.storageCleanupCategoryTemp,
++  StorageCleanupKind.snapshots => l10n.storageCleanupCategorySnapshots,
++  StorageCleanupKind.market => l10n.storageCleanupCategoryMarket,
++  StorageCleanupKind.engineCache => l10n.storageCleanupCategoryEngineCache,
++  StorageCleanupKind.engineLogs => l10n.storageCleanupCategoryEngineLogs,
++};
++
++String storageCleanupCategoryHint(L10n l10n, StorageCleanupKind kind) => switch (kind) {
++  StorageCleanupKind.cache => l10n.storageCleanupCategoryCacheHint,
++  StorageCleanupKind.temp => l10n.storageCleanupCategoryTempHint,
++  StorageCleanupKind.snapshots => l10n.storageCleanupCategorySnapshotsHint,
++  StorageCleanupKind.market => l10n.storageCleanupCategoryMarketHint,
++  StorageCleanupKind.engineCache => l10n.storageCleanupCategoryEngineCacheHint,
++  StorageCleanupKind.engineLogs => l10n.storageCleanupCategoryEngineLogsHint,
++};
++
++class StorageCleanupPage extends ConsumerStatefulWidget {
++  const StorageCleanupPage({super.key});
++
++  @override
++  ConsumerState<StorageCleanupPage> createState() => _StorageCleanupPageState();
++}
++
++class _StorageCleanupPageState extends ConsumerState<StorageCleanupPage> {
++  bool _clearing = false;
++
++  Future<void> _confirmAndClear() async {
++    if (_clearing) return;
++    final confirmed = await showAppDialog<bool>(
++      context: context,
++      builder: (dialog) => AlertDialog(
++        key: const ValueKey('storage-cleanup-confirmation'),
++        title: Text(context.l10n.storageCleanupClearConfirmTitle),
++        content: Text(context.l10n.storageCleanupClearConfirmBody),
++        actions: [
++          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(context.l10n.commonCancel)),
++          FilledButton(
++            key: const ValueKey('storage-cleanup-confirm'),
++            style: FilledButton.styleFrom(backgroundColor: Theme.of(dialog).colorScheme.error),
++            onPressed: () => Navigator.pop(dialog, true),
++            child: Text(context.l10n.storageCleanupClear),
++          ),
++        ],
++      ),
++    );
++    if (confirmed != true || !mounted) return;
++    Feel.thud();
++    setState(() => _clearing = true);
++    final messenger = ScaffoldMessenger.maybeOf(context);
++    try {
++      final freed = await ref.read(storageCleanupServiceProvider).clear(StorageCleanupKind.values.toSet());
++      if (!mounted) return;
++      ref.invalidate(storageCleanupReportProvider);
++      messenger?.showSnackBar(SnackBar(content: Text(context.l10n.storageCleanupDone(_formatBytes(freed)))));
++    } catch (_) {
++      if (!mounted) return;
++      messenger?.showSnackBar(SnackBar(content: Text(context.l10n.storageCleanupFailed)));
++    } finally {
++      if (mounted) setState(() => _clearing = false);
++    }
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l10n = context.l10n;
++    final report = ref.watch(storageCleanupReportProvider);
++    final summary = report.value;
++    return AppPage.list(
++      title: l10n.storageCleanupTitle,
++      actions: [
++        IconButton(
++          key: const ValueKey('storage-cleanup-refresh'),
++          tooltip: l10n.storageCleanupRefresh,
++          onPressed: _clearing ? null : () => ref.invalidate(storageCleanupReportProvider),
++          icon: const Icon(AppIcons.refresh),
++        ),
++      ],
++      children: [
++        SettingsSection(
++          footer: Text(l10n.storageCleanupSubtitle),
++          children: [
++            SettingsTile(
++              key: const ValueKey('storage-cleanup-total'),
++              icon: AppIcons.clearAll,
++              title: l10n.storageCleanupTotal,
++              value: Text(summary == null ? l10n.storageCleanupScanning : _formatBytes(summary.totalBytes)),
++            ),
++            SettingsTile(
++              key: const ValueKey('storage-cleanup-clear'),
++              icon: AppIcons.delete,
++              title: l10n.storageCleanupClear,
++              subtitle: l10n.storageCleanupClearHint,
++              danger: true,
++              trailing: _clearing
++                  ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
++                  : null,
++              onTap: summary == null || _clearing ? null : () => unawaited(_confirmAndClear()),
++            ),
++          ],
++        ),
++        if (report.hasError)
++          SettingsSection(
++            children: [
++              SettingsTile(
++                key: const ValueKey('storage-cleanup-retry'),
++                icon: AppIcons.refresh,
++                title: l10n.storageCleanupFailed,
++                onTap: () => ref.invalidate(storageCleanupReportProvider),
++              ),
++            ],
++          )
++        else if (summary != null && summary.totalBytes == 0)
++          SettingsSection(
++            children: [
++              SettingsTile(
++                key: const ValueKey('storage-cleanup-empty'),
++                icon: AppIcons.files,
++                title: l10n.storageCleanupEmpty,
++              ),
++            ],
++          )
++        else
++          SettingsSection(
++            title: l10n.storageCleanupSection,
++            children: [
++              for (final kind in StorageCleanupKind.values)
++                SettingsTile(
++                  key: ValueKey('storage-cleanup-${kind.name}'),
++                  icon: AppIcons.files,
++                  title: storageCleanupCategoryLabel(l10n, kind),
++                  subtitle: storageCleanupCategoryHint(l10n, kind),
++                  value: Text(_formatBytes(summary?.bytesOf(kind) ?? 0)),
++                ),
++            ],
++          ),
++      ],
++    );
++  }
++}
+diff -ruN r25s12/app/test/state/storage_cleanup_test.dart r25work/app/test/state/storage_cleanup_test.dart
+--- a/app/test/state/storage_cleanup_test.dart	1970-01-01 08:00:00.000000000 +0800
++++ b/app/test/state/storage_cleanup_test.dart	2026-12-21 23:44:12.142836621 +0800
+@@ -0,0 +1,102 @@
++import 'dart:io';
++
++import 'package:dsh_app/share_code/guest_fs.dart';
++import 'package:dsh_app/state/storage_cleanup.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++Future<void> _write(String path, int bytes) async {
++  final file = File(path);
++  await file.parent.create(recursive: true);
++  await file.writeAsBytes(List.filled(bytes, 1));
++}
++
++void main() {
++  late Directory root;
++  late Directory cache;
++  late Directory temp;
++  late Directory support;
++  late Directory guestRoot;
++
++  setUp(() async {
++    root = await Directory.systemTemp.createTemp('dsh-storage-cleanup-');
++    cache = Directory('${root.path}/cache');
++    temp = Directory('${root.path}/temp');
++    support = Directory('${root.path}/support');
++    guestRoot = Directory('${root.path}/guest');
++    for (final dir in [cache, temp, support, guestRoot]) {
++      await dir.create(recursive: true);
++    }
++  });
++
++  tearDown(() async {
++    await root.delete(recursive: true);
++  });
++
++  StorageCleanupService service() => StorageCleanupService(
++    cacheRoot: () async => cache,
++    tempRoot: () async => temp,
++    supportRoot: () async => support,
++    guestFs: () async => GuestFs(guestRoot),
++  );
++
++  test('scan counts cleanable categories and ignores missing paths', () async {
++    await _write('${cache.path}/sounds/launch.wav', 100);
++    await _write('${temp.path}/updates/app.apk', 200);
++    await _write('${support.path}/image-snapshots/contents/a', 300);
++    await _write('${support.path}/market/index.json', 400);
++    await _write('${support.path}/market-other/keep.txt', 999);
++    await _write('${guestRoot.path}/root/.dsh/cache/dsh-go-bridge/x', 500);
++    await _write('${guestRoot.path}/root/.dsh/dsh-infinite-gen-n-trace.log', 600);
++    await _write('${guestRoot.path}/root/.dsh/dsh-app/diagnostics.md', 700);
++
++    final report = await service().scan();
++    expect(report.bytesOf(StorageCleanupKind.cache), 100);
++    expect(report.bytesOf(StorageCleanupKind.temp), 200);
++    expect(report.bytesOf(StorageCleanupKind.snapshots), 300);
++    expect(report.bytesOf(StorageCleanupKind.market), 400);
++    expect(report.bytesOf(StorageCleanupKind.engineCache), 500);
++    expect(report.bytesOf(StorageCleanupKind.engineLogs), 1300);
++    expect(report.totalBytes, 2800);
++  });
++
++  test('clear deletes cache and temp children, keeps roots and user data', () async {
++    await _write('${cache.path}/sounds/launch.wav', 100);
++    await _write('${temp.path}/updates/app.apk', 200);
++    await _write('${support.path}/image-snapshots/contents/a', 300);
++    await _write('${support.path}/market/index.json', 400);
++    await _write('${support.path}/workshop/catalog.json', 50);
++    await _write('${support.path}/workshop/exports/draft.zip', 25);
++    await _write('${support.path}/images/keep.png', 700);
++    await _write('${support.path}/session-backups/keep.bin', 800);
++    await _write('${guestRoot.path}/root/.dsh/cache/x', 500);
++    await _write('${guestRoot.path}/root/.dsh/sessions/s/keep.jsonl', 900);
++
++    final freed = await service().clear(StorageCleanupKind.values.toSet());
++    expect(freed, 100 + 200 + 300 + 400 + 50 + 25 + 500);
++    expect(cache.existsSync(), isTrue);
++    expect(temp.existsSync(), isTrue);
++    expect(cache.listSync(), isEmpty);
++    expect(temp.listSync(), isEmpty);
++    expect(Directory('${support.path}/image-snapshots').existsSync(), isFalse);
++    expect(File('${support.path}/market/index.json').existsSync(), isFalse);
++    expect(File('${support.path}/workshop/catalog.json').existsSync(), isFalse);
++    expect(File('${support.path}/workshop/exports/draft.zip').existsSync(), isFalse);
++    expect(File('${support.path}/images/keep.png').existsSync(), isTrue);
++    expect(File('${support.path}/session-backups/keep.bin').existsSync(), isTrue);
++    expect(File('${guestRoot.path}/root/.dsh/cache/x').existsSync(), isFalse);
++    expect(File('${guestRoot.path}/root/.dsh/sessions/s/keep.jsonl').existsSync(), isTrue);
++  });
++
++  test('no guest and missing directories count zero without throwing', () async {
++    final none = StorageCleanupService(
++      cacheRoot: () async => Directory('${root.path}/missing-cache'),
++      tempRoot: () async => Directory('${root.path}/missing-temp'),
++      supportRoot: () async => Directory('${root.path}/missing-support'),
++      guestFs: () async => null,
++    );
++    final report = await none.scan();
++    expect(report.totalBytes, 0);
++    expect(await none.clear(StorageCleanupKind.values.toSet()), 0);
++    expect(await none.clear(const {}), 0);
++  });
++}

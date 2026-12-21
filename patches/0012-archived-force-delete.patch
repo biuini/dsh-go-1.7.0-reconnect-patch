@@ -1,0 +1,892 @@
+diff -ruN r25base/app/lib/l10n/parts/session_deletion_en.arb r25work/app/lib/l10n/parts/session_deletion_en.arb
+--- a/app/lib/l10n/parts/session_deletion_en.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/session_deletion_en.arb	2026-12-21 23:39:20.062836733 +0800
+@@ -20,5 +20,16 @@
+   "shellDeleteInventoryChanged": "The chat list changed. Refresh and select again.",
+   "shellDeleteProtocolError": "Deletion unconfirmed. Refresh the chat list to check.",
+   "shellDeleteNotAttempted": "Not deleted yet. Check the chat list and retry.",
+-  "shellDeleteFailed": "Host couldn’t confirm deletion. Refresh before retrying."
++  "shellDeleteFailed": "Host couldn’t confirm deletion. Refresh before retrying.",
++  "shellForceDelete": "Force delete",
++  "shellForceDeleteHint": "Skip running, goal and reminder checks and delete this archived chat",
++  "shellForceDeleteConfirmation": "Force delete “{title}”?",
++  "@shellForceDeleteConfirmation": {
++    "placeholders": {
++      "title": {
++        "type": "String"
++      }
++    }
++  },
++  "shellForceDeleteWarning": "This skips running, active-goal and reminder checks and permanently deletes this archived chat and its subagent chats. It cannot be undone.\n\nWorking directories, files and cloud shares are kept."
+ }
+diff -ruN r25base/app/lib/l10n/parts/session_deletion_es.arb r25work/app/lib/l10n/parts/session_deletion_es.arb
+--- a/app/lib/l10n/parts/session_deletion_es.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/session_deletion_es.arb	2026-12-21 23:39:20.066836732 +0800
+@@ -20,5 +20,16 @@
+   "shellDeleteInventoryChanged": "La lista de chats cambió. Actualiza y vuelve a seleccionar.",
+   "shellDeleteProtocolError": "Eliminación sin confirmar. Actualiza la lista de chats para comprobar.",
+   "shellDeleteNotAttempted": "Aún no se eliminó. Revisa la lista de chats y reintenta.",
+-  "shellDeleteFailed": "El host no confirmó la eliminación. Actualiza antes de reintentar."
++  "shellDeleteFailed": "El host no confirmó la eliminación. Actualiza antes de reintentar.",
++  "shellForceDelete": "Forzar eliminación",
++  "shellForceDeleteHint": "Omite las comprobaciones de ejecución, objetivo y recordatorios y elimina el chat archivado",
++  "shellForceDeleteConfirmation": "¿Forzar la eliminación de «{title}»?",
++  "@shellForceDeleteConfirmation": {
++    "placeholders": {
++      "title": {
++        "type": "String"
++      }
++    }
++  },
++  "shellForceDeleteWarning": "Omite las comprobaciones de ejecución, objetivo activo y recordatorios, y elimina permanentemente este chat archivado y sus subagentes. No se puede deshacer.\n\nLos directorios de trabajo, archivos y enlaces en la nube se conservan."
+ }
+diff -ruN r25base/app/lib/l10n/parts/session_deletion_ja.arb r25work/app/lib/l10n/parts/session_deletion_ja.arb
+--- a/app/lib/l10n/parts/session_deletion_ja.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/session_deletion_ja.arb	2026-12-21 23:39:20.066836732 +0800
+@@ -20,5 +20,16 @@
+   "shellDeleteInventoryChanged": "チャット一覧が更新されました。一覧を再読み込みして選び直してください。",
+   "shellDeleteProtocolError": "削除が完了したか確認できません。一覧を更新して確認してください。",
+   "shellDeleteNotAttempted": "まだ削除されていません。一覧を確認してから再試行してください。",
+-  "shellDeleteFailed": "ホストから削除結果を確認できませんでした。一覧を更新してから判断してください。"
++  "shellDeleteFailed": "ホストから削除結果を確認できませんでした。一覧を更新してから判断してください。",
++  "shellForceDelete": "強制削除",
++  "shellForceDeleteHint": "実行状態・目標・リマインダーの確認を飛ばしてアーカイブ済みチャットを削除",
++  "shellForceDeleteConfirmation": "「{title}」を強制削除しますか？",
++  "@shellForceDeleteConfirmation": {
++    "placeholders": {
++      "title": {
++        "type": "String"
++      }
++    }
++  },
++  "shellForceDeleteWarning": "実行状態・アクティブな目標・リマインダーの確認を飛ばして、このアーカイブ済みチャットとサブエージェントのチャットを完全に削除します。元に戻せません。\n\n作業ディレクトリ、ファイル、クラウド共有は残ります。"
+ }
+diff -ruN r25base/app/lib/l10n/parts/session_deletion_ko.arb r25work/app/lib/l10n/parts/session_deletion_ko.arb
+--- a/app/lib/l10n/parts/session_deletion_ko.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/session_deletion_ko.arb	2026-12-21 23:39:20.066836732 +0800
+@@ -20,5 +20,16 @@
+   "shellDeleteInventoryChanged": "채팅 목록이 방금 변경되었어요. 새로고침한 뒤 다시 선택해 주세요.",
+   "shellDeleteProtocolError": "삭제되었는지 확실하지 않아요. 목록을 새로고침해 확인해 주세요.",
+   "shellDeleteNotAttempted": "아직 삭제가 실행되지 않았어요. 목록을 확인한 뒤 다시 시도해 주세요.",
+-  "shellDeleteFailed": "호스트에서 삭제 완료를 확인하지 못했어요. 새로고침한 뒤 다시 결정해 주세요."
++  "shellDeleteFailed": "호스트에서 삭제 완료를 확인하지 못했어요. 새로고침한 뒤 다시 결정해 주세요.",
++  "shellForceDelete": "강제 삭제",
++  "shellForceDeleteHint": "실행 상태·목표·알림 확인을 건너뛰고 보관된 대화를 삭제",
++  "shellForceDeleteConfirmation": "‘{title}’을(를) 강제 삭제할까요?",
++  "@shellForceDeleteConfirmation": {
++    "placeholders": {
++      "title": {
++        "type": "String"
++      }
++    }
++  },
++  "shellForceDeleteWarning": "실행 상태, 활성 목표, 알림 확인을 건너뛰고 이 보관된 대화와 하위 에이전트 대화를 영구 삭제합니다. 되돌릴 수 없어요.\n\n작업 디렉터리, 파일, 클라우드 공유는 유지됩니다."
+ }
+diff -ruN r25base/app/lib/l10n/parts/session_deletion_ru.arb r25work/app/lib/l10n/parts/session_deletion_ru.arb
+--- a/app/lib/l10n/parts/session_deletion_ru.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/session_deletion_ru.arb	2026-12-21 23:39:20.066836732 +0800
+@@ -20,5 +20,16 @@
+   "shellDeleteInventoryChanged": "Список чатов изменился. Обновите его и выберите снова.",
+   "shellDeleteProtocolError": "Удаление не подтверждено. Обновите список чатов для проверки.",
+   "shellDeleteNotAttempted": "Удаление ещё не выполнялось. Проверьте список чатов и повторите попытку.",
+-  "shellDeleteFailed": "Хост не подтвердил удаление. Обновите список перед повторной попыткой."
++  "shellDeleteFailed": "Хост не подтвердил удаление. Обновите список перед повторной попыткой.",
++  "shellForceDelete": "Принудительно удалить",
++  "shellForceDeleteHint": "Пропустить проверки работы, цели и напоминаний и удалить архивный чат",
++  "shellForceDeleteConfirmation": "Принудительно удалить «{title}»?",
++  "@shellForceDeleteConfirmation": {
++    "placeholders": {
++      "title": {
++        "type": "String"
++      }
++    }
++  },
++  "shellForceDeleteWarning": "Проверки работы, активной цели и напоминаний пропускаются: архивный чат и чаты его субагентов удаляются навсегда. Отменить нельзя.\n\nРабочие каталоги, файлы и облачные ссылки сохраняются."
+ }
+diff -ruN r25base/app/lib/l10n/parts/session_deletion_zh.arb r25work/app/lib/l10n/parts/session_deletion_zh.arb
+--- a/app/lib/l10n/parts/session_deletion_zh.arb	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/l10n/parts/session_deletion_zh.arb	2026-12-21 23:39:20.062836733 +0800
+@@ -51,5 +51,16 @@
+   "shellDeleteInventoryChanged": "对话列表刚变过，刷新一下重选吧。",
+   "shellDeleteProtocolError": "不确定有没有删掉，刷新列表确认一下吧。",
+   "shellDeleteNotAttempted": "还没执行删除，核对列表后再试。",
+-  "shellDeleteFailed": "主机没确认删没删成，先刷新看看再决定。"
++  "shellDeleteFailed": "主机没确认删没删成，先刷新看看再决定。",
++  "shellForceDelete": "强制删除",
++  "shellForceDeleteHint": "跳过运行状态、定时任务与活动目标检查，直接删除归档对话",
++  "shellForceDeleteConfirmation": "强制删除「{title}」？",
++  "@shellForceDeleteConfirmation": {
++    "placeholders": {
++      "title": {
++        "type": "String"
++      }
++    }
++  },
++  "shellForceDeleteWarning": "会跳过运行状态、活动目标与定时任务检查，直接删除这个归档对话及其子代理对话，无法撤销。\n\n工作目录、文件和云端分享会保留。"
+ }
+diff -ruN r25base/app/lib/state/session_deletion_state.dart r25work/app/lib/state/session_deletion_state.dart
+--- a/app/lib/state/session_deletion_state.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/state/session_deletion_state.dart	2026-12-21 23:38:28.662836752 +0800
+@@ -20,7 +20,7 @@
+ /// direct phone filesystem access or archive as a substitute for deletion.
+ abstract interface class SessionDeletionBackend {
+   Future<bool> supported(DshClient client);
+-  Future<void> delete(DshClient client, String sessionId);
++  Future<void> delete(DshClient client, String sessionId, {bool force = false});
+ }
+ 
+ class _HostSessionDeletion implements SessionDeletionBackend {
+@@ -28,7 +28,8 @@
+   @override
+   Future<bool> supported(DshClient client) => client.supportsSessionDeletion();
+   @override
+-  Future<void> delete(DshClient client, String sessionId) => client.deleteSessionPermanently(sessionId);
++  Future<void> delete(DshClient client, String sessionId, {bool force = false}) =>
++      client.deleteSessionPermanently(sessionId, force: force);
+ }
+ 
+ final sessionDeletionBackendProvider = Provider<SessionDeletionBackend>((ref) => const _HostSessionDeletion());
+@@ -129,7 +130,11 @@
+   @override
+   bool build() => false;
+ 
+-  Future<SessionDeletionResult> delete(List<String> sessionIds, {required SessionDeletionOwner owner}) async {
++  Future<SessionDeletionResult> delete(
++    List<String> sessionIds, {
++    required SessionDeletionOwner owner,
++    bool force = false,
++  }) async {
+     final ids = sessionIds.toSet().toList();
+     bool owned() => ref.mounted && identical(ref.container, owner.container) && owner.current;
+     if (!owned()) return const SessionDeletionResult(retired: true);
+@@ -151,14 +156,14 @@
+       for (final id in ids) {
+         if (!owned()) break;
+         final sessions = ref.read(sessionsProvider.notifier);
+-        final rejection = sessions.beginDeletion(id);
++        final rejection = sessions.beginDeletion(id, force: force);
+         if (rejection != null) {
+           failures[id] = rejection;
+           continue;
+         }
+         try {
+           if (!owned()) break;
+-          await backend.delete(client, id);
++          await backend.delete(client, id, force: force);
+           // Disk cleanup must not delay an acknowledged deletion or the next
+           // item in the batch. It belongs to the captured Host, even if retired.
+           unawaited(
+diff -ruN r25base/app/lib/state/sessions_state.dart r25work/app/lib/state/sessions_state.dart
+--- a/app/lib/state/sessions_state.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/state/sessions_state.dart	2026-12-21 23:38:28.662836752 +0800
+@@ -896,12 +896,18 @@
+ 
+   /// Reserves a live row for a confirmed destructive request. The Host remains
+   /// authoritative about jobs, descendants and other writers.
+-  String? beginDeletion(String sessionId) {
++  String? beginDeletion(String sessionId, {bool force = false}) {
+     if (state.isLoading || !state.hasValue || _host != ref.read(activeHostProvider)) return 'inventory-changed';
+     final row = _all.where((s) => s.sessionId == sessionId && !s.blank && !s.isSubagent).firstOrNull;
+-    if (row == null || _deleted.contains(sessionId)) return 'inventory-changed';
+-    if (row.running) return 'session-active';
+-    if (_archiveLeases.any((p) => p.ids.contains(sessionId))) return 'archive-pending';
++    if (force) {
++      // Force deletion targets archived rows: the host decides activity and
++      // relation, and the row may already be outside the active inventory.
++      if (_deleted.contains(sessionId)) return 'inventory-changed';
++    } else {
++      if (row == null || _deleted.contains(sessionId)) return 'inventory-changed';
++      if (row.running) return 'session-active';
++      if (_archiveLeases.any((p) => p.ids.contains(sessionId))) return 'archive-pending';
++    }
+     if (!_deleting.add(sessionId)) return 'busy';
+     return null;
+   }
+diff -ruN r25base/app/lib/ui/shell/drawer/session_deletion.dart r25work/app/lib/ui/shell/drawer/session_deletion.dart
+--- a/app/lib/ui/shell/drawer/session_deletion.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/ui/shell/drawer/session_deletion.dart	2026-12-21 23:38:42.010836747 +0800
+@@ -26,6 +26,7 @@
+   required bool busy,
+   required Iterable<SessionSummary> sessions,
+   required Iterable<String> ids,
++  bool force = false,
+ }) {
+   final l10n = context.l10n;
+   if (busy) return l10n.shellDeletingChats;
+@@ -42,6 +43,9 @@
+     SessionDeletionSupport.unsupported => l10n.shellDeleteUnsupported,
+   };
+   if (capability != null) return capability;
++  // Force deletion is for archived sessions: the host's force path skips its
++  // activity and reminder checks, so only the capability and consent matter.
++  if (force) return null;
+   final rows = {for (final row in sessions) row.sessionId: row};
+   if (ids.any((id) => rows[id] == null)) return l10n.shellDeleteInventoryChanged;
+   if (ids.any((id) => rows[id]!.running)) return l10n.shellDeleteRunning;
+@@ -55,6 +59,7 @@
+     required this.onTap,
+     required this.owner,
+     this.archived = false,
++    this.force = false,
+   });
+ 
+   final List<String> ids;
+@@ -64,6 +69,10 @@
+   /// Validate against the live archive instead of the drawer's visible rows.
+   final bool archived;
+ 
++  /// Force-delete an archived conversation: the host skips active-goal and
++  /// reminder checks, so it is offered only on the archived sheet.
++  final bool force;
++
+   @override
+   Widget build(BuildContext context, WidgetRef ref) {
+     final scope = ref.watch(drawerScopeProvider);
+@@ -75,16 +84,24 @@
+           ? ref.read(sessionsProvider.notifier).archivedSessions
+           : scope?.sessions ?? const <SessionSummary>[],
+       ids: ids,
++      force: force,
+     );
+     final current = owner?.isCurrent(ref) == true;
+     final enabled = current && reason == null && scope?.readOnly == false;
+     final color = Theme.of(context).colorScheme.error;
+     return ListTile(
+-      key: const ValueKey('session-delete-action'),
++      key: ValueKey(force ? 'session-force-delete-action' : 'session-delete-action'),
+       enabled: enabled,
+       leading: Icon(AppIcons.delete, color: enabled ? color : null),
+-      title: Text(context.l10n.shellDeletePermanently, style: TextStyle(color: enabled ? color : null)),
+-      subtitle: Text(!current ? context.l10n.shellDeleteOwnerChanged : reason ?? context.l10n.shellDeleteNoUndo),
++      title: Text(
++        force ? context.l10n.shellForceDelete : context.l10n.shellDeletePermanently,
++        style: TextStyle(color: enabled ? color : null),
++      ),
++      subtitle: Text(
++        !current
++            ? context.l10n.shellDeleteOwnerChanged
++            : reason ?? (force ? context.l10n.shellForceDeleteHint : context.l10n.shellDeleteNoUndo),
++      ),
+       onTap: enabled ? onTap : null,
+     );
+   }
+@@ -111,6 +128,7 @@
+   required SessionDeletionOwner owner,
+   Set<String>? selection,
+   bool archived = false,
++  bool force = false,
+ }) async {
+   if (ids.isEmpty || !owner.isCurrent(ref)) return;
+   final scope = ref.read(drawerScopeProvider);
+@@ -122,9 +140,11 @@
+     busy: ref.read(sessionDeletionBusyProvider),
+     sessions: rows,
+     ids: ids,
++    force: force,
+   );
+   if (reason != null) return;
+   final titles = {for (final row in rows) row.sessionId: sessionTitle(row)};
++  final title = ids.length == 1 ? (titles[ids.single] ?? ids.single) : null;
+   final confirmed = await showAppDialog<bool>(
+     context: context,
+     builder: (dialog) => Consumer(
+@@ -142,31 +162,35 @@
+               ? ref.read(sessionsProvider.notifier).archivedSessions
+               : scope?.sessions ?? const <SessionSummary>[],
+           ids: ids,
++          force: force,
+         );
+         final current = owner.isCurrent(ref);
+         return AlertDialog(
+-          key: const ValueKey('session-delete-confirmation'),
++          key: ValueKey(force ? 'session-force-delete-confirmation' : 'session-delete-confirmation'),
+           title: Text(
+-            ids.length == 1
++            force
++                ? context.l10n.shellForceDeleteConfirmation(title ?? ids.single)
++                : ids.length == 1
+                 ? context.l10n.shellDeleteChatConfirmation(titles[ids.single] ?? ids.single)
+                 : context.l10n.shellDeleteChatsConfirmation(ids.length),
+           ),
+           content: SingleChildScrollView(
+             child: Text(
+               current
+-                  ? [context.l10n.shellDeleteWarning, ?reason].join('\n\n')
++                  ? [force ? context.l10n.shellForceDeleteWarning : context.l10n.shellDeleteWarning, ?reason]
++                      .join('\n\n')
+                   : context.l10n.shellDeleteOwnerChanged,
+             ),
+           ),
+           actions: [
+             TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(context.l10n.commonCancel)),
+             FilledButton(
+-              key: const ValueKey('session-delete-confirm'),
++              key: ValueKey(force ? 'session-force-delete-confirm' : 'session-delete-confirm'),
+               style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
+               onPressed: current && reason == null && scope?.readOnly == false
+                   ? () => Navigator.pop(dialog, owner.isCurrent(ref))
+                   : null,
+-              child: Text(context.l10n.shellDeletePermanently),
++              child: Text(force ? context.l10n.shellForceDelete : context.l10n.shellDeletePermanently),
+             ),
+           ],
+         );
+@@ -201,7 +225,7 @@
+   List<String> deleted;
+   Map<String, String> failures;
+   try {
+-    final result = await ref.read(sessionDeletionProvider.notifier).delete(ids, owner: owner);
++    final result = await ref.read(sessionDeletionProvider.notifier).delete(ids, owner: owner, force: force);
+     if (!context.mounted || result.retired || !owner.isCurrent(ref)) return;
+     deleted = result.deleted;
+     failures = result.failures;
+@@ -235,7 +259,7 @@
+     _showDeletionReceipt(context, deleted.length);
+     return;
+   }
+-  await showAppDialog<void>(
++  final forceRetry = await showAppDialog<bool>(
+     context: context,
+     builder: (dialog) => AlertDialog(
+       key: const ValueKey('session-delete-failures'),
+@@ -255,9 +279,29 @@
+           ],
+         ),
+       ),
+-      actions: [TextButton(onPressed: () => Navigator.pop(dialog), child: Text(context.l10n.commonDone))],
++      actions: [
++        if (archived && !force)
++          TextButton(
++            key: const ValueKey('session-force-delete-retry'),
++            style: TextButton.styleFrom(foregroundColor: Theme.of(dialog).colorScheme.error),
++            onPressed: () => Navigator.pop(dialog, true),
++            child: Text(context.l10n.shellForceDelete),
++          ),
++        TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(context.l10n.commonDone)),
++      ],
+     ),
+   );
++  if (forceRetry == true && context.mounted && owner.isCurrent(ref)) {
++    await deleteSessionsFlow(
++      context,
++      ref,
++      failures.keys.toList(),
++      owner: owner,
++      selection: selection,
++      archived: archived,
++      force: true,
++    );
++  }
+ }
+ 
+ // This receipt belongs at the top: a bottom snackbar covers the composer
+diff -ruN r25base/app/lib/ui/shell/session_search_page.dart r25work/app/lib/ui/shell/session_search_page.dart
+--- a/app/lib/ui/shell/session_search_page.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/lib/ui/shell/session_search_page.dart	2026-12-21 23:38:55.770836742 +0800
+@@ -417,7 +417,7 @@
+   }
+ }
+ 
+-enum _ArchivedAction { restore, delete }
++enum _ArchivedAction { restore, delete, forceDelete }
+ 
+ class _SearchBody extends ConsumerWidget {
+   const _SearchBody({
+@@ -611,6 +611,13 @@
+                     archived: true,
+                     onTap: () => Navigator.pop(sheet, _ArchivedAction.delete),
+                   ),
++                  SessionDeleteTile(
++                    ids: [session.sessionId],
++                    owner: deletionOwner,
++                    archived: true,
++                    force: true,
++                    onTap: () => Navigator.pop(sheet, _ArchivedAction.forceDelete),
++                  ),
+                 ],
+               ),
+               const SizedBox(height: 12),
+@@ -623,6 +630,17 @@
+         await deleteSessionsFlow(context, ref, [session.sessionId], owner: deletionOwner, archived: true);
+         return;
+       }
++      if (action == _ArchivedAction.forceDelete && deletionOwner != null) {
++        await deleteSessionsFlow(
++          context,
++          ref,
++          [session.sessionId],
++          owner: deletionOwner,
++          archived: true,
++          force: true,
++        );
++        return;
++      }
+       if (action != _ArchivedAction.restore || !owned()) return;
+       final messenger = ScaffoldMessenger.maybeOf(context);
+       try {
+diff -ruN r25base/app/test/search/archive_browser_test.dart r25work/app/test/search/archive_browser_test.dart
+--- a/app/test/search/archive_browser_test.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/test/search/archive_browser_test.dart	2026-12-21 23:40:32.334836705 +0800
+@@ -21,6 +21,7 @@
+ class _DeletionBackend implements SessionDeletionBackend {
+   late DrawerHost host;
+   final calls = <String>[];
++  final forces = <String>[];
+   bool available = true;
+   String? failure;
+   Completer<void>? reply;
+@@ -29,8 +30,9 @@
+   Future<bool> supported(DshClient client) async => available;
+ 
+   @override
+-  Future<void> delete(DshClient client, String sessionId) async {
++  Future<void> delete(DshClient client, String sessionId, {bool force = false}) async {
+     calls.add(sessionId);
++    if (force) forces.add(sessionId);
+     if (reply case final pending?) await pending.future;
+     if (failure case final code?) throw DshRemoteException(code, 'controlled fake rejection');
+     host.sessions.removeWhere((row) => row['sessionId'] == sessionId);
+@@ -88,8 +90,11 @@
+ }
+ 
+ Finder get _deleteAction => find.byKey(const ValueKey('session-delete-action'));
++Finder get _forceDeleteAction => find.byKey(const ValueKey('session-force-delete-action'));
+ Finder get _confirmation => find.byKey(const ValueKey('session-delete-confirmation'));
+ Finder get _confirm => find.byKey(const ValueKey('session-delete-confirm'));
++Finder get _forceConfirmation => find.byKey(const ValueKey('session-force-delete-confirmation'));
++Finder get _forceConfirm => find.byKey(const ValueKey('session-force-delete-confirm'));
+ 
+ Future<void> _openActions(WidgetTester tester) async {
+   await tester.tap(find.byType(SearchResultTile));
+@@ -235,6 +240,46 @@
+     });
+   }
+ 
++  testWidgets('force deletion of an archived chat confirms as force and sends the force flag', (tester) async {
++    final backend = _DeletionBackend();
++    final (host, container) = await _openArchive(tester, backend: backend);
++    await _openActions(tester);
++    expect(tester.widget<ListTile>(_forceDeleteAction).enabled, isTrue);
++    await tester.tap(_forceDeleteAction);
++    await settle(tester);
++    expect(_forceConfirmation, findsOneWidget);
++    expect(find.text('强制删除「归档的旧对话」？'), findsOneWidget);
++    expect(find.textContaining('无法撤销'), findsOneWidget);
++    await tester.tap(_forceConfirm);
++    await settle(tester);
++    expect(backend.calls, ['a1']);
++    expect(backend.forces, ['a1']);
++    expect(container.read(sessionsProvider.notifier).archivedSessions, isEmpty);
++    expect(host.archived, isEmpty);
++    expect(host.argsOf('workspace/unarchiveSession'), isEmpty);
++    expect(tester.takeException(), isNull);
++  });
++
++  testWidgets('a refused archived deletion offers force deletion as the retry', (tester) async {
++    final backend = _DeletionBackend()..failure = 'session-active';
++    final (host, container) = await _openArchive(tester, backend: backend);
++    await _askDelete(tester);
++    await tester.tap(_confirm);
++    await settle(tester);
++    expect(find.textContaining('(session-active)'), findsOneWidget);
++    backend.failure = null;
++    await tester.tap(find.byKey(const ValueKey('session-force-delete-retry')));
++    await settle(tester);
++    expect(_forceConfirmation, findsOneWidget);
++    await tester.tap(_forceConfirm);
++    await settle(tester);
++    expect(backend.calls, ['a1', 'a1']);
++    expect(backend.forces, ['a1']);
++    expect(container.read(sessionsProvider.notifier).archivedSessions, isEmpty);
++    expect(host.archived, isEmpty);
++    expect(tester.takeException(), isNull);
++  });
++
+   testWidgets('an archived chat restored elsewhere no longer satisfies the pending deletion intent', (tester) async {
+     final backend = _DeletionBackend();
+     final (host, _) = await _openArchive(tester, backend: backend);
+diff -ruN r25base/app/test/state/drawer_delete_test.dart r25work/app/test/state/drawer_delete_test.dart
+--- a/app/test/state/drawer_delete_test.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/test/state/drawer_delete_test.dart	2026-12-21 23:40:16.730836711 +0800
+@@ -47,7 +47,7 @@
+   }
+ 
+   @override
+-  Future<void> delete(DshClient client, String sessionId) async {
++  Future<void> delete(DshClient client, String sessionId, {bool force = false}) async {
+     calls.add((client: client, id: sessionId));
+     if (calls.length == 1 && firstDeleteReply != null) await firstDeleteReply!.future;
+     final code = failures[sessionId];
+diff -ruN r25base/app/test/state/session_deletion_test.dart r25work/app/test/state/session_deletion_test.dart
+--- a/app/test/state/session_deletion_test.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/app/test/state/session_deletion_test.dart	2026-12-21 23:40:16.730836711 +0800
+@@ -28,6 +28,7 @@
+   bool support = true;
+   int supportCalls = 0;
+   final calls = <String>[];
++  final forces = <String>[];
+   final failures = <String, Object>{};
+   final gates = <String, Completer<void>>{};
+   void Function(String)? afterDelete;
+@@ -38,8 +39,9 @@
+     return support;
+   }
+   @override
+-  Future<void> delete(DshClient client, String sessionId) async {
++  Future<void> delete(DshClient client, String sessionId, {bool force = false}) async {
+     calls.add(sessionId);
++    if (force) forces.add(sessionId);
+     if (gates[sessionId] case final gate?) await gate.future;
+     if (failures[sessionId] case final error?) throw error;
+     afterDelete?.call(sessionId);
+@@ -157,6 +159,31 @@
+     pending.cancel();
+   });
+ 
++  test('force deletion reaches the backend with force even when the row is running or archiving', () async {
++    final (container, _, backend) = await start(running: true);
++    final pending = container.read(sessionsProvider.notifier).scheduleArchive(['s2']);
++    addTearDown(pending.release);
++    final result = await container
++        .read(sessionDeletionProvider.notifier)
++        .delete(['s1', 's2'], owner: owner(container), force: true);
++    expect(result.deleted, ['s1', 's2']);
++    expect(result.failures, isEmpty);
++    expect(backend.calls, ['s1', 's2']);
++    expect(backend.forces, ['s1', 's2']);
++    pending.cancel();
++  });
++
++  test('force deletion can remove an id the local inventory no longer carries', () async {
++    final (container, _, backend) = await start();
++    final result = await container
++        .read(sessionDeletionProvider.notifier)
++        .delete(['archived-only'], owner: owner(container), force: true);
++    expect(result.deleted, ['archived-only']);
++    expect(result.failures, isEmpty);
++    expect(backend.calls, ['archived-only']);
++    expect(backend.forces, ['archived-only']);
++  });
++
+   test('a Host without the route keeps every row and reports unavailable per row', () async {
+     final (container, _, backend) = await start();
+     // A Host that has no deletion route answers the POST with 404, which the
+diff -ruN r25base/packages/dsh_client/lib/src/session_deletion_api.dart r25work/packages/dsh_client/lib/src/session_deletion_api.dart
+--- a/packages/dsh_client/lib/src/session_deletion_api.dart	2026-12-20 19:57:44.000000000 +0800
++++ b/packages/dsh_client/lib/src/session_deletion_api.dart	2026-12-21 23:38:19.758836756 +0800
+@@ -35,7 +35,11 @@
+   /// sessions that chat started. Never retries or follows redirects:
+   /// after a lost response the outcome is unknown, not safe to replay blindly.
+   /// The caller must separately hold and recheck its Host/generation authority.
+-  Future<void> deleteSessionPermanently(String sessionId, {Duration timeout = const Duration(seconds: 30)}) async {
++  Future<void> deleteSessionPermanently(
++    String sessionId, {
++    bool force = false,
++    Duration timeout = const Duration(seconds: 30),
++  }) async {
+     if (sessionId.isEmpty || sessionId.length > 256 || sessionId.contains(RegExp(r'[\x00-\x1f\x7f]'))) {
+       throw ArgumentError.value(sessionId, 'sessionId');
+     }
+@@ -45,7 +49,7 @@
+     }
+     final response = await transport.connection.postBytes(
+       sessionDeletionPath,
+-      utf8.encode(jsonEncode({'sessionId': sessionId})),
++      utf8.encode(jsonEncode({'sessionId': sessionId, if (force) 'force': true})),
+       contentType: 'application/json',
+       followRedirects: false,
+       maxResponseBytes: _maxReplyBytes,
+diff -ruN r25base/runtime/bridge/dsh-go-bridge/lib/session-deletion.js r25work/runtime/bridge/dsh-go-bridge/lib/session-deletion.js
+--- a/runtime/bridge/dsh-go-bridge/lib/session-deletion.js	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/bridge/dsh-go-bridge/lib/session-deletion.js	2026-12-21 23:38:05.058836761 +0800
+@@ -1,7 +1,7 @@
+ // No filesystem access here: only the bundled engine's fenced lifecycle seam may delete.
+ const ROOT = "/dsh-go/v1/sessions";
+ const STATUS = { "session-active": 409, "session-related": 409, "writer-held": 409,
+-  "not-found": 404, unavailable: 503, failed: 500 };
++  "not-archived": 409, "not-found": 404, unavailable: 503, failed: 500 };
+ const errorBody = (code, message) => ({ error: { code, message } });
+ 
+ export function sessionDeletionUnavailable(req) {
+@@ -31,8 +31,9 @@
+   // The seam walks the chat's whole subagent tree and calls these once per session.
+   // Public idle includes maintenance: validate the owned lifecycle too, before
+   // disposing any member. Log admission is checked again with the whole tree leased.
+-  const hooks = (services) => ({
++  const hooks = (services, force = false) => ({
+     validate: async (sessionId, options) => {
++      if (force) return;
+       await services.lifecycle.dshGoValidateForDeletion(sessionId, options);
+       const activity = await ctx.waterfall("workspace/session-activity", { sessionId }, () => Promise.resolve([]));
+       if (activity.length) throw Object.assign(new Error("Session has active work."), { code: "session-active" });
+@@ -40,7 +41,26 @@
+     dispose: async (sessionId, { cascade = false } = {}) => {
+       await services.lifecycle.dshGoDisposeForDeletion(sessionId, { cascade });
+     },
+-    inspectTasks: (sessionId) => services.schedule.dshGoInspectDeletion(sessionId),
++    // Force deletion is offered for archived sessions only. Stop its reminders and
++    // dispose a live agent directly; an active goal or running turn must not block.
++    forceDispose: async (sessionId, { cascade = false } = {}) => {
++      try { await services.schedule.stopSessionTasks?.(sessionId); } catch (error) {
++        ctx.logger?.warn?.(`session deletion: force stop tasks failed (${error?.message ?? error})`);
++      }
++      try {
++        const loop = services.lifecycle;
++        const agent = loop?.runtime?.ctx?.agents?.get?.(sessionId);
++        if (agent !== undefined && typeof agent.dshGoDispose === "function") {
++          agent.dshGoDeleting = true;
++          await agent.dshGoDispose();
++          return;
++        }
++        await loop?.dshGoDisposeForDeletion?.(sessionId, { cascade });
++      } catch (error) {
++        ctx.logger?.warn?.(`session deletion: force dispose failed (${error?.message ?? error})`);
++      }
++    },
++    inspectTasks: (sessionId) => force ? Promise.resolve(false) : services.schedule.dshGoInspectDeletion(sessionId),
+     cleanup: async (sessionId) => {
+       await services.cache.dshGoForget(sessionId);
+       await services.query.dshGoForget(sessionId);
+@@ -79,26 +99,39 @@
+         return true;
+       }
+       let id;
++      let force = false;
+       try {
+         const body = JSON.parse((await readBody(req, 4096)).toString("utf8"));
++        const keys = body !== null && typeof body === "object" && !Array.isArray(body) ? Object.keys(body) : [];
+         if (body === null || typeof body !== "object" || Array.isArray(body)
+-          || Object.keys(body).length !== 1 || typeof body.sessionId !== "string"
++          || !keys.every((key) => key === "sessionId" || key === "force")
++          || typeof body.sessionId !== "string"
+           || body.sessionId.length === 0 || body.sessionId.length > 256
+-          || /[\u0000-\u001f\u007f]/.test(body.sessionId)) throw new Error("Invalid sessionId.");
++          || /[\u0000-\u001f\u007f]/.test(body.sessionId)
++          || (body.force !== undefined && typeof body.force !== "boolean")) throw new Error("Invalid sessionId.");
+         id = body.sessionId;
++        force = body.force === true;
+       } catch (error) {
+-        send(res, error?.status === 413 ? 413 : 400, errorBody("failed", "Expected {sessionId: string}."));
++        send(res, error?.status === 413 ? 413 : 400, errorBody("failed", "Expected {sessionId: string, force?: boolean}."));
+         return true;
+       }
++      if (force) {
++        const archived = services.workspace?.archivedSessionIds;
++        if (!Array.isArray(archived) || !archived.includes(id)) {
++          send(res, 409, errorBody("not-archived", "Only archived sessions can be force-deleted."));
++          return true;
++        }
++      }
+       try {
+-        await services.persistence.dshGoDeletion.delete(id, hooks(services));
+-        send(res, 200, { deleted: true, sessionId: id });
++        await services.persistence.dshGoDeletion.delete(id, hooks(services, force), force ? { force: true } : undefined);
++        send(res, 200, { deleted: true, sessionId: id, ...force ? { forced: true } : {} });
+       } catch (error) {
+         const code = Object.hasOwn(STATUS, error?.code) ? error.code
+           : error?.name === "SessionAlreadyOwnedError" ? "writer-held" : "failed";
+         // Never send filesystem paths, transcript fragments, or engine stacks to clients.
+         const messages = { "session-active": "Session has active work.", "session-related": "Session has related scheduled tasks.",
+-          "writer-held": "Session is owned by another writer. Try again after it closes.", "not-found": "Session was not found.",
++          "writer-held": "Session is owned by another writer. Try again after it closes.",
++          "not-archived": "Only archived sessions can be force-deleted.", "not-found": "Session was not found.",
+           unavailable: "Safe session deletion is unavailable.", failed: "Session deletion failed. Retry to finish cleanup." };
+         ctx.logger?.warn?.(`session deletion: ${code}`);
+         send(res, STATUS[code], errorBody(code, messages[code]));
+diff -ruN r25base/runtime/session-deletion/core.mjs r25work/runtime/session-deletion/core.mjs
+--- a/runtime/session-deletion/core.mjs	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/session-deletion/core.mjs	2026-12-21 23:37:53.102836766 +0800
+@@ -197,7 +197,8 @@
+     async materialize(header, operation) {
+       return mutation(async () => { assertPersist(header.id, header); assertParent(header); return operation(); });
+     },
+-    async delete(id, hooks) {
++    async delete(id, hooks, options = {}) {
++      const force = options?.force === true;
+       if (pending.has(id)) throw failure('writer-held');
+       pending.add(id); // Synchronous fence precedes the first await and every prompt admission.
+       // The requested session plus every subagent session under it, parents before leaves.
+@@ -247,12 +248,20 @@
+           const writer = storage.tracker.writers.get(node);
+           if (writer) draining.set(node, writer);
+         }
+-        for (const node of surviving) if (await hooks.inspectTasks?.(node)) throw failure('session-related');
+-        for (const node of surviving) await hooks.validate?.(node, { cascade: node !== id });
++        if (!force) for (const node of surviving) if (await hooks.inspectTasks?.(node)) throw failure('session-related');
++        if (!force) for (const node of surviving) await hooks.validate?.(node, { cascade: node !== id });
+         // Save the verified tree before the first child can disappear from list().
+         // A failure keeps it for an explicit retry; full cleanup removes it below.
+         if (children.length) await saveCascade(id, children);
+-        for (const node of [...surviving].reverse()) await hooks.dispose?.(node, { cascade: node !== id });
++        for (const node of [...surviving].reverse()) {
++          if (!force) { await hooks.dispose?.(node, { cascade: node !== id }); continue; }
++          // Force deletion (archived sessions only, enforced by the bridge): dispose
++          // best-effort and keep going even when an active goal or task refuses.
++          try {
++            if (typeof hooks.forceDispose === 'function') await hooks.forceDispose(node, { cascade: node !== id });
++            else await hooks.dispose?.(node, { cascade: node !== id });
++          } catch {}
++        }
+         for (const node of nodes) draining.delete(node);
+         held.push(await holdForDeletion(id));
+         for (const child of children) held.push(await holdForDeletion(child.id, child.parentSession));
+@@ -269,9 +278,11 @@
+               if (metadata === undefined) throw failure('failed');
+               if (parentSession === undefined ? isSubagent(metadata.header)
+                 : metadata.header.origin !== 'subagent' || metadata.header.parentSession !== parentSession) throw failure('session-related');
+-              if (await hooks.inspectTasks?.(id)) throw failure('session-related');
+-              const goal = (await storage.requireStoredLog(id)).events.filter((event) => event.type === 'goal/change').at(-1)?.data?.goal;
+-              if (goal?.phase === 'active') throw failure('session-active');
++              if (!force) {
++                if (await hooks.inspectTasks?.(id)) throw failure('session-related');
++                const goal = (await storage.requireStoredLog(id)).events.filter((event) => event.type === 'goal/change').at(-1)?.data?.goal;
++                if (goal?.phase === 'active') throw failure('session-active');
++              }
+             }
+             entry.files = await logFiles(dir);
+           }
+diff -ruN r25base/runtime/tests/session-deletion-core.test.mjs r25work/runtime/tests/session-deletion-core.test.mjs
+--- a/runtime/tests/session-deletion-core.test.mjs	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/tests/session-deletion-core.test.mjs	2026-12-21 23:39:48.094836722 +0800
+@@ -264,6 +264,29 @@
+   assert.deepEqual(cleanups, []);
+ });
+ 
++test('force deletion skips active goals, tasks and validation and uses forceDispose', async () => {
++  await addSession('c1', { origin: 'subagent', parentSession: 's1' });
++  storedEvents = (id) => id === 's1' ? [{ type: 'goal/change', data: { goal: { phase: 'active' } } }] : [];
++  taskRows = true;
++  const forced = [];
++  await seam.delete('s1', hooks({
++    validate: async (id) => {
++      validations.push(id);
++      throw Object.assign(new Error('busy'), { code: 'session-active' });
++    },
++    forceDispose: async (id, options) => { forced.push([id, options?.cascade === true]); },
++  }), { force: true });
++  for (const id of ['s1', 'c1']) {
++    assert.equal(seam.deleted(id), true, id);
++    assert.deepEqual(await readdir(directory(id)), [], id);
++  }
++  assert.deepEqual(forced, [['c1', true], ['s1', false]]);
++  assert.deepEqual([...cleanups].sort(), ['c1', 's1']);
++  assert.deepEqual(validations, []);
++  assert.deepEqual(taskChecks, []);
++  assert.deepEqual(disposals, []);
++});
++
+ test('a new child discovered after disposal refuses the tree before deleting a member', async () => {
+   await addSession('c1', { origin: 'subagent', parentSession: 's1' });
+   await assert.rejects(seam.delete('s1', hooks({ dispose: async (id) => {
+diff -ruN r25base/runtime/tests/session-deletion-route.test.mjs r25work/runtime/tests/session-deletion-route.test.mjs
+--- a/runtime/tests/session-deletion-route.test.mjs	2026-12-20 19:57:44.000000000 +0800
++++ b/runtime/tests/session-deletion-route.test.mjs	2026-12-21 23:39:34.378836727 +0800
+@@ -13,7 +13,7 @@
+ const CAP = '/dsh-go/v1/sessions/deletion';
+ const DEL = '/dsh-go/v1/sessions/delete';
+ 
+-function harness({ active = [], maintenance = [], tasks = [], fail, scheduleOk = true, tree = false, seamVersion = 2, deletionSupported = true, onSessionDeleted } = {}) {
++function harness({ active = [], maintenance = [], tasks = [], fail, scheduleOk = true, tree = false, seamVersion = 2, deletionSupported = true, archived = [], onSessionDeleted } = {}) {
+   const calls = [];
+   const lifecycleChecks = [];
+   const logs = [];
+@@ -23,27 +23,35 @@
+     sessionPersistence: {
+       dshGoDeletion: {
+         version: seamVersion, supported: deletionSupported,
+-        async delete(id, hooks) {
++        async delete(id, hooks, options) {
+           calls.push(['delete', id]);
++          const force = options?.force === true;
++          if (force) calls.push(['force', id]);
+           if (fail) throw fail;
+           // Mirror the seam: target first plus its subagent descendants, then validate
+           // the whole tree, dispose leaves first, and delete leaves first.
+           const nodes = Array.isArray(tree) ? [id, ...tree] : tree ? [id, 'child-1'] : [id];
+-          for (const node of nodes) if (await hooks.inspectTasks(node)) throw related();
+-          for (const node of nodes) await hooks.validate(node, { cascade: node !== id });
+-          for (const node of nodes.slice(1).reverse()) await hooks.dispose(node, { cascade: true });
+-          await hooks.dispose(id, { cascade: false });
++          if (!force) for (const node of nodes) if (await hooks.inspectTasks(node)) throw related();
++          if (!force) for (const node of nodes) await hooks.validate(node, { cascade: node !== id });
++          if (force) {
++            for (const node of nodes.slice(1).reverse()) await hooks.forceDispose?.(node, { cascade: true });
++            await hooks.forceDispose?.(id, { cascade: false });
++          } else {
++            for (const node of nodes.slice(1).reverse()) await hooks.dispose(node, { cascade: true });
++            await hooks.dispose(id, { cascade: false });
++          }
+           for (const node of nodes.slice(1).reverse()) {
+-            if (await hooks.inspectTasks(node)) throw related();
++            if (!force && await hooks.inspectTasks(node)) throw related();
+             await hooks.cleanup(node);
+           }
+-          if (await hooks.inspectTasks(id)) throw related();
++          if (!force && await hooks.inspectTasks(id)) throw related();
+           await hooks.cleanup(id);
+         },
+       },
+     },
+     agentLoop: {
+       dshGoDeletionVersion: 2,
++      runtime: { ctx: { agents: { get: () => undefined } } },
+       dshGoValidateForDeletion(id, options) {
+         lifecycleChecks.push([id, options?.cascade === true]);
+         if (maintenance.includes(id)) throw Object.assign(new Error('maintenance'), { code: 'session-active' });
+@@ -60,7 +68,7 @@
+       async dshGoCanDelete() { return scheduleOk; },
+       async dshGoInspectDeletion(id) { calls.push(['tasks', id]); return tasks.includes(id); },
+     },
+-    workspaceRegistry: { dshGoDeletionVersion: 1, async dshGoForget(id) { calls.push(['workspace', id]); } },
++    workspaceRegistry: { dshGoDeletionVersion: 1, archivedSessionIds: archived, async dshGoForget(id) { calls.push(['workspace', id]); } },
+   };
+   const ctx = {
+     get: (name) => services[name],
+@@ -228,6 +236,47 @@
+   assert.deepEqual(h.calls.filter(([kind]) => kind === 'dispose' || kind === 'cache'), []);
+ });
+ 
++test('force deletion is limited to archived sessions and skips active, goal and task checks', async () => {
++  const plain = harness();
++  const refused = await plain.request('POST', DEL, { body: '{"sessionId":"s1","force":true}' });
++  assert.equal(refused.last[0], 409);
++  assert.equal(refused.last[1].error.code, 'not-archived');
++  assert.deepEqual(plain.calls, []);
++
++  const h = harness({
++    archived: ['s1'],
++    tree: true,
++    tasks: ['s1', 'child-1'],
++    active: ['s1', 'child-1'],
++    maintenance: ['s1', 'child-1'],
++  });
++  const { last } = await h.request('POST', DEL, { body: '{"sessionId":"s1","force":true}' });
++  assert.equal(last[0], 200);
++  assert.deepEqual(last[1], { deleted: true, sessionId: 's1', forced: true });
++  assert.deepEqual(h.calls.filter(([kind]) => kind === 'force'), [['force', 's1']]);
++  assert.deepEqual(h.calls.filter(([kind]) => kind === 'tasks' || kind === 'activity'), []);
++  assert.deepEqual(h.calls.filter(([kind]) => kind === 'dispose'), []);
++  assert.deepEqual(
++    h.calls.filter(([kind]) => kind === 'cache').map(([, id]) => id).sort(),
++    ['child-1', 's1'],
++  );
++});
++
++test('force must be a boolean and accepts no unknown fields', async () => {
++  const h = harness({ archived: ['s1'] });
++  for (const body of [
++    '{"sessionId":"s1","force":"yes"}',
++    '{"sessionId":"s1","force":1}',
++    '{"sessionId":"s1","force":null}',
++    '{"sessionId":"s1","force":true,"extra":1}',
++  ]) {
++    const { last } = await h.request('POST', DEL, { body });
++    assert.equal(last[0], 400, body);
++    assert.equal(last[1].error.code, 'failed');
++  }
++  assert.deepEqual(h.calls.filter(([kind]) => kind === 'delete'), []);
++});
++
+ test('engine refusals map to stable codes without leaking host details', async () => {
+   for (const [error, status, code] of [
+     [Object.assign(new Error('busy'), { code: 'session-active' }), 409, 'session-active'],
