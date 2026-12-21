@@ -727,8 +727,8 @@ diff -ruN r25s12/app/lib/ui/settings/storage_cleanup_page.dart r25work/app/lib/u
 +}
 diff -ruN r25s12/app/test/state/storage_cleanup_test.dart r25work/app/test/state/storage_cleanup_test.dart
 --- a/app/test/state/storage_cleanup_test.dart	1970-01-01 08:00:00.000000000 +0800
-+++ b/app/test/state/storage_cleanup_test.dart	2026-12-21 23:44:12.142836621 +0800
-@@ -0,0 +1,102 @@
++++ b/app/test/state/storage_cleanup_test.dart	2026-12-21 23:48:15.222836528 +0800
+@@ -0,0 +1,103 @@
 +import 'dart:io';
 +
 +import 'package:dsh_app/share_code/guest_fs.dart';
@@ -808,10 +808,11 @@ diff -ruN r25s12/app/test/state/storage_cleanup_test.dart r25work/app/test/state
 +    expect(temp.existsSync(), isTrue);
 +    expect(cache.listSync(), isEmpty);
 +    expect(temp.listSync(), isEmpty);
-+    expect(Directory('${support.path}/image-snapshots').existsSync(), isFalse);
-+    expect(File('${support.path}/market/index.json').existsSync(), isFalse);
++    expect(Directory('${support.path}/image-snapshots').existsSync(), isTrue);
++    expect(Directory('${support.path}/image-snapshots').listSync(), isEmpty);
++    expect(Directory('${support.path}/market').listSync(), isEmpty);
 +    expect(File('${support.path}/workshop/catalog.json').existsSync(), isFalse);
-+    expect(File('${support.path}/workshop/exports/draft.zip').existsSync(), isFalse);
++    expect(Directory('${support.path}/workshop/exports').listSync(), isEmpty);
 +    expect(File('${support.path}/images/keep.png').existsSync(), isTrue);
 +    expect(File('${support.path}/session-backups/keep.bin').existsSync(), isTrue);
 +    expect(File('${guestRoot.path}/root/.dsh/cache/x').existsSync(), isFalse);
