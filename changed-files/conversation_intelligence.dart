@@ -129,6 +129,13 @@ class ContextSnapshot {
     this.truncated = false,
   });
 
+  factory ContextSnapshot.fromJson(Map<String, Object?> json) => ContextSnapshot(
+        id: json['id']! as String,
+        sources: _objects(json['sources']).map(SourceRef.fromJson).toList(),
+        estimatedTokens: json['estimatedTokens'] as int?,
+        truncated: json['truncated'] as bool? ?? false,
+      );
+
   Map<String, Object?> toJson() => {
         'id': id,
         'sources': sources.map((source) => source.toJson()).toList(),
@@ -144,6 +151,11 @@ class ModelComparisonRequest {
   const ModelComparisonRequest({required this.modelId, required this.contextSnapshotId});
 
   Map<String, Object?> toJson() => {'modelId': modelId, 'contextSnapshotId': contextSnapshotId};
+
+  factory ModelComparisonRequest.fromJson(Map<String, Object?> json) => ModelComparisonRequest(
+        modelId: json['modelId']! as String,
+        contextSnapshotId: json['contextSnapshotId']! as String,
+      );
 }
 
 class ModelComparisonRun {
@@ -173,6 +185,22 @@ class ModelComparisonRun {
         context: context,
         modelIds: List.unmodifiable(modelIds),
       );
+
+  factory ModelComparisonRun.fromJson(Map<String, Object?> json) => ModelComparisonRun(
+        id: json['id']! as String,
+        conversationId: json['conversationId']! as String,
+        prompt: json['prompt']! as String,
+        context: ContextSnapshot.fromJson(_map(json['context'])),
+        modelIds: List.unmodifiable(_strings(json['modelIds'])),
+      );
+
+  Map<String, Object?> toJson() => {
+        'id': id,
+        'conversationId': conversationId,
+        'prompt': prompt,
+        'context': context.toJson(),
+        'modelIds': modelIds,
+      };
 
   List<ModelComparisonRequest> get requests => [
         for (final modelId in modelIds)
@@ -215,6 +243,26 @@ class MemoryItem {
         status: MemoryStatus.proposed,
         expiresAt: expiresAt,
       );
+
+  factory MemoryItem.fromJson(Map<String, Object?> json) => MemoryItem(
+        id: json['id']! as String,
+        scope: _enumValue(MemoryScope.values, json['scope'], MemoryScope.conversation),
+        category: _enumValue(MemoryCategory.values, json['category'], MemoryCategory.fact),
+        content: json['content']! as String,
+        source: json['source'] == null ? null : SourceRef.fromJson(_map(json['source'])),
+        status: _enumValue(MemoryStatus.values, json['status'], MemoryStatus.proposed),
+        expiresAt: _date(json['expiresAt']),
+      );
+
+  Map<String, Object?> toJson() => {
+        'id': id,
+        'scope': scope.name,
+        'category': category.name,
+        'content': content,
+        'source': source?.toJson(),
+        'status': status.name,
+        'expiresAt': expiresAt?.toUtc().toIso8601String(),
+      };
 
   MemoryItem confirm() => MemoryItem(
         id: id,
@@ -263,6 +311,26 @@ class ActionItem {
         dueAt: dueAt,
       );
 
+  factory ActionItem.fromJson(Map<String, Object?> json) => ActionItem(
+        id: json['id']! as String,
+        title: json['title']! as String,
+        description: json['description'] as String?,
+        owner: json['owner'] as String?,
+        dueAt: _date(json['dueAt']),
+        source: SourceRef.fromJson(_map(json['source'])),
+        status: _enumValue(ActionStatus.values, json['status'], ActionStatus.proposed),
+      );
+
+  Map<String, Object?> toJson() => {
+        'id': id,
+        'title': title,
+        'description': description,
+        'owner': owner,
+        'dueAt': dueAt?.toUtc().toIso8601String(),
+        'source': source.toJson(),
+        'status': status.name,
+      };
+
   ActionItem confirm() => ActionItem(
         id: id,
         title: title,
@@ -275,6 +343,13 @@ class ActionItem {
 }
 
 DateTime? _date(Object? value) => value is String ? DateTime.tryParse(value) : null;
+
+Map<String, Object?> _map(Object? value) => value is Map
+    ? value.map((key, value) => MapEntry(key.toString(), value))
+    : const {};
+
+T _enumValue<T extends Enum>(List<T> values, Object? value, T fallback) =>
+    values.where((item) => item.name == value).firstOrNull ?? fallback;
 
 List<String> _strings(Object? value) => value is List ? value.whereType<String>().toList() : const [];
 

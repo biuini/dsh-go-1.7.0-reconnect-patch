@@ -73,8 +73,9 @@
   旧版升级会重新解包 runtime）。
 - `0012` **AI 对话控制基础层**：提供共享的 `SourceRef`、`ContextProfile`、
   `ContextSnapshot`、`ModelComparisonRun`、`MemoryItem` 与 `ActionItem` 数据模型；支持上下文
-  来源去重、固定消息优先、同一快照供多模型复用，以及记忆/行动项经确认后生效。当前是
-  `dsh_client` 客户端领域模型，不含 App UI、Host RPC、持久化或真实模型并行调用。
+  来源去重、固定消息优先、同一快照供多模型复用，以及记忆/行动项经确认后生效；比较运行、
+  记忆、行动项均支持 JSON 往返。当前是 `dsh_client` 客户端领域模型，不含 App UI、Host RPC、
+  持久化适配或真实模型并行调用。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
 最新版本 `v2.2.0-r24`（同版双包，预装模型管理/技能管理，Agent 可卸载并清空聊天/凭据）由
