@@ -3,6 +3,38 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.2.0-r24 — 修复 Agent 卸载（unknown op uninstall）+ 卸载时清空聊天与凭据（双包）
+
+**问题**：r23 的卸载请求返回 `unknown op uninstall`。原因：APK 里打包的 runtime rootfs
+自带一份预编译的 `opt/dsh-go/dsh-go-bridge`（与上游源码相同），0011 补丁只改了源码树，
+没有同步进 rootfs，设备运行时用的仍是旧桥。
+
+**修复**：
+
+- `scripts/inject-plugins.py` 现在会把 `runtime/bridge/dsh-go-bridge/lib/agents/` 与
+  `lib/vendor/agent-backends/` 的打补丁源码替换进 rootfs 的
+  `opt/dsh-go/dsh-go-bridge/`（本版 46 个文件），并把 `runtimeVersion` 追加 `-r24`
+  （同时写 manifest 与 rootfs 内 `etc/dsh-app/runtime.json`），旧设备升级后自动重解包。
+- 卸载同时清空该 Agent 的聊天记录、登录凭据和 API Key：
+  - Claude：删 `~/.claude`、`~/.claude.json`、`~/.claude-custom-oauth.json`、`claude-sdk/`；
+  - Codex：删 `~/.codex`（sessions/auth.json/config.toml）；
+  - Pi：删 `~/.pi/agent`（auth.json/sessions/models.json）；
+  - Antigravity：删 `~/.gemini/antigravity-cli`、`~/.gemini/antigravity`、`~/.gemini/jetski`；
+  - 统一清 DSH Go 的 `agents/backends/<id>/` 数据与 `.credentials.yaml` 中该后端 token 引用；
+  - 关闭该后端运行中会话、解绑模型渠道、清除自定义 CLI 路径。
+- App 端：卸载成功后清除本机对话缓存（`AgentTranscriptCache`）、当前引擎选择/启动引擎
+  设置与 `agent_defaults`；修复卸载说明里 `{name}` 未替换；六语言文案改为
+  “卸载并清空聊天记录、登录凭据和 API Key”。
+
+### 本机核验
+
+- 在 v2.2.0 源码上重打两条补丁链，`--fuzz=0` 零 `.rej`。
+- `node --test runtime/tests/agent-host-install.test.mjs`：24/24 通过（新增清空聊天/
+  凭据/凭据库引用用例，测试用隔离 HOME）。
+- `python3 app/tool/l10n_merge.py --check`：112 parts / 11713 keys。
+- 官方 2.2.0 runtime 注入后 `check_runtime_bundle.py arm64` 通过；
+  rootfs 内 5 个关键桥接文件与补丁源码 SHA-256 一致；第二次运行注入为 no-op。
+
 ## v2.2.0-r23 — 同步上游 v2.2.0 + Agent 可卸载（双包）
 
 **基线**：`v2.1.2` → **`v2.2.0`**（2026-12-20）。补丁链：

@@ -12,9 +12,14 @@ bundle has been extracted into it.  The script:
     member keeps its name, mode, owner, mtime and bytes),
   * adds `opt/dsh-go/plugins/<plugin>/` for each plugin under `plugins/`,
   * appends insert entries to `etc/dsh-app/dsh-web.patch.yml`,
+  * replaces the prebuilt bridge under `opt/dsh-go/dsh-go-bridge/lib/` with the
+    patched source tree (`runtime/bridge/dsh-go-bridge/` next to the flavor),
+  * bumps `runtimeVersion` (so upgraded devices re-extract this rootfs) in the
+    manifest and in the rootfs `etc/dsh-app/runtime.json`,
   * rewrites the derived fields of `assets/runtime/manifest.json`.
 
-Running it twice is a no-op: the manifest records `preinstalledPlugins`.
+Running it twice is a no-op: the manifest records `preinstalledPlugins` and
+the patched bridge digest.
 """
 
 import hashlib
@@ -32,6 +37,9 @@ PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager")
 PLUGINS_DIR = ROOT / "plugins"
 TARGET_DIR = "opt/dsh-go/plugins"
 OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
+BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
+RUNTIME_JSON = "etc/dsh-app/runtime.json"
+PATCH_SUFFIX = "-r24"
 # 2026-12-20T00:00:00Z; keeps the injected members deterministic.
 FIXED_MTIME = 1766188800
 SKIP_DIRS = {"test", ".git", "data", "node_modules", "__pycache__"}
@@ -84,6 +92,36 @@ def file_info(name, size, mode=0o644):
     info.uname = info.gname = "root"
     info.mtime = FIXED_MTIME
     return info
+
+
+def bridge_source_dir(flavor):
+    # <upstream>/runtime/out/arm64-v8a -> <upstream>/runtime/bridge/dsh-go-bridge
+    candidate = flavor.resolve().parents[2] / "runtime" / "bridge" / "dsh-go-bridge"
+    if not (candidate / "lib" / "agents").is_dir():
+        raise SystemExit("inject-plugins: missing patched bridge source: %s" % candidate)
+    return candidate
+
+
+def bridge_files(source):
+    out = {}
+    for area in ("lib/agents", "lib/vendor/agent-backends"):
+        base = source / area
+        if not base.is_dir():
+            continue
+        for path in sorted(base.rglob("*")):
+            if not path.is_file() or path.suffix not in (".js", ".mjs"):
+                continue
+            out[path.relative_to(source).as_posix()] = path.read_bytes()
+    if not out:
+        raise SystemExit("inject-plugins: no bridge files under %s" % source)
+    return out
+
+
+def bridge_digest(files):
+    digest = hashlib.sha256()
+    for rel in sorted(files):
+        digest.update(rel.encode("utf-8") + b"\0" + files[rel] + b"\0")
+    return digest.hexdigest()
 
 
 def plugin_files(name):
@@ -148,9 +186,19 @@ def main(argv):
     if not rootfs_path.is_file():
         raise SystemExit("inject-plugins: missing %s" % rootfs_path)
 
-    if list(manifest.get("preinstalledPlugins", [])) == list(PLUGIN_NAMES):
+    source = bridge_source_dir(flavor)
+    bridge = bridge_files(source)
+    bridge_sha = bridge_digest(bridge)
+    if (list(manifest.get("preinstalledPlugins", [])) == list(PLUGIN_NAMES)
+            and manifest.get("patchedBridge") == bridge_sha):
         print("inject-plugins: already injected (%s)" % ", ".join(PLUGIN_NAMES))
         return 0
+
+    version = manifest.get("runtimeVersion", "")
+    if not version:
+        raise SystemExit("inject-plugins: manifest has no runtimeVersion")
+    if not version.endswith(PATCH_SUFFIX):
+        version += PATCH_SUFFIX
 
     expected_sha = manifest.get("rootfsSha256")
     expected_bytes = manifest.get("rootfsBytes")
@@ -165,6 +213,7 @@ def main(argv):
     counts = {"dir": 0, "file": 0, "symlink": 0}
     uncompressed = 0
     overlay_seen = False
+    replaced = set()
     skipped_prefixes = tuple("%s/%s" % (TARGET_DIR, name) for name in PLUGIN_NAMES)
 
     try:
@@ -182,6 +231,23 @@ def main(argv):
                     member.size = len(data)
                     tar_out.addfile(member, io.BytesIO(data))
                     overlay_seen = True
+                elif member.name == RUNTIME_JSON and member.isfile():
+                    stream = tar_in.extractfile(member)
+                    runtime = json.loads(stream.read().decode("utf-8"))
+                    runtime["runtimeVersion"] = version
+                    data = (json.dumps(runtime, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+                    member.size = len(data)
+                    tar_out.addfile(member, io.BytesIO(data))
+                elif member.name.startswith(BRIDGE_PREFIX + "/") and member.isfile():
+                    rel = member.name[len(BRIDGE_PREFIX) + 1:]
+                    payload = bridge.get(rel)
+                    if payload is None:
+                        stream = tar_in.extractfile(member)
+                        tar_out.addfile(member, stream)
+                    else:
+                        member.size = len(payload)
+                        tar_out.addfile(member, io.BytesIO(payload))
+                        replaced.add(rel)
                 else:
                     stream = tar_in.extractfile(member) if member.isfile() else None
                     tar_out.addfile(member, stream)
@@ -194,6 +260,9 @@ def main(argv):
                     counts["symlink"] += 1
             if not overlay_seen:
                 raise SystemExit("inject-plugins: %s not found in rootfs" % OVERLAY)
+            missing = sorted(set(bridge) - replaced)
+            if missing:
+                raise SystemExit("inject-plugins: rootfs is missing bridge files: %s" % ", ".join(missing[:5]))
             added_counts, added_size = add_plugins(tar_out)
             for key in counts:
                 counts[key] += added_counts[key]
@@ -228,9 +297,11 @@ def main(argv):
     manifest["uncompressedBytes"] = uncompressed
     manifest["entries"] = counts
     manifest["preinstalledPlugins"] = list(PLUGIN_NAMES)
+    manifest["runtimeVersion"] = version
+    manifest["patchedBridge"] = bridge_sha
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    print("inject-plugins: injected %s" % ", ".join(PLUGIN_NAMES))
+    print("inject-plugins: injected %s + %d bridge files (runtime %s)" % (", ".join(PLUGIN_NAMES), len(replaced), version))
     print("inject-plugins: rootfs %d bytes sha256=%s" % (rootfs_bytes, rootfs_sha))
     print("inject-plugins: tar %d bytes, entries %s" % (tar_bytes, counts))
     return 0

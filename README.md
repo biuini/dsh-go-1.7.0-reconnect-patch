@@ -67,10 +67,13 @@
   模型把草稿改写成清晰、自包含、可直接执行的提示词并回填输入框（不发送）；
   请求中显示转圈并防连点，失败/超时保留原文并可重试。`v2.1.2-r20` 包含它。
 - `0011` **Agent 可卸载**：Agent 设置页版本卡片里加「卸载」按钮（带确认），移除本应用
-  安装的 Claude SDK、Codex、Pi、Antigravity 组件；聊天记录和登录凭据保留。
+  安装的 Claude SDK、Codex、Pi、Antigravity 组件，并同时清空该 Agent 的聊天记录、
+  登录凭据和 API Key；聊天渠道与运行中会话一并解绑。运行时 rootfs 里的桥接由
+  `scripts/inject-plugins.py` 同步替换为打补丁后的版本（runtimeVersion 追加 `-r24`，
+  旧版升级会重新解包 runtime）。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
-最新版本 `v2.2.0-r23`（同版双包，预装模型管理/技能管理，Agent 可卸载）由
+最新版本 `v2.2.0-r24`（同版双包，预装模型管理/技能管理，Agent 可卸载并清空聊天/凭据）由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -206,7 +209,7 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 `ubuntu-24.04`
 上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 2.2.0 APK 提取
 运行环境包并校验摘要 → Flutter 3.47.7 / JDK 17 构建 AAB → bundletool 1.18.3 转通用 APK →
-校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.2.0-r23`。
+校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.2.0-r24`。
 本地化文件由 `python3 tool/l10n_merge.py` 在构建前重新生成，root 新增文案才能编译。
 推送 `main` 上的补丁/脚本/工作流变更会自动触发，也可在 Actions 页手动触发。
 不需要自托管构建机，也不需要上游的签名密钥。
@@ -218,13 +221,13 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 > 现在仓库里**最新可用**的是 `v1.8.2-r5`（含 root）与 `v1.8.2-r6`（无 root）。
 > 两者签名各不相同，互相升级要卸载一次。
 
-### v2.2.0-r23（当前推荐，一个 Release 两个包）
+### v2.2.0-r24（当前推荐，一个 Release 两个包）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.2.0-r23>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.2.0-r24>
 
 | 项 | `-root` | `-noroot` |
 | --- | --- | --- |
-| 文件名 | `dsh-go-2.2.0-arm64-r23-root.apk` | `dsh-go-2.2.0-arm64-r23-noroot.apk` |
+| 文件名 | `dsh-go-2.2.0-arm64-r24-root.apk` | `dsh-go-2.2.0-arm64-r24-noroot.apk` |
 | 含补丁 | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011` | `0001+0004+0005+0006+0007+0008+0009+0010+0011` |
 | Android Shell | Shizuku / 自连 ADB / KernelSU·Magisk | 只有 Shizuku / 自连 ADB |
 | 签名 | `CN=DSH Go Patched`（SHA-256 `44:0E:F4:87…33:21:AE`） | 同左 |

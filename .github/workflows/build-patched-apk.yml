@@ -30,8 +30,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.2.0-r23
-  RELEASE_TITLE: 'DSH Go 2.2.0-r23 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 预装模型管理/技能管理 + Agent 可卸载（含 Root / 无 Root 双包）'
+  RELEASE_TAG: v2.2.0-r24
+  RELEASE_TITLE: 'DSH Go 2.2.0-r24 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 预装模型管理/技能管理 + Agent 可卸载并清空聊天/凭据（含 Root / 无 Root 双包）'
 
 jobs:
   apk:
@@ -46,12 +46,12 @@ jobs:
         include:
           # RootAccessGate unlocked for the root variant (0003).
           - variant: root
-            apk_name: dsh-go-2.2.0-arm64-r23-root.apk
+            apk_name: dsh-go-2.2.0-arm64-r24-root.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.2.0-arm64-r23-noroot.apk
+            apk_name: dsh-go-2.2.0-arm64-r24-noroot.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch'
             l10n: 'true'
     steps:
@@ -326,7 +326,7 @@ jobs:
           - 预装「模型管理」：五大类模型列表、渠道筛选/启停/排序、通断测试、批量清理、报错翻译
           - 预装「技能管理」：技能分类、一键启用、更新检查、重复技能清理
           - 快捷入口：输入框上方「插件」胶囊里直接开两张面板；对话详情「插件」页与「全部功能」页也可进
-          - Agent 可卸载：Agent 设置页 / 版本卡片里一键卸载本应用安装的 Claude SDK、Codex、Pi、Antigravity；聊天和登录凭据保留
+          - Agent 可卸载：Agent 设置页 / 版本卡片里一键卸载本应用安装的 Claude SDK、Codex、Pi、Antigravity，并同时清空该 Agent 的聊天记录、登录凭据和 API Key
 
           签名固定（CN=DSH Go Patched）：本仓库 r9 及之后的版本可直接覆盖升级，不必卸载。
           与上游正式包签名不同，互装需卸载。
@@ -408,5 +408,5 @@ jobs:
             exit 0
           fi
           git add SHA256SUMS
-          git commit -m "chore: SHA256SUMS for the v2.2.0 artifacts"
+          git commit -m "chore: SHA256SUMS for the v2.2.0-r24 artifacts"
           git push origin "HEAD:${GITHUB_REF_NAME}"
