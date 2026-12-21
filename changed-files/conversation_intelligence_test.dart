@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:dsh_client/conversation_intelligence.dart';
+import '../lib/src/conversation_intelligence.dart';
 import 'package:test/test.dart';
 
 void main() {

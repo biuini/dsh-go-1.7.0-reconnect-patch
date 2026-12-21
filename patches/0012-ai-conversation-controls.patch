@@ -383,7 +383,7 @@ diff --git a/packages/dsh_client/test/conversation_intelligence_test.dart b/pack
 @@ -0,0 +1,148 @@
 +import 'dart:convert';
 +
-+import 'package:dsh_client/conversation_intelligence.dart';
++import '../lib/src/conversation_intelligence.dart';
 +import 'package:test/test.dart';
 +
 +void main() {
