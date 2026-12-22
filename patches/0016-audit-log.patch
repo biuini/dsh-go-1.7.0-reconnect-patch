@@ -1,0 +1,2635 @@
+diff --git a/app/lib/l10n/parts/audit_en.arb b/app/lib/l10n/parts/audit_en.arb
+new file mode 100644
+index 0000000..ab17a18
+--- /dev/null
++++ b/app/lib/l10n/parts/audit_en.arb
+@@ -0,0 +1,25 @@
++{
++  "auditTitle": "Audit log",
++  "auditCategoryPermission": "Permission",
++  "auditCategoryTool": "Tool",
++  "auditCategoryPlugin": "Plugin",
++  "auditOutcomeAllowed": "Allowed",
++  "auditOutcomeDenied": "Denied",
++  "auditOutcomeOk": "Succeeded",
++  "auditOutcomeFailed": "Failed",
++  "auditOutcomeCancelled": "Cancelled",
++  "auditOutcomeChanged": "Changed",
++  "auditNoRecords": "No audit records match these filters",
++  "auditLoadFailed": "Failed to load audit records",
++  "auditExport": "Export",
++  "auditExportDone": "Audit log exported",
++  "auditExportFailed": "Export failed",
++  "auditFilterCategory": "Category",
++  "auditFilterOutcome": "Outcome",
++  "auditFilterTime": "Time range",
++  "auditDetail": "Audit detail",
++  "auditSummary": "Summary",
++  "auditFilterAll": "All",
++  "auditFilterKeyword": "Search summary, tool, plugin…",
++  "auditSession": "Session"
++}
+diff --git a/app/lib/l10n/parts/audit_es.arb b/app/lib/l10n/parts/audit_es.arb
+new file mode 100644
+index 0000000..f3ec6b6
+--- /dev/null
++++ b/app/lib/l10n/parts/audit_es.arb
+@@ -0,0 +1,25 @@
++{
++  "auditTitle": "Registro de auditoría",
++  "auditCategoryPermission": "Permiso",
++  "auditCategoryTool": "Herramienta",
++  "auditCategoryPlugin": "Complemento",
++  "auditOutcomeAllowed": "Permitido",
++  "auditOutcomeDenied": "Denegado",
++  "auditOutcomeOk": "Correcto",
++  "auditOutcomeFailed": "Fallido",
++  "auditOutcomeCancelled": "Cancelado",
++  "auditOutcomeChanged": "Cambiado",
++  "auditNoRecords": "No hay registros de auditoría con estos filtros",
++  "auditLoadFailed": "No se pudo cargar el registro de auditoría",
++  "auditExport": "Exportar",
++  "auditExportDone": "Registro de auditoría exportado",
++  "auditExportFailed": "No se pudo exportar",
++  "auditFilterCategory": "Categoría",
++  "auditFilterOutcome": "Resultado",
++  "auditFilterTime": "Periodo",
++  "auditDetail": "Detalle de auditoría",
++  "auditSummary": "Resumen",
++  "auditFilterAll": "Todos",
++  "auditFilterKeyword": "Buscar resumen, herramienta, complemento…",
++  "auditSession": "Sesión"
++}
+diff --git a/app/lib/l10n/parts/audit_ja.arb b/app/lib/l10n/parts/audit_ja.arb
+new file mode 100644
+index 0000000..d4f42d5
+--- /dev/null
++++ b/app/lib/l10n/parts/audit_ja.arb
+@@ -0,0 +1,25 @@
++{
++  "auditTitle": "操作監査",
++  "auditCategoryPermission": "権限",
++  "auditCategoryTool": "ツール",
++  "auditCategoryPlugin": "プラグイン",
++  "auditOutcomeAllowed": "許可",
++  "auditOutcomeDenied": "拒否",
++  "auditOutcomeOk": "成功",
++  "auditOutcomeFailed": "失敗",
++  "auditOutcomeCancelled": "キャンセル",
++  "auditOutcomeChanged": "変更",
++  "auditNoRecords": "条件に一致する監査記録はありません",
++  "auditLoadFailed": "監査記録を読み込めませんでした",
++  "auditExport": "エクスポート",
++  "auditExportDone": "監査記録をエクスポートしました",
++  "auditExportFailed": "エクスポートに失敗しました",
++  "auditFilterCategory": "分類",
++  "auditFilterOutcome": "結果",
++  "auditFilterTime": "期間",
++  "auditDetail": "監査の詳細",
++  "auditSummary": "概要",
++  "auditFilterAll": "すべて",
++  "auditFilterKeyword": "概要・ツール・プラグインを検索…",
++  "auditSession": "セッション"
++}
+diff --git a/app/lib/l10n/parts/audit_ko.arb b/app/lib/l10n/parts/audit_ko.arb
+new file mode 100644
+index 0000000..eb5ab03
+--- /dev/null
++++ b/app/lib/l10n/parts/audit_ko.arb
+@@ -0,0 +1,25 @@
++{
++  "auditTitle": "작업 감사",
++  "auditCategoryPermission": "권한",
++  "auditCategoryTool": "도구",
++  "auditCategoryPlugin": "플러그인",
++  "auditOutcomeAllowed": "허용됨",
++  "auditOutcomeDenied": "거부됨",
++  "auditOutcomeOk": "성공",
++  "auditOutcomeFailed": "실패",
++  "auditOutcomeCancelled": "취소됨",
++  "auditOutcomeChanged": "변경됨",
++  "auditNoRecords": "조건에 맞는 감사 기록이 없습니다",
++  "auditLoadFailed": "감사 기록을 불러오지 못했습니다",
++  "auditExport": "내보내기",
++  "auditExportDone": "감사 기록을 내보냈습니다",
++  "auditExportFailed": "내보내기 실패",
++  "auditFilterCategory": "분류",
++  "auditFilterOutcome": "결과",
++  "auditFilterTime": "기간",
++  "auditDetail": "감사 상세",
++  "auditSummary": "요약",
++  "auditFilterAll": "전체",
++  "auditFilterKeyword": "요약, 도구, 플러그인 검색…",
++  "auditSession": "세션"
++}
+diff --git a/app/lib/l10n/parts/audit_ru.arb b/app/lib/l10n/parts/audit_ru.arb
+new file mode 100644
+index 0000000..bd733f7
+--- /dev/null
++++ b/app/lib/l10n/parts/audit_ru.arb
+@@ -0,0 +1,25 @@
++{
++  "auditTitle": "Журнал аудита",
++  "auditCategoryPermission": "Разрешения",
++  "auditCategoryTool": "Инструменты",
++  "auditCategoryPlugin": "Плагины",
++  "auditOutcomeAllowed": "Разрешено",
++  "auditOutcomeDenied": "Отклонено",
++  "auditOutcomeOk": "Успешно",
++  "auditOutcomeFailed": "Ошибка",
++  "auditOutcomeCancelled": "Отменено",
++  "auditOutcomeChanged": "Изменено",
++  "auditNoRecords": "Нет записей аудита по этим фильтрам",
++  "auditLoadFailed": "Не удалось загрузить записи аудита",
++  "auditExport": "Экспорт",
++  "auditExportDone": "Журнал аудита экспортирован",
++  "auditExportFailed": "Не удалось экспортировать",
++  "auditFilterCategory": "Категория",
++  "auditFilterOutcome": "Результат",
++  "auditFilterTime": "Период",
++  "auditDetail": "Детали аудита",
++  "auditSummary": "Сводка",
++  "auditFilterAll": "Все",
++  "auditFilterKeyword": "Поиск по сводке, инструменту, плагину…",
++  "auditSession": "Сессия"
++}
+diff --git a/app/lib/l10n/parts/audit_zh.arb b/app/lib/l10n/parts/audit_zh.arb
+new file mode 100644
+index 0000000..50367f2
+--- /dev/null
++++ b/app/lib/l10n/parts/audit_zh.arb
+@@ -0,0 +1,25 @@
++{
++  "auditTitle": "操作审计",
++  "auditCategoryPermission": "权限",
++  "auditCategoryTool": "工具",
++  "auditCategoryPlugin": "插件",
++  "auditOutcomeAllowed": "已允许",
++  "auditOutcomeDenied": "已拒绝",
++  "auditOutcomeOk": "成功",
++  "auditOutcomeFailed": "失败",
++  "auditOutcomeCancelled": "已取消",
++  "auditOutcomeChanged": "已变更",
++  "auditNoRecords": "没有符合条件的审计记录",
++  "auditLoadFailed": "读取审计记录失败",
++  "auditExport": "导出",
++  "auditExportDone": "审计记录已导出",
++  "auditExportFailed": "导出失败",
++  "auditFilterCategory": "分类",
++  "auditFilterOutcome": "结果",
++  "auditFilterTime": "时间范围",
++  "auditDetail": "审计详情",
++  "auditSummary": "摘要",
++  "auditFilterAll": "全部",
++  "auditFilterKeyword": "搜索摘要、工具、插件…",
++  "auditSession": "会话"
++}
+diff --git a/app/lib/l10n/parts/search_en.arb b/app/lib/l10n/parts/search_en.arb
+index 9484b3c..adf28b9 100644
+--- a/app/lib/l10n/parts/search_en.arb
++++ b/app/lib/l10n/parts/search_en.arb
+@@ -136,5 +136,6 @@
+   "searchKwAgents": "agents,Claude,Codex,Antigravity,agy,external agent,agent sign-in,permission mode",
+   "searchKwAgentChannels": "custom channel,third-party channel,relay,aggregator,API key,official sign-in,OAuth,local gateway,switch channel",
+   "searchKwStorageCleanup": "storage,cleanup,cache,temp,files,space,junk",
+-  "searchKwUsageCost": "usage,cost,spend,tokens,billing,estimate,ledger"
++  "searchKwUsageCost": "usage,cost,spend,tokens,billing,estimate,ledger",
++  "searchKwAudit": "audit,audit log,activity,history,permission,tool,plugin,export"
+ }
+diff --git a/app/lib/l10n/parts/search_es.arb b/app/lib/l10n/parts/search_es.arb
+index a2535fb..e93ccaa 100644
+--- a/app/lib/l10n/parts/search_es.arb
++++ b/app/lib/l10n/parts/search_es.arb
+@@ -129,5 +129,6 @@
+   "searchKwAgents": "agentes,Claude,Codex,Antigravity,agy,agente externo,inicio de sesión de agente,modo de permisos",
+   "searchKwAgentChannels": "canal personalizado,canal de terceros,retransmisor,agregador,clave API,inicio de sesión oficial,OAuth,puerta de enlace local,cambiar canal",
+   "searchKwStorageCleanup": "almacenamiento,limpieza,caché,temporales,espacio,basura",
+-  "searchKwUsageCost": "uso,coste,gasto,tokens,factura,estimación"
++  "searchKwUsageCost": "uso,coste,gasto,tokens,factura,estimación",
++  "searchKwAudit": "auditoría,registro,historial,permisos,herramienta,complemento"
+ }
+diff --git a/app/lib/l10n/parts/search_ja.arb b/app/lib/l10n/parts/search_ja.arb
+index 3237516..a145c1c 100644
+--- a/app/lib/l10n/parts/search_ja.arb
++++ b/app/lib/l10n/parts/search_ja.arb
+@@ -129,5 +129,6 @@
+   "searchKwAgents": "エージェント,Claude,Codex,Antigravity,agy,外部エージェント,エージェントログイン,権限モード",
+   "searchKwAgentChannels": "カスタムチャンネル,サードパーティチャンネル,リレー,APIキー,公式ログイン,OAuth,ローカルゲートウェイ,チャンネル切替",
+   "searchKwStorageCleanup": "ストレージ,整理,キャッシュ,一時ファイル,容量,ゴミ",
+-  "searchKwUsageCost": "使用量,費用,コスト,トークン,料金,見積もり"
++  "searchKwUsageCost": "使用量,費用,コスト,トークン,料金,見積もり",
++  "searchKwAudit": "監査,操作履歴,権限,ツール,プラグイン,ログ"
+ }
+diff --git a/app/lib/l10n/parts/search_ko.arb b/app/lib/l10n/parts/search_ko.arb
+index a4c3a5e..aac8796 100644
+--- a/app/lib/l10n/parts/search_ko.arb
++++ b/app/lib/l10n/parts/search_ko.arb
+@@ -129,5 +129,6 @@
+   "searchKwAgents": "에이전트,Agent,Claude,Codex,Antigravity,agy,외부 에이전트,에이전트 로그인,권한 모드,권한 건너뛰기",
+   "searchKwAgentChannels": "사용자 지정 채널,서드파티 채널,릴레이,집계 서비스,API 키,공식 로그인,OAuth,로컬 게이트웨이,채널 전환",
+   "searchKwStorageCleanup": "저장 공간,정리,캐시,임시 파일,용량,쓰레기",
+-  "searchKwUsageCost": "사용량,비용,요금,토큰,지출,예상"
++  "searchKwUsageCost": "사용량,비용,요금,토큰,지출,예상",
++  "searchKwAudit": "감사,작업 기록,권한,도구,플러그인,로그"
+ }
+diff --git a/app/lib/l10n/parts/search_ru.arb b/app/lib/l10n/parts/search_ru.arb
+index caede09..92f84db 100644
+--- a/app/lib/l10n/parts/search_ru.arb
++++ b/app/lib/l10n/parts/search_ru.arb
+@@ -129,5 +129,6 @@
+   "searchKwAgents": "агенты,Claude,Codex,Antigravity,agy,внешний агент,вход агента,режим доступа",
+   "searchKwAgentChannels": "свой канал,сторонний канал,ретранслятор,агрегатор,API-ключ,официальный вход,OAuth,локальный шлюз,сменить канал",
+   "searchKwStorageCleanup": "память,очистка,кэш,временные файлы,место,мусор",
+-  "searchKwUsageCost": "использование,стоимость,расходы,токены,счет,оценка"
++  "searchKwUsageCost": "использование,стоимость,расходы,токены,счет,оценка",
++  "searchKwAudit": "аудит,журнал,история,разрешения,инструменты,плагины"
+ }
+diff --git a/app/lib/l10n/parts/search_zh.arb b/app/lib/l10n/parts/search_zh.arb
+index 5803b31..7ab50c3 100644
+--- a/app/lib/l10n/parts/search_zh.arb
++++ b/app/lib/l10n/parts/search_zh.arb
+@@ -136,5 +136,6 @@
+   "searchKwAgents": "Agent,Claude,Codex,Antigravity,agy,外部 Agent,登录 Agent,权限模式,跳过权限",
+   "searchKwAgentChannels": "自定义渠道,第三方渠道,第三方中转,中转站,聚合站,API Key,官方登录,OAuth,本地网关,切换渠道",
+   "searchKwStorageCleanup": "存储,清理,缓存,临时文件,空间,垃圾",
+-  "searchKwUsageCost": "用量,费用,花费,成本,Token,token,消耗,账单"
++  "searchKwUsageCost": "用量,费用,花费,成本,Token,token,消耗,账单",
++  "searchKwAudit": "审计,操作记录,权限记录,工具记录,插件记录,日志"
+ }
+diff --git a/app/lib/state/audit_state.dart b/app/lib/state/audit_state.dart
+new file mode 100644
+index 0000000..e2c9dc3
+--- /dev/null
++++ b/app/lib/state/audit_state.dart
+@@ -0,0 +1,203 @@
++// Local permission/tool/plugin audit log: filter, day grouping, provider and
++// JSONL export. Only the active local host is read; a remote host has no local
++// audit log here. A bridge route that cannot be reached is an error, never an
++// empty audit log.
++
++import 'dart:convert';
++import 'dart:io';
++import 'dart:typed_data';
++
++import 'package:dsh_client/dsh_client.dart';
++import 'package:flutter/services.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:path_provider/path_provider.dart';
++import 'package:share_plus/share_plus.dart';
++
++import 'artifacts.dart' show FilesChannel, filesChannelProvider;
++import 'connection_state.dart';
++
++/// The filters one audit query carries (`from`/`to` inclusive UTC bounds).
++class AuditFilter {
++  const AuditFilter({this.from, this.to, this.category, this.outcome, this.query});
++
++  final DateTime? from;
++  final DateTime? to;
++  final String? category;
++  final String? outcome;
++  final String? query;
++
++  AuditFilter withQuery(String value) {
++    final trimmed = value.trim();
++    return AuditFilter(
++      from: from,
++      to: to,
++      category: category,
++      outcome: outcome,
++      query: trimmed.isEmpty ? null : trimmed,
++    );
++  }
++
++  @override
++  bool operator ==(Object other) =>
++      other is AuditFilter &&
++      other.from == from &&
++      other.to == to &&
++      other.category == category &&
++      other.outcome == outcome &&
++      other.query == query;
++
++  @override
++  int get hashCode => Object.hash(from, to, category, outcome, query);
++}
++
++String _two(int value) => value.toString().padLeft(2, '0');
++
++/// Local calendar day key `YYYY-MM-DD`.
++String auditDayKey(DateTime local) => '${local.year}-${_two(local.month)}-${_two(local.day)}';
++
++/// Local export file name: `audit-YYYYMMDD-HHMMSS.jsonl`.
++String auditExportName(DateTime at) {
++  final local = at.toLocal();
++  return 'audit-${local.year}${_two(local.month)}${_two(local.day)}-'
++      '${_two(local.hour)}${_two(local.minute)}${_two(local.second)}.jsonl';
++}
++
++/// Events matching [filter] (time bounds inclusive, category/outcome exact,
++/// keyword over the fixed metadata fields).
++List<AuditEvent> filterAuditEvents(Iterable<AuditEvent> events, AuditFilter filter) {
++  final from = filter.from;
++  final to = filter.to;
++  final category = filter.category;
++  final outcome = filter.outcome;
++  final keyword = filter.query?.trim().toLowerCase() ?? '';
++  return [
++    for (final event in events)
++      if ((from == null || !event.at.isBefore(from)) &&
++          (to == null || !event.at.isAfter(to)) &&
++          (category == null || category.isEmpty || event.category == category) &&
++          (outcome == null || outcome.isEmpty || event.outcome == outcome) &&
++          (keyword.isEmpty || _auditMatches(event, keyword)))
++        event,
++  ];
++}
++
++bool _auditMatches(AuditEvent event, String keyword) => [
++  event.action,
++  event.summary,
++  event.tool,
++  event.plugin,
++  event.sessionId,
++  event.version,
++  event.errorCode,
++].whereType<String>().join('\n').toLowerCase().contains(keyword);
++
++/// One local day's events, newest first.
++class AuditDayGroup {
++  const AuditDayGroup({required this.day, required this.events});
++
++  /// Local midnight of the day.
++  final DateTime day;
++  final List<AuditEvent> events;
++}
++
++/// Groups [events] by local day, newest day first and newest event first.
++List<AuditDayGroup> groupAuditEventsByDay(Iterable<AuditEvent> events) {
++  final buckets = <String, ({DateTime day, List<AuditEvent> events})>{};
++  for (final event in events) {
++    final local = event.at.toLocal();
++    final day = DateTime(local.year, local.month, local.day);
++    final key = auditDayKey(day);
++    buckets.putIfAbsent(key, () => (day: day, events: [])).events.add(event);
++  }
++  final groups = [
++    for (final bucket in buckets.values)
++      AuditDayGroup(
++        day: bucket.day,
++        events: List.unmodifiable([...bucket.events]..sort((a, b) => b.at.compareTo(a.at))),
++      ),
++  ]..sort((a, b) => b.day.compareTo(a.day));
++  return List.unmodifiable(groups);
++}
++
++/// Local audit events on the active local host. A remote host, no DSH
++/// connection, or a host without DSH reports unavailable rather than pretending
++/// the audit log is empty.
++final auditEventsProvider = FutureProvider.autoDispose.family<List<AuditEvent>, AuditFilter>((ref, filter) async {
++  final connection = ref.watch(activeConnectionProvider).value;
++  if (connection == null || !connection.hasDsh || !connection.isLocal) {
++    throw const DshRemoteException('unavailable', 'audit unavailable');
++  }
++  return connection.client.listAuditEvents(
++    from: filter.from,
++    to: filter.to,
++    category: filter.category,
++    outcome: filter.outcome,
++    query: filter.query,
++  );
++});
++
++/// Exports one filter and returns where the file went (Downloads path or name).
++typedef AuditExport = Future<String> Function(AuditFilter filter);
++
++Future<void> _systemShare(ShareParams params) async {
++  await SharePlus.instance.share(params);
++}
++
++Future<void> _deleteQuietly(Directory operation) async {
++  try {
++    await operation.delete(recursive: true);
++  } catch (_) {
++    // A leftover temporary directory stays in the app cache.
++  }
++}
++
++/// Exports [filter] to `audit-YYYYMMDD-HHMMSS.jsonl` in Downloads through the
++/// native files channel; where that channel is unavailable, shares the file.
++Future<String> saveAuditExport({
++  required HostConnection? connection,
++  required FilesChannel channel,
++  required AuditFilter filter,
++  Future<void> Function(ShareParams params)? share,
++  Future<Directory> Function()? cacheRoot,
++  DateTime Function()? clock,
++}) async {
++  if (connection == null) throw const DshTransportException('offline');
++  if (!connection.isLocal || !connection.hasDsh) {
++    throw const DshRemoteException('unavailable', 'audit unavailable');
++  }
++  final text = await connection.client.exportAuditEvents(
++    from: filter.from,
++    to: filter.to,
++    category: filter.category,
++    outcome: filter.outcome,
++    query: filter.query,
++  );
++  final name = auditExportName((clock ?? DateTime.now)());
++  final root = await (cacheRoot ?? getTemporaryDirectory)();
++  final dir = await Directory('${root.path}/exports/audit').create(recursive: true);
++  final operation = await dir.createTemp('save-');
++  try {
++    final file = File('${operation.path}/$name');
++    await file.writeAsString(text, flush: true);
++    try {
++      return await channel.saveToDownloads(file.path, name: name, mime: 'application/x-ndjson');
++    } on MissingPluginException {
++      await (share ?? _systemShare)(
++        ShareParams(
++          files: [XFile.fromData(Uint8List.fromList(utf8.encode(text)), mimeType: 'application/x-ndjson', name: name)],
++          fileNameOverrides: [name],
++        ),
++      );
++      return name;
++    }
++  } finally {
++    await _deleteQuietly(operation);
++  }
++}
++
++/// The page's export action: current local connection + files channel.
++final auditExporterProvider = Provider<AuditExport>((ref) {
++  final connection = ref.watch(activeConnectionProvider).value;
++  final channel = ref.watch(filesChannelProvider);
++  return (filter) => saveAuditExport(connection: connection, channel: channel, filter: filter);
++});
+diff --git a/app/lib/ui/features/permission_page.dart b/app/lib/ui/features/permission_page.dart
+index 0d05fb7..c67fa08 100644
+--- a/app/lib/ui/features/permission_page.dart
++++ b/app/lib/ui/features/permission_page.dart
+@@ -29,6 +29,7 @@ import '../common/list_page_row.dart';
+ import '../common/risk_notice.dart';
+ import '../phone/phone_control_screen.dart' show PhoneConfirmModeText;
+ import '../settings/index/settings_pages.dart' show openSpot;
++import '../settings/audit_page.dart';
+ import '../settings/index/spots.dart';
+ import '../shell/page_frame.dart';
+ import '../theme/app_icons.dart';
+@@ -224,6 +225,16 @@ class _PermissionPageState extends ConsumerState<PermissionPage> {
+       subtitle: Text(l10n.featuresPermissionsSubtitle),
+       actions: const [AskAiButton(AskAiTopic.fullAccess)],
+       children: [
++        ListPageCard(
++          children: [
++            ListPageRow(
++              spot: Spots.permissionAudit,
++              icon: AppIcons.history,
++              onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AuditPage())),
++            ),
++          ],
++        ),
++        const SizedBox(height: 16),
+         if (!connected)
+           const FeatureOffline()
+         else if (value == null && state.hasError)
+diff --git a/app/lib/ui/settings/audit_page.dart b/app/lib/ui/settings/audit_page.dart
+new file mode 100644
+index 0000000..292a3b5
+--- /dev/null
++++ b/app/lib/ui/settings/audit_page.dart
+@@ -0,0 +1,366 @@
++// 操作审计: the local permission/tool/plugin audit log from the bridge,
++// grouped by local day with category, outcome, time and keyword filters, a
++// detail dialog and a JSONL export of the current filter.
++
++import 'dart:async';
++
++import 'package:dsh_client/dsh_client.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++
++import '../../l10n/l10n.dart';
++import '../../state/audit_state.dart';
++import '../common/brief_notice.dart';
++import '../common/capsule_chip.dart';
++import '../common/list_page_row.dart';
++import '../common/search_capsule.dart';
++import '../shell/page_frame.dart';
++import '../theme/app_icons.dart';
++import 'settings_widgets.dart';
++
++String auditCategoryLabel(L10n l10n, String category) => switch (category) {
++  'permission' => l10n.auditCategoryPermission,
++  'tool' => l10n.auditCategoryTool,
++  'plugin' => l10n.auditCategoryPlugin,
++  _ => category,
++};
++
++String auditOutcomeLabel(L10n l10n, String outcome) => switch (outcome) {
++  'allowed' => l10n.auditOutcomeAllowed,
++  'denied' => l10n.auditOutcomeDenied,
++  'ok' => l10n.auditOutcomeOk,
++  'failed' => l10n.auditOutcomeFailed,
++  'cancelled' => l10n.auditOutcomeCancelled,
++  'changed' => l10n.auditOutcomeChanged,
++  _ => outcome,
++};
++
++String _two(int value) => value.toString().padLeft(2, '0');
++
++String _dateLabel(DateTime value) {
++  final local = value.toLocal();
++  return '${local.year}-${_two(local.month)}-${_two(local.day)}';
++}
++
++String _localTime(DateTime local) =>
++    '${_dateLabel(local)} ${_two(local.hour)}:${_two(local.minute)}:${_two(local.second)}';
++
++class AuditPage extends ConsumerStatefulWidget {
++  const AuditPage({super.key});
++
++  @override
++  ConsumerState<AuditPage> createState() => _AuditPageState();
++}
++
++class _AuditPageState extends ConsumerState<AuditPage> {
++  AuditFilter _filter = const AuditFilter();
++  final _search = TextEditingController();
++  DateTimeRange? _range;
++  bool _exporting = false;
++
++  @override
++  void dispose() {
++    _search.dispose();
++    super.dispose();
++  }
++
++  void _update(AuditFilter filter) {
++    if (filter == _filter) return;
++    setState(() => _filter = filter);
++  }
++
++  AuditFilter _withCategory(String? category) =>
++      AuditFilter(from: _filter.from, to: _filter.to, category: category, outcome: _filter.outcome, query: _filter.query);
++
++  AuditFilter _withOutcome(String? outcome) =>
++      AuditFilter(from: _filter.from, to: _filter.to, category: _filter.category, outcome: outcome, query: _filter.query);
++
++  AuditFilter _withRange(DateTime? from, DateTime? to) =>
++      AuditFilter(from: from, to: to, category: _filter.category, outcome: _filter.outcome, query: _filter.query);
++
++  Future<void> _pickRange() async {
++    final now = DateTime.now();
++    final picked = await showDateRangePicker(
++      context: context,
++      initialDateRange: _range,
++      firstDate: DateTime(2020),
++      lastDate: DateTime(now.year, now.month, now.day + 1),
++    );
++    if (picked == null || !mounted) return;
++    final start = DateTime(picked.start.year, picked.start.month, picked.start.day);
++    final end = DateTime(picked.end.year, picked.end.month, picked.end.day, 23, 59, 59, 999);
++    setState(() {
++      _range = picked;
++      _filter = _withRange(start.toUtc(), end.toUtc());
++    });
++  }
++
++  void _clearRange() {
++    setState(() {
++      _range = null;
++      _filter = _withRange(null, null);
++    });
++  }
++
++  Future<void> _export() async {
++    if (_exporting) return;
++    setState(() => _exporting = true);
++    final messenger = ScaffoldMessenger.maybeOf(context);
++    final l10n = context.l10n;
++    try {
++      await ref.read(auditExporterProvider)(_filter);
++      if (!mounted) return;
++      messenger?.showBriefNotice(l10n.auditExportDone);
++    } catch (_) {
++      if (!mounted) return;
++      messenger?.showBriefNotice(l10n.auditExportFailed);
++    } finally {
++      if (mounted) setState(() => _exporting = false);
++    }
++  }
++
++  Future<void> _showDetail(AuditEvent event) {
++    final l10n = context.l10n;
++    final local = event.at.toLocal();
++    final summary = event.summary;
++    final rows = <(String, String)>[
++      (l10n.auditSummary, summary == null || summary.isEmpty ? event.action : summary),
++      (l10n.featuresTime, _localTime(local)),
++      (l10n.auditFilterCategory, auditCategoryLabel(l10n, event.category)),
++      (l10n.auditFilterOutcome, auditOutcomeLabel(l10n, event.outcome)),
++      (l10n.phoneToolAction, event.action),
++      (l10n.hubPluginSource, event.source),
++      if (event.sessionId case final session?) (l10n.auditSession, session),
++      if (event.tool case final tool?) (l10n.activityTools, tool),
++      if (event.plugin case final plugin?) (l10n.statePluginLabel, plugin),
++      if (event.version case final version?) (l10n.commonVersion, version),
++      if (event.durationMs case final duration?) (l10n.activityDuration, '$duration ms'),
++      if (event.errorCode case final code?) (l10n.pluginsErrorLabel, code),
++    ];
++    return showDialog<void>(
++      context: context,
++      builder: (dialogContext) => AlertDialog(
++        key: const ValueKey('audit-detail-dialog'),
++        title: Text(l10n.auditDetail),
++        content: SingleChildScrollView(
++          child: Column(
++            mainAxisSize: MainAxisSize.min,
++            children: [
++              for (final (label, value) in rows)
++                InfoRow(
++                  label: label,
++                  value: value,
++                  mono: label == l10n.auditSession || label == l10n.pluginsErrorLabel,
++                ),
++            ],
++          ),
++        ),
++        actions: [
++          TextButton(
++            onPressed: () => Navigator.of(dialogContext).pop(),
++            child: Text(l10n.commonClose),
++          ),
++        ],
++      ),
++    );
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l10n = context.l10n;
++    final events = ref.watch(auditEventsProvider(_filter));
++    return AppPage.list(
++      title: l10n.auditTitle,
++      actions: [
++        IconButton(
++          key: const ValueKey('audit-export'),
++          tooltip: l10n.auditExport,
++          onPressed: _exporting ? null : () => unawaited(_export()),
++          icon: const Icon(AppIcons.download),
++        ),
++      ],
++      children: [
++        _filters(l10n),
++        ...events.when(
++          data: (rows) {
++            final groups = groupAuditEventsByDay(filterAuditEvents(rows, _filter));
++            if (groups.isEmpty) {
++              return [
++                SettingsSection(
++                  children: [
++                    SettingsTile(
++                      key: const ValueKey('audit-empty'),
++                      icon: AppIcons.history,
++                      title: l10n.auditNoRecords,
++                    ),
++                  ],
++                ),
++              ];
++            }
++            return [
++              for (final group in groups)
++                ListPageCard(
++                  key: ValueKey('audit-day-${auditDayKey(group.day)}'),
++                  title: _dateLabel(group.day),
++                  children: [
++                    for (final event in group.events)
++                      _AuditEventRow(
++                        key: ValueKey('audit-event-${event.id}'),
++                        event: event,
++                        onTap: () => unawaited(_showDetail(event)),
++                      ),
++                  ],
++                ),
++            ];
++          },
++          loading: () => const [
++            Padding(
++              padding: EdgeInsets.all(24),
++              child: Center(child: CircularProgressIndicator(key: ValueKey('audit-loading'))),
++            ),
++          ],
++          error: (_, _) => [
++            SettingsSection(
++              children: [
++                SettingsTile(
++                  key: const ValueKey('audit-error'),
++                  icon: AppIcons.refresh,
++                  title: l10n.auditLoadFailed,
++                  onTap: () => ref.invalidate(auditEventsProvider(_filter)),
++                ),
++              ],
++            ),
++          ],
++        ),
++      ],
++    );
++  }
++
++  Widget _filters(L10n l10n) {
++    final theme = Theme.of(context);
++    final labelStyle = theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant);
++    Widget chips(List<Widget> children) => SingleChildScrollView(
++      scrollDirection: Axis.horizontal,
++      child: Row(
++        children: [
++          for (final (index, child) in children.indexed) ...[
++            if (index > 0) const SizedBox(width: 6),
++            child,
++          ],
++        ],
++      ),
++    );
++
++    return Padding(
++      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
++      child: Column(
++        crossAxisAlignment: CrossAxisAlignment.start,
++        children: [
++          SearchCapsule(
++            key: const ValueKey('audit-search'),
++            controller: _search,
++            hint: l10n.auditFilterKeyword,
++            onChanged: (value) => _update(_filter.withQuery(value.trim())),
++            onClear: () {
++              _search.clear();
++              _update(_filter.withQuery(''));
++            },
++          ),
++          const SizedBox(height: 10),
++          Text(l10n.auditFilterCategory, style: labelStyle),
++          const SizedBox(height: 4),
++          chips([
++            CapsuleChoiceChip(
++              key: const ValueKey('audit-category-all'),
++              label: l10n.auditFilterAll,
++              selected: _filter.category == null,
++              onSelected: () => _update(_withCategory(null)),
++            ),
++            for (final category in const ['permission', 'tool', 'plugin'])
++              CapsuleChoiceChip(
++                key: ValueKey('audit-category-$category'),
++                label: auditCategoryLabel(l10n, category),
++                selected: _filter.category == category,
++                onSelected: () => _update(_withCategory(category)),
++              ),
++          ]),
++          const SizedBox(height: 10),
++          Text(l10n.auditFilterOutcome, style: labelStyle),
++          const SizedBox(height: 4),
++          chips([
++            CapsuleChoiceChip(
++              key: const ValueKey('audit-outcome-all'),
++              label: l10n.auditFilterAll,
++              selected: _filter.outcome == null,
++              onSelected: () => _update(_withOutcome(null)),
++            ),
++            for (final outcome in const ['allowed', 'denied', 'ok', 'failed', 'cancelled', 'changed'])
++              CapsuleChoiceChip(
++                key: ValueKey('audit-outcome-$outcome'),
++                label: auditOutcomeLabel(l10n, outcome),
++                selected: _filter.outcome == outcome,
++                onSelected: () => _update(_withOutcome(outcome)),
++              ),
++          ]),
++          const SizedBox(height: 10),
++          Row(
++            children: [
++              Expanded(
++                child: Align(
++                  alignment: Alignment.centerLeft,
++                  child: OutlinedButton.icon(
++                    key: const ValueKey('audit-time-range'),
++                    onPressed: () => unawaited(_pickRange()),
++                    icon: const Icon(AppIcons.calendar, size: 18),
++                    label: Text(
++                      _range == null ? l10n.auditFilterTime : '${_dateLabel(_range!.start)} – ${_dateLabel(_range!.end)}',
++                    ),
++                  ),
++                ),
++              ),
++              if (_range != null)
++                IconButton(
++                  key: const ValueKey('audit-time-clear'),
++                  tooltip: l10n.commonClear,
++                  onPressed: _clearRange,
++                  icon: const Icon(AppIcons.close),
++                ),
++            ],
++          ),
++        ],
++      ),
++    );
++  }
++}
++
++class _AuditEventRow extends StatelessWidget {
++  const _AuditEventRow({super.key, required this.event, required this.onTap});
++
++  final AuditEvent event;
++  final VoidCallback onTap;
++
++  @override
++  Widget build(BuildContext context) {
++    final l10n = context.l10n;
++    final local = event.at.toLocal();
++    final summary = event.summary;
++    final subtitle = [
++      auditCategoryLabel(l10n, event.category),
++      auditOutcomeLabel(l10n, event.outcome),
++      if (event.tool case final tool?) tool,
++      if (event.plugin case final plugin?) plugin,
++    ].join(' · ');
++    return ListPageRow(
++      icon: switch (event.category) {
++        'permission' => AppIcons.permissions,
++        'tool' => AppIcons.tool,
++        'plugin' => AppIcons.plugin,
++        _ => AppIcons.history,
++      },
++      title: summary == null || summary.isEmpty ? event.action : summary,
++      subtitle: subtitle,
++      meta: '${_two(local.hour)}:${_two(local.minute)}',
++      onTap: onTap,
++    );
++  }
++}
+diff --git a/app/lib/ui/settings/index/settings_pages.dart b/app/lib/ui/settings/index/settings_pages.dart
+index 02891fb..339ecb2 100644
+--- a/app/lib/ui/settings/index/settings_pages.dart
++++ b/app/lib/ui/settings/index/settings_pages.dart
+@@ -29,6 +29,7 @@ import '../../remote/model_channels_page.dart';
+ import '../../remote/remote_screen.dart';
+ import '../../share_hosted/hosted_links_page.dart';
+ import '../about_page.dart';
++import '../audit_page.dart';
+ import '../appearance/appearance_page.dart';
+ import '../background_guide_page.dart';
+ import '../diagnostics_page.dart';
+@@ -96,6 +97,7 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
+   SettingsPageId.privacy => const PrivacyPage(),
+   SettingsPageId.storageCleanup => const StorageCleanupPage(),
+   SettingsPageId.usageCost => const UsageCostPage(),
++  SettingsPageId.audit => const AuditPage(),
+   SettingsPageId.about => const AboutPage(),
+ };
+ 
+diff --git a/app/lib/ui/settings/index/spots.dart b/app/lib/ui/settings/index/spots.dart
+index 595b0ae..4308858 100644
+--- a/app/lib/ui/settings/index/spots.dart
++++ b/app/lib/ui/settings/index/spots.dart
+@@ -100,6 +100,7 @@ enum SettingsPageId {
+   sharedLinks,
+   storageCleanup,
+   usageCost,
++  audit,
+   engine,
+   remote,
+   engineParams,
+@@ -635,6 +636,14 @@ final _pages = <SettingsPageMeta>[
+     freq: Freq.medium,
+     links: const ['usage-cost'],
+   ),
++  SettingsPageMeta(
++    SettingsPageId.audit,
++    title: (l) => l.auditTitle,
++    group: _general,
++    keywords: (l) => l.searchKwAudit,
++    freq: Freq.medium,
++    links: const ['audit'],
++  ),
+   // 主机
+   SettingsPageMeta(
+     SettingsPageId.engine,
+@@ -814,6 +823,12 @@ abstract final class Spots {
+     keywords: (l) => l.searchKwPhoneConfirmEntry,
+     androidOnly: true,
+   );
++  static final permissionAudit = SettingSpot(
++    'permission-audit',
++    page: SettingsPageId.permission,
++    title: (l) => l.auditTitle,
++    keywords: (l) => l.searchKwAudit,
++  );
+ 
+   // 个性化.
+   static final visualReplies = SettingSpot(
+@@ -1413,6 +1428,7 @@ final _rows = <SettingSpot>[
+   Spots.permissionDefault,
+   Spots.phoneFiles,
+   Spots.permissionPhoneConfirm,
++  Spots.permissionAudit,
+   Spots.visualReplies,
+   Spots.phoneA11yRestore,
+   Spots.phoneConfirm,
+diff --git a/app/lib/ui/settings/settings_screen.dart b/app/lib/ui/settings/settings_screen.dart
+index 9303867..0c7f73f 100644
+--- a/app/lib/ui/settings/settings_screen.dart
++++ b/app/lib/ui/settings/settings_screen.dart
+@@ -77,6 +77,7 @@ import 'index/spot_anchor.dart' show SpotFocus;
+ import 'search/settings_search_page.dart';
+ import 'settings_widgets.dart';
+ import 'storage_cleanup_page.dart';
++import 'audit_page.dart';
+ import 'usage_cost_page.dart';
+ import 'system_access_page.dart';
+ import 'voice_settings_page.dart';
+@@ -384,6 +385,12 @@ class SettingsScreen extends ConsumerWidget {
+               spot: SettingsIndex.entry(SettingsPageId.usageCost),
+               onTap: () => _push(context, const UsageCostPage()),
+             ),
++            SettingsTile(
++              icon: AppIcons.history,
++              tint: SettingsHues.general,
++              spot: SettingsIndex.entry(SettingsPageId.audit),
++              onTap: () => _push(context, const AuditPage()),
++            ),
+             ...nativeSettingsItems(context, ref, groups: const ['general'], tint: SettingsHues.general),
+           ],
+         ),
+diff --git a/app/test/settings/audit_page_test.dart b/app/test/settings/audit_page_test.dart
+new file mode 100644
+index 0000000..0aa59b7
+--- /dev/null
++++ b/app/test/settings/audit_page_test.dart
+@@ -0,0 +1,222 @@
++import 'dart:async';
++
++import 'package:dsh_app/l10n/l10n.dart';
++import 'package:dsh_app/state/audit_state.dart';
++import 'package:dsh_app/ui/settings/audit_page.dart';
++import 'package:dsh_client/dsh_client.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++import '../shell/golden_harness.dart';
++
++AuditEvent _event({
++  required String id,
++  required DateTime at,
++  String source = 'engine',
++  String category = 'tool',
++  String action = 'tool.run',
++  String outcome = 'ok',
++  String? sessionId,
++  String? tool,
++  String? plugin,
++  int? durationMs,
++  String? summary,
++}) => AuditEvent(
++  v: 1,
++  id: id,
++  at: at,
++  source: source,
++  category: category,
++  action: action,
++  outcome: outcome,
++  sessionId: sessionId,
++  tool: tool,
++  plugin: plugin,
++  durationMs: durationMs,
++  summary: summary,
++);
++
++void main() {
++  final zh = lookupL10n(AppLocale.zhCN);
++
++  setUp(() {
++    AppLocale.use(AppLocale.zhCN);
++  });
++  tearDown(() {
++    AppLocale.use(AppLocale.zhCN);
++  });
++
++  Future<void> pumpPage(
++    WidgetTester tester, {
++    required FutureOr<List<AuditEvent>> Function(Ref ref, AuditFilter filter) events,
++    AuditExport? exporter,
++  }) async {
++    usePhoneSurface(tester);
++    tester.view.physicalSize = const Size(390 * 2, 1600 * 2);
++    await tester.pumpWidget(
++      goldenApp(
++        home: const AuditPage(),
++        brightness: Brightness.light,
++        overrides: [
++          auditEventsProvider.overrideWith((ref, filter) async => events(ref, filter)),
++          if (exporter != null) auditExporterProvider.overrideWithValue(exporter),
++        ],
++      ),
++    );
++    await tester.pumpAndSettle();
++  }
++
++  testWidgets('list renders events grouped by local day', (tester) async {
++    await pumpPage(
++      tester,
++      events: (ref, filter) async => [
++        _event(
++          id: 'e1',
++          at: DateTime(2026, 12, 22, 9, 5),
++          sessionId: 's1',
++          tool: 'bash',
++          durationMs: 120,
++          summary: 'bash ok',
++        ),
++        _event(
++          id: 'e2',
++          at: DateTime(2026, 12, 21, 18, 30),
++          category: 'plugin',
++          action: 'plugin.install',
++          outcome: 'changed',
++          plugin: 'demo',
++          summary: 'plugin install changed',
++        ),
++      ],
++    );
++
++    expect(find.byKey(const ValueKey('audit-event-e1')), findsOneWidget);
++    expect(find.byKey(const ValueKey('audit-event-e2')), findsOneWidget);
++    expect(find.text('bash ok'), findsOneWidget);
++    expect(find.text('plugin install changed'), findsOneWidget);
++    expect(find.byKey(const ValueKey('audit-day-2026-12-22')), findsOneWidget);
++    expect(find.byKey(const ValueKey('audit-day-2026-12-21')), findsOneWidget);
++    expect(find.text('09:05'), findsOneWidget);
++  });
++
++  testWidgets('filters change the provider input', (tester) async {
++    final inputs = <AuditFilter>[];
++    await pumpPage(
++      tester,
++      events: (ref, filter) async {
++        inputs.add(filter);
++        return const <AuditEvent>[];
++      },
++    );
++    expect(inputs.last, const AuditFilter());
++
++    await tester.tap(find.byKey(const ValueKey('audit-category-permission')));
++    await tester.pumpAndSettle();
++    expect(inputs.last.category, 'permission');
++
++    await tester.tap(find.byKey(const ValueKey('audit-outcome-denied')));
++    await tester.pumpAndSettle();
++    expect(inputs.last.category, 'permission');
++    expect(inputs.last.outcome, 'denied');
++
++    await tester.enterText(
++      find.descendant(of: find.byKey(const ValueKey('audit-search')), matching: find.byType(TextField)),
++      'bash',
++    );
++    await tester.pumpAndSettle();
++    expect(inputs.last.query, 'bash');
++    expect(inputs.last.category, 'permission');
++    expect(inputs.last.outcome, 'denied');
++  });
++
++  testWidgets('tapping an event opens the detail dialog', (tester) async {
++    await pumpPage(
++      tester,
++      events: (ref, filter) async => [
++        _event(
++          id: 'e1',
++          at: DateTime(2026, 12, 22, 9, 5),
++          sessionId: 's1',
++          tool: 'bash',
++          durationMs: 120,
++          summary: 'bash ok',
++        ),
++      ],
++    );
++
++    await tester.tap(find.byKey(const ValueKey('audit-event-e1')));
++    await tester.pumpAndSettle();
++    expect(find.byKey(const ValueKey('audit-detail-dialog')), findsOneWidget);
++    expect(find.text(zh.auditDetail), findsOneWidget);
++    expect(find.text(zh.auditSummary), findsOneWidget);
++    expect(find.text(zh.auditSession), findsOneWidget);
++    expect(find.text('s1'), findsOneWidget);
++    expect(find.text('bash'), findsWidgets);
++    expect(find.text('120 ms'), findsOneWidget);
++  });
++
++  testWidgets('export action receives the selected filter', (tester) async {
++    final exported = <AuditFilter>[];
++    await pumpPage(
++      tester,
++      events: (ref, filter) async => const <AuditEvent>[],
++      exporter: (filter) async {
++        exported.add(filter);
++        return 'Download/DSH-Go/audit-20261222-030405.jsonl';
++      },
++    );
++
++    await tester.tap(find.byKey(const ValueKey('audit-category-plugin')));
++    await tester.pumpAndSettle();
++    await tester.tap(find.byKey(const ValueKey('audit-outcome-allowed')));
++    await tester.pumpAndSettle();
++    await tester.tap(find.byKey(const ValueKey('audit-export')));
++    await tester.pump();
++    await tester.pump(const Duration(milliseconds: 400));
++
++    expect(exported, hasLength(1));
++    expect(exported.single.category, 'plugin');
++    expect(exported.single.outcome, 'allowed');
++    expect(find.text(zh.auditExportDone), findsOneWidget);
++  });
++
++  testWidgets('export failure keeps the page and shows the error', (tester) async {
++    await pumpPage(
++      tester,
++      events: (ref, filter) async => [
++        _event(id: 'e1', at: DateTime(2026, 12, 22, 9, 5), summary: 'bash ok'),
++      ],
++      exporter: (filter) async => throw StateError('export failed'),
++    );
++
++    await tester.tap(find.byKey(const ValueKey('audit-export')));
++    await tester.pump();
++    await tester.pump(const Duration(milliseconds: 400));
++
++    expect(find.byKey(const ValueKey('audit-event-e1')), findsOneWidget);
++    expect(find.text(zh.auditExportFailed), findsOneWidget);
++  });
++
++  testWidgets('empty audit shows the empty state', (tester) async {
++    await pumpPage(tester, events: (ref, filter) async => const <AuditEvent>[]);
++    expect(find.byKey(const ValueKey('audit-empty')), findsOneWidget);
++    expect(find.text(zh.auditNoRecords), findsOneWidget);
++  });
++
++  testWidgets('load failure shows the error state and retries', (tester) async {
++    var calls = 0;
++    await pumpPage(
++      tester,
++      events: (ref, filter) async {
++        calls++;
++        throw StateError('audit unreadable');
++      },
++    );
++    expect(find.byKey(const ValueKey('audit-error')), findsOneWidget);
++    expect(find.text(zh.auditLoadFailed), findsOneWidget);
++    await tester.tap(find.byKey(const ValueKey('audit-error')));
++    await tester.pumpAndSettle();
++    expect(calls, 2);
++  });
++}
+diff --git a/app/test/settings/index/index_sync_test.dart b/app/test/settings/index/index_sync_test.dart
+index 673814d..6fa1605 100644
+--- a/app/test/settings/index/index_sync_test.dart
++++ b/app/test/settings/index/index_sync_test.dart
+@@ -8,6 +8,7 @@
+ import 'package:dsh_app/l10n/l10n.dart';
+ import 'package:dsh_app/runtime/runtime_bridge.dart';
+ import 'package:dsh_app/runtime/runtime_state.dart';
++import 'package:dsh_app/state/audit_state.dart';
+ import 'package:dsh_app/state/account_state.dart';
+ import 'package:dsh_app/state/balance_state.dart';
+ import 'package:dsh_app/state/connection_state.dart';
+@@ -27,6 +28,7 @@ import 'package:dsh_app/ui/providers/providers_page.dart';
+ import 'package:dsh_app/ui/remote/remote_screen.dart';
+ import 'package:dsh_app/ui/settings/appearance/appearance_page.dart';
+ import 'package:dsh_app/ui/settings/about_page.dart';
++import 'package:dsh_app/ui/settings/audit_page.dart';
+ import 'package:dsh_app/ui/settings/background_guide_page.dart';
+ import 'package:dsh_app/ui/settings/notification_settings.dart';
+ import 'package:dsh_app/ui/settings/interface_page.dart';
+@@ -76,6 +78,8 @@ final Map<SettingsPageId, List<String Function(L10n)>> _unlisted = {
+   SettingsPageId.remote: [(l) => l.remoteWebConsole],
+   // 用量与费用: summary/detail rows come from the live ledger, not fixed settings.
+   SettingsPageId.usageCost: [(l) => l.usageCostNoRecords],
++  // 操作审计: the empty row appears when the ledger has no matching events.
++  SettingsPageId.audit: [(l) => l.auditNoRecords],
+ };
+ 
+ /// Entries whose row shows the thing itself rather than the page's name
+@@ -266,6 +270,20 @@ void main() {
+     );
+   });
+ 
++  testWidgets('操作审计', (tester) async {
++    await _check(
++      tester,
++      SettingsPageId.audit,
++      () async {
++        await _app(tester, const AuditPage(), [
++          ..._running(),
++          auditEventsProvider.overrideWith((ref, filter) async => const <AuditEvent>[]),
++        ]);
++        await tester.pumpAndSettle();
++      },
++    );
++  });
++
+   testWidgets('主题', (tester) async {
+     await _check(tester, SettingsPageId.appearance, () => _app(tester, const AppearancePage(), _running()));
+   });
+diff --git a/app/test/state/audit_state_test.dart b/app/test/state/audit_state_test.dart
+new file mode 100644
+index 0000000..2927a9c
+--- /dev/null
++++ b/app/test/state/audit_state_test.dart
+@@ -0,0 +1,179 @@
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:dsh_app/state/audit_state.dart';
++import 'package:dsh_app/state/connection_state.dart';
++import 'package:dsh_client/dsh_client.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++AuditEvent _event({
++  required String id,
++  required DateTime at,
++  String source = 'engine',
++  String category = 'tool',
++  String action = 'tool.run',
++  String outcome = 'ok',
++  String? sessionId,
++  String? tool,
++  String? plugin,
++  String? version,
++  int? durationMs,
++  String? errorCode,
++  String? summary,
++}) => AuditEvent(
++  v: 1,
++  id: id,
++  at: at,
++  source: source,
++  category: category,
++  action: action,
++  outcome: outcome,
++  sessionId: sessionId,
++  tool: tool,
++  plugin: plugin,
++  version: version,
++  durationMs: durationMs,
++  errorCode: errorCode,
++  summary: summary,
++);
++
++void main() {
++  test('filters by category, outcome, time and keyword', () {
++    final events = [
++      _event(
++        id: 'e1',
++        at: DateTime.utc(2026, 12, 22, 9),
++        source: 'app',
++        category: 'permission',
++        action: 'approval',
++        outcome: 'allowed',
++        tool: 'bash',
++      ),
++      _event(
++        id: 'e2',
++        at: DateTime.utc(2026, 12, 22, 10),
++        tool: 'bash',
++        summary: 'bash ok',
++      ),
++      _event(
++        id: 'e3',
++        at: DateTime.utc(2026, 12, 23, 10),
++        category: 'plugin',
++        action: 'plugin.install',
++        outcome: 'failed',
++        plugin: 'demo',
++        errorCode: 'E1',
++      ),
++      _event(
++        id: 'e4',
++        at: DateTime.utc(2026, 12, 21, 10),
++        outcome: 'failed',
++        summary: 'old failure',
++      ),
++    ];
++
++    expect(filterAuditEvents(events, const AuditFilter(category: 'tool')).map((e) => e.id), ['e2', 'e4']);
++    expect(filterAuditEvents(events, const AuditFilter(outcome: 'failed')).map((e) => e.id), ['e3', 'e4']);
++    expect(
++      filterAuditEvents(
++        events,
++        AuditFilter(from: DateTime.utc(2026, 12, 22), to: DateTime.utc(2026, 12, 22, 23, 59, 59)),
++      ).map((e) => e.id),
++      ['e1', 'e2'],
++    );
++    expect(filterAuditEvents(events, const AuditFilter(query: 'BASH')).map((e) => e.id), ['e1', 'e2']);
++    expect(filterAuditEvents(events, const AuditFilter(query: 'e1')).map((e) => e.id), ['e3']);
++    expect(
++      filterAuditEvents(
++        events,
++        const AuditFilter(category: 'tool', outcome: 'failed', query: 'old'),
++      ).map((e) => e.id),
++      ['e4'],
++    );
++    // Both bounds are inclusive and exact instants match.
++    expect(
++      filterAuditEvents(events, AuditFilter(from: DateTime.utc(2026, 12, 22, 10), to: DateTime.utc(2026, 12, 22, 10)))
++          .map((e) => e.id),
++      ['e2'],
++    );
++    // An empty filter keeps the input order.
++    expect(filterAuditEvents(events, const AuditFilter()).map((e) => e.id), ['e1', 'e2', 'e3', 'e4']);
++  });
++
++  test('groups events by local day, newest day and event first', () {
++    final events = [
++      _event(id: 'e1', at: DateTime(2026, 12, 22, 9)),
++      _event(id: 'e2', at: DateTime(2026, 12, 22, 18)),
++      _event(id: 'e3', at: DateTime(2026, 12, 21, 23, 59)),
++    ];
++    final groups = groupAuditEventsByDay(events);
++    expect(groups, hasLength(2));
++    expect(groups.first.day, DateTime(2026, 12, 22));
++    expect(groups.first.events.map((e) => e.id), ['e2', 'e1']);
++    expect(groups.last.day, DateTime(2026, 12, 21));
++    expect(groups.last.events.map((e) => e.id), ['e3']);
++    expect(auditDayKey(groups.first.day), '2026-12-22');
++  });
++
++  test('export name is local audit-YYYYMMDD-HHMMSS.jsonl', () {
++    expect(auditExportName(DateTime(2026, 12, 22, 3, 4, 5)), 'audit-20261222-030405.jsonl');
++  });
++
++  test('no local connection reports unavailable, not an empty audit log', () async {
++    final container = ProviderContainer(
++      overrides: [activeConnectionProvider.overrideWithValue(const AsyncData<HostConnection?>(null))],
++    );
++    addTearDown(container.dispose);
++    await expectLater(
++      container.read(auditEventsProvider(const AuditFilter()).future),
++      throwsA(
++        isA<DshRemoteException>()
++            .having((e) => e.code, 'code', 'unavailable')
++            .having((e) => e.message, 'message', 'audit unavailable'),
++      ),
++    );
++  });
++
++  test('local provider forwards the filter to the bridge route', () async {
++    final requests = <Uri>[];
++    final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
++    addTearDown(() => server.close(force: true));
++    server.listen((request) async {
++      requests.add(request.uri);
++      request.response
++        ..statusCode = 200
++        ..headers.contentType = ContentType.json
++        ..write(jsonEncode({'events': <Object?>[]}));
++      await request.response.close();
++    });
++    final client = DshClient(DshConnection(Uri.parse('http://127.0.0.1:${server.port}')));
++    addTearDown(client.close);
++    final container = ProviderContainer(
++      overrides: [
++        activeConnectionProvider.overrideWithValue(
++          AsyncData<HostConnection?>(HostConnection(client: client, isLocal: true)),
++        ),
++      ],
++    );
++    addTearDown(container.dispose);
++    final filter = AuditFilter(
++      from: DateTime.utc(2026, 12, 22),
++      to: DateTime.utc(2026, 12, 23),
++      category: 'tool',
++      outcome: 'ok',
++      query: 'bash',
++    );
++
++    expect(await container.read(auditEventsProvider(filter).future), isEmpty);
++    expect(requests, hasLength(1));
++    expect(requests.single.path, auditEventsPath);
++    expect(requests.single.queryParameters, {
++      'from': '2026-12-22T00:00:00.000Z',
++      'to': '2026-12-23T00:00:00.000Z',
++      'category': 'tool',
++      'outcome': 'ok',
++      'query': 'bash',
++    });
++  });
++}
+diff --git a/packages/dsh_client/lib/dsh_client.dart b/packages/dsh_client/lib/dsh_client.dart
+index 84ebc63..2434224 100644
+--- a/packages/dsh_client/lib/dsh_client.dart
++++ b/packages/dsh_client/lib/dsh_client.dart
+@@ -23,6 +23,7 @@ export 'src/gateway_api.dart';
+ export 'src/remote_account_api.dart';
+ export 'src/agent_team_api.dart';
+ export 'src/agent_transcript.dart';
++export 'src/audit_api.dart';
+ export 'src/carrier.dart';
+ export 'src/client_inventory_api.dart';
+ export 'src/companion_api.dart';
+diff --git a/packages/dsh_client/lib/src/audit_api.dart b/packages/dsh_client/lib/src/audit_api.dart
+new file mode 100644
+index 0000000..d067888
+--- /dev/null
++++ b/packages/dsh_client/lib/src/audit_api.dart
+@@ -0,0 +1,182 @@
++/// Local permission/tool/plugin audit log written by the dsh-go bridge.
++///
++/// The bridge is the only writer (`$DSH_HOME/dsh-app/audit/*.jsonl`); this API
++/// reads the filtered events and the JSONL export over the authenticated
++/// bridge routes. Events carry fixed metadata only, never chat or tool content.
++library;
++
++import 'carrier.dart';
++import 'errors.dart';
++import 'json.dart';
++import 'session_api.dart';
++
++const auditEventsPath = '/dsh-go/v1/audit/events';
++const auditExportPath = '/dsh-go/v1/audit/export';
++const _maxAuditBytes = 8 * 1024 * 1024;
++
++/// One audit event: fixed metadata only (no chat text, tool arguments/output,
++/// keys, tokens or cookies).
++class AuditEvent {
++  const AuditEvent({
++    required this.v,
++    required this.id,
++    required this.at,
++    required this.source,
++    required this.category,
++    required this.action,
++    required this.outcome,
++    this.sessionId,
++    this.tool,
++    this.plugin,
++    this.version,
++    this.durationMs,
++    this.errorCode,
++    this.summary,
++  });
++
++  factory AuditEvent.fromJson(Object? value) {
++    final json = asMap(value);
++    if (json == null) throw const DshProtocolException('audit event is not an object');
++    final id = asString(json['id']);
++    final at = DateTime.tryParse(asString(json['at']) ?? '');
++    final source = asString(json['source']);
++    final category = asString(json['category']);
++    final action = asString(json['action']);
++    final outcome = asString(json['outcome']);
++    if (id == null ||
++        id.isEmpty ||
++        at == null ||
++        source == null ||
++        source.isEmpty ||
++        category == null ||
++        category.isEmpty ||
++        action == null ||
++        action.isEmpty ||
++        outcome == null ||
++        outcome.isEmpty) {
++      throw const DshProtocolException('audit event is missing required fields');
++    }
++    final duration = asInt(json['durationMs']);
++    return AuditEvent(
++      v: asInt(json['v']) ?? 1,
++      id: id,
++      at: at.toUtc(),
++      source: source,
++      category: category,
++      action: action,
++      outcome: outcome,
++      sessionId: asString(json['sessionId']),
++      tool: asString(json['tool']),
++      plugin: asString(json['plugin']),
++      version: asString(json['version']),
++      durationMs: duration == null || duration < 0 ? null : duration,
++      errorCode: asString(json['errorCode']),
++      summary: asString(json['summary']),
++    );
++  }
++
++  /// Event schema version (`1` today).
++  final int v;
++  final String id;
++
++  /// When it happened, UTC.
++  final DateTime at;
++
++  /// `app` or `engine`.
++  final String source;
++
++  /// `permission`, `tool` or `plugin`.
++  final String category;
++  final String action;
++
++  /// `allowed`, `denied`, `ok`, `failed`, `cancelled` or `changed`.
++  final String outcome;
++  final String? sessionId;
++  final String? tool;
++  final String? plugin;
++  final String? version;
++  final int? durationMs;
++  final String? errorCode;
++  final String? summary;
++}
++
++Map<String, String> _auditQuery({
++  DateTime? from,
++  DateTime? to,
++  String? category,
++  String? outcome,
++  String? query,
++}) => {
++  if (from != null) 'from': from.toUtc().toIso8601String(),
++  if (to != null) 'to': to.toUtc().toIso8601String(),
++  if (category != null && category.isNotEmpty) 'category': category,
++  if (outcome != null && outcome.isNotEmpty) 'outcome': outcome,
++  if (query != null && query.trim().isNotEmpty) 'query': query.trim(),
++};
++
++extension AuditApi on DshClient {
++  /// Reads local audit events, oldest first (the bridge's default order).
++  ///
++  /// [from] and [to] are inclusive UTC bounds; [category] and [outcome] match
++  /// exactly; [query] matches fixed metadata fields, case-insensitively. A
++  /// carrier without the HTTP bridge or any non-200 answer is reported as the
++  /// stable `unavailable` code, never as an empty audit log.
++  Future<List<AuditEvent>> listAuditEvents({
++    DateTime? from,
++    DateTime? to,
++    String? category,
++    String? outcome,
++    String? query,
++    Duration timeout = const Duration(seconds: 8),
++  }) async {
++    final transport = carrier;
++    if (transport is! DshHttpCarrier) {
++      throw const DshRemoteException('unavailable', 'audit unavailable');
++    }
++    final response = await transport.connection.get(
++      auditEventsPath,
++      query: _auditQuery(from: from, to: to, category: category, outcome: outcome, query: query),
++      timeout: timeout,
++      followRedirects: false,
++      maxResponseBytes: _maxAuditBytes,
++    );
++    if (response.statusCode != 200) {
++      throw const DshRemoteException('unavailable', 'audit unavailable');
++    }
++    final body = asMap(tryDecodeJson(response.text));
++    final rows = asList(body?['events']);
++    if (body == null || rows == null) {
++      throw const DshProtocolException('audit reply has no events list');
++    }
++    return [for (final row in rows) AuditEvent.fromJson(row)];
++  }
++
++  /// The filtered audit log as JSONL text (one event per line, newest last).
++  ///
++  /// Uses the same filters as [listAuditEvents]. Non-200 or a non-HTTP carrier
++  /// is reported as the stable `unavailable` code.
++  Future<String> exportAuditEvents({
++    DateTime? from,
++    DateTime? to,
++    String? category,
++    String? outcome,
++    String? query,
++    Duration timeout = const Duration(seconds: 30),
++  }) async {
++    final transport = carrier;
++    if (transport is! DshHttpCarrier) {
++      throw const DshRemoteException('unavailable', 'audit unavailable');
++    }
++    final response = await transport.connection.get(
++      auditExportPath,
++      query: _auditQuery(from: from, to: to, category: category, outcome: outcome, query: query),
++      timeout: timeout,
++      followRedirects: false,
++      maxResponseBytes: _maxAuditBytes,
++    );
++    if (response.statusCode != 200) {
++      throw const DshRemoteException('unavailable', 'audit unavailable');
++    }
++    return response.text;
++  }
++}
+diff --git a/packages/dsh_client/test/audit_api_test.dart b/packages/dsh_client/test/audit_api_test.dart
+new file mode 100644
+index 0000000..b9c4a9b
+--- /dev/null
++++ b/packages/dsh_client/test/audit_api_test.dart
+@@ -0,0 +1,181 @@
++import 'dart:convert';
++import 'dart:typed_data';
++
++import 'package:dsh_client/dsh_client.dart';
++import 'package:test/test.dart';
++
++class _ScriptedConnection extends DshConnection {
++  _ScriptedConnection(this.handler) : super(Uri.parse('http://127.0.0.1:1'));
++
++  final Future<DshHttpResponse> Function(String path, Map<String, String>? query) handler;
++
++  @override
++  Future<DshHttpResponse> get(
++    String path, {
++    Map<String, String>? query,
++    Map<String, String>? headers,
++    Duration? timeout,
++    bool followRedirects = true,
++    int? maxResponseBytes,
++  }) => handler(path, query);
++}
++
++DshHttpResponse _json(int status, Object body) => DshHttpResponse(
++  status,
++  'application/json',
++  Uint8List.fromList(utf8.encode(jsonEncode(body))),
++);
++
++DshHttpResponse _text(int status, String body) =>
++    DshHttpResponse(status, 'application/x-ndjson; charset=utf-8', Uint8List.fromList(utf8.encode(body)));
++
++void main() {
++  test('listAuditEvents encodes filters and parses events', () async {
++    final calls = <(String, Map<String, String>?)>[];
++    final connection = _ScriptedConnection((path, query) async {
++      calls.add((path, query));
++      return _json(200, {
++        'events': [
++          {
++            'v': 1,
++            'id': 'e1',
++            'at': '2026-12-22T03:00:00.000Z',
++            'source': 'engine',
++            'category': 'tool',
++            'action': 'tool.run',
++            'outcome': 'ok',
++            'sessionId': 's1',
++            'tool': 'bash',
++            'plugin': 'demo',
++            'version': '1.2.0',
++            'durationMs': 120,
++            'errorCode': 'E1',
++            'summary': 'bash ok',
++          },
++          {
++            'v': 1,
++            'id': 'e2',
++            'at': '2026-12-22T04:00:00.000Z',
++            'source': 'app',
++            'category': 'permission',
++            'action': 'approval',
++            'outcome': 'allowed',
++          },
++        ],
++      });
++    });
++    final client = DshClient.withCarrier(DshHttpCarrier(connection));
++    addTearDown(client.close);
++
++    final events = await client.listAuditEvents(
++      from: DateTime.utc(2026, 12, 22),
++      to: DateTime.utc(2026, 12, 23),
++      category: 'tool',
++      outcome: 'ok',
++      query: 'bash',
++    );
++
++    expect(calls, hasLength(1));
++    expect(calls.single.$1, auditEventsPath);
++    expect(calls.single.$2, {
++      'from': '2026-12-22T00:00:00.000Z',
++      'to': '2026-12-23T00:00:00.000Z',
++      'category': 'tool',
++      'outcome': 'ok',
++      'query': 'bash',
++    });
++    expect(events, hasLength(2));
++    final first = events.first;
++    expect(first.v, 1);
++    expect(first.id, 'e1');
++    expect(first.at, DateTime.utc(2026, 12, 22, 3));
++    expect(first.source, 'engine');
++    expect(first.category, 'tool');
++    expect(first.action, 'tool.run');
++    expect(first.outcome, 'ok');
++    expect(first.sessionId, 's1');
++    expect(first.tool, 'bash');
++    expect(first.plugin, 'demo');
++    expect(first.version, '1.2.0');
++    expect(first.durationMs, 120);
++    expect(first.errorCode, 'E1');
++    expect(first.summary, 'bash ok');
++    final second = events.last;
++    expect(second.v, 1);
++    expect(second.id, 'e2');
++    expect(second.source, 'app');
++    expect(second.category, 'permission');
++    expect(second.outcome, 'allowed');
++    expect(second.sessionId, isNull);
++    expect(second.tool, isNull);
++    expect(second.plugin, isNull);
++    expect(second.version, isNull);
++    expect(second.durationMs, isNull);
++    expect(second.errorCode, isNull);
++    expect(second.summary, isNull);
++  });
++
++  test('empty filters are omitted from the query', () async {
++    Map<String, String>? sent;
++    final connection = _ScriptedConnection((path, query) async {
++      sent = query;
++      return _json(200, {'events': <Object?>[]});
++    });
++    final client = DshClient.withCarrier(DshHttpCarrier(connection));
++    addTearDown(client.close);
++
++    expect(await client.listAuditEvents(category: '', outcome: '', query: '  '), isEmpty);
++    expect(sent, isEmpty);
++  });
++
++  test('503 is the stable unavailable error for list and export', () async {
++    final connection = _ScriptedConnection((path, query) async => _text(503, 'down'));
++    final client = DshClient.withCarrier(DshHttpCarrier(connection));
++    addTearDown(client.close);
++
++    for (final call in [client.listAuditEvents(), client.exportAuditEvents()]) {
++      await expectLater(
++        call,
++        throwsA(
++          isA<DshRemoteException>()
++              .having((e) => e.code, 'code', 'unavailable')
++              .having((e) => e.message, 'message', 'audit unavailable'),
++        ),
++      );
++    }
++  });
++
++  test('exportAuditEvents returns raw JSONL and sends the same filters', () async {
++    final calls = <(String, Map<String, String>?)>[];
++    final connection = _ScriptedConnection((path, query) async {
++      calls.add((path, query));
++      return _text(200, '{"id":"e1"}\n{"id":"e2"}\n');
++    });
++    final client = DshClient.withCarrier(DshHttpCarrier(connection));
++    addTearDown(client.close);
++
++    final text = await client.exportAuditEvents(
++      from: DateTime.utc(2026, 12, 22),
++      category: 'plugin',
++      outcome: 'changed',
++      query: 'demo',
++    );
++
++    expect(text, '{"id":"e1"}\n{"id":"e2"}\n');
++    expect(calls.single.$1, auditExportPath);
++    expect(calls.single.$2, {
++      'from': '2026-12-22T00:00:00.000Z',
++      'category': 'plugin',
++      'outcome': 'changed',
++      'query': 'demo',
++    });
++  });
++
++  test('a reply without events is a protocol error', () async {
++    final connection = _ScriptedConnection((path, query) async => _json(200, {'records': <Object?>[]}));
++    final client = DshClient.withCarrier(DshHttpCarrier(connection));
++    addTearDown(client.close);
++
++    await expectLater(client.listAuditEvents(), throwsA(isA<DshProtocolException>()));
++  });
++}
+diff --git a/runtime/bridge/dsh-go-bridge/lib/audit.js b/runtime/bridge/dsh-go-bridge/lib/audit.js
+new file mode 100644
+index 0000000..a257e5a
+--- /dev/null
++++ b/runtime/bridge/dsh-go-bridge/lib/audit.js
+@@ -0,0 +1,458 @@
++// Local permission and operation audit log (monthly JSONL). Fixed metadata only:
++// never chat text, tool arguments/output, keys, tokens, or cookies.
++import { appendFile, mkdir, readdir, readFile } from "node:fs/promises";
++import { randomUUID } from "node:crypto";
++import { homedir } from "node:os";
++import { join } from "node:path";
++
++const EVENTS_ROUTE = "/dsh-go/v1/audit/events";
++const EXPORT_ROUTE = "/dsh-go/v1/audit/export";
++const FILE_PATTERN = /^audit-\d{4}-\d{2}\.jsonl$/;
++const DEFAULT_LIMIT = 500;
++const MAX_LIMIT = 5000;
++const MAX_BODY = 64 * 1024;
++const MAX_PENDING = 200;
++
++const WHITELIST = new Set([
++  "v", "id", "at", "source", "category", "action", "outcome",
++  "sessionId", "tool", "plugin", "version", "durationMs", "errorCode", "summary",
++]);
++const SOURCES = new Set(["app", "engine"]);
++const CATEGORIES = new Set(["permission", "tool", "plugin"]);
++const OUTCOMES = new Set(["allowed", "denied", "ok", "failed", "cancelled", "changed"]);
++const STRING_FIELDS = { sessionId: 128, tool: 128, plugin: 214, version: 64, errorCode: 64 };
++const IDENTIFIER = /^[A-Za-z0-9_.:@/+-]{1,214}$/;
++
++export function defaultAuditRoot() {
++  const home = process.env.DSH_HOME ?? join(homedir(), ".dsh");
++  return join(home, "dsh-app", "audit");
++}
++
++function invalid(message, code = "invalid-event") {
++  return Object.assign(new Error(message), { status: 400, code });
++}
++
++function isObject(value) {
++  return value !== null && typeof value === "object" && !Array.isArray(value);
++}
++
++function optionalString(value, name, max) {
++  if (value === undefined) return undefined;
++  if (typeof value !== "string" || value.length === 0 || value.length > max) {
++    throw invalid(`${name} must be a non-empty string.`);
++  }
++  return value;
++}
++
++function isoAt(value, now) {
++  if (value === undefined) return new Date(now()).toISOString();
++  if (typeof value !== "string" || !Number.isFinite(Date.parse(value))) throw invalid("at must be an ISO timestamp.");
++  return new Date(value).toISOString();
++}
++
++function normalize(input, { now, randomId }) {
++  if (!isObject(input)) throw invalid("event must be an object.");
++  for (const key of Object.keys(input)) {
++    if (!WHITELIST.has(key)) throw invalid(`unknown field: ${key}`, "unknown-field");
++  }
++  if (input.v !== undefined && input.v !== 1) throw invalid("v must be 1.");
++  if (!SOURCES.has(input.source)) throw invalid("source must be app or engine.");
++  if (!CATEGORIES.has(input.category)) throw invalid("category must be permission, tool, or plugin.");
++  if (typeof input.action !== "string" || input.action.length === 0 || input.action.length > 64) {
++    throw invalid("action is required.");
++  }
++  if (!OUTCOMES.has(input.outcome)) throw invalid("outcome is invalid.");
++  const row = {
++    v: 1,
++    id: input.id === undefined ? randomId() : optionalString(input.id, "id", 128),
++    at: isoAt(input.at, now),
++    source: input.source,
++    category: input.category,
++    action: input.action,
++    outcome: input.outcome,
++  };
++  for (const [key, max] of Object.entries(STRING_FIELDS)) {
++    const value = optionalString(input[key], key, max);
++    if (value !== undefined) row[key] = value;
++  }
++  if (input.durationMs !== undefined) {
++    if (typeof input.durationMs !== "number" || !Number.isFinite(input.durationMs) || input.durationMs < 0) {
++      throw invalid("durationMs must be a non-negative number.");
++    }
++    row.durationMs = Math.round(input.durationMs);
++  }
++  if (input.summary !== undefined) {
++    if (typeof input.summary !== "string" || input.summary.length > 256) {
++      throw invalid("summary must be a string of at most 256 characters.");
++    }
++    row.summary = input.summary;
++  }
++  return row;
++}
++
++function validStored(row) {
++  if (!isObject(row) || row.v !== 1) return false;
++  if (!SOURCES.has(row.source) || !CATEGORIES.has(row.category) || !OUTCOMES.has(row.outcome)) return false;
++  if (typeof row.id !== "string" || row.id.length === 0 || row.id.length > 128) return false;
++  if (typeof row.at !== "string" || !Number.isFinite(Date.parse(row.at))) return false;
++  if (typeof row.action !== "string" || row.action.length === 0 || row.action.length > 64) return false;
++  for (const [key, max] of Object.entries(STRING_FIELDS)) {
++    const value = row[key];
++    if (value !== undefined && (typeof value !== "string" || value.length === 0 || value.length > max)) return false;
++  }
++  if (row.durationMs !== undefined && (typeof row.durationMs !== "number" || !Number.isFinite(row.durationMs) || row.durationMs < 0)) {
++    return false;
++  }
++  if (row.summary !== undefined && (typeof row.summary !== "string" || row.summary.length > 256)) return false;
++  return Object.keys(row).every((key) => WHITELIST.has(key));
++}
++
++function boundary(value, name) {
++  if (value === undefined || value === null || value === "") return undefined;
++  const ms = typeof value === "string" ? Date.parse(value) : NaN;
++  if (!Number.isFinite(ms)) throw invalid(`${name} must be an ISO timestamp.`, "bad-request");
++  return ms;
++}
++
++function limitOf(value, fallback = DEFAULT_LIMIT) {
++  if (value === undefined || value === null || value === "") return fallback;
++  const n = typeof value === "number" ? value : Number(value);
++  if (!Number.isFinite(n) || n < 1) return fallback;
++  return Math.min(Math.floor(n), MAX_LIMIT);
++}
++
++function safeText(value, max) {
++  if (typeof value !== "string") return undefined;
++  const text = value.trim();
++  return text === "" || text.length > max ? undefined : text;
++}
++
++function safeIdentifier(value, max = 214) {
++  const text = safeText(value, max);
++  return text !== undefined && IDENTIFIER.test(text) ? text : undefined;
++}
++
++function queryOf(req, path) {
++  const url = new URL(req.url ?? path, "http://dsh-go.invalid");
++  const params = url.searchParams;
++  const query = {};
++  for (const key of ["from", "to", "category", "outcome", "query"]) {
++    if (params.has(key)) query[key] = params.get(key);
++  }
++  if (params.has("limit")) {
++    const limit = Number(params.get("limit"));
++    if (!Number.isInteger(limit) || limit < 1) throw invalid("limit must be a positive integer.", "bad-request");
++    query.limit = limit;
++  }
++  return query;
++}
++
++function filterRows(rows, query) {
++  const from = boundary(query.from, "from");
++  const to = boundary(query.to, "to");
++  const category = query.category;
++  const outcome = query.outcome;
++  const keyword = typeof query.query === "string" ? query.query.trim().toLowerCase() : "";
++  return rows.filter((row) => {
++    const at = Date.parse(row.at);
++    if (from !== undefined && at < from) return false;
++    if (to !== undefined && at > to) return false;
++    if (category !== undefined && category !== "" && row.category !== category) return false;
++    if (outcome !== undefined && outcome !== "" && row.outcome !== outcome) return false;
++    if (keyword !== "") {
++      const hay = [row.action, row.summary, row.tool, row.plugin, row.sessionId, row.version, row.errorCode]
++        .filter((value) => typeof value === "string")
++        .join("\n")
++        .toLowerCase();
++      if (!hay.includes(keyword)) return false;
++    }
++    return true;
++  });
++}
++
++export function createAuditLog(ctx, { readBody, send, root = defaultAuditRoot(), now = Date.now, randomId = randomUUID } = {}) {
++  const toolCalls = new Map();
++  const approvals = new Map();
++  const pluginOps = new Map();
++  let seen;
++  let seenLoad;
++
++  function remember(map, key, value) {
++    if (map.size >= MAX_PENDING && !map.has(key)) map.delete(map.keys().next().value);
++    map.set(key, value);
++  }
++
++  async function segmentNames() {
++    let names;
++    try {
++      names = await readdir(root);
++    } catch (error) {
++      if (error?.code === "ENOENT") return [];
++      throw error;
++    }
++    return names.filter((name) => FILE_PATTERN.test(name)).sort();
++  }
++
++  async function readSegment(name) {
++    try {
++      return await readFile(join(root, name), "utf8");
++    } catch (error) {
++      if (error?.code === "ENOENT") return "";
++      throw error;
++    }
++  }
++
++  async function readRows() {
++    const rows = [];
++    for (const name of await segmentNames()) {
++      const text = await readSegment(name);
++      for (const line of text.split("\n")) {
++        if (line.trim() === "") continue;
++        let row;
++        try {
++          row = JSON.parse(line);
++        } catch {
++          continue;
++        }
++        if (validStored(row)) rows.push(row);
++      }
++    }
++    rows.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
++    return rows;
++  }
++
++  function loadSeen() {
++    seenLoad ??= (async () => {
++      const ids = new Set();
++      for (const name of await segmentNames()) {
++        const text = await readSegment(name);
++        for (const line of text.split("\n")) {
++          if (line.trim() === "") continue;
++          let row;
++          try {
++            row = JSON.parse(line);
++          } catch {
++            continue;
++          }
++          if (validStored(row)) ids.add(row.id);
++        }
++      }
++      seen = ids;
++      return ids;
++    })().catch((error) => {
++      seenLoad = undefined;
++      throw error;
++    });
++    return seenLoad;
++  }
++
++  async function append(input) {
++    const row = normalize(input, { now, randomId });
++    if (seen?.has(row.id)) return row;
++    const ids = await loadSeen();
++    if (ids.has(row.id)) return row;
++    ids.add(row.id);
++    try {
++      await mkdir(root, { recursive: true });
++      await appendFile(join(root, `audit-${row.at.slice(0, 7)}.jsonl`), `${JSON.stringify(row)}\n`, "utf8");
++    } catch (error) {
++      ids.delete(row.id);
++      throw error;
++    }
++    return row;
++  }
++
++  async function list(query = {}) {
++    const rows = filterRows(await readRows(), query);
++    return rows.slice(-limitOf(query.limit));
++  }
++
++  async function exportText(query = {}) {
++    let rows = filterRows(await readRows(), query);
++    if (query.limit !== undefined) rows = rows.slice(-limitOf(query.limit));
++    return rows.length === 0 ? "" : `${rows.map((row) => JSON.stringify(row)).join("\n")}\n`;
++  }
++
++  async function handle(req, res, path) {
++    if (path !== EVENTS_ROUTE && path !== EXPORT_ROUTE) return false;
++    try {
++      if (path === EXPORT_ROUTE) {
++        if (req.method !== "GET") {
++          req.resume?.();
++          send(res, 405, { error: { code: "method-not-allowed", message: "Use GET." } });
++          return true;
++        }
++        const text = await exportText(queryOf(req, path));
++        send(res, 200, text, { "content-type": "application/x-ndjson; charset=utf-8" });
++        return true;
++      }
++      if (req.method === "GET") {
++        send(res, 200, { events: await list(queryOf(req, path)) });
++        return true;
++      }
++      if (req.method === "POST") {
++        let body;
++        try {
++          body = JSON.parse((await readBody(req, MAX_BODY)).toString("utf8"));
++        } catch (error) {
++          const tooLarge = error?.status === 413;
++          send(res, tooLarge ? 413 : 400, {
++            error: {
++              code: tooLarge ? "too-large" : "bad-request",
++              message: tooLarge ? "Request body is too large." : "Request body must be a JSON event.",
++            },
++          });
++          return true;
++        }
++        send(res, 200, { event: await append(body) });
++        return true;
++      }
++      req.resume?.();
++      send(res, 405, { error: { code: "method-not-allowed", message: "Use GET or POST." } });
++      return true;
++    } catch (error) {
++      if (error?.status === 400) {
++        send(res, 400, { error: { code: error.code ?? "bad-request", message: error.message } });
++      } else {
++        send(res, 500, { error: { code: "failed", message: "Audit request failed." } });
++      }
++      return true;
++    }
++  }
++
++  function baseEvent(source, category, action, outcome, sessionId) {
++    const row = { source, category, action, outcome };
++    const session = safeIdentifier(sessionId === undefined ? undefined : String(sessionId), 128);
++    if (session !== undefined) row.sessionId = session;
++    return row;
++  }
++
++  function pluginEvent(source) {
++    const reason = safeIdentifier(source.reason, 32);
++    const stage = safeIdentifier(source.stage, 32);
++    let action;
++    if (stage === "install" || reason === "install") action = "plugin.install";
++    else if (stage === "remove" || reason === "remove") action = "plugin.remove";
++    else if (stage === "enable" || reason === "plugin" || reason === "bundle") {
++      action = source.enabled === false ? "plugin.disable" : "plugin.enable";
++    } else {
++      return undefined;
++    }
++    const application = source.application;
++    const outcome = application === "failed" ? "failed" : application === "cancelled" ? "cancelled" : "changed";
++    const row = baseEvent("engine", "plugin", action, outcome);
++    const plugin = safeIdentifier(source.target ?? source.plugin, 214);
++    if (plugin !== undefined) row.plugin = plugin;
++    const version = safeText(source.version, 64);
++    if (version !== undefined) row.version = version;
++    if (outcome !== "changed") {
++      const errorCode = safeIdentifier(source.errorCode, 64);
++      if (errorCode !== undefined) row.errorCode = errorCode;
++    }
++    row.summary = `plugin ${action.slice("plugin.".length)} ${outcome}`;
++    return row;
++  }
++
++  function mapEngineEvent(event, sessionId) {
++    const type = event.type;
++    if (type === "tool/call") {
++      const data = isObject(event.data) ? event.data : {};
++      const key = safeText(data.callId ?? data.id, 256) ?? (Number.isFinite(event.seq) ? `seq:${event.seq}` : undefined);
++      if (key !== undefined) {
++        remember(toolCalls, key, {
++          name: safeIdentifier(data.name ?? data.tool, 128),
++          time: Number.isFinite(event.time) ? event.time : undefined,
++        });
++      }
++      return undefined;
++    }
++    if (type === "tool/result") {
++      const data = isObject(event.data) ? event.data : {};
++      const key = safeText(data.callId ?? data.id, 256) ?? (Number.isFinite(event.seq) ? `seq:${event.seq}` : undefined);
++      const pending = key === undefined ? undefined : toolCalls.get(key);
++      if (key !== undefined) toolCalls.delete(key);
++      const name = safeIdentifier(data.name, 128) ?? pending?.name;
++      if (pending === undefined && name === undefined) return undefined;
++      const failed = data.isError === true || data.message?.isError === true || isObject(data.error);
++      const outcome = failed ? "failed" : "ok";
++      const row = baseEvent("engine", "tool", "tool.run", outcome, sessionId);
++      if (name !== undefined) row.tool = name;
++      const time = Number.isFinite(event.time) ? event.time : undefined;
++      const duration = pending?.time !== undefined && time !== undefined && time >= pending.time
++        ? time - pending.time
++        : (typeof data.durationMs === "number" && Number.isFinite(data.durationMs) && data.durationMs >= 0 ? data.durationMs : undefined);
++      if (duration !== undefined) row.durationMs = Math.round(duration);
++      if (failed) {
++        const errorCode = safeIdentifier(data.error?.code, 64);
++        if (errorCode !== undefined) row.errorCode = errorCode;
++      }
++      row.summary = name === undefined ? `tool ${outcome}` : `${name} ${outcome}`;
++      return row;
++    }
++    if (type === "approval/asked") {
++      const data = isObject(event.data) ? event.data : {};
++      const id = safeText(data.id, 128);
++      if (id !== undefined) remember(approvals, id, safeIdentifier(data.toolName, 128));
++      return undefined;
++    }
++    if (type === "approval/decided") {
++      const data = isObject(event.data) ? event.data : {};
++      const id = safeText(data.id, 128);
++      const tool = id === undefined ? undefined : approvals.get(id);
++      if (id !== undefined) approvals.delete(id);
++      const raw = data.outcome;
++      const outcome = raw === "allowed-once" || raw === "allowed" ? "allowed" : raw === "cancelled" ? "cancelled" : "denied";
++      const row = baseEvent("engine", "permission", "approval", outcome, sessionId);
++      if (tool !== undefined) row.tool = tool;
++      if (raw === "unavailable") row.errorCode = "unavailable";
++      row.summary = `approval ${outcome}`;
++      return row;
++    }
++    if (type === "permission/preset") {
++      const data = isObject(event.data) ? event.data : {};
++      const preset = safeIdentifier(data.preset, 64);
++      const row = baseEvent("engine", "permission", "preset", "changed", sessionId);
++      row.summary = preset === undefined ? "preset changed" : `preset ${preset}`;
++      return row;
++    }
++    if (type === "plugin-manager/operation") {
++      const reason = safeText(event.reason, 32);
++      if (event.phase === "started") {
++        if (reason !== undefined) remember(pluginOps, reason, { ...event, changedSeen: false });
++        return undefined;
++      }
++      if (event.phase !== "settled") return undefined;
++      const pending = reason === undefined ? undefined : pluginOps.get(reason);
++      if (reason !== undefined) pluginOps.delete(reason);
++      return pending?.changedSeen === true ? pluginEvent(event) : undefined;
++    }
++    if (type === "plugin-manager/changed") {
++      const reason = safeText(event.reason, 32);
++      const pending = reason === undefined ? undefined : pluginOps.get(reason);
++      if (pending !== undefined) {
++        pending.changedSeen = true;
++        return undefined;
++      }
++      return pluginEvent(event);
++    }
++    return undefined;
++  }
++
++  function observeEngineEvent(event, sessionId) {
++    if (!isObject(event)) return Promise.resolve();
++    let row;
++    try {
++      row = mapEngineEvent(event, sessionId);
++    } catch {
++      return Promise.resolve();
++    }
++    if (row === undefined) return Promise.resolve();
++    if (Number.isFinite(event.time) && event.time > 1e11) row.at = new Date(event.time).toISOString();
++    return append(row).catch((error) => {
++      ctx?.logger?.warn?.(error);
++      return undefined;
++    });
++  }
++
++  return { append, list, export: exportText, handle, observeEngineEvent };
++}
+diff --git a/runtime/bridge/dsh-go-bridge/lib/index.js b/runtime/bridge/dsh-go-bridge/lib/index.js
+index f1da9a4..2661000 100644
+--- a/runtime/bridge/dsh-go-bridge/lib/index.js
++++ b/runtime/bridge/dsh-go-bridge/lib/index.js
+@@ -52,7 +52,7 @@ const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.u
+ const CAPABILITIES = [
+   "inventory", "occupancy", "native-ui", "native-stream", "native-media", "native-files",
+   "native-mentions", "native-fences", "native-hooks", "native-storage", "native-canvas", "native-attachments",
+-  "plugin-config", "session-deletion", "usage-records", "companion", "companion-prompt-context", "companion-recall", "companion-signals",
++  "plugin-config", "session-deletion", "usage-records", "audit-log", "companion", "companion-prompt-context", "companion-recall", "companion-signals",
+   "speech", "exec-hosts", "agent-backends",
+ ];
+ const ORIGINAL = Symbol.for("cordis.original");
+@@ -72,8 +72,10 @@ const int = (v) => Math.round(num(v));
+ const PLUGIN_CONFIG_BASE = `${PREFIX}/v1/plugin-config`;
+ const SESSIONS_ROOT = `${PREFIX}/v1/sessions`;
+ const SPEECH_ROOT = `${PREFIX}/v1/speech`;
++const AUDIT_ROOT = `${PREFIX}/v1/audit`;
+ const COMPANION_ROOT = `${PREFIX}/v1/companion`;
+ const COMPANION_TASKS_ROOT = `${COMPANION_ROOT}/tasks`;
++const AUDIT_SESSION_EVENTS = new Set(["tool/call", "tool/result", "approval/asked", "approval/decided", "permission/preset"]);
+ 
+ // Keep 503 unavailable bodies lightweight so plugin-config.js and session-deletion.js
+ // can be lazily imported on their first matching request.
+@@ -198,15 +200,15 @@ function readBody(req, limit) {
+   });
+ }
+ 
+-function send(res, status, body) {
+-  const headers = { "cache-control": "no-store", "x-content-type-options": "nosniff" };
++function send(res, status, body, extraHeaders) {
++  const headers = { ...extraHeaders, "cache-control": "no-store", "x-content-type-options": "nosniff" };
+   if (body === undefined) {
+     res.writeHead(status, headers);
+     res.end();
+     return;
+   }
+-  const text = typeof body === "string" ? `${body}\n` : JSON.stringify(body);
+-  headers["content-type"] = typeof body === "string" ? "text/plain; charset=utf-8" : "application/json; charset=utf-8";
++  const text = typeof body === "string" ? (body === "" || body.endsWith("\n") ? body : `${body}\n`) : JSON.stringify(body);
++  headers["content-type"] ??= typeof body === "string" ? "text/plain; charset=utf-8" : "application/json; charset=utf-8";
+   res.writeHead(status, headers);
+   res.end(text);
+ }
+@@ -381,12 +383,26 @@ export function apply(ctx, config) {
+   });
+   ctx.on('agent/inbox/discarded', ({ agent, message }) => companionPrompt.discard(agent, message));
+   const usage = createUsage();
++  let auditPromise;
++  const getAudit = () => auditPromise ??= import("./audit.js")
++    .then(({ createAuditLog }) => createAuditLog(ctx, { readBody, send }))
++    .catch((error) => { auditPromise = undefined; throw error; });
++  const observeAudit = (event, sessionId) => {
++    void getAudit()
++      .then((audit) => audit.observeEngineEvent(event, sessionId))
++      .catch((error) => ctx.logger?.warn?.(error));
++  };
+   ctx.on('session/event', (session, event) => {
+     usage.observe(event);
++    if (AUDIT_SESSION_EVENTS.has(event.type)) observeAudit(event, session?.id);
+     native.hooks.observeDshEvent(session, event);
+     if (event.type === 'user/message') companionPrompt.commit(session, event.data, event.time);
+     if (event.type === 'turn/end') companionPrompt.end(session);
+   });
++  if (typeof ctx.on === "function") {
++    ctx.on('plugin-manager/changed', (change) => observeAudit({ type: 'plugin-manager/changed', ...(isObject(change) ? change : {}) }));
++    ctx.on('plugin-manager/operation', (operation) => observeAudit({ type: 'plugin-manager/operation', ...(isObject(operation) ? operation : {}) }));
++  }
+   ctx.on('agent/disposed', ({ agent }) => companionPrompt.retire(agent));
+   const companionSignals = createCompanionSignals(ctx);
+   ctx.effect(() => () => companionSignals.dispose(), "dsh-go-bridge: companion signals");
+@@ -615,6 +631,9 @@ export function apply(ctx, config) {
+       if (path === `${PREFIX}/v1/usage/records`) {
+         if (await (await getUsageRecords()).handle(req, res, path)) return;
+       }
++      if (path === `${AUDIT_ROOT}/events` || path === `${AUDIT_ROOT}/export`) {
++        if (await (await getAudit()).handle(req, res, path)) return;
++      }
+       if (path === `${SESSIONS_ROOT}/deletion` || path === `${SESSIONS_ROOT}/delete`) {
+         if (await (await getSessionDeletion()).handle(req, res, path)) return;
+       }
+diff --git a/runtime/bridge/dsh-go-bridge/package.json b/runtime/bridge/dsh-go-bridge/package.json
+index 2805049..18fd3d4 100644
+--- a/runtime/bridge/dsh-go-bridge/package.json
++++ b/runtime/bridge/dsh-go-bridge/package.json
+@@ -17,6 +17,7 @@
+     "lib/web-array.js",
+     "lib/session-deletion.js",
+     "lib/usage-records.js",
++    "lib/audit.js",
+     "lib/speech.js",
+     "lib/usage.js",
+     "lib/config-source.js",
+diff --git a/runtime/tests/audit.test.mjs b/runtime/tests/audit.test.mjs
+new file mode 100644
+index 0000000..4cb867e
+--- /dev/null
++++ b/runtime/tests/audit.test.mjs
+@@ -0,0 +1,248 @@
++// Local audit log store, bridge routes and engine event mapping.
++//   node --test runtime/tests/audit.test.mjs
++import assert from "node:assert/strict";
++import { test } from "node:test";
++import { appendFile, mkdtemp, readFile, rm } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { createAuditLog } from "../bridge/dsh-go-bridge/lib/audit.js";
++
++const EVENTS = "/dsh-go/v1/audit/events";
++const EXPORT = "/dsh-go/v1/audit/export";
++
++async function tempAudit(t, options = {}) {
++  const dir = await mkdtemp(join(tmpdir(), "audit-"));
++  t.after(() => rm(dir, { recursive: true, force: true }));
++  const sent = [];
++  let body = "";
++  const audit = createAuditLog({}, {
++    readBody: async () => Buffer.from(body),
++    send: (res, status, value, headers) => sent.push({ status, value, headers }),
++    root: dir,
++    ...options,
++  });
++  return {
++    dir,
++    audit,
++    sent,
++    setBody: (value) => { body = value; },
++    req: (method, url) => ({ method, url, resume() {} }),
++  };
++}
++
++test("audit appends, filters, deduplicates and exports JSONL", async (t) => {
++  const dir = await mkdtemp(join(tmpdir(), "audit-"));
++  t.after(() => rm(dir, { recursive: true, force: true }));
++  const audit = createAuditLog({}, { readBody: async () => Buffer.from(""), send: () => {}, root: dir });
++  const event = { id: "e1", at: "2026-12-22T03:00:00.000Z", source: "engine", category: "tool", action: "tool.run", outcome: "ok", tool: "bash", summary: "bash ok" };
++  await audit.append(event);
++  await audit.append(event);
++  const rows = await audit.list({ category: "tool", from: "2026-12-22T00:00:00.000Z" });
++  assert.equal(rows.length, 1);
++  assert.match(await audit.export({ category: "tool" }), /"tool":"bash"/);
++});
++
++test("append fills v/id/at defaults and rejects unknown or unsafe fields", async (t) => {
++  const { dir, audit } = await tempAudit(t, {
++    now: () => Date.parse("2026-12-22T04:05:06.000Z"),
++    randomId: () => "fixed-id",
++  });
++  const row = await audit.append({
++    source: "app", category: "permission", action: "approval", outcome: "allowed",
++  });
++  assert.equal(row.v, 1);
++  assert.equal(row.id, "fixed-id");
++  assert.equal(row.at, "2026-12-22T04:05:06.000Z");
++
++  for (const extra of [
++    { text: "chat text" },
++    { payload: "{}" },
++    { arguments: "{}" },
++    { output: "hidden" },
++    { token: "secret" },
++    { cookie: "secret" },
++  ]) {
++    await assert.rejects(
++      audit.append({ source: "app", category: "permission", action: "approval", outcome: "allowed", ...extra }),
++      (error) => error.status === 400 && error.code === "unknown-field",
++    );
++  }
++  await assert.rejects(audit.append({ source: "other", category: "tool", action: "tool.run", outcome: "ok" }));
++  await assert.rejects(audit.append({ source: "app", category: "other", action: "tool.run", outcome: "ok" }));
++  await assert.rejects(audit.append({ source: "app", category: "tool", action: "tool.run", outcome: "maybe" }));
++  await assert.rejects(audit.append({ source: "app", category: "tool", action: "tool.run", outcome: "ok", at: "not-time" }));
++  await assert.rejects(audit.append({ source: "app", category: "tool", action: "tool.run", outcome: "ok", durationMs: -1 }));
++  const stored = await readFile(join(dir, "audit-2026-12.jsonl"), "utf8");
++  assert.equal(stored.trim().split("\n").length, 1);
++});
++
++test("append writes monthly segments and deduplicates ids on disk", async (t) => {
++  const { dir, audit } = await tempAudit(t);
++  await audit.append({ id: "nov", at: "2026-11-30T23:59:59.000Z", source: "engine", category: "tool", action: "tool.run", outcome: "ok", tool: "bash" });
++  await audit.append({ id: "dec", at: "2026-12-01T00:00:01.000Z", source: "engine", category: "permission", action: "approval", outcome: "denied" });
++  assert.match(await readFile(join(dir, "audit-2026-11.jsonl"), "utf8"), /"id":"nov"/);
++  assert.match(await readFile(join(dir, "audit-2026-12.jsonl"), "utf8"), /"id":"dec"/);
++
++  const second = createAuditLog({}, { readBody: async () => Buffer.from(""), send: () => {}, root: dir });
++  await second.append({ id: "dec", at: "2026-12-02T00:00:00.000Z", source: "engine", category: "permission", action: "approval", outcome: "denied" });
++  assert.equal((await second.list()).length, 2);
++});
++
++test("list skips malformed rows and applies from/to/category/outcome/query/limit", async (t) => {
++  const { dir, audit } = await tempAudit(t);
++  await audit.append({ id: "a", at: "2026-12-20T00:00:00.000Z", source: "engine", category: "tool", action: "tool.run", outcome: "ok", tool: "bash", summary: "bash ok" });
++  await audit.append({ id: "b", at: "2026-12-21T00:00:00.000Z", source: "engine", category: "permission", action: "approval", outcome: "denied", summary: "approval denied" });
++  await audit.append({ id: "c", at: "2026-12-22T00:00:00.000Z", source: "engine", category: "tool", action: "tool.run", outcome: "failed", tool: "read", summary: "read failed" });
++  await appendFile(join(dir, "audit-2026-12.jsonl"), "{broken\n", "utf8");
++  await appendFile(join(dir, "audit-2026-12.jsonl"), '{"v":1,"id":"bad","at":"2026-12-22T05:00:00.000Z","source":"engine","category":"tool","action":"tool.run","outcome":"ok","payload":"secret"}\n', "utf8");
++
++  assert.deepEqual((await audit.list({ category: "tool" })).map((row) => row.id), ["a", "c"]);
++  assert.deepEqual((await audit.list({ outcome: "failed" })).map((row) => row.id), ["c"]);
++  assert.deepEqual((await audit.list({ from: "2026-12-21T00:00:00.000Z", to: "2026-12-22T12:00:00.000Z", category: "tool" })).map((row) => row.id), ["c"]);
++  assert.deepEqual((await audit.list({ query: "BASH" })).map((row) => row.id), ["a"]);
++  assert.deepEqual((await audit.list({ limit: 2 })).map((row) => row.id), ["b", "c"]);
++  await assert.rejects(audit.list({ from: "not-time" }), (error) => error.status === 400);
++});
++
++test("export returns header-free JSONL for the same filter", async (t) => {
++  const { audit } = await tempAudit(t);
++  await audit.append({ id: "a", at: "2026-12-22T00:00:00.000Z", source: "engine", category: "plugin", action: "plugin.install", outcome: "changed", plugin: "@scope/pkg", version: "1.0.0" });
++  await audit.append({ id: "b", at: "2026-12-22T01:00:00.000Z", source: "engine", category: "tool", action: "tool.run", outcome: "ok", tool: "bash" });
++  const text = await audit.export({ category: "plugin", from: "2026-12-22T00:00:00.000Z" });
++  assert.ok(text.endsWith("\n"));
++  assert.equal(text.trim().split("\n").length, 1);
++  assert.equal(JSON.parse(text.trim()).id, "a");
++  assert.equal(await audit.export({ category: "permission" }), "");
++});
++
++test("audit routes list, append, export with NDJSON content type, and reject bad input", async (t) => {
++  const { audit, sent, setBody, req } = await tempAudit(t);
++
++  assert.equal(await audit.handle(req("GET", `${EVENTS}?limit=2`), {}, EVENTS), true);
++  assert.deepEqual(sent.pop(), { status: 200, value: { events: [] }, headers: undefined });
++
++  setBody(JSON.stringify({ id: "e1", at: "2026-12-22T03:00:00.000Z", source: "app", category: "permission", action: "approval", outcome: "allowed" }));
++  assert.equal(await audit.handle(req("POST", EVENTS), {}, EVENTS), true);
++  const posted = sent.pop();
++  assert.equal(posted.status, 200);
++  assert.equal(posted.value.event.id, "e1");
++
++  setBody(JSON.stringify({ source: "app", category: "permission", action: "approval", outcome: "allowed", text: "secret" }));
++  await audit.handle(req("POST", EVENTS), {}, EVENTS);
++  assert.equal(sent.pop().status, 400);
++
++  setBody('{"source":');
++  await audit.handle(req("POST", EVENTS), {}, EVENTS);
++  assert.equal(sent.pop().status, 400);
++
++  await audit.handle(req("GET", `${EVENTS}?from=not-time`), {}, EVENTS);
++  assert.equal(sent.pop().status, 400);
++
++  await audit.handle(req("DELETE", EVENTS), {}, EVENTS);
++  assert.equal(sent.pop().status, 405);
++
++  await audit.handle(req("GET", `${EXPORT}?category=permission`), {}, EXPORT);
++  const exported = sent.pop();
++  assert.equal(exported.status, 200);
++  assert.match(exported.value, /"id":"e1"/);
++  assert.equal(exported.headers["content-type"], "application/x-ndjson; charset=utf-8");
++
++  await audit.handle(req("POST", EXPORT), {}, EXPORT);
++  assert.equal(sent.pop().status, 405);
++
++  assert.equal(await audit.handle(req("GET", "/dsh-go/v1/other"), {}, "/dsh-go/v1/other"), false);
++});
++
++test("observeEngineEvent pairs tool calls with results and records only fixed metadata", async (t) => {
++  const { audit } = await tempAudit(t);
++  const at = Date.parse("2026-12-22T03:00:00.000Z");
++
++  await audit.observeEngineEvent({ type: "tool/call", time: at, data: { turn: 1, step: 1, callId: "c1", name: "bash", arguments: "{\"cmd\":\"hidden command\"}" } }, "s1");
++  await audit.observeEngineEvent({ type: "tool/result", time: at + 120, data: { callId: "c1", message: { isError: true, content: [{ type: "text", text: "hidden output" }] }, error: { code: "E_TOOL" } } }, "s1");
++  await audit.observeEngineEvent({ type: "tool/call", time: at + 1000, data: { callId: "c2", name: "read", arguments: "{\"path\":\"hidden\"}" } }, "s1");
++  await audit.observeEngineEvent({ type: "tool/result", time: at + 1030, data: { callId: "c2", message: { isError: false, content: [] } } }, "s1");
++
++  const rows = await audit.list();
++  assert.equal(rows.length, 2, "one tool event per call");
++  const [failed, ok] = rows;
++  assert.equal(failed.v, 1);
++  assert.equal(failed.source, "engine");
++  assert.equal(failed.category, "tool");
++  assert.equal(failed.action, "tool.run");
++  assert.equal(failed.outcome, "failed");
++  assert.equal(failed.tool, "bash");
++  assert.equal(failed.durationMs, 120);
++  assert.equal(failed.errorCode, "E_TOOL");
++  assert.equal(failed.summary, "bash failed");
++  assert.equal(failed.sessionId, "s1");
++  assert.equal(ok.outcome, "ok");
++  assert.equal(ok.tool, "read");
++  assert.equal(ok.durationMs, 30);
++  assert.equal(ok.summary, "read ok");
++
++  const stored = JSON.stringify(rows);
++  assert.doesNotMatch(stored, /hidden|arguments|payload|text/);
++});
++
++test("observeEngineEvent maps approvals and permission presets", async (t) => {
++  const { audit } = await tempAudit(t);
++  const at = Date.parse("2026-12-22T03:00:00.000Z");
++
++  await audit.observeEngineEvent({ type: "approval/asked", time: at, data: { id: "a1", toolName: "bash", reason: "hidden reason" } }, "s1");
++  await audit.observeEngineEvent({ type: "approval/decided", time: at + 1, data: { id: "a1", outcome: "allowed-once" } }, "s1");
++  await audit.observeEngineEvent({ type: "approval/decided", time: at + 2, data: { id: "a2", outcome: "rejected" } }, "s1");
++  await audit.observeEngineEvent({ type: "approval/decided", time: at + 3, data: { id: "a3", outcome: "cancelled" } }, "s1");
++  await audit.observeEngineEvent({ type: "approval/decided", time: at + 4, data: { id: "a4", outcome: "unavailable" } }, "s1");
++  await audit.observeEngineEvent({ type: "permission/preset", time: at + 5, data: { preset: "workspace-write" } }, "s1");
++
++  const approvals = await audit.list({ category: "permission", query: "approval" });
++  assert.deepEqual(approvals.map((row) => row.outcome), ["allowed", "denied", "cancelled", "denied"]);
++  assert.equal(approvals[0].action, "approval");
++  assert.equal(approvals[0].tool, "bash");
++  assert.equal(approvals[0].summary, "approval allowed");
++  assert.equal(approvals[3].errorCode, "unavailable");
++
++  const presets = await audit.list({ query: "preset" });
++  assert.equal(presets.length, 1);
++  assert.equal(presets[0].category, "permission");
++  assert.equal(presets[0].action, "preset");
++  assert.equal(presets[0].outcome, "changed");
++  assert.equal(presets[0].summary, "preset workspace-write");
++  assert.doesNotMatch(JSON.stringify(approvals), /hidden/);
++});
++
++test("observeEngineEvent maps plugin install, enable, disable and remove once each", async (t) => {
++  const { audit } = await tempAudit(t);
++  const at = Date.parse("2026-12-22T03:00:00.000Z");
++
++  async function operation(op) {
++    await audit.observeEngineEvent({ type: "plugin-manager/operation", ...op, phase: "started" });
++    await audit.observeEngineEvent({ type: "plugin-manager/changed", reason: op.reason });
++    await audit.observeEngineEvent({ type: "plugin-manager/operation", ...op, phase: "settled", application: op.application ?? "applied", changed: true });
++  }
++
++  await operation({ reason: "install", stage: "install", target: "@scope/pkg", version: "1.2.3", time: at });
++  await operation({ reason: "plugin", stage: "enable", target: "entry-1", enabled: true, time: at + 1 });
++  await operation({ reason: "plugin", stage: "enable", target: "entry-1", enabled: false, time: at + 2 });
++  await operation({ reason: "remove", stage: "remove", target: "pkg", application: "failed", errorCode: "not-removable", time: at + 3 });
++  await audit.observeEngineEvent({ type: "plugin-manager/changed", reason: "remove" });
++
++  const rows = await audit.list();
++  assert.equal(rows.length, 5);
++  assert.deepEqual(rows.map((row) => row.action), ["plugin.install", "plugin.enable", "plugin.disable", "plugin.remove", "plugin.remove"]);
++  assert.deepEqual(rows.map((row) => row.outcome), ["changed", "changed", "changed", "failed", "changed"]);
++  assert.equal(rows[0].plugin, "@scope/pkg");
++  assert.equal(rows[0].version, "1.2.3");
++  assert.equal(rows[0].category, "plugin");
++  assert.equal(rows[0].summary, "plugin install changed");
++  assert.equal(rows[3].errorCode, "not-removable");
++  assert.equal(rows[3].summary, "plugin remove failed");
++});
++
++test("observeEngineEvent ignores unrelated events and never throws on malformed events", async (t) => {
++  const { audit } = await tempAudit(t);
++  assert.equal(await audit.observeEngineEvent({ type: "user/message", data: { text: "hidden" } }, "s1"), undefined);
++  assert.equal(await audit.observeEngineEvent(null), undefined);
++  assert.equal(await audit.observeEngineEvent({ type: "tool/result", data: { message: { isError: false } } }), undefined);
++  assert.equal((await audit.list()).length, 0);
++});
+diff --git a/runtime/tests/bridge-http-errors.test.mjs b/runtime/tests/bridge-http-errors.test.mjs
+index 32405a3..d2df735 100644
+--- a/runtime/tests/bridge-http-errors.test.mjs
++++ b/runtime/tests/bridge-http-errors.test.mjs
+@@ -222,7 +222,7 @@ test('capabilities advertise implemented families independently of service avail
+   assert.deepEqual(response.body, {v: 1, bridge: version, capabilities: [
+     'inventory', 'occupancy', 'native-ui', 'native-stream', 'native-media', 'native-files',
+     'native-mentions', 'native-fences', 'native-hooks', 'native-storage', 'native-canvas', 'native-attachments',
+-    'plugin-config', 'session-deletion', 'usage-records', 'companion', 'companion-prompt-context', 'companion-recall', 'companion-signals',
++    'plugin-config', 'session-deletion', 'usage-records', 'audit-log', 'companion', 'companion-prompt-context', 'companion-recall', 'companion-signals',
+     'speech', 'exec-hosts', 'agent-backends',
+   ]});
+   assert.equal(response.headers.get('cache-control'), 'no-store');

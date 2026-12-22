@@ -1,0 +1,2429 @@
+diff --git a/app/lib/l10n/parts/storage_cleanup_en.arb b/app/lib/l10n/parts/storage_cleanup_en.arb
+index b3480b2..f7850c8 100644
+--- a/app/lib/l10n/parts/storage_cleanup_en.arb
++++ b/app/lib/l10n/parts/storage_cleanup_en.arb
+@@ -30,5 +30,68 @@
+   "storageCleanupCategoryEngineCache": "Engine cache",
+   "storageCleanupCategoryEngineCacheHint": "Cache directory of the local engine",
+   "storageCleanupCategoryEngineLogs": "Engine logs",
+-  "storageCleanupCategoryEngineLogsHint": "Trace log and diagnostics snapshot"
++  "storageCleanupCategoryEngineLogsHint": "Trace log and diagnostics snapshot",
++  "storageCleanupOverview": "Storage overview",
++  "storageCleanupOverviewTotal": "Total used",
++  "storageCleanupOverviewCleanable": "Cleanable",
++  "storageCleanupOverviewOther": "Other data",
++  "storageCleanupOverviewRuntime": "Runtime",
++  "storageCleanupRuntimeUnknown": "Not counted",
++  "storageCleanupTimeFilter": "Filter by modified time",
++  "storageCleanupTimeAll": "All",
++  "storageCleanupTimeDays7": "Older than 7 days",
++  "storageCleanupTimeDays30": "Older than 30 days",
++  "storageCleanupTimeDays90": "Older than 90 days",
++  "storageCleanupTimeCustom": "Custom",
++  "storageCleanupCustomRange": "Choose a date range",
++  "storageCleanupCategoryAuditLogs": "Audit logs",
++  "storageCleanupCategoryAuditLogsHint": "Local audit log files",
++  "storageCleanupOtherSection": "Other data (select what to remove)",
++  "storageCleanupGroupAttachments": "Attachments",
++  "storageCleanupGroupWorkspace": "Workspace",
++  "storageCleanupGroupSkills": "Skills",
++  "storageCleanupGroupPlugins": "Plugins",
++  "storageCleanupGroupBackups": "Backups",
++  "storageCleanupCount": "{count} items",
++  "@storageCleanupCount": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupModifiedAt": "Modified {time}",
++  "@storageCleanupModifiedAt": {
++    "placeholders": {
++      "time": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchSelected": "Selected {count} items · {size}",
++  "@storageCleanupBatchSelected": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      },
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchClear": "Clean selected",
++  "storageCleanupConfirmSelectedTitle": "Clean selected items?",
++  "storageCleanupConfirmImpactCleanable": "Cache and temporary files regenerate on demand.",
++  "storageCleanupConfirmImpactOther": "Attachments, workspace, skills, plugins and backups cannot be restored once deleted.",
++  "storageCleanupPartialResult": "Freed {size}; {count} items not cleaned",
++  "@storageCleanupPartialResult": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  }
+ }
+diff --git a/app/lib/l10n/parts/storage_cleanup_es.arb b/app/lib/l10n/parts/storage_cleanup_es.arb
+index 5367295..8c6731b 100644
+--- a/app/lib/l10n/parts/storage_cleanup_es.arb
++++ b/app/lib/l10n/parts/storage_cleanup_es.arb
+@@ -30,5 +30,68 @@
+   "storageCleanupCategoryEngineCache": "Caché del motor",
+   "storageCleanupCategoryEngineCacheHint": "Directorio de caché del motor local",
+   "storageCleanupCategoryEngineLogs": "Registros del motor",
+-  "storageCleanupCategoryEngineLogsHint": "Registro de traza e instantánea de diagnóstico"
++  "storageCleanupCategoryEngineLogsHint": "Registro de traza e instantánea de diagnóstico",
++  "storageCleanupOverview": "Resumen de almacenamiento",
++  "storageCleanupOverviewTotal": "Total usado",
++  "storageCleanupOverviewCleanable": "Limpiable",
++  "storageCleanupOverviewOther": "Otros datos",
++  "storageCleanupOverviewRuntime": "Entorno de ejecución",
++  "storageCleanupRuntimeUnknown": "Sin contar",
++  "storageCleanupTimeFilter": "Filtrar por fecha de modificación",
++  "storageCleanupTimeAll": "Todos",
++  "storageCleanupTimeDays7": "Más de 7 días",
++  "storageCleanupTimeDays30": "Más de 30 días",
++  "storageCleanupTimeDays90": "Más de 90 días",
++  "storageCleanupTimeCustom": "Personalizado",
++  "storageCleanupCustomRange": "Elige un rango de fechas",
++  "storageCleanupCategoryAuditLogs": "Registros de auditoría",
++  "storageCleanupCategoryAuditLogsHint": "Archivos locales de registro de auditoría",
++  "storageCleanupOtherSection": "Otros datos (elige qué eliminar)",
++  "storageCleanupGroupAttachments": "Archivos adjuntos",
++  "storageCleanupGroupWorkspace": "Espacio de trabajo",
++  "storageCleanupGroupSkills": "Aptitudes",
++  "storageCleanupGroupPlugins": "Plugins",
++  "storageCleanupGroupBackups": "Copias de seguridad",
++  "storageCleanupCount": "{count} elementos",
++  "@storageCleanupCount": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupModifiedAt": "Modificado {time}",
++  "@storageCleanupModifiedAt": {
++    "placeholders": {
++      "time": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchSelected": "{count} seleccionados · {size}",
++  "@storageCleanupBatchSelected": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      },
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchClear": "Limpiar selección",
++  "storageCleanupConfirmSelectedTitle": "¿Limpiar los elementos seleccionados?",
++  "storageCleanupConfirmImpactCleanable": "La caché y los archivos temporales se regeneran cuando hagan falta.",
++  "storageCleanupConfirmImpactOther": "Los archivos adjuntos, el espacio de trabajo, las aptitudes, los plugins y las copias de seguridad no se pueden recuperar una vez eliminados.",
++  "storageCleanupPartialResult": "Liberado {size}; {count} elementos sin limpiar",
++  "@storageCleanupPartialResult": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  }
+ }
+diff --git a/app/lib/l10n/parts/storage_cleanup_ja.arb b/app/lib/l10n/parts/storage_cleanup_ja.arb
+index e9f0067..8c44285 100644
+--- a/app/lib/l10n/parts/storage_cleanup_ja.arb
++++ b/app/lib/l10n/parts/storage_cleanup_ja.arb
+@@ -30,5 +30,68 @@
+   "storageCleanupCategoryEngineCache": "エンジンのキャッシュ",
+   "storageCleanupCategoryEngineCacheHint": "ローカルエンジンのキャッシュディレクトリ",
+   "storageCleanupCategoryEngineLogs": "エンジンのログ",
+-  "storageCleanupCategoryEngineLogsHint": "トレースログと診断スナップショット"
++  "storageCleanupCategoryEngineLogsHint": "トレースログと診断スナップショット",
++  "storageCleanupOverview": "ストレージ概要",
++  "storageCleanupOverviewTotal": "合計使用量",
++  "storageCleanupOverviewCleanable": "整理可能",
++  "storageCleanupOverviewOther": "その他のデータ",
++  "storageCleanupOverviewRuntime": "実行環境",
++  "storageCleanupRuntimeUnknown": "未集計",
++  "storageCleanupTimeFilter": "更新日時で絞り込み",
++  "storageCleanupTimeAll": "すべて",
++  "storageCleanupTimeDays7": "7 日より前",
++  "storageCleanupTimeDays30": "30 日より前",
++  "storageCleanupTimeDays90": "90 日より前",
++  "storageCleanupTimeCustom": "カスタム",
++  "storageCleanupCustomRange": "期間を選択",
++  "storageCleanupCategoryAuditLogs": "監査ログ",
++  "storageCleanupCategoryAuditLogsHint": "ローカルの監査ログファイル",
++  "storageCleanupOtherSection": "その他のデータ（必要なものを選択）",
++  "storageCleanupGroupAttachments": "添付ファイル",
++  "storageCleanupGroupWorkspace": "ワークスペース",
++  "storageCleanupGroupSkills": "スキル",
++  "storageCleanupGroupPlugins": "プラグイン",
++  "storageCleanupGroupBackups": "バックアップ",
++  "storageCleanupCount": "{count} 件",
++  "@storageCleanupCount": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupModifiedAt": "更新 {time}",
++  "@storageCleanupModifiedAt": {
++    "placeholders": {
++      "time": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchSelected": "{count} 件選択中 · {size}",
++  "@storageCleanupBatchSelected": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      },
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchClear": "選択項目を整理",
++  "storageCleanupConfirmSelectedTitle": "選択した項目を整理しますか？",
++  "storageCleanupConfirmImpactCleanable": "キャッシュと一時ファイルは必要に応じて再生成されます。",
++  "storageCleanupConfirmImpactOther": "添付、ワークスペース、スキル、プラグイン、バックアップは削除すると元に戻せません。",
++  "storageCleanupPartialResult": "{size} を解放、{count} 件は整理できませんでした",
++  "@storageCleanupPartialResult": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  }
+ }
+diff --git a/app/lib/l10n/parts/storage_cleanup_ko.arb b/app/lib/l10n/parts/storage_cleanup_ko.arb
+index 859f41d..be06bdf 100644
+--- a/app/lib/l10n/parts/storage_cleanup_ko.arb
++++ b/app/lib/l10n/parts/storage_cleanup_ko.arb
+@@ -30,5 +30,68 @@
+   "storageCleanupCategoryEngineCache": "엔진 캐시",
+   "storageCleanupCategoryEngineCacheHint": "로컬 엔진 캐시 디렉터리",
+   "storageCleanupCategoryEngineLogs": "엔진 로그",
+-  "storageCleanupCategoryEngineLogsHint": "추적 로그와 진단 스냅샷"
++  "storageCleanupCategoryEngineLogsHint": "추적 로그와 진단 스냅샷",
++  "storageCleanupOverview": "저장 공간 개요",
++  "storageCleanupOverviewTotal": "전체 사용량",
++  "storageCleanupOverviewCleanable": "정리 가능",
++  "storageCleanupOverviewOther": "기타 데이터",
++  "storageCleanupOverviewRuntime": "실행 환경",
++  "storageCleanupRuntimeUnknown": "집계되지 않음",
++  "storageCleanupTimeFilter": "수정 시간으로 필터",
++  "storageCleanupTimeAll": "전체",
++  "storageCleanupTimeDays7": "7일 이전",
++  "storageCleanupTimeDays30": "30일 이전",
++  "storageCleanupTimeDays90": "90일 이전",
++  "storageCleanupTimeCustom": "사용자 지정",
++  "storageCleanupCustomRange": "기간 선택",
++  "storageCleanupCategoryAuditLogs": "감사 로그",
++  "storageCleanupCategoryAuditLogsHint": "로컬 감사 로그 파일",
++  "storageCleanupOtherSection": "기타 데이터(필요한 항목 선택)",
++  "storageCleanupGroupAttachments": "첨부 파일",
++  "storageCleanupGroupWorkspace": "작업 공간",
++  "storageCleanupGroupSkills": "스킬",
++  "storageCleanupGroupPlugins": "플러그인",
++  "storageCleanupGroupBackups": "백업",
++  "storageCleanupCount": "{count}개",
++  "@storageCleanupCount": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupModifiedAt": "수정 {time}",
++  "@storageCleanupModifiedAt": {
++    "placeholders": {
++      "time": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchSelected": "{count}개 선택됨 · {size}",
++  "@storageCleanupBatchSelected": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      },
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchClear": "선택 항목 정리",
++  "storageCleanupConfirmSelectedTitle": "선택한 항목을 정리할까요?",
++  "storageCleanupConfirmImpactCleanable": "캐시와 임시 파일은 필요할 때 다시 생성됩니다.",
++  "storageCleanupConfirmImpactOther": "첨부 파일, 작업 공간, 스킬, 플러그인, 백업은 삭제 후 복구할 수 없습니다.",
++  "storageCleanupPartialResult": "{size} 확보, {count}개 정리 안 됨",
++  "@storageCleanupPartialResult": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  }
+ }
+diff --git a/app/lib/l10n/parts/storage_cleanup_ru.arb b/app/lib/l10n/parts/storage_cleanup_ru.arb
+index f6b117e..10e0273 100644
+--- a/app/lib/l10n/parts/storage_cleanup_ru.arb
++++ b/app/lib/l10n/parts/storage_cleanup_ru.arb
+@@ -30,5 +30,68 @@
+   "storageCleanupCategoryEngineCache": "Кэш движка",
+   "storageCleanupCategoryEngineCacheHint": "Каталог кэша локального движка",
+   "storageCleanupCategoryEngineLogs": "Журналы движка",
+-  "storageCleanupCategoryEngineLogsHint": "Трассировочный журнал и диагностический снимок"
++  "storageCleanupCategoryEngineLogsHint": "Трассировочный журнал и диагностический снимок",
++  "storageCleanupOverview": "Обзор хранилища",
++  "storageCleanupOverviewTotal": "Всего занято",
++  "storageCleanupOverviewCleanable": "Можно очистить",
++  "storageCleanupOverviewOther": "Другие данные",
++  "storageCleanupOverviewRuntime": "Среда выполнения",
++  "storageCleanupRuntimeUnknown": "Не учтено",
++  "storageCleanupTimeFilter": "Фильтр по времени изменения",
++  "storageCleanupTimeAll": "Все",
++  "storageCleanupTimeDays7": "Старше 7 дней",
++  "storageCleanupTimeDays30": "Старше 30 дней",
++  "storageCleanupTimeDays90": "Старше 90 дней",
++  "storageCleanupTimeCustom": "Другой диапазон",
++  "storageCleanupCustomRange": "Выберите период",
++  "storageCleanupCategoryAuditLogs": "Журналы аудита",
++  "storageCleanupCategoryAuditLogsHint": "Локальные файлы журнала аудита",
++  "storageCleanupOtherSection": "Другие данные (выберите нужное)",
++  "storageCleanupGroupAttachments": "Вложения",
++  "storageCleanupGroupWorkspace": "Рабочая область",
++  "storageCleanupGroupSkills": "Навыки",
++  "storageCleanupGroupPlugins": "Плагины",
++  "storageCleanupGroupBackups": "Резервные копии",
++  "storageCleanupCount": "{count} шт.",
++  "@storageCleanupCount": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupModifiedAt": "Изменено {time}",
++  "@storageCleanupModifiedAt": {
++    "placeholders": {
++      "time": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchSelected": "Выбрано {count} шт. · {size}",
++  "@storageCleanupBatchSelected": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      },
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchClear": "Очистить выбранное",
++  "storageCleanupConfirmSelectedTitle": "Очистить выбранные элементы?",
++  "storageCleanupConfirmImpactCleanable": "Кэш и временные файлы создаются заново по мере необходимости.",
++  "storageCleanupConfirmImpactOther": "Вложения, рабочая область, навыки, плагины и резервные копии после удаления не восстанавливаются.",
++  "storageCleanupPartialResult": "Освобождено {size}; не очищено элементов: {count}",
++  "@storageCleanupPartialResult": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  }
+ }
+diff --git a/app/lib/l10n/parts/storage_cleanup_zh.arb b/app/lib/l10n/parts/storage_cleanup_zh.arb
+index 557e16d..1a0e2d8 100644
+--- a/app/lib/l10n/parts/storage_cleanup_zh.arb
++++ b/app/lib/l10n/parts/storage_cleanup_zh.arb
+@@ -30,5 +30,68 @@
+   "storageCleanupCategoryEngineCache": "引擎缓存",
+   "storageCleanupCategoryEngineCacheHint": "本机引擎的缓存目录",
+   "storageCleanupCategoryEngineLogs": "引擎日志",
+-  "storageCleanupCategoryEngineLogsHint": "跟踪日志与诊断快照"
++  "storageCleanupCategoryEngineLogsHint": "跟踪日志与诊断快照",
++  "storageCleanupOverview": "存储概览",
++  "storageCleanupOverviewTotal": "占用合计",
++  "storageCleanupOverviewCleanable": "可清理",
++  "storageCleanupOverviewOther": "其他数据",
++  "storageCleanupOverviewRuntime": "运行环境",
++  "storageCleanupRuntimeUnknown": "未统计",
++  "storageCleanupTimeFilter": "按修改时间筛选",
++  "storageCleanupTimeAll": "全部",
++  "storageCleanupTimeDays7": "早于 7 天",
++  "storageCleanupTimeDays30": "早于 30 天",
++  "storageCleanupTimeDays90": "早于 90 天",
++  "storageCleanupTimeCustom": "自定义",
++  "storageCleanupCustomRange": "选择时间范围",
++  "storageCleanupCategoryAuditLogs": "审计日志",
++  "storageCleanupCategoryAuditLogsHint": "本地审计日志文件",
++  "storageCleanupOtherSection": "其他数据（按需选择）",
++  "storageCleanupGroupAttachments": "附件",
++  "storageCleanupGroupWorkspace": "工作区",
++  "storageCleanupGroupSkills": "技能",
++  "storageCleanupGroupPlugins": "插件",
++  "storageCleanupGroupBackups": "备份",
++  "storageCleanupCount": "{count} 项",
++  "@storageCleanupCount": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupModifiedAt": "修改于 {time}",
++  "@storageCleanupModifiedAt": {
++    "placeholders": {
++      "time": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchSelected": "已选择 {count} 项 · {size}",
++  "@storageCleanupBatchSelected": {
++    "placeholders": {
++      "count": {
++        "type": "String"
++      },
++      "size": {
++        "type": "String"
++      }
++    }
++  },
++  "storageCleanupBatchClear": "清理所选",
++  "storageCleanupConfirmSelectedTitle": "清理所选项目？",
++  "storageCleanupConfirmImpactCleanable": "缓存和临时文件删除后会按需重新生成。",
++  "storageCleanupConfirmImpactOther": "附件、工作区、技能、插件和备份删除后无法恢复。",
++  "storageCleanupPartialResult": "已释放 {size}，{count} 项未清理",
++  "@storageCleanupPartialResult": {
++    "placeholders": {
++      "size": {
++        "type": "String"
++      },
++      "count": {
++        "type": "String"
++      }
++    }
++  }
+ }
+diff --git a/app/lib/state/storage_cleanup.dart b/app/lib/state/storage_cleanup.dart
+index 20c67d0..538323c 100644
+--- a/app/lib/state/storage_cleanup.dart
++++ b/app/lib/state/storage_cleanup.dart
+@@ -1,9 +1,9 @@
+-// Storage cleanup for the app's own cache and temporary files.
++// Storage cleanup and usage overview for local app + local engine data.
+ //
+-// Only regenerable data is listed: the app cache and temp directories, the
+-// image-snapshot cache, market catalog caches, and the local engine's cache,
+-// trace log and diagnostics snapshot. Conversations, attachments, skills,
+-// backups, installed packs, settings and the engine runtime are never touched.
++// Cleanable categories are regenerable (cache, temp, snapshots, market,
++// engine cache/logs, audit logs). Other data is listed (attachments, workspace,
++// skills, plugins, backups) and only removed when explicitly selected. Skills,
++// plugins and backups are deleted through their managers, never raw-deleted.
+ 
+ import 'dart:io';
+ 
+@@ -11,30 +11,84 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ import 'package:path_provider/path_provider.dart';
+ 
+ import '../share_code/guest_fs.dart';
++import 'storage_cleanup_adapters.dart';
++
++export 'storage_cleanup_adapters.dart'
++    show StorageDeleteException, StorageItemDeleter, StorageManagedItem;
+ 
+ /// One cleanable category. The UI names and explains each in the current
+ /// language; this enum only selects paths.
+-enum StorageCleanupKind { cache, temp, snapshots, market, engineCache, engineLogs }
++enum StorageCleanupKind { cache, temp, snapshots, market, engineCache, engineLogs, auditLogs }
++
++/// Time filter over file mtimes / manager update times. Unbounded when all
++/// fields are null; an item without a time matches only when no bound is set.
++class StorageCleanupFilter {
++  const StorageCleanupFilter({this.olderThan, this.from, this.to});
++
++  final DateTime? olderThan;
++  final DateTime? from;
++  final DateTime? to;
++
++  bool get isEmpty => olderThan == null && from == null && to == null;
++
++  bool matches(DateTime? mtime) {
++    if (isEmpty) return true;
++    if (mtime == null) return false;
++    if (olderThan != null && !mtime.isBefore(olderThan!)) return false;
++    if (from != null && mtime.isBefore(from!)) return false;
++    if (to != null && mtime.isAfter(to!)) return false;
++    return true;
++  }
++}
+ 
+-class StorageCleanupEntry {
+-  const StorageCleanupEntry(this.kind, this.bytes);
++/// One selectable row: a cleanable file or a retained-data item.
++class StorageItem {
++  const StorageItem({
++    required this.id,
++    required this.group,
++    required this.name,
++    this.path,
++    required this.bytes,
++    this.modifiedAt,
++    this.cleanable = true,
++  });
+ 
+-  final StorageCleanupKind kind;
++  final String id;
++  final String group;
++  final String name;
++  final String? path;
+   final int bytes;
++  final DateTime? modifiedAt;
++  final bool cleanable;
+ }
+ 
+ class StorageCleanupReport {
+-  const StorageCleanupReport(this.entries);
++  const StorageCleanupReport({
++    required this.totalBytes,
++    required this.cleanableBytes,
++    required this.otherBytes,
++    this.runtimeBytes,
++    required this.items,
++  });
+ 
+-  final List<StorageCleanupEntry> entries;
+-
+-  int get totalBytes => entries.fold(0, (sum, entry) => sum + entry.bytes);
++  final int totalBytes;
++  final int cleanableBytes;
++  final int otherBytes;
++  final int? runtimeBytes;
++  final List<StorageItem> items;
+ 
+   int bytesOf(StorageCleanupKind kind) =>
+-      entries.where((entry) => entry.kind == kind).fold(0, (sum, entry) => sum + entry.bytes);
++      items.where((item) => item.group == kind.name).fold(0, (sum, item) => sum + item.bytes);
++}
++
++class StorageClearResult {
++  const StorageClearResult({required this.freedBytes, required this.failedIds});
++
++  final int freedBytes;
++  final List<String> failedIds;
+ }
+ 
+-/// Scans and clears the app's cache and temporary files. Every path comes from
++/// Scans and clears the app's cache and other local data. Every path comes from
+ /// an injectable root so tests never touch the real app directories.
+ class StorageCleanupService {
+   StorageCleanupService({
+@@ -42,49 +96,99 @@ class StorageCleanupService {
+     Future<Directory> Function()? tempRoot,
+     Future<Directory> Function()? supportRoot,
+     Future<GuestFs?> Function()? guestFs,
++    Future<int?> Function()? runtimeBytes,
++    Future<List<StorageManagedItem>> Function()? skills,
++    Future<List<StorageManagedItem>> Function()? plugins,
++    Future<List<StorageManagedItem>> Function()? backups,
++    StorageItemDeleter? deleter,
+   }) : _cacheRoot = cacheRoot ?? getApplicationCacheDirectory,
+        _tempRoot = tempRoot ?? getTemporaryDirectory,
+        _supportRoot = supportRoot ?? getApplicationSupportDirectory,
+-       _guestFs = guestFs ?? GuestFs.local;
++       _guestFs = guestFs ?? GuestFs.local,
++       _runtimeBytes = runtimeBytes,
++       _skills = skills,
++       _plugins = plugins,
++       _backups = backups,
++       _deleter = deleter;
+ 
+   final Future<Directory> Function() _cacheRoot;
+   final Future<Directory> Function() _tempRoot;
+   final Future<Directory> Function() _supportRoot;
+   final Future<GuestFs?> Function() _guestFs;
++  final Future<int?> Function()? _runtimeBytes;
++  final Future<List<StorageManagedItem>> Function()? _skills;
++  final Future<List<StorageManagedItem>> Function()? _plugins;
++  final Future<List<StorageManagedItem>> Function()? _backups;
++  final StorageItemDeleter? _deleter;
+ 
+-  /// Bytes per category. Missing directories and unreadable files count zero.
+-  Future<StorageCleanupReport> scan() async {
+-    final cache = await _cacheRoot();
+-    final temp = await _tempRoot();
+-    final support = await _supportRoot();
+-    final guest = await _safeGuest();
+-    final entries = <StorageCleanupEntry>[];
+-    for (final kind in StorageCleanupKind.values) {
+-      final paths = await _paths(kind, cache: cache, temp: temp, support: support, guest: guest);
+-      var bytes = 0;
+-      for (final path in paths) {
+-        bytes += await _sizeOf(path);
+-      }
+-      entries.add(StorageCleanupEntry(kind, bytes));
+-    }
+-    return StorageCleanupReport(List.unmodifiable(entries));
++  static const _cleanableGroups = {
++    'cache',
++    'temp',
++    'snapshots',
++    'market',
++    'engineCache',
++    'engineLogs',
++    'auditLogs',
++  };
++  static const _structuredGroups = {'skills', 'plugins', 'backups'};
++
++  /// Items under the current filter plus totals. Missing paths count zero.
++  Future<StorageCleanupReport> scan({StorageCleanupFilter? filter}) async {
++    final roots = await _loadRoots();
++    return _scan(roots, filter ?? const StorageCleanupFilter());
+   }
+ 
+   /// Deletes the chosen categories and returns the bytes actually freed.
++  /// Compatibility wrapper over [clearItems]; failures are left in place.
+   Future<int> clear(Set<StorageCleanupKind> kinds) async {
+     if (kinds.isEmpty) return 0;
++    final groups = {for (final kind in kinds) kind.name};
++    final report = await scan();
++    final ids = {
++      for (final item in report.items)
++        if (groups.contains(item.group)) item.id,
++    };
++    if (ids.isEmpty) return 0;
++    final result = await clearItems(ids);
++    return result.freedBytes;
++  }
++
++  /// Deletes only the selected IDs. Missing, filtered-out, non-cleanable or
++  /// manager-refused items are reported in [StorageClearResult.failedIds] and
++  /// never count as freed bytes.
++  Future<StorageClearResult> clearItems(Set<String> ids, {StorageCleanupFilter? filter}) async {
++    if (ids.isEmpty) return const StorageClearResult(freedBytes: 0, failedIds: []);
++    final roots = await _loadRoots();
++    final report = await _scan(roots, filter ?? const StorageCleanupFilter());
++    final byId = {for (final item in report.items) item.id: item};
++    var freed = 0;
++    final failed = <String>[];
++    for (final id in ids) {
++      final item = byId[id];
++      if (item == null || !item.cleanable) {
++        failed.add(id);
++        continue;
++      }
++      try {
++        if (_structuredGroups.contains(item.group)) {
++          await _delegate(item);
++          freed += item.bytes;
++        } else {
++          freed += await _deleteRaw(item, pruneRoots: _pruneRootsForGroup(item.group, roots));
++        }
++      } on Object {
++        failed.add(id);
++      }
++    }
++    return StorageClearResult(freedBytes: freed, failedIds: List.unmodifiable(failed));
++  }
++
++  Future<_CleanupRoots> _loadRoots() async {
+     final cache = await _cacheRoot();
+     final temp = await _tempRoot();
+     final support = await _supportRoot();
+     final guest = await _safeGuest();
+-    var freed = 0;
+-    for (final kind in kinds) {
+-      final paths = await _paths(kind, cache: cache, temp: temp, support: support, guest: guest);
+-      for (final path in paths) {
+-        freed += await _clearPath(path);
+-      }
+-    }
+-    return freed;
++    return _CleanupRoots(cache: cache, temp: temp, support: support, guest: guest);
+   }
+ 
+   Future<GuestFs?> _safeGuest() async {
+@@ -95,27 +199,81 @@ class StorageCleanupService {
+     }
+   }
+ 
+-  /// Paths for one category. Cache and temp roots list children so the roots
+-  /// themselves survive; the others are removed whole and recreated on demand.
+-  Future<List<String>> _paths(
+-    StorageCleanupKind kind, {
+-    required Directory cache,
+-    required Directory temp,
+-    required Directory support,
+-    required GuestFs? guest,
+-  }) async {
++  Future<StorageCleanupReport> _scan(_CleanupRoots roots, StorageCleanupFilter filter) async {
++    final items = <StorageItem>[];
++    for (final kind in StorageCleanupKind.values) {
++      for (final root in _kindRoots(kind, roots)) {
++        await _collectFiles(group: kind.name, rootPath: root, filter: filter, out: items);
++      }
++    }
++    final guest = roots.guest;
++    if (guest != null) {
++      await _collectFiles(
++        group: 'attachments',
++        rootPath: guest.dir('${GuestFs.dshHome}/attachments').path,
++        filter: filter,
++        out: items,
++      );
++      await _collectFiles(
++        group: 'workspace',
++        rootPath: guest.dir('/root/workspace').path,
++        filter: filter,
++        out: items,
++      );
++    }
++    await _collectManaged(group: 'skills', provider: _skills, filter: filter, out: items);
++    await _collectManaged(group: 'plugins', provider: _plugins, filter: filter, out: items);
++    await _collectManaged(group: 'backups', provider: _backups, filter: filter, out: items);
++    items.sort((a, b) {
++      final byGroup = a.group.compareTo(b.group);
++      if (byGroup != 0) return byGroup;
++      return (a.path ?? a.id).compareTo(b.path ?? b.id);
++    });
++    var cleanableBytes = 0;
++    var otherBytes = 0;
++    for (final item in items) {
++      if (_cleanableGroups.contains(item.group)) {
++        cleanableBytes += item.bytes;
++      } else {
++        otherBytes += item.bytes;
++      }
++    }
++    final runtimeBytes = await _safeRuntimeBytes();
++    return StorageCleanupReport(
++      totalBytes: cleanableBytes + otherBytes + (runtimeBytes ?? 0),
++      cleanableBytes: cleanableBytes,
++      otherBytes: otherBytes,
++      runtimeBytes: runtimeBytes,
++      items: List.unmodifiable(items),
++    );
++  }
++
++  Future<int?> _safeRuntimeBytes() async {
++    final read = _runtimeBytes;
++    if (read == null) return null;
++    try {
++      return await read();
++    } catch (_) {
++      return null;
++    }
++  }
++
++  /// Roots for one cleanable category. Cache/temp/snapshot/market roots list
++  /// files recursively; per-file roots are handled as single files.
++  List<String> _kindRoots(StorageCleanupKind kind, _CleanupRoots roots) {
++    final guest = roots.guest;
+     switch (kind) {
+       case StorageCleanupKind.cache:
+-        return _children(cache.path);
++        return [roots.cache.path];
+       case StorageCleanupKind.temp:
+-        return _children(temp.path);
++        return [roots.temp.path];
+       case StorageCleanupKind.snapshots:
+-        return ['${support.path}/image-snapshots'];
++        return ['${roots.support.path}/image-snapshots'];
+       case StorageCleanupKind.market:
+         return [
+-          '${support.path}/market',
+-          '${support.path}/workshop/catalog.json',
+-          '${support.path}/workshop/exports',
++          '${roots.support.path}/market',
++          '${roots.support.path}/workshop/catalog.json',
++          '${roots.support.path}/workshop/exports',
+         ];
+       case StorageCleanupKind.engineCache:
+         if (guest == null) return const [];
+@@ -126,16 +284,195 @@ class StorageCleanupService {
+           guest.file('${GuestFs.dshHome}/dsh-infinite-gen-n-trace.log').path,
+           guest.file('${GuestFs.dshHome}/dsh-app/diagnostics.md').path,
+         ];
++      case StorageCleanupKind.auditLogs:
++        if (guest == null) return const [];
++        return [guest.dir('${GuestFs.dshHome}/dsh-app/audit').path];
++    }
++  }
++
++  /// Directories that stay (and bound empty-dir pruning) per group.
++  List<String> _pruneRootsForGroup(String group, _CleanupRoots roots) {
++    final guest = roots.guest;
++    for (final kind in StorageCleanupKind.values) {
++      if (kind.name != group) continue;
++      switch (kind) {
++        case StorageCleanupKind.cache:
++          return [roots.cache.path];
++        case StorageCleanupKind.temp:
++          return [roots.temp.path];
++        case StorageCleanupKind.snapshots:
++          return ['${roots.support.path}/image-snapshots'];
++        case StorageCleanupKind.market:
++          return ['${roots.support.path}/market', '${roots.support.path}/workshop/exports'];
++        case StorageCleanupKind.engineCache:
++          return guest == null ? const [] : [guest.dir('${GuestFs.dshHome}/cache').path];
++        case StorageCleanupKind.engineLogs:
++          return const [];
++        case StorageCleanupKind.auditLogs:
++          return guest == null ? const [] : [guest.dir('${GuestFs.dshHome}/dsh-app/audit').path];
++      }
++    }
++    return const [];
++  }
++
++  Future<void> _collectFiles({
++    required String group,
++    required String rootPath,
++    required StorageCleanupFilter filter,
++    required List<StorageItem> out,
++  }) async {
++    final FileSystemEntityType type;
++    try {
++      type = await FileSystemEntity.type(rootPath, followLinks: false);
++    } on FileSystemException {
++      return;
++    }
++    if (type == FileSystemEntityType.notFound) return;
++    if (type == FileSystemEntityType.file) {
++      final stat = await _statOf(rootPath);
++      if (stat == null || !filter.matches(stat.modified)) return;
++      out.add(
++        StorageItem(
++          id: '$group:$rootPath',
++          group: group,
++          name: _basename(rootPath),
++          path: rootPath,
++          bytes: stat.size,
++          modifiedAt: stat.modified,
++        ),
++      );
++      return;
++    }
++    if (type != FileSystemEntityType.directory) return;
++    try {
++      await for (final entity in Directory(rootPath).list(recursive: true, followLinks: false)) {
++        if (entity is! File) continue;
++        final stat = await _statOf(entity.path);
++        if (stat == null || !filter.matches(stat.modified)) continue;
++        out.add(
++          StorageItem(
++            id: '$group:${entity.path}',
++            group: group,
++            name: _relativeName(rootPath, entity.path),
++            path: entity.path,
++            bytes: stat.size,
++            modifiedAt: stat.modified,
++          ),
++        );
++      }
++    } on FileSystemException {
++      // Unreadable root or a child that vanished mid-list: keep what we have.
++    }
++  }
++
++  Future<void> _collectManaged({
++    required String group,
++    required Future<List<StorageManagedItem>> Function()? provider,
++    required StorageCleanupFilter filter,
++    required List<StorageItem> out,
++  }) async {
++    if (provider == null) return;
++    final List<StorageManagedItem> entries;
++    try {
++      entries = await provider();
++    } catch (_) {
++      return;
++    }
++    for (final entry in entries) {
++      if (!filter.matches(entry.modifiedAt)) continue;
++      out.add(
++        StorageItem(
++          id: '$group:${entry.id}',
++          group: group,
++          name: entry.name,
++          path: entry.path,
++          bytes: entry.bytes,
++          modifiedAt: entry.modifiedAt,
++          cleanable: entry.cleanable,
++        ),
++      );
+     }
+   }
+ 
+-  Future<List<String>> _children(String path) async {
+-    final dir = Directory(path);
++  Future<void> _delegate(StorageItem item) async {
++    final deleter = _deleter;
++    if (deleter == null) throw const StorageDeleteException('unavailable');
++    switch (item.group) {
++      case 'skills':
++        await deleter.deleteSkill(item.id);
++        break;
++      case 'plugins':
++        await deleter.deletePlugin(item.id);
++        break;
++      case 'backups':
++        await deleter.deleteBackup(item.id);
++        break;
++      default:
++        throw const StorageDeleteException('unsupported');
++    }
++  }
++
++  Future<int> _deleteRaw(StorageItem item, {required List<String> pruneRoots}) async {
++    final path = item.path;
++    if (path == null) throw const StorageDeleteException('missing');
++    final FileSystemEntityType type;
++    try {
++      type = await FileSystemEntity.type(path, followLinks: false);
++    } on FileSystemException catch (error) {
++      throw StorageDeleteException('locked', error.message);
++    }
++    if (type == FileSystemEntityType.notFound) throw const StorageDeleteException('missing');
++    final before = await _sizeOf(path);
+     try {
+-      if (!await dir.exists()) return const [];
+-      return [await for (final entity in dir.list(followLinks: false)) entity.path];
++      if (type == FileSystemEntityType.directory) {
++        await Directory(path).delete(recursive: true);
++      } else if (type == FileSystemEntityType.file) {
++        await File(path).delete();
++      } else {
++        throw const StorageDeleteException('unsupported');
++      }
++    } on FileSystemException catch (error) {
++      throw StorageDeleteException('locked', error.message);
++    }
++    final afterType = await FileSystemEntity.type(path, followLinks: false);
++    if (afterType != FileSystemEntityType.notFound) throw const StorageDeleteException('locked');
++    if (pruneRoots.isNotEmpty) await _pruneEmptyParents(path, pruneRoots);
++    final after = await _sizeOf(path);
++    return before > after ? before - after : 0;
++  }
++
++  Future<void> _pruneEmptyParents(String path, List<String> roots) async {
++    final trimmedRoots = [for (final root in roots) _trimTrailingSlash(root)];
++    var dir = File(path).parent;
++    while (true) {
++      final dirPath = _trimTrailingSlash(dir.path);
++      String? boundary;
++      for (final root in trimmedRoots) {
++        if (dirPath == root) {
++          boundary = root;
++          break;
++        }
++        if (dirPath.startsWith('$root/')) boundary = root;
++      }
++      if (boundary == null || dirPath == boundary) return;
++      try {
++        if (!await dir.exists() || await dir.list().isNotEmpty) return;
++        await dir.delete();
++      } on FileSystemException {
++        return;
++      }
++      final parent = dir.parent;
++      if (parent.path == dir.path) return;
++      dir = parent;
++    }
++  }
++
++  Future<FileStat?> _statOf(String path) async {
++    try {
++      final stat = await File(path).stat();
++      return stat.type == FileSystemEntityType.notFound ? null : stat;
+     } on FileSystemException {
+-      return const [];
++      return null;
+     }
+   }
+ 
+@@ -159,32 +496,45 @@ class StorageCleanupService {
+     }
+   }
+ 
+-  Future<int> _clearPath(String path) async {
+-    final before = await _sizeOf(path);
+-    try {
+-      final type = await FileSystemEntity.type(path, followLinks: false);
+-      if (type == FileSystemEntityType.notFound) return 0;
+-      if (type == FileSystemEntityType.directory) {
+-        await for (final entity in Directory(path).list(followLinks: false)) {
+-          try {
+-            await entity.delete(recursive: true);
+-          } on FileSystemException {
+-            // Keep clearing the rest; the remaining bytes are counted below.
+-          }
+-        }
+-      } else if (type == FileSystemEntityType.file) {
+-        await File(path).delete();
+-      }
+-    } on FileSystemException {
+-      // Fall through to the remaining-bytes calculation.
++  static String _basename(String path) {
++    final trimmed = _trimTrailingSlash(path);
++    final index = trimmed.lastIndexOf('/');
++    return index < 0 ? trimmed : trimmed.substring(index + 1);
++  }
++
++  static String _relativeName(String root, String path) {
++    final base = _trimTrailingSlash(root);
++    final prefix = '$base/';
++    return path.startsWith(prefix) ? path.substring(prefix.length) : _basename(path);
++  }
++
++  static String _trimTrailingSlash(String path) {
++    var end = path.length;
++    while (end > 1 && path.codeUnitAt(end - 1) == 0x2f) {
++      end--;
+     }
+-    final after = await _sizeOf(path);
+-    final freed = before - after;
+-    return freed < 0 ? 0 : freed;
++    return path.substring(0, end);
+   }
+ }
+ 
+-final storageCleanupServiceProvider = Provider<StorageCleanupService>((ref) => StorageCleanupService());
++class _CleanupRoots {
++  const _CleanupRoots({required this.cache, required this.temp, required this.support, required this.guest});
++
++  final Directory cache;
++  final Directory temp;
++  final Directory support;
++  final GuestFs? guest;
++}
++
++final storageCleanupServiceProvider = Provider<StorageCleanupService>(
++  (ref) => StorageCleanupService(
++    runtimeBytes: () => scanManagedRuntimeBytes(ref),
++    skills: () => scanManagedSkills(ref),
++    plugins: () => scanManagedPlugins(ref),
++    backups: () => scanManagedBackups(ref),
++    deleter: StorageManagerDeleter(ref),
++  ),
++);
+ 
+ final storageCleanupReportProvider = FutureProvider.autoDispose<StorageCleanupReport>((ref) async {
+   return ref.watch(storageCleanupServiceProvider).scan();
+diff --git a/app/lib/state/storage_cleanup_adapters.dart b/app/lib/state/storage_cleanup_adapters.dart
+new file mode 100644
+index 0000000..4953119
+--- /dev/null
++++ b/app/lib/state/storage_cleanup_adapters.dart
+@@ -0,0 +1,203 @@
++// Manager-backed adapters for storage items that must not be raw-deleted:
++// skills (phone skill manager), plugins (installed plugin manager) and local
++// session backups (SessionBackupStore).
++
++import 'dart:io';
++
++import 'package:dsh_client/dsh_client.dart' show DshClosedException, PluginBundle;
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++
++import '../diagnostics/diagnostics_channel.dart';
++import '../phone/phone_skill.dart' show PhoneSkillException;
++import 'phone_skills_state.dart';
++import 'plugins_state.dart';
++import 'session_backup_state.dart';
++
++/// A stable failure reason for a delegated deletion; the service maps the
++/// exception to a failed item ID.
++class StorageDeleteException implements Exception {
++  const StorageDeleteException(this.reason, [this.detail]);
++
++  final String reason;
++  final String? detail;
++
++  @override
++  String toString() => detail == null ? 'StorageDeleteException($reason)' : 'StorageDeleteException($reason): $detail';
++}
++
++/// Deletes structured data through its owning manager.
++abstract interface class StorageItemDeleter {
++  Future<void> deleteSkill(String id);
++  Future<void> deletePlugin(String id);
++  Future<void> deleteBackup(String id);
++}
++
++/// One entry read from a structured manager before the service assigns its
++/// group and item ID.
++class StorageManagedItem {
++  const StorageManagedItem({
++    required this.id,
++    required this.name,
++    this.path,
++    this.bytes = 0,
++    this.modifiedAt,
++    this.cleanable = true,
++  });
++
++  final String id;
++  final String name;
++  final String? path;
++  final int bytes;
++  final DateTime? modifiedAt;
++  final bool cleanable;
++}
++
++String _rawId(String id, String group) {
++  final prefix = '$group:';
++  return id.startsWith(prefix) ? id.substring(prefix.length) : id;
++}
++
++/// [StorageItemDeleter] backed by the app's existing managers. A manager that
++/// is missing, busy or refuses the operation raises [StorageDeleteException].
++class StorageManagerDeleter implements StorageItemDeleter {
++  StorageManagerDeleter(this._ref);
++
++  final Ref _ref;
++
++  @override
++  Future<void> deleteSkill(String id) async {
++    final name = _rawId(id, 'skills');
++    try {
++      await _ref.read(phoneSkillsProvider.notifier).delete(name);
++    } on PhoneSkillException catch (error) {
++      throw StorageDeleteException('skill-${error.code}', error.detail);
++    } on Object catch (error) {
++      throw StorageDeleteException('skill-unavailable', '$error');
++    }
++  }
++
++  @override
++  Future<void> deletePlugin(String id) async {
++    final name = _rawId(id, 'plugins');
++    final List<PluginBundle>? bundles;
++    try {
++      bundles = await _pluginBundles();
++    } on Object catch (error) {
++      throw StorageDeleteException('plugin-unavailable', '$error');
++    }
++    if (bundles == null) throw const StorageDeleteException('plugin-unavailable');
++    final bundle = bundles.where((b) => b.name == name).firstOrNull;
++    if (bundle == null) throw const StorageDeleteException('plugin-missing');
++    if (!bundle.removable) throw const StorageDeleteException('plugin-not-removable');
++    try {
++      final result = await _ref.read(installedPluginsProvider.notifier).remove(bundle);
++      if (!result.succeeded) {
++        throw StorageDeleteException('plugin-${result.error?.code ?? 'failed'}', result.error?.diagnostic);
++      }
++    } on StorageDeleteException {
++      rethrow;
++    } on StateError catch (error) {
++      throw StorageDeleteException('plugin-busy', '$error');
++    } on DshClosedException catch (error) {
++      throw StorageDeleteException('plugin-unavailable', '$error');
++    } on Object catch (error) {
++      throw StorageDeleteException('plugin-failed', '$error');
++    }
++  }
++
++  Future<List<PluginBundle>?> _pluginBundles() async {
++    final current = _ref.read(installedPluginsProvider).value;
++    if (current != null) return current;
++    return _ref.read(installedPluginsProvider.future);
++  }
++
++  @override
++  Future<void> deleteBackup(String id) async {
++    final backupId = _rawId(id, 'backups');
++    try {
++      final store = await _ref.read(sessionBackupStoreProvider.future);
++      final backup = store.backups.where((b) => b.id == backupId).firstOrNull;
++      if (backup == null) throw const StorageDeleteException('backup-missing');
++      await store.delete(backup);
++    } on StorageDeleteException {
++      rethrow;
++    } on FileSystemException catch (error) {
++      throw StorageDeleteException('backup-failed', error.message);
++    } on Object catch (error) {
++      throw StorageDeleteException('backup-unavailable', '$error');
++    }
++  }
++}
++
++Future<List<StorageManagedItem>> scanManagedSkills(Ref ref) async {
++  try {
++    final listing = await ref.read(phoneSkillsProvider.future);
++    return [
++      for (final skill in listing.skills)
++        StorageManagedItem(
++          id: skill.name,
++          name: skill.display.isNotEmpty ? skill.display : skill.name,
++          modifiedAt: skill.updatedAt > 0 ? DateTime.fromMillisecondsSinceEpoch(skill.updatedAt) : null,
++        ),
++    ];
++  } catch (_) {
++    return const [];
++  }
++}
++
++Future<List<StorageManagedItem>> scanManagedPlugins(Ref ref) async {
++  try {
++    final current = ref.read(installedPluginsProvider).value;
++    final bundles = current ?? await ref.read(installedPluginsProvider.future);
++    if (bundles == null) return const [];
++    return [
++      for (final bundle in bundles)
++        if (bundle.installed)
++          StorageManagedItem(id: bundle.name, name: bundle.name, cleanable: bundle.removable),
++    ];
++  } catch (_) {
++    return const [];
++  }
++}
++
++Future<List<StorageManagedItem>> scanManagedBackups(Ref ref) async {
++  try {
++    final store = await ref.read(sessionBackupStoreProvider.future);
++    final out = <StorageManagedItem>[];
++    for (final backup in store.backups) {
++      final path = '${store.directory.path}/${backup.id}.enc';
++      out.add(
++        StorageManagedItem(
++          id: backup.id,
++          name: backup.title.isNotEmpty ? backup.title : backup.id,
++          path: path,
++          bytes: backup.totalBytes,
++          modifiedAt: await _fileModified(path) ?? backup.createdAt,
++        ),
++      );
++    }
++    return out;
++  } catch (_) {
++    return const [];
++  }
++}
++
++Future<int?> scanManagedRuntimeBytes(Ref ref) async {
++  try {
++    final info = await ref.read(diagnosticsChannelProvider).info();
++    final value = info.manifest['uncompressedBytes'];
++    if (value is num && value > 0) return value.round();
++  } catch (_) {
++    // No native side / manifest unavailable: runtime footprint stays unknown.
++  }
++  return null;
++}
++
++Future<DateTime?> _fileModified(String path) async {
++  try {
++    final stat = await File(path).stat();
++    return stat.type == FileSystemEntityType.notFound ? null : stat.modified;
++  } on FileSystemException {
++    return null;
++  }
++}
+diff --git a/app/lib/ui/settings/storage_cleanup_page.dart b/app/lib/ui/settings/storage_cleanup_page.dart
+index 57481a5..07cb3e9 100644
+--- a/app/lib/ui/settings/storage_cleanup_page.dart
++++ b/app/lib/ui/settings/storage_cleanup_page.dart
+@@ -1,6 +1,6 @@
+-// 存储空间清理: shows regenerable app cache and temporary files by category
+-// and lets the person clear them. Conversations, attachments, skills, backups,
+-// settings and the engine runtime are never listed or deleted.
++// 存储空间清理: overview of local usage, regenerable cache categories and
++// retained data (attachments, workspace, skills, plugins, backups) that is
++// only removed after explicit selection and confirmation.
+ 
+ import 'dart:async';
+ 
+@@ -11,10 +11,13 @@ import '../../feel/feel.dart';
+ import '../../l10n/l10n.dart';
+ import '../../state/storage_cleanup.dart';
+ import '../common/app_dialog.dart';
++import '../common/capsule_chip.dart';
+ import '../shell/page_frame.dart';
+ import '../theme/app_icons.dart';
+ import 'settings_widgets.dart';
+ 
++const _otherGroups = ['attachments', 'workspace', 'skills', 'plugins', 'backups'];
++
+ String _formatBytes(int bytes) {
+   if (bytes < 1024) return '$bytes B';
+   if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(bytes < 10 * 1024 ? 1 : 0)} KB';
+@@ -22,6 +25,11 @@ String _formatBytes(int bytes) {
+   return '${(bytes / (1024 * 1024 * 1024)).toStringAsFixed(2)} GB';
+ }
+ 
++String _formatDateTime(DateTime time) {
++  String two(int value) => value.toString().padLeft(2, '0');
++  return '${time.year}-${two(time.month)}-${two(time.day)} ${two(time.hour)}:${two(time.minute)}';
++}
++
+ String storageCleanupCategoryLabel(L10n l10n, StorageCleanupKind kind) => switch (kind) {
+   StorageCleanupKind.cache => l10n.storageCleanupCategoryCache,
+   StorageCleanupKind.temp => l10n.storageCleanupCategoryTemp,
+@@ -29,6 +37,7 @@ String storageCleanupCategoryLabel(L10n l10n, StorageCleanupKind kind) => switch
+   StorageCleanupKind.market => l10n.storageCleanupCategoryMarket,
+   StorageCleanupKind.engineCache => l10n.storageCleanupCategoryEngineCache,
+   StorageCleanupKind.engineLogs => l10n.storageCleanupCategoryEngineLogs,
++  StorageCleanupKind.auditLogs => l10n.storageCleanupCategoryAuditLogs,
+ };
+ 
+ String storageCleanupCategoryHint(L10n l10n, StorageCleanupKind kind) => switch (kind) {
+@@ -38,8 +47,22 @@ String storageCleanupCategoryHint(L10n l10n, StorageCleanupKind kind) => switch
+   StorageCleanupKind.market => l10n.storageCleanupCategoryMarketHint,
+   StorageCleanupKind.engineCache => l10n.storageCleanupCategoryEngineCacheHint,
+   StorageCleanupKind.engineLogs => l10n.storageCleanupCategoryEngineLogsHint,
++  StorageCleanupKind.auditLogs => l10n.storageCleanupCategoryAuditLogsHint,
++};
++
++String _groupLabel(L10n l10n, String group) => switch (group) {
++  'attachments' => l10n.storageCleanupGroupAttachments,
++  'workspace' => l10n.storageCleanupGroupWorkspace,
++  'skills' => l10n.storageCleanupGroupSkills,
++  'plugins' => l10n.storageCleanupGroupPlugins,
++  'backups' => l10n.storageCleanupGroupBackups,
++  _ => group,
+ };
+ 
++bool _isCleanableGroup(String group) => StorageCleanupKind.values.any((kind) => kind.name == group);
++
++enum _TimeFilter { all, days7, days30, days90, custom }
++
+ class StorageCleanupPage extends ConsumerStatefulWidget {
+   const StorageCleanupPage({super.key});
+ 
+@@ -48,39 +71,213 @@ class StorageCleanupPage extends ConsumerStatefulWidget {
+ }
+ 
+ class _StorageCleanupPageState extends ConsumerState<StorageCleanupPage> {
++  static const _timeChoices = [
++    (_TimeFilter.all, 'all'),
++    (_TimeFilter.days7, '7'),
++    (_TimeFilter.days30, '30'),
++    (_TimeFilter.days90, '90'),
++    (_TimeFilter.custom, 'custom'),
++  ];
++
++  StorageCleanupFilter _filter = const StorageCleanupFilter();
++  _TimeFilter _time = _TimeFilter.all;
++  DateTimeRange? _customRange;
++  StorageCleanupReport? _report;
++  bool _error = false;
+   bool _clearing = false;
++  final Set<String> _selected = {};
++  final Set<String> _expanded = {};
++  int _generation = 0;
++
++  @override
++  void initState() {
++    super.initState();
++    unawaited(_load());
++  }
+ 
+-  Future<void> _confirmAndClear() async {
++  Future<void> _load() async {
++    final generation = ++_generation;
++    try {
++      final report = await ref.read(storageCleanupServiceProvider).scan(filter: _filter);
++      if (!mounted || generation != _generation) return;
++      final ids = {for (final item in report.items) item.id};
++      setState(() {
++        _report = report;
++        _error = false;
++        _selected.removeWhere((id) => !ids.contains(id));
++      });
++    } catch (_) {
++      if (!mounted || generation != _generation) return;
++      setState(() => _error = true);
++    }
++  }
++
++  void _refresh() {
+     if (_clearing) return;
++    ref.invalidate(storageCleanupReportProvider);
++    unawaited(_load());
++  }
++
++  void _selectTime(_TimeFilter choice) {
++    if (_clearing) return;
++    if (choice == _TimeFilter.custom) {
++      unawaited(_pickCustomRange());
++      return;
++    }
++    final now = DateTime.now();
++    final filter = switch (choice) {
++      _TimeFilter.all => const StorageCleanupFilter(),
++      _TimeFilter.days7 => StorageCleanupFilter(olderThan: now.subtract(const Duration(days: 7))),
++      _TimeFilter.days30 => StorageCleanupFilter(olderThan: now.subtract(const Duration(days: 30))),
++      _TimeFilter.days90 => StorageCleanupFilter(olderThan: now.subtract(const Duration(days: 90))),
++      _TimeFilter.custom => _filter,
++    };
++    setState(() {
++      _time = choice;
++      _customRange = null;
++      _filter = filter;
++      _selected.clear();
++    });
++    unawaited(_load());
++  }
++
++  Future<void> _pickCustomRange() async {
++    final now = DateTime.now();
++    final l10n = context.l10n;
++    final picked = await showDateRangePicker(
++      context: context,
++      initialDateRange: _customRange,
++      firstDate: DateTime(2020),
++      lastDate: DateTime(now.year, now.month, now.day + 1),
++      helpText: l10n.storageCleanupCustomRange,
++    );
++    if (picked == null || !mounted) return;
++    final from = DateTime(picked.start.year, picked.start.month, picked.start.day);
++    final to = DateTime(picked.end.year, picked.end.month, picked.end.day, 23, 59, 59, 999);
++    setState(() {
++      _time = _TimeFilter.custom;
++      _customRange = DateTimeRange(start: picked.start, end: picked.end);
++      _filter = StorageCleanupFilter(from: from, to: to);
++      _selected.clear();
++    });
++    unawaited(_load());
++  }
++
++  void _toggle(String id, bool selected) {
++    if (_clearing) return;
++    setState(() {
++      if (selected) {
++        _selected.add(id);
++      } else {
++        _selected.remove(id);
++      }
++    });
++  }
++
++  void _toggleGroup(List<StorageItem> items, bool selected) {
++    if (_clearing) return;
++    final ids = [for (final item in items) item.id];
++    setState(() {
++      if (selected) {
++        _selected.addAll(ids);
++      } else {
++        _selected.removeAll(ids);
++      }
++    });
++  }
++
++  Future<void> _confirmAndClear(List<String> ids) async {
++    if (_clearing || ids.isEmpty) return;
++    final l10n = context.l10n;
++    final idSet = ids.toSet();
++    final selectedItems = [
++      for (final item in _report?.items ?? const <StorageItem>[])
++        if (idSet.contains(item.id)) item,
++    ];
++    final hasOther = selectedItems.any((item) => !_isCleanableGroup(item.group));
++    final hasCleanable = selectedItems.any((item) => _isCleanableGroup(item.group));
+     final confirmed = await showAppDialog<bool>(
+       context: context,
+       builder: (dialog) => AlertDialog(
+         key: const ValueKey('storage-cleanup-confirmation'),
+-        title: Text(context.l10n.storageCleanupClearConfirmTitle),
+-        content: Text(context.l10n.storageCleanupClearConfirmBody),
++        title: Text(l10n.storageCleanupConfirmSelectedTitle),
++        content: ConstrainedBox(
++          constraints: const BoxConstraints(maxWidth: 420),
++          child: Column(
++            mainAxisSize: MainAxisSize.min,
++            crossAxisAlignment: CrossAxisAlignment.start,
++            children: [
++              ConstrainedBox(
++                constraints: const BoxConstraints(maxHeight: 220),
++                child: SingleChildScrollView(
++                  child: Column(
++                    crossAxisAlignment: CrossAxisAlignment.start,
++                    children: [
++                      for (final item in selectedItems)
++                        Padding(
++                          padding: const EdgeInsets.only(bottom: 4),
++                          child: Text('${item.name} · ${_formatBytes(item.bytes)}'),
++                        ),
++                    ],
++                  ),
++                ),
++              ),
++              if (hasCleanable) ...[
++                const SizedBox(height: 8),
++                Text(l10n.storageCleanupConfirmImpactCleanable),
++              ],
++              if (hasOther) ...[
++                const SizedBox(height: 8),
++                Text(l10n.storageCleanupConfirmImpactOther),
++              ],
++            ],
++          ),
++        ),
+         actions: [
+-          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(context.l10n.commonCancel)),
++          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l10n.commonCancel)),
+           FilledButton(
+             key: const ValueKey('storage-cleanup-confirm'),
+             style: FilledButton.styleFrom(backgroundColor: Theme.of(dialog).colorScheme.error),
+             onPressed: () => Navigator.pop(dialog, true),
+-            child: Text(context.l10n.storageCleanupClear),
++            child: Text(l10n.storageCleanupClear),
+           ),
+         ],
+       ),
+     );
+     if (confirmed != true || !mounted) return;
++    await _runClear(ids);
++  }
++
++  Future<void> _runClear(List<String> ids) async {
++    if (_clearing) return;
++    final l10n = context.l10n;
++    final messenger = ScaffoldMessenger.maybeOf(context);
+     Feel.thud();
+     setState(() => _clearing = true);
+-    final messenger = ScaffoldMessenger.maybeOf(context);
+     try {
+-      final freed = await ref.read(storageCleanupServiceProvider).clear(StorageCleanupKind.values.toSet());
++      final result = await ref.read(storageCleanupServiceProvider).clearItems(ids.toSet(), filter: _filter);
+       if (!mounted) return;
++      final failed = result.failedIds.toSet();
++      setState(() {
++        _selected.removeAll(ids.where((id) => !failed.contains(id)));
++      });
+       ref.invalidate(storageCleanupReportProvider);
+-      messenger?.showSnackBar(SnackBar(content: Text(context.l10n.storageCleanupDone(_formatBytes(freed)))));
++      await _load();
++      if (!mounted) return;
++      if (failed.isEmpty) {
++        messenger?.showSnackBar(SnackBar(content: Text(l10n.storageCleanupDone(_formatBytes(result.freedBytes)))));
++      } else {
++        messenger?.showSnackBar(
++          SnackBar(
++            content: Text(
++              l10n.storageCleanupPartialResult(_formatBytes(result.freedBytes), '${failed.length}'),
++            ),
++          ),
++        );
++      }
+     } catch (_) {
+       if (!mounted) return;
+-      messenger?.showSnackBar(SnackBar(content: Text(context.l10n.storageCleanupFailed)));
++      messenger?.showSnackBar(SnackBar(content: Text(l10n.storageCleanupFailed)));
+     } finally {
+       if (mounted) setState(() => _clearing = false);
+     }
+@@ -89,76 +286,340 @@ class _StorageCleanupPageState extends ConsumerState<StorageCleanupPage> {
+   @override
+   Widget build(BuildContext context) {
+     final l10n = context.l10n;
+-    final report = ref.watch(storageCleanupReportProvider);
+-    final summary = report.value;
++    final report = _report;
+     return AppPage.list(
+       title: l10n.storageCleanupTitle,
+       actions: [
+         IconButton(
+           key: const ValueKey('storage-cleanup-refresh'),
+           tooltip: l10n.storageCleanupRefresh,
+-          onPressed: _clearing ? null : () => ref.invalidate(storageCleanupReportProvider),
++          onPressed: _clearing ? null : _refresh,
+           icon: const Icon(AppIcons.refresh),
+         ),
+       ],
+       children: [
+-        SettingsSection(
+-          footer: Text(l10n.storageCleanupSubtitle),
+-          children: [
+-            SettingsTile(
+-              key: const ValueKey('storage-cleanup-total'),
+-              icon: AppIcons.clearAll,
+-              title: l10n.storageCleanupTotal,
+-              value: Text(summary == null ? l10n.storageCleanupScanning : _formatBytes(summary.totalBytes)),
+-            ),
+-            SettingsTile(
+-              key: const ValueKey('storage-cleanup-clear'),
+-              icon: AppIcons.delete,
+-              title: l10n.storageCleanupClear,
+-              subtitle: l10n.storageCleanupClearHint,
+-              danger: true,
+-              trailing: _clearing
+-                  ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+-                  : null,
+-              onTap: summary == null || _clearing ? null : () => unawaited(_confirmAndClear()),
+-            ),
+-          ],
+-        ),
+-        if (report.hasError)
++        _overview(l10n, report),
++        if (_error)
+           SettingsSection(
+             children: [
+               SettingsTile(
+                 key: const ValueKey('storage-cleanup-retry'),
+                 icon: AppIcons.refresh,
+                 title: l10n.storageCleanupFailed,
+-                onTap: () => ref.invalidate(storageCleanupReportProvider),
++                onTap: _refresh,
+               ),
+             ],
+-          )
+-        else if (summary != null && summary.totalBytes == 0)
+-          SettingsSection(
+-            children: [
+-              SettingsTile(
+-                key: const ValueKey('storage-cleanup-empty'),
+-                icon: AppIcons.files,
+-                title: l10n.storageCleanupEmpty,
++          ),
++        _timeFilter(l10n),
++        if (report == null && !_error)
++          Padding(
++            key: const ValueKey('storage-cleanup-scanning'),
++            padding: const EdgeInsets.all(24),
++            child: Center(
++              child: Row(
++                mainAxisSize: MainAxisSize.min,
++                children: [
++                  const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)),
++                  const SizedBox(width: 12),
++                  Text(l10n.storageCleanupScanning),
++                ],
+               ),
+-            ],
++            ),
+           )
+-        else
+-          SettingsSection(
+-            title: l10n.storageCleanupSection,
+-            children: [
+-              for (final kind in StorageCleanupKind.values)
++        else if (report != null) ...[
++          if (report.items.isEmpty && report.totalBytes == 0)
++            SettingsSection(
++              children: [
+                 SettingsTile(
+-                  key: ValueKey('storage-cleanup-${kind.name}'),
++                  key: const ValueKey('storage-cleanup-empty'),
+                   icon: AppIcons.files,
+-                  title: storageCleanupCategoryLabel(l10n, kind),
+-                  subtitle: storageCleanupCategoryHint(l10n, kind),
+-                  value: Text(_formatBytes(summary?.bytesOf(kind) ?? 0)),
++                  title: l10n.storageCleanupEmpty,
+                 ),
++              ],
++            )
++          else ...[
++            _cleanableSection(context, l10n, report),
++            _otherSection(context, l10n, report),
++          ],
++          _batchBar(context, l10n, report),
++        ],
++      ],
++    );
++  }
++
++  Widget _overview(L10n l10n, StorageCleanupReport? report) {
++    final scanning = l10n.storageCleanupScanning;
++    return SettingsSection(
++      key: const ValueKey('storage-cleanup-overview'),
++      title: l10n.storageCleanupOverview,
++      children: [
++        InfoRow(
++          key: const ValueKey('storage-cleanup-overview-total'),
++          label: l10n.storageCleanupOverviewTotal,
++          value: report == null ? scanning : _formatBytes(report.totalBytes),
++        ),
++        InfoRow(
++          key: const ValueKey('storage-cleanup-overview-cleanable'),
++          label: l10n.storageCleanupOverviewCleanable,
++          value: report == null ? scanning : _formatBytes(report.cleanableBytes),
++        ),
++        InfoRow(
++          key: const ValueKey('storage-cleanup-overview-other'),
++          label: l10n.storageCleanupOverviewOther,
++          value: report == null ? scanning : _formatBytes(report.otherBytes),
++        ),
++        InfoRow(
++          key: const ValueKey('storage-cleanup-overview-runtime'),
++          label: l10n.storageCleanupOverviewRuntime,
++          value: report == null
++              ? scanning
++              : report.runtimeBytes == null
++              ? l10n.storageCleanupRuntimeUnknown
++              : _formatBytes(report.runtimeBytes!),
++        ),
++      ],
++    );
++  }
++
++  Widget _timeFilter(L10n l10n) {
++    String label(_TimeFilter choice) => switch (choice) {
++      _TimeFilter.all => l10n.storageCleanupTimeAll,
++      _TimeFilter.days7 => l10n.storageCleanupTimeDays7,
++      _TimeFilter.days30 => l10n.storageCleanupTimeDays30,
++      _TimeFilter.days90 => l10n.storageCleanupTimeDays90,
++      _TimeFilter.custom => l10n.storageCleanupTimeCustom,
++    };
++    return Padding(
++      key: const ValueKey('storage-cleanup-time-filter'),
++      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
++      child: Column(
++        crossAxisAlignment: CrossAxisAlignment.start,
++        children: [
++          Padding(
++            padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
++            child: Text(l10n.storageCleanupTimeFilter, style: SettingsSection.titleStyle(context)),
++          ),
++          Wrap(
++            spacing: 8,
++            runSpacing: 8,
++            children: [
++              for (final (choice, key) in _timeChoices)
++                CapsuleChoiceChip(
++                  key: ValueKey('storage-cleanup-time-$key'),
++                  label: label(choice),
++                  selected: _time == choice,
++                  onSelected: _clearing ? () {} : () => _selectTime(choice),
++                ),
++            ],
++          ),
++          if (_customRange case final range?)
++            Padding(
++              padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
++              child: Text(
++                '${_formatDateTime(range.start)} – ${_formatDateTime(range.end)}',
++                style: Theme.of(context).textTheme.bodySmall?.copyWith(
++                  color: Theme.of(context).colorScheme.onSurfaceVariant,
++                ),
++              ),
++            ),
++        ],
++      ),
++    );
++  }
++
++  Widget _cleanableSection(BuildContext context, L10n l10n, StorageCleanupReport report) {
++    return SettingsSection(
++      key: const ValueKey('storage-cleanup-cleanable'),
++      title: l10n.storageCleanupSection,
++      children: [
++        for (final kind in StorageCleanupKind.values)
++          _categoryRow(
++            context,
++            l10n,
++            kind,
++            [for (final item in report.items) if (item.group == kind.name) item],
++          ),
++      ],
++    );
++  }
++
++  Widget _categoryRow(BuildContext context, L10n l10n, StorageCleanupKind kind, List<StorageItem> items) {
++    final theme = Theme.of(context);
++    final bytes = items.fold<int>(0, (sum, item) => sum + item.bytes);
++    final selectedCount = items.where((item) => _selected.contains(item.id)).length;
++    final checkboxValue = items.isEmpty || selectedCount == 0
++        ? false
++        : selectedCount == items.length
++        ? true
++        : null;
++    final selectable = items.isNotEmpty && !_clearing;
++    final ids = [for (final item in items) item.id];
++    return Padding(
++      key: ValueKey('storage-cleanup-item-${kind.name}'),
++      padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
++      child: Row(
++        children: [
++          Checkbox(
++            key: ValueKey('storage-cleanup-check-${kind.name}'),
++            tristate: true,
++            value: checkboxValue,
++            onChanged: selectable ? (_) => _toggleGroup(items, selectedCount != items.length) : null,
++          ),
++          Expanded(
++            child: Column(
++              crossAxisAlignment: CrossAxisAlignment.start,
++              mainAxisSize: MainAxisSize.min,
++              children: [
++                Text(storageCleanupCategoryLabel(l10n, kind), style: settingsTitleStyle(context)),
++                const SizedBox(height: 1),
++                Text(
++                  storageCleanupCategoryHint(l10n, kind),
++                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
++                ),
++              ],
++            ),
++          ),
++          const SizedBox(width: 8),
++          Column(
++            crossAxisAlignment: CrossAxisAlignment.end,
++            mainAxisSize: MainAxisSize.min,
++            children: [
++              Text(_formatBytes(bytes), style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
++              Text(
++                l10n.storageCleanupCount('${items.length}'),
++                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
++              ),
++            ],
++          ),
++          IconButton(
++            key: ValueKey('storage-cleanup-clean-${kind.name}'),
++            tooltip: l10n.storageCleanupClear,
++            onPressed: items.isEmpty || _clearing ? null : () => unawaited(_confirmAndClear(ids)),
++            icon: const Icon(AppIcons.delete, size: 20),
++          ),
++        ],
++      ),
++    );
++  }
++
++  Widget _otherSection(BuildContext context, L10n l10n, StorageCleanupReport report) {
++    return SettingsSection(
++      key: const ValueKey('storage-cleanup-other'),
++      title: l10n.storageCleanupOtherSection,
++      children: [
++        for (final group in _otherGroups)
++          _otherGroup(
++            context,
++            l10n,
++            group,
++            [for (final item in report.items) if (item.group == group) item],
++          ),
++      ],
++    );
++  }
++
++  Widget _otherGroup(BuildContext context, L10n l10n, String group, List<StorageItem> items) {
++    final theme = Theme.of(context);
++    final bytes = items.fold<int>(0, (sum, item) => sum + item.bytes);
++    return ExpansionTile(
++      key: ValueKey('storage-cleanup-other-$group'),
++      initiallyExpanded: _expanded.contains(group),
++      onExpansionChanged: (open) => setState(() {
++        if (open) {
++          _expanded.add(group);
++        } else {
++          _expanded.remove(group);
++        }
++      }),
++      shape: const Border(),
++      collapsedShape: const Border(),
++      tilePadding: const EdgeInsets.symmetric(horizontal: 16),
++      childrenPadding: const EdgeInsets.only(bottom: 4),
++      title: Text(_groupLabel(l10n, group), style: settingsTitleStyle(context)),
++      subtitle: Text(
++        '${l10n.storageCleanupCount('${items.length}')} · ${_formatBytes(bytes)}',
++        style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
++      ),
++      children: [
++        for (final item in items) _itemRow(context, l10n, item),
++      ],
++    );
++  }
++
++  Widget _itemRow(BuildContext context, L10n l10n, StorageItem item) {
++    final theme = Theme.of(context);
++    final modified = item.modifiedAt == null ? '—' : _formatDateTime(item.modifiedAt!);
++    final disabled = _clearing || !item.cleanable;
++    return Padding(
++      key: ValueKey('storage-cleanup-item-${item.id}'),
++      padding: const EdgeInsets.fromLTRB(4, 2, 8, 2),
++      child: Row(
++        children: [
++          Checkbox(
++            key: ValueKey('storage-cleanup-item-check-${item.id}'),
++            value: _selected.contains(item.id),
++            onChanged: disabled ? null : (checked) => _toggle(item.id, checked ?? false),
++          ),
++          Expanded(
++            child: Column(
++              crossAxisAlignment: CrossAxisAlignment.start,
++              mainAxisSize: MainAxisSize.min,
++              children: [
++                Text(item.name, style: settingsTitleStyle(context), maxLines: 2, overflow: TextOverflow.ellipsis),
++                const SizedBox(height: 1),
++                Text(
++                  l10n.storageCleanupModifiedAt(modified),
++                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
++                ),
++              ],
++            ),
++          ),
++          const SizedBox(width: 8),
++          Text(_formatBytes(item.bytes), style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
++          IconButton(
++            key: ValueKey('storage-cleanup-item-clean-${item.id}'),
++            tooltip: l10n.storageCleanupClear,
++            onPressed: disabled ? null : () => unawaited(_confirmAndClear([item.id])),
++            icon: const Icon(AppIcons.delete, size: 20),
++          ),
++        ],
++      ),
++    );
++  }
++
++  Widget _batchBar(BuildContext context, L10n l10n, StorageCleanupReport report) {
++    final selectedItems = [
++      for (final item in report.items)
++        if (item.cleanable && _selected.contains(item.id)) item,
++    ];
++    final bytes = selectedItems.fold<int>(0, (sum, item) => sum + item.bytes);
++    final canClear = selectedItems.isNotEmpty && !_clearing;
++    return SettingsSection(
++      key: const ValueKey('storage-cleanup-batch'),
++      children: [
++        Padding(
++          padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
++          child: Column(
++            crossAxisAlignment: CrossAxisAlignment.stretch,
++            children: [
++              Text(
++                l10n.storageCleanupBatchSelected('${selectedItems.length}', _formatBytes(bytes)),
++                style: Theme.of(context).textTheme.bodyMedium,
++              ),
++              const SizedBox(height: 8),
++              FilledButton.icon(
++                key: const ValueKey('storage-cleanup-batch-clear'),
++                onPressed: canClear
++                    ? () => unawaited(_confirmAndClear([for (final item in selectedItems) item.id]))
++                    : null,
++                icon: _clearing
++                    ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
++                    : const Icon(AppIcons.delete, size: 18),
++                label: Text(l10n.storageCleanupBatchClear),
++              ),
+             ],
+           ),
++        ),
+       ],
+     );
+   }
+diff --git a/app/test/settings/storage_cleanup_page_test.dart b/app/test/settings/storage_cleanup_page_test.dart
+new file mode 100644
+index 0000000..2e69497
+--- /dev/null
++++ b/app/test/settings/storage_cleanup_page_test.dart
+@@ -0,0 +1,271 @@
++import 'package:dsh_app/l10n/l10n.dart';
++import 'package:dsh_app/state/storage_cleanup.dart';
++import 'package:dsh_app/ui/settings/storage_cleanup_page.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++import '../shell/golden_harness.dart';
++
++const _cleanableGroups = {'cache', 'temp', 'snapshots', 'market', 'engineCache', 'engineLogs', 'auditLogs'};
++
++StorageCleanupReport _reportFor(List<StorageItem> items, {int? runtimeBytes}) {
++  var cleanable = 0;
++  var other = 0;
++  for (final item in items) {
++    if (_cleanableGroups.contains(item.group)) {
++      cleanable += item.bytes;
++    } else {
++      other += item.bytes;
++    }
++  }
++  return StorageCleanupReport(
++    totalBytes: cleanable + other + (runtimeBytes ?? 0),
++    cleanableBytes: cleanable,
++    otherBytes: other,
++    runtimeBytes: runtimeBytes,
++    items: items,
++  );
++}
++
++class _FakeStorageCleanupService extends StorageCleanupService {
++  _FakeStorageCleanupService({required List<StorageItem> items, this.runtimeBytes = 4096}) : items = List.of(items);
++
++  List<StorageItem> items;
++  int? runtimeBytes;
++  final Set<String> failIds = {};
++  final List<StorageCleanupFilter?> scanFilters = [];
++  final List<({Set<String> ids, StorageCleanupFilter? filter})> clearCalls = [];
++
++  @override
++  Future<StorageCleanupReport> scan({StorageCleanupFilter? filter}) async {
++    scanFilters.add(filter);
++    final visible = [
++      for (final item in items)
++        if (filter == null || filter.matches(item.modifiedAt)) item,
++    ];
++    return _reportFor(visible, runtimeBytes: runtimeBytes);
++  }
++
++  @override
++  Future<StorageClearResult> clearItems(Set<String> ids, {StorageCleanupFilter? filter}) async {
++    clearCalls.add((ids: {...ids}, filter: filter));
++    final byId = {for (final item in items) item.id: item};
++    final failed = [for (final id in ids) if (failIds.contains(id)) id];
++    final succeeded = [for (final id in ids) if (!failIds.contains(id)) id];
++    final freed = succeeded.fold<int>(0, (sum, id) => sum + (byId[id]?.bytes ?? 0));
++    items = [for (final item in items) if (!succeeded.contains(item.id)) item];
++    return StorageClearResult(freedBytes: freed, failedIds: failed);
++  }
++}
++
++const _cacheOldId = 'cache:/cache/old.bin';
++const _cacheFreshId = 'cache:/cache/fresh.bin';
++const _attachmentId = 'attachments:/root/.dsh/attachments/photo.png';
++
++List<StorageItem> _sampleItems() {
++  final now = DateTime.now();
++  final old = now.subtract(const Duration(days: 40));
++  final fresh = now.subtract(const Duration(days: 1));
++  return [
++    StorageItem(id: _cacheOldId, group: 'cache', name: 'old.bin', path: '/cache/old.bin', bytes: 1000, modifiedAt: old),
++    StorageItem(id: _cacheFreshId, group: 'cache', name: 'fresh.bin', path: '/cache/fresh.bin', bytes: 500, modifiedAt: fresh),
++    StorageItem(
++      id: _attachmentId,
++      group: 'attachments',
++      name: 'photo.png',
++      path: '/root/.dsh/attachments/photo.png',
++      bytes: 2000,
++      modifiedAt: old,
++      cleanable: true,
++    ),
++  ];
++}
++
++Future<_FakeStorageCleanupService> _pumpPage(
++  WidgetTester tester, {
++  required List<StorageItem> items,
++  int? runtimeBytes = 4096,
++  Set<String> failIds = const {},
++}) async {
++  final service = _FakeStorageCleanupService(items: items, runtimeBytes: runtimeBytes)..failIds.addAll(failIds);
++  usePhoneSurface(tester);
++  tester.view.physicalSize = const Size(390 * 2, 2400 * 2);
++  await tester.pumpWidget(
++    goldenApp(
++      home: const StorageCleanupPage(),
++      brightness: Brightness.light,
++      overrides: [storageCleanupServiceProvider.overrideWithValue(service)],
++    ),
++  );
++  await tester.pumpAndSettle();
++  return service;
++}
++
++void main() {
++  setUp(() => AppLocale.use(AppLocale.zhCN));
++  tearDown(() => AppLocale.use(AppLocale.zhCN));
++
++  testWidgets('overview shows totals, runtime and selection controls', (tester) async {
++    final service = await _pumpPage(tester, items: _sampleItems());
++    expect(service.scanFilters, hasLength(1));
++    expect(service.scanFilters.single?.isEmpty ?? true, isTrue);
++
++    expect(find.byKey(const ValueKey('storage-cleanup-overview')), findsOneWidget);
++    expect(
++      find.descendant(
++        of: find.byKey(const ValueKey('storage-cleanup-overview-total')),
++        matching: find.text('7.4 KB'),
++      ),
++      findsOneWidget,
++    );
++    expect(
++      find.descendant(
++        of: find.byKey(const ValueKey('storage-cleanup-overview-cleanable')),
++        matching: find.text('1.5 KB'),
++      ),
++      findsOneWidget,
++    );
++    expect(
++      find.descendant(
++        of: find.byKey(const ValueKey('storage-cleanup-overview-other')),
++        matching: find.text('2.0 KB'),
++      ),
++      findsOneWidget,
++    );
++    expect(
++      find.descendant(
++        of: find.byKey(const ValueKey('storage-cleanup-overview-runtime')),
++        matching: find.text('4.0 KB'),
++      ),
++      findsOneWidget,
++    );
++
++    expect(find.byKey(const ValueKey('storage-cleanup-cleanable')), findsOneWidget);
++    expect(find.byKey(const ValueKey('storage-cleanup-other')), findsOneWidget);
++    expect(find.byKey(const ValueKey('storage-cleanup-batch')), findsOneWidget);
++    for (final kind in StorageCleanupKind.values) {
++      expect(find.byKey(ValueKey('storage-cleanup-item-${kind.name}')), findsOneWidget);
++      expect(find.byKey(ValueKey('storage-cleanup-check-${kind.name}')), findsOneWidget);
++      expect(find.byKey(ValueKey('storage-cleanup-clean-${kind.name}')), findsOneWidget);
++    }
++
++    for (final key in ['all', '7', '30', '90', 'custom']) {
++      expect(find.byKey(ValueKey('storage-cleanup-time-$key')), findsOneWidget);
++    }
++    expect(find.byKey(const ValueKey('storage-cleanup-time-filter')), findsOneWidget);
++    expect(find.text('早于 7 天'), findsOneWidget);
++    expect(find.text('早于 30 天'), findsOneWidget);
++    expect(find.text('早于 90 天'), findsOneWidget);
++    expect(find.text('自定义'), findsOneWidget);
++  });
++
++  testWidgets('runtime shows not counted when unavailable', (tester) async {
++    await _pumpPage(tester, items: _sampleItems(), runtimeBytes: null);
++    expect(
++      find.descendant(
++        of: find.byKey(const ValueKey('storage-cleanup-overview-runtime')),
++        matching: find.text('未统计'),
++      ),
++      findsOneWidget,
++    );
++  });
++
++  testWidgets('batch selection confirms both groups before clearing', (tester) async {
++    final items = _sampleItems();
++    final service = await _pumpPage(tester, items: items);
++
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-check-cache')));
++    await tester.pump();
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-other-attachments')));
++    await tester.pumpAndSettle();
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-item-check-$_attachmentId')));
++    await tester.pump();
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-batch-clear')));
++    await tester.pumpAndSettle();
++
++    final dialog = find.byKey(const ValueKey('storage-cleanup-confirmation'));
++    expect(dialog, findsOneWidget);
++    expect(service.clearCalls, isEmpty);
++    expect(find.descendant(of: dialog, matching: find.textContaining('old.bin')), findsOneWidget);
++    expect(find.descendant(of: dialog, matching: find.textContaining('fresh.bin')), findsOneWidget);
++    expect(find.descendant(of: dialog, matching: find.textContaining('photo.png')), findsOneWidget);
++    expect(
++      find.descendant(of: dialog, matching: find.text('附件、工作区、技能、插件和备份删除后无法恢复。')),
++      findsOneWidget,
++    );
++
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-confirm')));
++    await tester.pumpAndSettle();
++    expect(service.clearCalls, hasLength(1));
++    expect(service.clearCalls.single.ids, {_cacheOldId, _cacheFreshId, _attachmentId});
++    expect(service.clearCalls.single.filter?.isEmpty ?? true, isTrue);
++    expect(service.scanFilters, hasLength(2));
++  });
++
++  testWidgets('per-item clean sends only that ID after confirmation', (tester) async {
++    final items = _sampleItems();
++    final service = await _pumpPage(tester, items: items);
++
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-other-attachments')));
++    await tester.pumpAndSettle();
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-item-clean-$_attachmentId')));
++    await tester.pumpAndSettle();
++    expect(find.byKey(const ValueKey('storage-cleanup-confirmation')), findsOneWidget);
++    expect(service.clearCalls, isEmpty);
++
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-confirm')));
++    await tester.pumpAndSettle();
++    expect(service.clearCalls, hasLength(1));
++    expect(service.clearCalls.single.ids, {_attachmentId});
++  });
++
++  testWidgets('older-than-30-days filter is passed to scan and clearItems', (tester) async {
++    final items = _sampleItems();
++    final service = await _pumpPage(tester, items: items);
++    final before = DateTime.now();
++
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-time-30')));
++    await tester.pumpAndSettle();
++    expect(service.scanFilters, hasLength(2));
++    final scanFilter = service.scanFilters.last!;
++    final olderThan = scanFilter.olderThan!;
++    final expected = before.subtract(const Duration(days: 30));
++    expect(olderThan.isAfter(expected.subtract(const Duration(minutes: 1))), isTrue);
++    expect(olderThan.isBefore(expected.add(const Duration(minutes: 1))), isTrue);
++
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-check-cache')));
++    await tester.pump();
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-batch-clear')));
++    await tester.pumpAndSettle();
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-confirm')));
++    await tester.pumpAndSettle();
++
++    expect(service.clearCalls, hasLength(1));
++    expect(service.clearCalls.single.filter?.olderThan, isNotNull);
++    expect(service.clearCalls.single.ids, {_cacheOldId});
++  });
++
++  testWidgets('partial failure reports freed bytes and keeps the failed item selected', (tester) async {
++    final items = _sampleItems();
++    final service = await _pumpPage(tester, items: items, failIds: {_attachmentId});
++
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-check-cache')));
++    await tester.pump();
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-other-attachments')));
++    await tester.pumpAndSettle();
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-item-check-$_attachmentId')));
++    await tester.pump();
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-batch-clear')));
++    await tester.pumpAndSettle();
++    await tester.tap(find.byKey(const ValueKey('storage-cleanup-confirm')));
++    await tester.pumpAndSettle();
++
++    expect(service.clearCalls, hasLength(1));
++    expect(find.text('已释放 1.5 KB，1 项未清理'), findsOneWidget);
++    expect(find.byKey(const ValueKey('storage-cleanup-item-$_attachmentId')), findsOneWidget);
++    final checkbox = tester.widget<Checkbox>(
++      find.byKey(const ValueKey('storage-cleanup-item-check-$_attachmentId')),
++    );
++    expect(checkbox.value, isTrue);
++  });
++}
+diff --git a/app/test/state/storage_cleanup_manager_test.dart b/app/test/state/storage_cleanup_manager_test.dart
+new file mode 100644
+index 0000000..15d4fc7
+--- /dev/null
++++ b/app/test/state/storage_cleanup_manager_test.dart
+@@ -0,0 +1,184 @@
++import 'dart:io';
++
++import 'package:dsh_app/share_code/guest_fs.dart';
++import 'package:dsh_app/state/storage_cleanup.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++Future<void> _write(String path, int bytes, {DateTime? modified}) async {
++  final file = File(path);
++  await file.parent.create(recursive: true);
++  await file.writeAsBytes(List.filled(bytes, 1));
++  if (modified != null) await file.setLastModified(modified);
++}
++
++class _RecordingDeleter implements StorageItemDeleter {
++  final skills = <String>[];
++  final plugins = <String>[];
++  final backups = <String>[];
++  final fail = <String>{};
++
++  void _record(List<String> list, String id) {
++    if (fail.contains(id)) throw const StorageDeleteException('busy');
++    list.add(id);
++  }
++
++  @override
++  Future<void> deleteSkill(String id) async => _record(skills, id);
++
++  @override
++  Future<void> deletePlugin(String id) async => _record(plugins, id);
++
++  @override
++  Future<void> deleteBackup(String id) async => _record(backups, id);
++}
++
++void main() {
++  late Directory root;
++  late Directory cache;
++  late Directory temp;
++  late Directory support;
++  late Directory guestRoot;
++
++  setUp(() async {
++    root = await Directory.systemTemp.createTemp('dsh-storage-manager-');
++    cache = Directory('${root.path}/cache');
++    temp = Directory('${root.path}/temp');
++    support = Directory('${root.path}/support');
++    guestRoot = Directory('${root.path}/guest');
++    for (final dir in [cache, temp, support, guestRoot]) {
++      await dir.create(recursive: true);
++    }
++  });
++
++  tearDown(() async {
++    await root.delete(recursive: true);
++  });
++
++  StorageCleanupService service({
++    _RecordingDeleter? deleter,
++    List<StorageManagedItem> skills = const [],
++    List<StorageManagedItem> plugins = const [],
++    List<StorageManagedItem> backups = const [],
++    int? runtimeBytes,
++  }) => StorageCleanupService(
++    cacheRoot: () async => cache,
++    tempRoot: () async => temp,
++    supportRoot: () async => support,
++    guestFs: () async => GuestFs(guestRoot),
++    runtimeBytes: () async => runtimeBytes,
++    skills: () async => skills,
++    plugins: () async => plugins,
++    backups: () async => backups,
++    deleter: deleter,
++  );
++
++  test('scan with olderThan returns only old files and filtered counts', () async {
++    final now = DateTime.now();
++    final old = now.subtract(const Duration(days: 8));
++    final fresh = now.subtract(const Duration(days: 1));
++    await _write('${cache.path}/old.bin', 100, modified: old);
++    await _write('${cache.path}/new.bin', 200, modified: fresh);
++    await _write('${support.path}/image-snapshots/old.png', 30, modified: old);
++    await _write('${support.path}/image-snapshots/new.png', 40, modified: fresh);
++    await _write('${guestRoot.path}/root/.dsh/dsh-app/audit/2026-12.jsonl', 60, modified: old);
++    await _write('${guestRoot.path}/root/.dsh/attachments/s/old.png', 70, modified: old);
++    await _write('${guestRoot.path}/root/workspace/old.md', 80, modified: old);
++
++    final filter = StorageCleanupFilter(olderThan: now.subtract(const Duration(days: 7)));
++    final report = await service().scan(filter: filter);
++
++    expect(report.items.map((i) => i.name), containsAll(['old.bin', 'old.png', '2026-12.jsonl', 's/old.png', 'old.md']));
++    expect(report.items.any((i) => i.name == 'new.bin' || i.name == 'new.png'), isFalse);
++    expect(report.bytesOf(StorageCleanupKind.cache), 100);
++    expect(report.bytesOf(StorageCleanupKind.snapshots), 30);
++    expect(report.bytesOf(StorageCleanupKind.auditLogs), 60);
++    expect(report.cleanableBytes, 190);
++    expect(report.otherBytes, 70 + 80);
++    expect(report.totalBytes, 190 + 150);
++    expect(report.runtimeBytes, isNull);
++  });
++
++  test('clearItems deletes only selected old items and leaves newer files', () async {
++    final now = DateTime.now();
++    final old = now.subtract(const Duration(days: 8));
++    final fresh = now.subtract(const Duration(days: 1));
++    await _write('${cache.path}/old.bin', 100, modified: old);
++    await _write('${cache.path}/new.bin', 200, modified: fresh);
++    final filter = StorageCleanupFilter(olderThan: now.subtract(const Duration(days: 7)));
++    final svc = service();
++    final report = await svc.scan(filter: filter);
++    final oldItem = report.items.singleWhere((i) => i.group == 'cache' && i.name == 'old.bin');
++
++    final result = await svc.clearItems({oldItem.id}, filter: filter);
++
++    expect(result.freedBytes, 100);
++    expect(result.failedIds, isEmpty);
++    expect(File(oldItem.path!).existsSync(), isFalse);
++    expect(File('${cache.path}/new.bin').existsSync(), isTrue);
++    expect(cache.existsSync(), isTrue);
++
++    final all = await svc.scan();
++    final newer = all.items.singleWhere((i) => i.group == 'cache' && i.name == 'new.bin');
++    final excluded = await svc.clearItems({newer.id}, filter: filter);
++    expect(excluded.failedIds, [newer.id]);
++    expect(excluded.freedBytes, 0);
++    expect(File(newer.path!).existsSync(), isTrue);
++  });
++
++  test('structured groups delegate and attachments/workspace delete raw', () async {
++    final now = DateTime.now();
++    final old = now.subtract(const Duration(days: 8));
++    final deleter = _RecordingDeleter();
++    final attachment = File('${guestRoot.path}/root/.dsh/attachments/s/old.png');
++    final workspace = File('${guestRoot.path}/root/workspace/old.md');
++    final backupFile = '${support.path}/session-backups/b1.enc';
++    await _write(attachment.path, 70, modified: old);
++    await _write(workspace.path, 80, modified: old);
++    await _write(backupFile, 30, modified: old);
++
++    final svc = service(
++      deleter: deleter,
++      skills: [StorageManagedItem(id: 'sk', name: 'Skill', bytes: 10, modifiedAt: old)],
++      plugins: [StorageManagedItem(id: 'pl', name: 'Plugin', bytes: 20, modifiedAt: old)],
++      backups: [StorageManagedItem(id: 'b1', name: 'Backup', path: backupFile, bytes: 30, modifiedAt: old)],
++    );
++    final report = await svc.scan();
++    final byGroup = {for (final item in report.items) item.group: item};
++    expect(byGroup.keys, containsAll(['attachments', 'workspace', 'skills', 'plugins', 'backups']));
++    expect(report.otherBytes, 70 + 80 + 10 + 20 + 30);
++
++    final targets = {
++      for (final group in ['attachments', 'workspace', 'skills', 'plugins', 'backups']) byGroup[group]!.id,
++    };
++    final result = await svc.clearItems(targets);
++
++    expect(result.failedIds, isEmpty);
++    expect(result.freedBytes, 70 + 80 + 10 + 20 + 30);
++    expect(deleter.skills, ['skills:sk']);
++    expect(deleter.plugins, ['plugins:pl']);
++    expect(deleter.backups, ['backups:b1']);
++    expect(attachment.existsSync(), isFalse);
++    expect(workspace.existsSync(), isFalse);
++  });
++
++  test('missing paths and manager failures are failedIds without freed bytes', () async {
++    final now = DateTime.now();
++    final old = now.subtract(const Duration(days: 8));
++    await _write('${cache.path}/gone.bin', 100, modified: old);
++    final deleter = _RecordingDeleter()..fail.add('plugins:pl');
++    final svc = service(
++      deleter: deleter,
++      plugins: [StorageManagedItem(id: 'pl', name: 'Plugin', bytes: 50, modifiedAt: old)],
++    );
++    final report = await svc.scan();
++    final gone = report.items.singleWhere((i) => i.group == 'cache');
++    final plugin = report.items.singleWhere((i) => i.group == 'plugins');
++    await File(gone.path!).delete();
++
++    final result = await svc.clearItems({gone.id, plugin.id});
++
++    expect(result.failedIds, containsAll([gone.id, plugin.id]));
++    expect(result.failedIds.length, 2);
++    expect(result.freedBytes, 0);
++  });
++}
+diff --git a/app/test/state/storage_cleanup_test.dart b/app/test/state/storage_cleanup_test.dart
+index 0ae506d..d40d0e2 100644
+--- a/app/test/state/storage_cleanup_test.dart
++++ b/app/test/state/storage_cleanup_test.dart
+@@ -88,6 +88,19 @@ void main() {
+     expect(File('${guestRoot.path}/root/.dsh/sessions/s/keep.jsonl').existsSync(), isTrue);
+   });
+ 
++  test('audit logs are a cleanable category', () async {
++    await _write('${guestRoot.path}/root/.dsh/dsh-app/audit/2026-12.jsonl', 150);
++    await _write('${guestRoot.path}/root/.dsh/sessions/s/keep.jsonl', 900);
++
++    final report = await service().scan();
++    expect(report.bytesOf(StorageCleanupKind.auditLogs), 150);
++
++    final freed = await service().clear({StorageCleanupKind.auditLogs});
++    expect(freed, 150);
++    expect(File('${guestRoot.path}/root/.dsh/dsh-app/audit/2026-12.jsonl').existsSync(), isFalse);
++    expect(File('${guestRoot.path}/root/.dsh/sessions/s/keep.jsonl').existsSync(), isTrue);
++  });
++
+   test('no guest and missing directories count zero without throwing', () async {
+     final none = StorageCleanupService(
+       cacheRoot: () async => Directory('${root.path}/missing-cache'),

@@ -3,6 +3,62 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.2.0-r26 — 用量与费用 + 回答版本树 + 操作审计 + 存储管理（双包）
+
+**新增**
+
+- `0014` 用量与费用：
+  - 设置 › 通用新增「用量与费用」页与设置搜索项（六语言文案），可按日/按月查看
+    总 Token、估算费用、未定价记录与模型明细，并按时间/模型筛选（默认只显示最近
+    记录，超过上限时提示）。
+  - 桥接新增 `/dsh-go/v1/usage/records`（GET/POST），本地 `usage.v1.jsonl` 账本只记
+    token 计数与模型/会话标识，不存消息正文；写入校验字段类型与时间，读取跳过坏行、
+    保留最新 N 条并保持时间顺序。
+  - 费用估算：优先使用配置的 provider/model 单价，否则回退 DeepSeek flash/pro 官方
+    峰值美元牌价；按币种分别累计，未定价模型仍统计 Token。
+- `0015` 回答版本树：
+  - 同一回答的重答/编辑版本在对话里汇成版本树，从消息操作打开「回答版本树」页，
+    可在版本间切换并并排对比两版回答的逐行差异（长内容截断并提示）。
+- `0016` 操作审计：
+  - 设置 › 通用新增「操作审计」页（权限页也提供入口），支持按分类/结果/时间范围/
+    关键词筛选，查看详情并导出 JSONL。
+  - 桥接新增 `/dsh-go/v1/audit/events` 与 `/dsh-go/v1/audit/export`，按月写
+    `audit-YYYY-MM.jsonl`；记录权限、工具、插件操作及结果，仅保存白名单元数据，
+    不记对话正文、工具参数、Key、Token 或 Cookie；重复事件去重，同时观察引擎的
+    tool/approval/permission 与插件管理事件。
+- `0017` 存储管理：
+  - 存储空间清理升级为可勾选管理页：存储概览（占用合计/可清理/其他数据/运行环境）、
+    按修改时间筛选（全部/7/30/90 天/自定义）、分类分组与逐项勾选、批量清理确认与
+    部分结果提示。
+  - 可清理组：应用缓存、临时文件、图片快照、市场/工坊目录缓存、引擎缓存、引擎
+    追踪日志/诊断快照、审计日志；其他数据组（附件、工作区、技能、插件、备份）仅在
+    手动勾选后删除，删除后不可恢复；插件仅可移除可卸载项，技能/备份走对应管理器。
+
+**打包与发布元数据**
+
+- 补丁链：root `0001+0003+0004..0017`，无 root `0001+0004..0017`。
+- `scripts/inject-plugins.py`：注入桥接新增 `lib/index.js`、`lib/usage-records.js`、
+  `lib/audit.js`，保留 `lib/session-deletion.js`；prebuilt rootfs 缺少的新桥接文件
+  会追加进 rootfs 归档；`PATCH_SUFFIX = "-r26"`，manifest 与 rootfs
+  `etc/dsh-app/runtime.json` 的 runtimeVersion 均追加 `-r26`，`patchedBridge` 摘要
+  覆盖全部注入文件（本版 50 个）。
+- 工作流：`RELEASE_TAG=v2.2.0-r26`、标题/APK 文件名（`dsh-go-2.2.0-arm64-r26-root.apk`
+  / `-noroot.apk`）、两个 matrix 补丁列表、Release 说明与 l10n 键检查
+  （`usageCostTitle`、`auditTitle`、`chatReplyVersionTree`、`storageCleanupOverview`）
+  同步更新；README 更新补丁表、版本说明与 r26 产物表。
+
+### 本机核验
+
+- 补丁链：在 r25 基线副本上按 0014→0017 顺序 `patch -p1 --fuzz=0 --dry-run` 全部通过，
+  实际应用后零 `.rej`，与 r26 工作树逐字一致。
+- `python3 app/tool/l10n_merge.py --check`：115 parts / 11817 keys。
+- `node --test`：usage-records、audit、session-deletion-route、session-deletion-core、
+  bridge-package 共 63/63 通过。
+- 注入：在官方 2.2.0 runtime 副本上注入 50 个桥接文件，manifest 与 rootfs runtime.json
+  均为 `-r26`；rootfs 内 `lib/index.js`、`lib/usage-records.js`、`lib/audit.js`、
+  `lib/session-deletion.js` 与源码 SHA-256 一致；`patchedBridge` 摘要与源码重算一致；
+  第二次运行 no-op；`python3 tooling/check_runtime_bundle.py arm64` 通过。
+
 ## v2.2.0-r25 — 归档会话强制删除 + 存储空间清理（双包）
 
 **新增**

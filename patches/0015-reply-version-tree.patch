@@ -1,0 +1,994 @@
+diff --git a/app/lib/l10n/parts/chat_en.arb b/app/lib/l10n/parts/chat_en.arb
+index b9aa105..3b630ec 100644
+--- a/app/lib/l10n/parts/chat_en.arb
++++ b/app/lib/l10n/parts/chat_en.arb
+@@ -285,6 +285,10 @@
+   "chatRegenerate": "Regenerate",
+   "chatPreviousReplyVersion": "Previous reply version",
+   "chatNextReplyVersion": "Next reply version",
++  "chatReplyVersionTree": "Reply version tree",
++  "chatReplyVersionCompare": "Compare reply versions",
++  "chatReplyVersionUnavailable": "Conversation content unavailable",
++  "chatReplyVersionTruncated": "Content is too long and has been truncated",
+   "chatBranchFromHere": "Branch here",
+   "chatEditAndResend": "Edit and resend",
+   "chatRegenerateHint": "Keep the original reply and switch versions in this chat.",
+diff --git a/app/lib/l10n/parts/chat_es.arb b/app/lib/l10n/parts/chat_es.arb
+index c379caa..7ccac01 100644
+--- a/app/lib/l10n/parts/chat_es.arb
++++ b/app/lib/l10n/parts/chat_es.arb
+@@ -450,5 +450,9 @@
+   "chatHtmlFixMessage": "La página «{title}» tuvo errores:\n{errors}\nCorrígelos y devuelve el HTML completo de nuevo.",
+   "chatEnhancePrompt": "Mejorar mensaje",
+   "chatEnhancePromptFailed": "No se pudo mejorar el mensaje. Inténtalo de nuevo.",
+-  "chatEnhancePromptTimeout": "Se agotó el tiempo para mejorar el mensaje. Inténtalo de nuevo."
++  "chatEnhancePromptTimeout": "Se agotó el tiempo para mejorar el mensaje. Inténtalo de nuevo.",
++  "chatReplyVersionTree": "Árbol de versiones de respuesta",
++  "chatReplyVersionCompare": "Comparar versiones de respuesta",
++  "chatReplyVersionUnavailable": "Contenido de la conversación no disponible",
++  "chatReplyVersionTruncated": "El contenido es demasiado largo y se ha truncado"
+ }
+diff --git a/app/lib/l10n/parts/chat_ja.arb b/app/lib/l10n/parts/chat_ja.arb
+index ac3065d..e42bab0 100644
+--- a/app/lib/l10n/parts/chat_ja.arb
++++ b/app/lib/l10n/parts/chat_ja.arb
+@@ -450,5 +450,9 @@
+   "chatHtmlFixMessage": "ウェブページ「{title}」の実行中にエラーが発生しました：\n{errors}\n修正した完全なHTMLをもう一度出力してください。",
+   "chatEnhancePrompt": "プロンプトを強化",
+   "chatEnhancePromptFailed": "プロンプトの強化に失敗しました。もう一度お試しください。",
+-  "chatEnhancePromptTimeout": "プロンプトの強化がタイムアウトしました。もう一度お試しください。"
++  "chatEnhancePromptTimeout": "プロンプトの強化がタイムアウトしました。もう一度お試しください。",
++  "chatReplyVersionTree": "回答バージョンツリー",
++  "chatReplyVersionCompare": "2つの回答を比較",
++  "chatReplyVersionUnavailable": "会話の内容を利用できません",
++  "chatReplyVersionTruncated": "内容が長いため、途中で切り詰めて表示しています"
+ }
+diff --git a/app/lib/l10n/parts/chat_ko.arb b/app/lib/l10n/parts/chat_ko.arb
+index 20bf12f..37e1101 100644
+--- a/app/lib/l10n/parts/chat_ko.arb
++++ b/app/lib/l10n/parts/chat_ko.arb
+@@ -450,5 +450,9 @@
+   "chatHtmlFixMessage": "웹페이지 '{title}' 실행 중 오류가 발생했어요:\n{errors}\n오류를 수정한 뒤 전체 HTML을 다시 보내 주세요.",
+   "chatEnhancePrompt": "프롬프트 강화",
+   "chatEnhancePromptFailed": "프롬프트 강화에 실패했어요. 다시 시도하세요.",
+-  "chatEnhancePromptTimeout": "프롬프트 강화 시간이 초과됐어요. 다시 시도하세요."
++  "chatEnhancePromptTimeout": "프롬프트 강화 시간이 초과됐어요. 다시 시도하세요.",
++  "chatReplyVersionTree": "답변 버전 트리",
++  "chatReplyVersionCompare": "두 답변 비교",
++  "chatReplyVersionUnavailable": "대화 내용을 사용할 수 없어요",
++  "chatReplyVersionTruncated": "내용이 길어 잘라서 표시했어요"
+ }
+diff --git a/app/lib/l10n/parts/chat_ru.arb b/app/lib/l10n/parts/chat_ru.arb
+index 9bb5263..73c5fd6 100644
+--- a/app/lib/l10n/parts/chat_ru.arb
++++ b/app/lib/l10n/parts/chat_ru.arb
+@@ -450,5 +450,9 @@
+   "chatHtmlFixMessage": "На странице «{title}» возникли ошибки:\n{errors}\nИсправьте их и снова выдайте полный HTML.",
+   "chatEnhancePrompt": "Улучшить запрос",
+   "chatEnhancePromptFailed": "Не удалось улучшить запрос. Попробуйте ещё раз.",
+-  "chatEnhancePromptTimeout": "Время улучшения запроса истекло. Попробуйте ещё раз."
++  "chatEnhancePromptTimeout": "Время улучшения запроса истекло. Попробуйте ещё раз.",
++  "chatReplyVersionTree": "Дерево версий ответов",
++  "chatReplyVersionCompare": "Сравнить версии ответов",
++  "chatReplyVersionUnavailable": "Содержимое беседы недоступно",
++  "chatReplyVersionTruncated": "Содержимое слишком длинное и было обрезано"
+ }
+diff --git a/app/lib/l10n/parts/chat_zh.arb b/app/lib/l10n/parts/chat_zh.arb
+index 4deb833..26bfde1 100644
+--- a/app/lib/l10n/parts/chat_zh.arb
++++ b/app/lib/l10n/parts/chat_zh.arb
+@@ -580,6 +580,10 @@
+   "chatRegenerate": "重新回答",
+   "chatPreviousReplyVersion": "上一版回答",
+   "chatNextReplyVersion": "下一版回答",
++  "chatReplyVersionTree": "回答版本树",
++  "chatReplyVersionCompare": "对比两版回答",
++  "chatReplyVersionUnavailable": "会话内容不可用",
++  "chatReplyVersionTruncated": "内容过长，已截断显示",
+   "chatBranchFromHere": "从这里分叉",
+   "chatEditAndResend": "编辑后重发",
+   "chatRegenerateHint": "保留原回答，在同一对话里切换版本",
+diff --git a/app/lib/state/reply_diff.dart b/app/lib/state/reply_diff.dart
+new file mode 100644
+index 0000000..fc8ec34
+--- /dev/null
++++ b/app/lib/state/reply_diff.dart
+@@ -0,0 +1,47 @@
++enum ReplyDiffOp { equal, insert, delete }
++
++class ReplyDiffLine {
++  const ReplyDiffLine({required this.op, required this.text});
++
++  final ReplyDiffOp op;
++  final String text;
++}
++
++/// Line diff using LCS. Lines are split on '\n' without trimming, so a trailing
++/// newline keeps its final empty line and identical input is all `equal`.
++List<ReplyDiffLine> diffReplyLines(String a, String b) {
++  final left = a.split('\n');
++  final right = b.split('\n');
++  final n = left.length;
++  final m = right.length;
++  final lcs = List.generate(n + 1, (_) => List<int>.filled(m + 1, 0));
++  for (var i = n - 1; i >= 0; i--) {
++    for (var j = m - 1; j >= 0; j--) {
++      lcs[i][j] = left[i] == right[j]
++          ? lcs[i + 1][j + 1] + 1
++          : (lcs[i + 1][j] >= lcs[i][j + 1] ? lcs[i + 1][j] : lcs[i][j + 1]);
++    }
++  }
++
++  final result = <ReplyDiffLine>[];
++  var i = 0;
++  var j = 0;
++  while (i < n && j < m) {
++    if (left[i] == right[j]) {
++      result.add(ReplyDiffLine(op: ReplyDiffOp.equal, text: left[i]));
++      i++;
++      j++;
++    } else if (lcs[i + 1][j] >= lcs[i][j + 1]) {
++      result.add(ReplyDiffLine(op: ReplyDiffOp.delete, text: left[i++]));
++    } else {
++      result.add(ReplyDiffLine(op: ReplyDiffOp.insert, text: right[j++]));
++    }
++  }
++  while (i < n) {
++    result.add(ReplyDiffLine(op: ReplyDiffOp.delete, text: left[i++]));
++  }
++  while (j < m) {
++    result.add(ReplyDiffLine(op: ReplyDiffOp.insert, text: right[j++]));
++  }
++  return result;
++}
+diff --git a/app/lib/state/reply_version_text.dart b/app/lib/state/reply_version_text.dart
+new file mode 100644
+index 0000000..f077869
+--- /dev/null
++++ b/app/lib/state/reply_version_text.dart
+@@ -0,0 +1,73 @@
++import 'package:dsh_client/dsh_client.dart';
++
++import 'reply_versions_state.dart';
++
++/// The human prompt and its reply for one version, read from the Host log.
++class ReplyVersionText {
++  const ReplyVersionText({required this.prompt, required this.reply, required this.truncated});
++
++  final String prompt;
++  final String reply;
++  final bool truncated;
++}
++
++/// Reads one version's transcript. Null means the version's content is not
++/// available (removed session, unbound fork, or incomplete turn).
++abstract interface class ReplyVersionTranscriptSource {
++  Future<ReplyVersionText?> read(ReplyVersion version, {int? throughSeq, int maxChars = 20000});
++}
++
++class HostReplyVersionTranscriptSource implements ReplyVersionTranscriptSource {
++  HostReplyVersionTranscriptSource(this.client);
++
++  final DshClient client;
++
++  @override
++  Future<ReplyVersionText?> read(ReplyVersion version, {int? throughSeq, int maxChars = 20000}) async {
++    // An unbound fork child has no durable prompt yet.
++    if (version.promptSeq <= 0) return null;
++    final page = await client.history(
++      version.sessionId,
++      throughSeq: throughSeq ?? (1 << 30),
++      maxMessages: 500,
++    );
++    SessionLogEvent? prompt;
++    SessionLogEvent? reply;
++    for (final event in page.events) {
++      if (event.type == 'user/message' && event.seq == version.promptSeq) {
++        prompt ??= event;
++      } else if (event.type == 'assistant/message' &&
++          event.seq > version.promptSeq &&
++          (reply == null || event.seq < reply.seq)) {
++        reply = event;
++      }
++    }
++    if (prompt == null || reply == null) return null;
++    final promptText = _text(prompt);
++    final replyText = _text(reply);
++    final promptCut = promptText.length > maxChars;
++    final replyCut = replyText.length > maxChars;
++    return ReplyVersionText(
++      prompt: promptCut ? promptText.substring(0, maxChars) : promptText,
++      reply: replyCut ? replyText.substring(0, maxChars) : replyText,
++      truncated: promptCut || replyCut,
++    );
++  }
++
++  /// `user/message` keeps the message in `data`; `assistant/message` nests it
++  /// under `data['message']`.
++  static String _text(SessionLogEvent event) {
++    final nested = event.data['message'];
++    final message = nested is Map ? nested : event.data;
++    final content = message['content'];
++    if (content is! List) return '';
++    final buffer = StringBuffer();
++    for (final block in content) {
++      if (block is Map && block['type'] == 'text') {
++        final text = block['text'];
++        if (text is String) buffer.write(text);
++      }
++    }
++    return buffer.toString();
++  }
++}
+diff --git a/app/lib/state/reply_version_tree.dart b/app/lib/state/reply_version_tree.dart
+new file mode 100644
+index 0000000..a4f34a0
+--- /dev/null
++++ b/app/lib/state/reply_version_tree.dart
+@@ -0,0 +1,39 @@
++import 'reply_versions_state.dart';
++
++/// A reply version node. Unavailable sessions stay in the tree as unreadable
++/// nodes so existing children remain reachable.
++class ReplyVersionNode {
++  const ReplyVersionNode({required this.version, required this.children, required this.readable});
++
++  final ReplyVersion version;
++  final List<ReplyVersionNode> children;
++  final bool readable;
++}
++
++/// Builds the fork tree rooted at [rootSessionId]. When [availableSessionIds]
++/// is given, sessions outside it are marked unreadable but kept with their
++/// children; null means the caller has no inventory and all are readable.
++ReplyVersionNode buildReplyVersionTree(
++  ReplyVersionsState state, {
++  required String rootSessionId,
++  Set<String>? availableSessionIds,
++}) {
++  final children = state.childrenOf(rootSessionId);
++  final rootParent = children.isEmpty ? null : state.parentOf(children.first.sessionId);
++  final rootVersion = rootParent != null && rootParent.sessionId == rootSessionId
++      ? rootParent
++      : (sessionId: rootSessionId, promptSeq: 0);
++
++  ReplyVersionNode build(ReplyVersion version, Set<String> seen) {
++    final readable = availableSessionIds == null || availableSessionIds.contains(version.sessionId);
++    final childNodes = <ReplyVersionNode>[];
++    if (seen.add(version.sessionId)) {
++      for (final child in state.childrenOf(version.sessionId)) {
++        childNodes.add(build(child, seen));
++      }
++    }
++    return ReplyVersionNode(version: version, children: List.unmodifiable(childNodes), readable: readable);
++  }
++
++  return build(rootVersion, <String>{});
++}
+diff --git a/app/lib/state/reply_versions_state.dart b/app/lib/state/reply_versions_state.dart
+index 99d8d40..a7e65b7 100644
+--- a/app/lib/state/reply_versions_state.dart
++++ b/app/lib/state/reply_versions_state.dart
+@@ -31,6 +31,8 @@ class _ReplyFork {
+ class ReplyVersionsState {
+   ReplyVersionsState._(this.host, this._forks, this._recent);
+ 
++  factory ReplyVersionsState.fromJson(HostRef host, Object? raw) => _fromJson(host, raw);
++
+   final HostRef host;
+   final Map<String, _ReplyFork> _forks;
+   final List<String> _recent; // Least to most recently selected.
+@@ -132,6 +134,23 @@ class ReplyVersionsState {
+   /// Stable identity of a reply-version group, not an action target.
+   String drawerGroupId(String sessionId) => _roots[sessionId] ?? sessionId;
+ 
++  /// Root session of each reply-version group, in first-fork order.
++  List<String> get rootSessionIds => _roots.values.toSet().toList();
++
++  /// Direct fork children of [sessionId], in creation order. A fork whose
++  /// child prompt has not been bound yet is kept with promptSeq 0.
++  List<ReplyVersion> childrenOf(String sessionId) => [
++    for (final fork in _forks.values)
++      if (fork.parent.sessionId == sessionId)
++        (sessionId: fork.childSessionId, promptSeq: fork.childPromptSeq ?? 0),
++  ];
++
++  /// The parent version that a fork replaced, or null for a non-child session.
++  ReplyVersion? parentOf(String childSessionId) => _forks[childSessionId]?.parent;
++
++  /// Root session of [sessionId]'s fork group, or [sessionId] itself.
++  String rootOf(String sessionId) => _roots[sessionId] ?? sessionId;
++
+   /// Known real session ids in this drawer group (or just [sessionId] for an
+   /// ordinary conversation). The host inventory determines availability.
+   Set<String> sessionIdsFor(String sessionId) {
+diff --git a/app/lib/ui/chat/chat_list.dart b/app/lib/ui/chat/chat_list.dart
+index 5443ec2..a4fef29 100644
+--- a/app/lib/ui/chat/chat_list.dart
++++ b/app/lib/ui/chat/chat_list.dart
+@@ -55,6 +55,7 @@ import 'composer_toast.dart';
+ import 'dsh_ui/dsh_ui.dart';
+ import 'model_sheet.dart' show shortModelName;
+ import 'render/markdown_image.dart';
++import 'reply_version_tree_page.dart';
+ import 'trajectory_sheet.dart';
+ import 'turn_summary.dart' show forgetToolSummaries;
+ import 'widgets/approval_card.dart';
+@@ -1886,6 +1887,16 @@ class _VersionNavigation extends ConsumerWidget {
+         arrow(index - 1, AppIcons.keyLeft, appL10n.chatPreviousReplyVersion),
+         Text('${index + 1}/${versions.length}', style: Theme.of(context).textTheme.labelMedium?.copyWith(color: muted)),
+         arrow(index + 1, AppIcons.keyRight, appL10n.chatNextReplyVersion),
++        IconButton(
++          tooltip: appL10n.chatReplyVersionTree,
++          style: style,
++          onPressed: () => Navigator.of(context).push(
++            MaterialPageRoute<void>(
++              builder: (_) => ReplyVersionTreePage(sessionId, anchor.promptSeq),
++            ),
++          ),
++          icon: const Icon(AppIcons.timeline),
++        ),
+       ],
+     );
+   }
+diff --git a/app/lib/ui/chat/reply_version_tree_page.dart b/app/lib/ui/chat/reply_version_tree_page.dart
+new file mode 100644
+index 0000000..2ac7bb5
+--- /dev/null
++++ b/app/lib/ui/chat/reply_version_tree_page.dart
+@@ -0,0 +1,257 @@
++import 'dart:async';
++
++import 'package:flutter/material.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++
++import '../../l10n/l10n.dart';
++import '../../state/connection_state.dart';
++import '../../state/reply_diff.dart';
++import '../../state/reply_version_text.dart';
++import '../../state/reply_version_tree.dart';
++import '../../state/reply_versions_state.dart';
++import '../theme/app_icons.dart';
++
++/// LCS diff is O(n*m); the reader caps characters, this caps lines before
++/// diffing so a pasted wall of short lines cannot lock the UI.
++const _maxDiffLines = 2000;
++
++/// Fork tree for one reply turn: pick two versions to read and compare their
++/// replies side by side.
++class ReplyVersionTreePage extends ConsumerStatefulWidget {
++  const ReplyVersionTreePage(this.sessionId, this.promptSeq, {super.key, this.state, this.source});
++
++  final String sessionId;
++  final int promptSeq;
++
++  /// Tests inject the state and source; the app resolves them from providers.
++  final ReplyVersionsState? state;
++  final ReplyVersionTranscriptSource? source;
++
++  @override
++  ConsumerState<ReplyVersionTreePage> createState() => _ReplyVersionTreePageState();
++}
++
++class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
++  final _selected = <ReplyVersion>[];
++  List<ReplyDiffLine> _diff = const [];
++  bool _loading = false;
++  bool _unavailable = false;
++  bool _truncated = false;
++  int _request = 0;
++
++  ReplyVersionsState? _currentState() => widget.state ?? ref.read(replyVersionsProvider).value;
++
++  ReplyVersionTranscriptSource? _source() {
++    if (widget.source case final source?) return source;
++    final client = ref.read(activeConnectionProvider).value?.client;
++    return client == null ? null : HostReplyVersionTranscriptSource(client);
++  }
++
++  void _toggle(ReplyVersion version) {
++    final next = [..._selected];
++    if (next.contains(version)) {
++      next.remove(version);
++    } else if (next.length < 2) {
++      next.add(version);
++    } else {
++      next
++        ..clear()
++        ..add(version);
++    }
++    ++_request;
++    setState(() {
++      _selected
++        ..clear()
++        ..addAll(next);
++      _diff = const [];
++      _loading = false;
++      _unavailable = false;
++      _truncated = false;
++    });
++    if (_selected.length == 2) unawaited(_compare());
++  }
++
++  Future<void> _compare() async {
++    final selected = List<ReplyVersion>.of(_selected);
++    if (selected.length != 2) return;
++    final request = ++_request;
++    setState(() {
++      _loading = true;
++      _unavailable = false;
++      _truncated = false;
++      _diff = const [];
++    });
++    final state = _currentState();
++    final source = _source();
++    Future<ReplyVersionText?> load(ReplyVersion version) async {
++      if (state == null || source == null) return null;
++      if (version.promptSeq <= 0 || state.needsPrompt(version.sessionId)) return null;
++      return source.read(version);
++    }
++
++    ReplyVersionText? left;
++    ReplyVersionText? right;
++    try {
++      left = await load(selected[0]);
++      right = await load(selected[1]);
++    } catch (_) {
++      left = null;
++      right = null;
++    }
++    if (!mounted || request != _request) return;
++    if (left == null || right == null) {
++      setState(() {
++        _loading = false;
++        _unavailable = true;
++      });
++      return;
++    }
++    final (oldText, oldCut) = _capLines(left.reply);
++    final (newText, newCut) = _capLines(right.reply);
++    final diff = diffReplyLines(oldText, newText);
++    if (!mounted || request != _request) return;
++    setState(() {
++      _loading = false;
++      _truncated = left.truncated || right.truncated || oldCut || newCut;
++      _diff = diff;
++    });
++  }
++
++  (String, bool) _capLines(String text) {
++    final lines = text.split('\n');
++    if (lines.length <= _maxDiffLines) return (text, false);
++    return (lines.take(_maxDiffLines).join('\n'), true);
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l10n = context.l10n;
++    final state = widget.state ?? ref.watch(replyVersionsProvider).value;
++    return Scaffold(
++      appBar: AppBar(title: Text(l10n.chatReplyVersionTree)),
++      body: state == null
++          ? const SizedBox.shrink()
++          : SingleChildScrollView(
++              padding: const EdgeInsets.symmetric(vertical: 8),
++              child: Column(
++                crossAxisAlignment: CrossAxisAlignment.stretch,
++                children: [
++                  _node(
++                    context,
++                    state,
++                    buildReplyVersionTree(state, rootSessionId: state.rootOf(widget.sessionId)),
++                    0,
++                  ),
++                  const Divider(height: 1),
++                  if (_loading)
++                    const Padding(
++                      padding: EdgeInsets.all(24),
++                      child: Center(child: CircularProgressIndicator()),
++                    ),
++                  if (_unavailable)
++                    Padding(
++                      padding: const EdgeInsets.all(16),
++                      child: Text(l10n.chatReplyVersionUnavailable, textAlign: TextAlign.center),
++                    ),
++                  if (_truncated)
++                    Padding(
++                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
++                      child: Text(
++                        l10n.chatReplyVersionTruncated,
++                        style: Theme.of(context).textTheme.labelMedium,
++                      ),
++                    ),
++                  if (_diff.isNotEmpty) ..._diffRows(context),
++                ],
++              ),
++            ),
++    );
++  }
++
++  Widget _node(BuildContext context, ReplyVersionsState state, ReplyVersionNode node, int depth) {
++    final index = _selected.indexOf(node.version);
++    final readable = node.readable &&
++        node.version.promptSeq > 0 &&
++        !state.needsPrompt(node.version.sessionId);
++    final theme = Theme.of(context);
++    return Column(
++      crossAxisAlignment: CrossAxisAlignment.start,
++      children: [
++        InkWell(
++          onTap: () => _toggle(node.version),
++          child: Padding(
++            padding: EdgeInsets.fromLTRB(16.0 + depth * 20, 10, 16, 10),
++            child: Row(
++              children: [
++                Icon(
++                  index >= 0 ? AppIcons.radioOn : AppIcons.radioOff,
++                  size: 18,
++                  color: readable ? theme.colorScheme.primary : theme.colorScheme.outline,
++                ),
++                const SizedBox(width: 10),
++                Expanded(
++                  child: Text(
++                    node.version.sessionId,
++                    style: theme.textTheme.bodyMedium?.copyWith(
++                      color: readable ? null : theme.colorScheme.outline,
++                    ),
++                  ),
++                ),
++                Text(
++                  '#${node.version.promptSeq}',
++                  style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.outline),
++                ),
++              ],
++            ),
++          ),
++        ),
++        for (final child in node.children) _node(context, state, child, depth + 1),
++      ],
++    );
++  }
++
++  List<Widget> _diffRows(BuildContext context) {
++    final scheme = Theme.of(context).colorScheme;
++    final lineStyle = TextStyle(fontFamily: 'monospace', fontSize: 12.5, color: scheme.onSurface);
++    final rows = <Widget>[
++      Padding(
++        padding: const EdgeInsets.fromLTRB(16, 12, 16, 6),
++        child: Text(context.l10n.chatReplyVersionCompare, style: Theme.of(context).textTheme.titleSmall),
++      ),
++    ];
++    for (final line in _diff) {
++      final left = line.op == ReplyDiffOp.insert
++          ? ''
++          : line.op == ReplyDiffOp.delete
++          ? '- ${line.text}'
++          : '  ${line.text}';
++      final right = line.op == ReplyDiffOp.delete
++          ? ''
++          : line.op == ReplyDiffOp.insert
++          ? '+ ${line.text}'
++          : '  ${line.text}';
++      rows.add(
++        Row(
++          crossAxisAlignment: CrossAxisAlignment.start,
++          children: [
++            Expanded(
++              child: Container(
++                color: line.op == ReplyDiffOp.delete ? scheme.errorContainer.withValues(alpha: 0.45) : null,
++                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
++                child: Text(left, style: lineStyle),
++              ),
++            ),
++            Expanded(
++              child: Container(
++                color: line.op == ReplyDiffOp.insert ? scheme.primaryContainer.withValues(alpha: 0.6) : null,
++                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
++                child: Text(right, style: lineStyle),
++              ),
++            ),
++          ],
++        ),
++      );
++    }
++    return rows;
++  }
++}
+diff --git a/app/test/chat/reply_version_tree_test.dart b/app/test/chat/reply_version_tree_test.dart
+new file mode 100644
+index 0000000..728e625
+--- /dev/null
++++ b/app/test/chat/reply_version_tree_test.dart
+@@ -0,0 +1,255 @@
++import 'package:dsh_app/l10n/l10n.dart';
++import 'package:dsh_app/state/hosts_state.dart';
++import 'package:dsh_app/state/reply_version_text.dart';
++import 'package:dsh_app/state/reply_versions_state.dart';
++import 'package:dsh_app/ui/chat/reply_version_tree_page.dart';
++import 'package:dsh_client/dsh_client.dart';
++import 'package:flutter/material.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++class _FakeSource implements ReplyVersionTranscriptSource {
++  _FakeSource(this.texts);
++
++  final Map<ReplyVersion, ReplyVersionText> texts;
++  final calls = <ReplyVersion>[];
++
++  @override
++  Future<ReplyVersionText?> read(ReplyVersion version, {int? throughSeq, int maxChars = 20000}) async {
++    calls.add(version);
++    return texts[version];
++  }
++}
++
++class _HistoryClient extends DshClient {
++  _HistoryClient(this.page) : super(DshConnection(Uri.parse('http://127.0.0.1:9')));
++
++  final HistoryPage page;
++  int calls = 0;
++  String? askedSession;
++  int? askedThroughSeq;
++  int? askedMaxMessages;
++
++  @override
++  Future<HistoryPage> history(
++    String sessionId, {
++    required int throughSeq,
++    int? beforeSeq,
++    int? maxMessages,
++    TurnWindow? turnWindow,
++  }) async {
++    calls++;
++    askedSession = sessionId;
++    askedThroughSeq = throughSeq;
++    askedMaxMessages = maxMessages;
++    return page;
++  }
++}
++
++SessionLogEvent _event(int seq, String type, Map<String, Object?> data) => SessionLogEvent.fromJson({
++  'seq': seq,
++  'time': 1760000000000 + seq,
++  'type': type,
++  'data': data,
++});
++
++Map<String, Object?> _userData(String text) => {
++  'id': 'u',
++  'role': 'user',
++  'content': [
++    {'type': 'text', 'text': text},
++  ],
++  'source': {'kind': 'user'},
++};
++
++Map<String, Object?> _assistantData(List<Map<String, Object?>> content) => {
++  'turn': 1,
++  'step': 1,
++  'message': {
++    'id': 'm',
++    'role': 'assistant',
++    'content': content,
++    'source': {'kind': 'model'},
++  },
++};
++
++ReplyVersionsState _state({int? childSeq = 20}) => ReplyVersionsState.fromJson(HostRef.local, {
++  'forks': [
++    {
++      'parentSessionId': 'root',
++      'parentPromptSeq': 10,
++      'childSessionId': 'child',
++      if (childSeq != null) 'childPromptSeq': childSeq,
++    },
++  ],
++  'recent': ['child'],
++});
++
++Future<void> _pump(WidgetTester tester, ReplyVersionsState state, ReplyVersionTranscriptSource source) async {
++  await tester.pumpWidget(
++    ProviderScope(
++      child: MaterialApp(home: ReplyVersionTreePage('root', 10, state: state, source: source)),
++    ),
++  );
++  await tester.pumpAndSettle();
++}
++
++Future<void> _pick(WidgetTester tester, String first, String second) async {
++  await tester.tap(find.text(first));
++  await tester.pump();
++  await tester.tap(find.text(second));
++  await tester.pumpAndSettle();
++}
++
++void main() {
++  TestWidgetsFlutterBinding.ensureInitialized();
++  setUp(() => AppLocale.use(const Locale('zh', 'CN')));
++
++  test('host source reads the prompt and the next assistant text after it', () async {
++    final client = _HistoryClient(
++      HistoryPage([
++        _event(10, 'user/message', _userData('prompt')),
++        _event(11, 'assistant/message', _assistantData([
++          {'type': 'text', 'text': 'reply '},
++          {'type': 'image', 'source': 'ignored'},
++          {'type': 'text', 'text': 'text'},
++        ])),
++        _event(12, 'assistant/message', _assistantData([
++          {'type': 'text', 'text': 'later reply'},
++        ])),
++      ], false),
++    );
++    final source = HostReplyVersionTranscriptSource(client);
++
++    final result = await source.read((sessionId: 'S', promptSeq: 10));
++
++    expect(result, isNotNull);
++    expect(result!.prompt, 'prompt');
++    expect(result.reply, 'reply text');
++    expect(result.truncated, isFalse);
++    expect(client.calls, 1);
++    expect(client.askedSession, 'S');
++    expect(client.askedThroughSeq, 1 << 30);
++    expect(client.askedMaxMessages, 500);
++  });
++
++  test('host source truncates prompt and reply at maxChars', () async {
++    final client = _HistoryClient(
++      HistoryPage([
++        _event(1, 'user/message', _userData('0123456789')),
++        _event(2, 'assistant/message', _assistantData([
++          {'type': 'text', 'text': 'abcdefghij'},
++        ])),
++      ], false),
++    );
++    final source = HostReplyVersionTranscriptSource(client);
++
++    final result = await source.read((sessionId: 'S', promptSeq: 1), maxChars: 4);
++
++    expect(result, isNotNull);
++    expect(result!.prompt, '0123');
++    expect(result.reply, 'abcd');
++    expect(result.truncated, isTrue);
++  });
++
++  test('host source returns null for unbound, missing, or incomplete versions', () async {
++    final client = _HistoryClient(
++      HistoryPage([
++        _event(1, 'user/message', _userData('orphan prompt')),
++      ], false),
++    );
++    final source = HostReplyVersionTranscriptSource(client);
++
++    expect(await source.read((sessionId: 'S', promptSeq: 0)), isNull);
++    expect(client.calls, 0);
++    expect(await source.read((sessionId: 'S', promptSeq: 1)), isNull);
++    expect(await source.read((sessionId: 'S', promptSeq: 2)), isNull);
++  });
++
++  testWidgets('tapping two nodes shows side-by-side insert and delete rows', (tester) async {
++    final source = _FakeSource({
++      (sessionId: 'root', promptSeq: 10): const ReplyVersionText(
++        prompt: 'question',
++        reply: 'same line\nold only',
++        truncated: false,
++      ),
++      (sessionId: 'child', promptSeq: 20): const ReplyVersionText(
++        prompt: 'question',
++        reply: 'same line\nnew only',
++        truncated: false,
++      ),
++    });
++
++    await _pump(tester, _state(), source);
++    expect(find.text('root'), findsOneWidget);
++    expect(find.text('child'), findsOneWidget);
++
++    await _pick(tester, 'root', 'child');
++
++    expect(find.text('  same line'), findsNWidgets(2));
++    expect(find.text('- old only'), findsOneWidget);
++    expect(find.text('+ new only'), findsOneWidget);
++    expect(find.text('会话内容不可用'), findsNothing);
++  });
++
++  testWidgets('missing transcript shows unavailable and keeps the tree nodes', (tester) async {
++    final source = _FakeSource({
++      (sessionId: 'root', promptSeq: 10): const ReplyVersionText(
++        prompt: 'question',
++        reply: 'old reply',
++        truncated: false,
++      ),
++    });
++
++    await _pump(tester, _state(), source);
++    await _pick(tester, 'root', 'child');
++
++    expect(find.text('会话内容不可用'), findsOneWidget);
++    expect(find.text('root'), findsOneWidget);
++    expect(find.text('child'), findsOneWidget);
++    expect(find.text('+ old reply'), findsNothing);
++  });
++
++  testWidgets('an unbound fork child is unavailable without reading its transcript', (tester) async {
++    final source = _FakeSource({
++      (sessionId: 'root', promptSeq: 10): const ReplyVersionText(
++        prompt: 'question',
++        reply: 'old reply',
++        truncated: false,
++      ),
++      (sessionId: 'child', promptSeq: 0): const ReplyVersionText(
++        prompt: 'should not be read',
++        reply: 'new reply',
++        truncated: false,
++      ),
++    });
++
++    await _pump(tester, _state(childSeq: null), source);
++    await _pick(tester, 'root', 'child');
++
++    expect(find.text('会话内容不可用'), findsOneWidget);
++    expect(source.calls.where((version) => version.sessionId == 'child'), isEmpty);
++  });
++
++  testWidgets('a truncated transcript is marked in the diff view', (tester) async {
++    final source = _FakeSource({
++      (sessionId: 'root', promptSeq: 10): const ReplyVersionText(
++        prompt: 'question',
++        reply: 'old reply',
++        truncated: true,
++      ),
++      (sessionId: 'child', promptSeq: 20): const ReplyVersionText(
++        prompt: 'question',
++        reply: 'new reply',
++        truncated: false,
++      ),
++    });
++
++    await _pump(tester, _state(), source);
++    await _pick(tester, 'root', 'child');
++
++    expect(find.text('内容过长，已截断显示'), findsOneWidget);
++    expect(find.text('- old reply'), findsOneWidget);
++    expect(find.text('+ new reply'), findsOneWidget);
++  });
++}
+diff --git a/app/test/state/reply_diff_test.dart b/app/test/state/reply_diff_test.dart
+new file mode 100644
+index 0000000..3f4cbf2
+--- /dev/null
++++ b/app/test/state/reply_diff_test.dart
+@@ -0,0 +1,52 @@
++import 'package:dsh_app/state/reply_diff.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++void main() {
++  List<ReplyDiffOp> ops(String a, String b) => diffReplyLines(a, b).map((e) => e.op).toList();
++
++  test('line diff reports equal, insert and delete', () {
++    expect(ops('a\nb', 'a\nc\nb'), [ReplyDiffOp.equal, ReplyDiffOp.insert, ReplyDiffOp.equal]);
++  });
++
++  test('identical text is all equal', () {
++    final lines = diffReplyLines('a\nb', 'a\nb');
++    expect(lines.map((e) => e.op), [ReplyDiffOp.equal, ReplyDiffOp.equal]);
++    expect(lines.map((e) => e.text), ['a', 'b']);
++  });
++
++  test('replacement deletes then inserts', () {
++    final lines = diffReplyLines('a\nold', 'a\nnew');
++    expect(lines.map((e) => e.op), [ReplyDiffOp.equal, ReplyDiffOp.delete, ReplyDiffOp.insert]);
++    expect(lines.map((e) => e.text), ['a', 'old', 'new']);
++  });
++
++  test('deleted lines are reported in order', () {
++    final lines = diffReplyLines('a\nb\nc', 'a\nc');
++    expect(lines.map((e) => (e.op, e.text)), [
++      (ReplyDiffOp.equal, 'a'),
++      (ReplyDiffOp.delete, 'b'),
++      (ReplyDiffOp.equal, 'c'),
++    ]);
++  });
++
++  test('a trailing newline keeps its empty final line', () {
++    final lines = diffReplyLines('a\n', 'a');
++    expect(lines.map((e) => (e.op, e.text)), [
++      (ReplyDiffOp.equal, 'a'),
++      (ReplyDiffOp.delete, ''),
++    ]);
++    final same = diffReplyLines('a\n', 'a\n');
++    expect(same.map((e) => (e.op, e.text)), [
++      (ReplyDiffOp.equal, 'a'),
++      (ReplyDiffOp.equal, ''),
++    ]);
++  });
++
++  test('empty text keeps one empty line', () {
++    expect(diffReplyLines('', '').map((e) => (e.op, e.text)), [(ReplyDiffOp.equal, '')]);
++    expect(diffReplyLines('', 'a').map((e) => (e.op, e.text)), [
++      (ReplyDiffOp.delete, ''),
++      (ReplyDiffOp.insert, 'a'),
++    ]);
++  });
++}
+diff --git a/app/test/state/reply_version_tree_test.dart b/app/test/state/reply_version_tree_test.dart
+new file mode 100644
+index 0000000..e8f0f25
+--- /dev/null
++++ b/app/test/state/reply_version_tree_test.dart
+@@ -0,0 +1,73 @@
++import 'package:dsh_app/state/hosts_state.dart';
++import 'package:dsh_app/state/reply_version_tree.dart';
++import 'package:dsh_app/state/reply_versions_state.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++void main() {
++  ReplyVersionsState stateWith(List<Map<String, Object?>> forks) =>
++      ReplyVersionsState.fromJson(HostRef.local, {'forks': forks});
++
++  Map<String, Object?> fork(String parent, int parentSeq, String child, {int? childSeq}) => {
++    'parentSessionId': parent,
++    'parentPromptSeq': parentSeq,
++    'childSessionId': child,
++    'childPromptSeq': ?childSeq,
++  };
++
++  test('tree keeps multi-level forks and marks unavailable leaves', () {
++    final state = ReplyVersionsState.fromJson(HostRef.local, {
++      'forks': [
++        {'parentSessionId': 'root', 'parentPromptSeq': 1, 'childSessionId': 'child', 'childPromptSeq': 2},
++        {'parentSessionId': 'child', 'parentPromptSeq': 2, 'childSessionId': 'leaf', 'childPromptSeq': 3},
++      ],
++    });
++    final tree = buildReplyVersionTree(state, rootSessionId: 'root', availableSessionIds: {'root', 'child'});
++    expect(tree.children.single.children.single.readable, isFalse);
++    expect(tree.children.single.children.single.version, (sessionId: 'leaf', promptSeq: 3));
++  });
++
++  test('fromJson exposes unique roots and ordered children', () {
++    final state = stateWith([
++      fork('root', 1, 'childA', childSeq: 2),
++      fork('root', 3, 'childB', childSeq: 4),
++      fork('childA', 2, 'leafA', childSeq: 5),
++      fork('other', 1, 'otherChild', childSeq: 2),
++    ]);
++    expect(state.rootSessionIds, ['root', 'other']);
++    expect(state.childrenOf('root'), [(sessionId: 'childA', promptSeq: 2), (sessionId: 'childB', promptSeq: 4)]);
++    expect(state.childrenOf('childA'), [(sessionId: 'leafA', promptSeq: 5)]);
++    expect(state.childrenOf('missing'), isEmpty);
++    expect(state.rootOf('leafA'), 'root');
++    expect(state.rootOf('plain'), 'plain');
++    expect(state.parentOf('childA'), (sessionId: 'root', promptSeq: 1));
++    expect(state.parentOf('root'), isNull);
++  });
++
++  test('tree root uses the first fork parent and keeps unbound children', () {
++    final state = stateWith([
++      fork('root', 7, 'pending'),
++      fork('root', 9, 'child', childSeq: 10),
++      fork('child', 10, 'leaf', childSeq: 11),
++    ]);
++    final tree = buildReplyVersionTree(state, rootSessionId: 'root', availableSessionIds: {'root', 'child'});
++    expect(tree.version, (sessionId: 'root', promptSeq: 7));
++    expect(tree.readable, isTrue);
++    expect(tree.children.map((node) => node.version), [
++      (sessionId: 'pending', promptSeq: 0),
++      (sessionId: 'child', promptSeq: 10),
++    ]);
++    expect(tree.children.first.children, isEmpty);
++    expect(tree.children.last.children.single.readable, isFalse);
++  });
++
++  test('null availability treats every node as readable', () {
++    final state = stateWith([
++      fork('root', 1, 'child', childSeq: 2),
++      fork('child', 2, 'leaf', childSeq: 3),
++    ]);
++    final tree = buildReplyVersionTree(state, rootSessionId: 'root');
++    expect(tree.readable, isTrue);
++    expect(tree.children.single.readable, isTrue);
++    expect(tree.children.single.children.single.readable, isTrue);
++  });
++}

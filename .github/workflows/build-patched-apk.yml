@@ -30,8 +30,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.2.0-r25
-  RELEASE_TITLE: 'DSH Go 2.2.0-r25 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 模型/技能管理 + Agent 卸载清理 + 归档会话强制删除 + 存储空间清理（含 Root / 无 Root 双包）'
+  RELEASE_TAG: v2.2.0-r26
+  RELEASE_TITLE: 'DSH Go 2.2.0-r26 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 模型/技能管理 + Agent 卸载清理 + 归档会话强制删除 + 存储空间清理 + 用量与费用 + 回答版本树 + 操作审计 + 存储管理（含 Root / 无 Root 双包）'
 
 jobs:
   apk:
@@ -46,13 +46,13 @@ jobs:
         include:
           # RootAccessGate unlocked for the root variant (0003).
           - variant: root
-            apk_name: dsh-go-2.2.0-arm64-r25-root.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch'
+            apk_name: dsh-go-2.2.0-arm64-r26-root.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.2.0-arm64-r25-noroot.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch'
+            apk_name: dsh-go-2.2.0-arm64-r26-noroot.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch'
             l10n: 'true'
     steps:
       # persist-credentials stays on: the last step pushes the merged SHA256SUMS
@@ -171,7 +171,7 @@ jobs:
           # A patch that adds a string but forgets its ARB change compiles locally
           # only by accident of a stale gen/ tree; catch it here with the getter
           # the UI actually calls.
-          for key in viewModelVendorGroup viewModelSearchHint chatEnhancePrompt shellForceDelete storageCleanupTitle; do
+          for key in viewModelVendorGroup viewModelSearchHint chatEnhancePrompt shellForceDelete storageCleanupTitle usageCostTitle auditTitle chatReplyVersionTree storageCleanupOverview; do
             grep -q "$key" lib/l10n/gen/app_localizations.dart \
               || { echo "::error::L10n is missing $key — does the patch carry its ARB change?" >&2; exit 1; }
           done
@@ -329,6 +329,10 @@ jobs:
           - Agent 可卸载：Agent 设置页 / 版本卡片里一键卸载本应用安装的 Claude SDK、Codex、Pi、Antigravity，并同时清空该 Agent 的聊天记录、登录凭据和 API Key
           - 归档会话强制删除：已归档对话的操作面板与删除失败提示里可「强制删除」，跳过运行状态、活动目标与定时任务检查（0012）
           - 存储空间清理：设置 › 通用 › 存储空间清理，按分类查看并清理应用缓存、临时文件、图片快照、市场目录缓存、引擎缓存与日志；对话、附件、技能、备份和设置不动（0013）
+          - 用量与费用：设置 › 通用 ›「用量与费用」按日/按月统计 Token 与估算费用（DeepSeek 官方定价），查看模型明细并筛选记录（0014）
+          - 回答版本树：同一回答的重答/编辑版本汇成版本树，可切换版本并排对比两版逐行差异（0015）
+          - 操作审计：设置 › 通用 ›「操作审计」记录权限/工具/插件操作，支持分类/结果/时间/关键词筛选与导出；仅存固定元数据，不记对话正文、工具参数或凭据（0016）
+          - 存储管理：存储空间清理升级为可勾选管理页，提供存储概览、按修改时间筛选、附件/工作区/技能/插件/备份/审计日志分组与批量清理（0017）
 
           签名固定（CN=DSH Go Patched）：本仓库 r9 及之后的版本可直接覆盖升级，不必卸载。
           与上游正式包签名不同，互装需卸载。
@@ -410,5 +414,5 @@ jobs:
             exit 0
           fi
           git add SHA256SUMS
-          git commit -m "chore: SHA256SUMS for the v2.2.0-r25 artifacts"
+          git commit -m "chore: SHA256SUMS for the v2.2.0-r26 artifacts"
           git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -14,7 +14,8 @@ bundle has been extracted into it.  The script:
   * appends insert entries to `etc/dsh-app/dsh-web.patch.yml`,
   * replaces the prebuilt bridge under `opt/dsh-go/dsh-go-bridge/lib/` with the
     patched source tree (`runtime/bridge/dsh-go-bridge/` next to the flavor),
-    and the engine's bundled deletion seam with `runtime/session-deletion/core.mjs`,
+    adding bridge files the prebuilt rootfs does not carry yet, and the engine's
+    bundled deletion seam with `runtime/session-deletion/core.mjs`,
   * bumps `runtimeVersion` (so upgraded devices re-extract this rootfs) in the
     manifest and in the rootfs `etc/dsh-app/runtime.json`,
   * rewrites the derived fields of `assets/runtime/manifest.json`.
@@ -42,7 +43,15 @@ OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
 ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r25"
+PATCH_SUFFIX = "-r26"
+# Bridge entry points that must come from the patched source tree (the agent
+# backends under lib/agents and lib/vendor/agent-backends are collected too).
+BRIDGE_ENTRY_FILES = (
+    "lib/index.js",
+    "lib/session-deletion.js",
+    "lib/usage-records.js",
+    "lib/audit.js",
+)
 # 2026-12-20T00:00:00Z; keeps the injected members deterministic.
 FIXED_MTIME = 1766188800
 SKIP_DIRS = {"test", ".git", "data", "node_modules", "__pycache__"}
@@ -115,10 +124,11 @@ def bridge_files(source):
             if not path.is_file() or path.suffix not in (".js", ".mjs"):
                 continue
             out[path.relative_to(source).as_posix()] = path.read_bytes()
-    for rel in ("lib/session-deletion.js",):
+    for rel in BRIDGE_ENTRY_FILES:
         path = source / rel
-        if path.is_file():
-            out[rel] = path.read_bytes()
+        if not path.is_file():
+            raise SystemExit("inject-plugins: missing bridge source %s" % path)
+        out[rel] = path.read_bytes()
     if not out:
         raise SystemExit("inject-plugins: no bridge files under %s" % source)
     return out
@@ -231,6 +241,7 @@ def main(argv):
     uncompressed = 0
     overlay_seen = False
     replaced = set()
+    bridge_seen = 0
     engine_replaced = False
     skipped_prefixes = tuple("%s/%s" % (TARGET_DIR, name) for name in PLUGIN_NAMES)
 
@@ -261,6 +272,7 @@ def main(argv):
                     tar_out.addfile(member, io.BytesIO(engine_deletion))
                     engine_replaced = True
                 elif member.name.startswith(BRIDGE_PREFIX + "/") and member.isfile():
+                    bridge_seen += 1
                     rel = member.name[len(BRIDGE_PREFIX) + 1:]
                     payload = bridge.get(rel)
                     if payload is None:
@@ -282,9 +294,16 @@ def main(argv):
                     counts["symlink"] += 1
             if not overlay_seen:
                 raise SystemExit("inject-plugins: %s not found in rootfs" % OVERLAY)
-            missing = sorted(set(bridge) - replaced)
-            if missing:
-                raise SystemExit("inject-plugins: rootfs is missing bridge files: %s" % ", ".join(missing[:5]))
+            if bridge_seen == 0:
+                raise SystemExit("inject-plugins: rootfs has no %s tree" % BRIDGE_PREFIX)
+            # New bridge modules (usage-records.js, audit.js) are not in the
+            # prebuilt rootfs yet: append them next to the replaced files.
+            for rel in sorted(set(bridge) - replaced):
+                payload = bridge[rel]
+                tar_out.addfile(file_info(BRIDGE_PREFIX + "/" + rel, len(payload)), io.BytesIO(payload))
+                replaced.add(rel)
+                counts["file"] += 1
+                uncompressed += len(payload)
             if not engine_replaced:
                 raise SystemExit("inject-plugins: rootfs is missing %s" % ENGINE_DELETION)
             added_counts, added_size = add_plugins(tar_out)

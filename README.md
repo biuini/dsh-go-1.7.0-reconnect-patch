@@ -1,4 +1,4 @@
-# DSH Go 2.2.0 非官方修补（断连恢复 + Root 通道 + 模型厂商分组 + 启动提速 + 预装模型/技能管理 + Agent 可卸载）
+# DSH Go 2.2.0 非官方修补（断连恢复 + Root 通道 + 模型厂商分组 + 启动提速 + 预装模型/技能管理 + Agent 可卸载 + 用量费用/回答版本树/操作审计/存储管理）
 
 本仓库对 **DSH Go 2.2.0** 做若干修补，并提供据此构建的 ARM64 APK。
 
@@ -8,8 +8,8 @@
 
 | 包 | 含补丁 | Android Shell 通道 |
 | --- | --- | --- |
-| `-root.apk` | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013` | Shizuku / 自连 ADB / KernelSU·Magisk |
-| `-noroot.apk` | `0001+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013` | 只有 Shizuku / 自连 ADB |
+| `-root.apk` | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017` | Shizuku / 自连 ADB / KernelSU·Magisk |
+| `-noroot.apk` | `0001+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017` | 只有 Shizuku / 自连 ADB |
 
 两者内容相同，只差 `0003` root 通道；动效都与上游 2.2.0 一致（120 Hz 满帧）。
 
@@ -69,8 +69,9 @@
 - `0011` **Agent 可卸载**：Agent 设置页版本卡片里加「卸载」按钮（带确认），移除本应用
   安装的 Claude SDK、Codex、Pi、Antigravity 组件，并同时清空该 Agent 的聊天记录、
   登录凭据和 API Key；聊天渠道与运行中会话一并解绑。运行时 rootfs 里的桥接由
-  `scripts/inject-plugins.py` 同步替换为打补丁后的版本（runtimeVersion 追加 `-r25`，
-  旧版升级会重新解包 runtime）。
+  `scripts/inject-plugins.py` 同步替换为打补丁后的版本，并补入新桥接文件
+  `lib/index.js`、`lib/usage-records.js`、`lib/audit.js`（保留 `lib/session-deletion.js`；
+  runtimeVersion 追加 `-r26`，旧版升级会重新解包 runtime）。
 - `0012` **归档会话强制删除**：归档对话操作面板新增「强制删除」，删除失败弹窗里也提供
   「强制删除」重试；主机只对已归档会话接受 `force: true`，跳过运行状态、活动目标、
   定时任务与校验，直接删除并清理缓存/查询/工作区索引与子代理会话（runtime
@@ -78,9 +79,20 @@
 - `0013` **存储空间清理**：设置 › 通用新增「存储空间清理」页与设置搜索项，按分类统计并
   清理应用缓存、临时文件、图片快照、市场目录/工坊导出缓存、引擎缓存与追踪日志/诊断
   快照；对话、附件、技能、备份、设置和运行环境不动。
+- `0014` **用量与费用**：设置 › 通用新增「用量与费用」页，桥接提供
+  `/dsh-go/v1/usage/records` 本地 JSONL 用量账本（只记 token 计数，不存消息正文）；
+  App 按日/按月汇总 Token 与估算费用（DeepSeek 官方定价），查看模型明细并筛选记录。
+- `0015` **回答版本树**：同一回答的重答/编辑版本汇成版本树，可在对话里切换版本、
+  并排对比两版回答的逐行差异；内容过长时截断并提示。
+- `0016` **操作审计**：设置 › 通用新增「操作审计」页，桥接记录权限、工具与插件操作
+  （本地按月 JSONL，仅固定元数据，不记对话正文、工具参数或凭据），支持按分类/结果/
+  时间/关键词筛选并导出。
+- `0017` **存储管理**：存储空间清理升级为可勾选管理页，提供存储概览（占用合计/可清理/
+  其他数据/运行环境）、按修改时间筛选、附件/工作区/技能/插件/备份/审计日志分组、
+  批量选择与确认；附件、工作区、技能、插件、备份等删除后不可恢复的项目仅手动勾选。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
-最新版本 `v2.2.0-r25`（同版双包，预装模型管理/技能管理，Agent 可卸载并清空聊天/凭据，归档会话强制删除与存储空间清理）由
+最新版本 `v2.2.0-r26`（同版双包，预装模型管理/技能管理，Agent 可卸载并清空聊天/凭据，归档会话强制删除与存储空间清理，用量与费用、回答版本树、操作审计与存储管理）由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -216,7 +228,7 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 `ubuntu-24.04`
 上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 2.2.0 APK 提取
 运行环境包并校验摘要 → Flutter 3.47.7 / JDK 17 构建 AAB → bundletool 1.18.3 转通用 APK →
-校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.2.0-r25`。
+校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.2.0-r26`。
 本地化文件由 `python3 tool/l10n_merge.py` 在构建前重新生成，root 新增文案才能编译。
 推送 `main` 上的补丁/脚本/工作流变更会自动触发，也可在 Actions 页手动触发。
 不需要自托管构建机，也不需要上游的签名密钥。
@@ -228,7 +240,22 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 > 现在仓库里**最新可用**的是 `v1.8.2-r5`（含 root）与 `v1.8.2-r6`（无 root）。
 > 两者签名各不相同，互相升级要卸载一次。
 
-### v2.2.0-r25（当前推荐，一个 Release 两个包）
+### v2.2.0-r26（当前推荐，一个 Release 两个包）
+
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.2.0-r26>
+
+| 项 | `-root` | `-noroot` |
+| --- | --- | --- |
+| 文件名 | `dsh-go-2.2.0-arm64-r26-root.apk` | `dsh-go-2.2.0-arm64-r26-noroot.apk` |
+| 含补丁 | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017` | `0001+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017` |
+| Android Shell | Shizuku / 自连 ADB / KernelSU·Magisk | 只有 Shizuku / 自连 ADB |
+| 签名 | `CN=DSH Go Patched`（SHA-256 `44:0E:F4:87…33:21:AE`） | 同左 |
+| 大小 / SHA-256 | 见该 Release 的 'SHA256SUMS'（构建后回填） | 同左 |
+
+本版新增：用量与费用、回答版本树、操作审计、存储管理。存储管理里附件/工作区/技能/
+插件/备份等删除后不可恢复的项目仅手动勾选清理。
+
+### v2.2.0-r25（上一版，一个 Release 两个包）
 
 Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.2.0-r25>
 
