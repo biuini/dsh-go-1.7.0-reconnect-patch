@@ -47,12 +47,12 @@ jobs:
           # RootAccessGate unlocked for the root variant (0003).
           - variant: root
             apk_name: dsh-go-2.2.0-arm64-r26-root.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch'
+            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
             apk_name: dsh-go-2.2.0-arm64-r26-noroot.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch'
+            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch'
             l10n: 'true'
     steps:
       # persist-credentials stays on: the last step pushes the merged SHA256SUMS
