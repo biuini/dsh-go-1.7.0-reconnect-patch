@@ -1,0 +1,70 @@
+diff --git a/app/lib/state/storage_cleanup.dart b/app/lib/state/storage_cleanup.dart
+index 4248a4d..a4b3a10 100644
+--- a/app/lib/state/storage_cleanup.dart
++++ b/app/lib/state/storage_cleanup.dart
+@@ -516,7 +516,7 @@ class StorageCleanupService {
+       }
+       if (boundary == null || dirPath == boundary) return;
+       try {
+-        if (!await dir.exists() || await dir.list().isNotEmpty) return;
++        if (!await dir.exists() || !await dir.list().isEmpty) return;
+         await dir.delete();
+       } on FileSystemException {
+         return;
+diff --git a/app/lib/ui/chat/reply_version_tree_page.dart b/app/lib/ui/chat/reply_version_tree_page.dart
+index 6aa1cbf..4536476 100644
+--- a/app/lib/ui/chat/reply_version_tree_page.dart
++++ b/app/lib/ui/chat/reply_version_tree_page.dart
+@@ -180,18 +180,20 @@ class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
+       });
+       return;
+     }
+-    final (oldPrompt, oldPromptCut) = _capLines(left.prompt);
+-    final (newPrompt, newPromptCut) = _capLines(right.prompt);
+-    final (oldReply, oldReplyCut) = _capLines(left.reply);
+-    final (newReply, newReplyCut) = _capLines(right.reply);
++    final leftText = left;
++    final rightText = right;
++    final (oldPrompt, oldPromptCut) = _capLines(leftText.prompt);
++    final (newPrompt, newPromptCut) = _capLines(rightText.prompt);
++    final (oldReply, oldReplyCut) = _capLines(leftText.reply);
++    final (newReply, newReplyCut) = _capLines(rightText.reply);
+     final promptDiff = diffReplyLines(oldPrompt, newPrompt);
+     final replyDiff = diffReplyLines(oldReply, newReply);
+     if (!mounted || request != _request) return;
+     setState(() {
+       _loading = false;
+       _truncated =
+-          left.truncated ||
+-          right.truncated ||
++          leftText.truncated ||
++          rightText.truncated ||
+           oldPromptCut ||
+           newPromptCut ||
+           oldReplyCut ||
+diff --git a/app/lib/ui/settings/audit_page.dart b/app/lib/ui/settings/audit_page.dart
+index 292a3b5..9bcf095 100644
+--- a/app/lib/ui/settings/audit_page.dart
++++ b/app/lib/ui/settings/audit_page.dart
+@@ -4,7 +4,7 @@
+ 
+ import 'dart:async';
+ 
+-import 'package:dsh_client/dsh_client.dart';
++import 'package:dsh_client/dsh_client.dart' hide SettingsSection;
+ import 'package:flutter/material.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
+diff --git a/app/lib/ui/settings/usage_cost_page.dart b/app/lib/ui/settings/usage_cost_page.dart
+index f46c25b..7d9852b 100644
+--- a/app/lib/ui/settings/usage_cost_page.dart
++++ b/app/lib/ui/settings/usage_cost_page.dart
+@@ -4,7 +4,7 @@
+ 
+ import 'dart:async';
+ 
+-import 'package:dsh_client/dsh_client.dart';
++import 'package:dsh_client/dsh_client.dart' hide SettingsSection;
+ import 'package:flutter/material.dart';
+ import 'package:flutter_riverpod/flutter_riverpod.dart';
+ 
