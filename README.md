@@ -92,7 +92,7 @@
   批量选择与确认；附件、工作区、技能、插件、备份等删除后不可恢复的项目仅手动勾选。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
-最新版本 `v2.2.0-r26`（同版双包，预装模型管理/技能管理，Agent 可卸载并清空聊天/凭据，归档会话强制删除与存储空间清理，用量与费用、回答版本树、操作审计与存储管理）由
+最新版本 `v2.2.0-r27`（同版双包，预装模型管理/技能管理，Agent 可卸载并清空聊天/凭据，归档会话强制删除与存储空间清理，用量与费用、回答版本树、操作审计与存储管理）由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -228,7 +228,7 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 `ubuntu-24.04`
 上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 2.2.0 APK 提取
 运行环境包并校验摘要 → Flutter 3.47.7 / JDK 17 构建 AAB → bundletool 1.18.3 转通用 APK →
-校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.2.0-r26`。
+校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.2.0-r27`。
 本地化文件由 `python3 tool/l10n_merge.py` 在构建前重新生成，root 新增文案才能编译。
 推送 `main` 上的补丁/脚本/工作流变更会自动触发，也可在 Actions 页手动触发。
 不需要自托管构建机，也不需要上游的签名密钥。
@@ -240,20 +240,22 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 > 现在仓库里**最新可用**的是 `v1.8.2-r5`（含 root）与 `v1.8.2-r6`（无 root）。
 > 两者签名各不相同，互相升级要卸载一次。
 
-### v2.2.0-r26（当前推荐，一个 Release 两个包）
+### v2.2.0-r27（当前推荐，一个 Release 两个包）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.2.0-r26>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.2.0-r27>
 
 | 项 | `-root` | `-noroot` |
 | --- | --- | --- |
-| 文件名 | `dsh-go-2.2.0-arm64-r26-root.apk` | `dsh-go-2.2.0-arm64-r26-noroot.apk` |
-| 含补丁 | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017` | `0001+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017` |
+| 文件名 | `dsh-go-2.2.0-arm64-r27-root.apk` | `dsh-go-2.2.0-arm64-r27-noroot.apk` |
+| 含补丁 | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017+0018+0019+0020` | `0001+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017+0018+0019+0020` |
 | Android Shell | Shizuku / 自连 ADB / KernelSU·Magisk | 只有 Shizuku / 自连 ADB |
 | 签名 | `CN=DSH Go Patched`（SHA-256 `44:0E:F4:87…33:21:AE`） | 同左 |
 | 大小 / SHA-256 | 见该 Release 的 'SHA256SUMS'（构建后回填） | 同左 |
 
 本版新增：用量与费用、回答版本树、操作审计、存储管理。存储管理里附件/工作区/技能/
 插件/备份等删除后不可恢复的项目仅手动勾选清理。
+
+修复：存储空间清理 › 工作区展开时因逐条列出全部嵌套文件导致闪退，现只列顶层文件和目录汇总。
 
 ### v2.2.0-r25（上一版，一个 Release 两个包）
 
