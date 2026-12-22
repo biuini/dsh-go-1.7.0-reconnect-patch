@@ -1702,7 +1702,10 @@ export function apply(ctx) {
           type: 'collapsible',
           label: { $: 'data.errorTitle' },
           expanded: false,
-          children: [{ type: 'stack', children: { $: 'data.errorBlocks' } }],
+          children: [
+            { type: 'actions', items: [{ label: { zh: '复制错误详情', en: 'Copy errors' }, action: 'copy-errors', icon: 'copy' }] },
+            { type: 'stack', children: { $: 'data.errorBlocks' } },
+          ],
         })
         return { v: 2, type: 'stack', title: label({ label: { zh: '模型管理', en: 'Model manager' } }), children }
       },
@@ -1842,6 +1845,16 @@ export function apply(ctx) {
       actions: {
         'open-models': () => ({ open: 'models' }),
         'goto-err': () => ({ open: 'panel:err' }),
+
+
+        // 复制「错误详情」里当前展示的全部错误文本（模型（渠道）+ 错误内容）。
+        'copy-errors': (_s, event) => {
+          const zh = !String(event.locale ?? '').startsWith('en')
+          const blocks = Array.isArray(lastData?.errorBlocks) ? lastData.errorBlocks : []
+          const text = blocks.map((b) => String(b?.text ?? '')).filter((t) => t.trim() !== '').join('\n\n')
+          if (!text) return { toast: zh ? '没有错误详情可复制' : 'No error details to copy' }
+          return { copy: text.slice(0, 8000), toast: zh ? '已复制错误详情' : 'Copied error details' }
+        },
 
 
         // 测试当前视图内所有模型的通断（并发 4，逐个回写结果）
