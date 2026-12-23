@@ -102,7 +102,7 @@
 | --- | --- |
 | 上游项目 | https://github.com/ccch1mneyyy/dsh-go |
 | 基线版本 | `v2.3.0`（2026-12-22 发布） |
-| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v2.3.0` |
+| 源码包 | `https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/download/upstream-source-v2.3.0/dsh-go-2.3.0-source.tar.gz`（原 codeload 链接已 404，此为镜像） |
 | 源码包 SHA-256 | `0ee8b66832788ca3cb93658d32cbf8f7a3fd6b3b5a130956c7c6f020b11f04cb` |
 | 上游许可 | GNU AGPL-3.0（见 [LICENSE](LICENSE)） |
 | 上游作者 | ccch1mneyyy 及贡献者 |
