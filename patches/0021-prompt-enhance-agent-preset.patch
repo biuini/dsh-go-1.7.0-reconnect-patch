@@ -1,0 +1,33 @@
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre21/app/lib/state/prompt_enhance.dart test230b/app/lib/state/prompt_enhance.dart
+--- a/app/lib/state/prompt_enhance.dart	2026-12-23 09:43:50.968614005 +0800
++++ b/app/lib/state/prompt_enhance.dart	2026-12-23 22:12:01.777101364 +0800
+@@ -47,9 +47,13 @@
+   DshClient client, {
+   required String draft,
+   required ModelSelection selection,
++  String? agentPreset,
+   Duration timeout = const Duration(seconds: 90),
+ }) async {
+-  final created = await client.createSession();
++  // A temp session needs the same explicit preset a new chat passes:
++  // omitted, session/create falls back to agent-preset-registry.selectedDefault,
++  // which stays pointed at a preset whose plugin may no longer be loaded.
++  final created = await client.createSession(agentPreset: agentPreset);
+   final tempId = created.sessionId;
+   if (tempId.isEmpty) throw const PromptEnhanceException(PromptEnhanceFailure.unavailable);
+   try {
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre21/app/lib/ui/chat/chat_screen.dart test230b/app/lib/ui/chat/chat_screen.dart
+--- a/app/lib/ui/chat/chat_screen.dart	2026-12-23 09:43:50.968614005 +0800
++++ b/app/lib/ui/chat/chat_screen.dart	2026-12-23 22:12:01.777101364 +0800
+@@ -1840,9 +1840,10 @@
+       return;
+     }
+     final draftKey = _draftKey;
++    final preset = newChatPresetToApply(ref.read(agentPresetsProvider).value, null);
+     setState(() => _enhancingPrompt = true);
+     try {
+-      final enhanced = await enhancePromptWithModel(client, draft: draft, selection: effective);
++      final enhanced = await enhancePromptWithModel(client, draft: draft, selection: effective, agentPreset: preset);
+       if (!mounted || _draftKey != draftKey) return;
+       _input.value = TextEditingValue(text: enhanced, selection: TextSelection.collapsed(offset: enhanced.length));
+       _focus.requestFocus();

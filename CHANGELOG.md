@@ -3,6 +3,20 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.3.0-r29 — 修复提示词增强：临时会话未带 Agent 预设（双包）
+
+**修复**
+
+- 提示词增强在 `agent-preset-registry.selectedDefault` 指向一个不可用的预设
+  （如 `armor-n35`，其插件未加载）时直接失败：`enhancePromptWithModel` 调
+  `client.createSession()` 时没有传 `agentPreset`，引擎回退到失效的默认预设并报
+  `agent-preset/not-found`。现在 `_enhancePrompt` 用 `newChatPresetToApply(...)` 取
+  到和新对话一样的有效预设，传给临时会话；普通新对话原本就走这个回退，所以只有
+  提示词增强失效。
+- 新增 `0021-prompt-enhance-agent-preset.patch`，在 root / noroot 两个包的补丁链都加。
+- 构建元数据：`RELEASE_TAG=v2.3.0-r29`，APK 名 `dsh-go-2.3.0-arm64-r29-*.apk`，
+  `PATCH_SUFFIX = "-r29"`。
+
 ## v2.3.0-r28 — 同步上游 v2.3.0 + 模型管理错误详情复制 + 工作区修复（双包）
 
 **同步与修复**
