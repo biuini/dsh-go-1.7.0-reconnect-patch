@@ -1,6 +1,6 @@
-# DSH Go 2.2.0 非官方修补（断连恢复 + Root 通道 + 模型厂商分组 + 启动提速 + 预装模型/技能管理 + Agent 可卸载 + 用量费用/回答版本树/操作审计/存储管理）
+# DSH Go 2.3.0 非官方修补（断连恢复 + Root 通道 + 模型厂商分组 + 启动提速 + 预装模型/技能管理 + Agent 可卸载 + 用量费用/回答版本树/操作审计/存储管理）
 
-本仓库对 **DSH Go 2.2.0** 做若干修补，并提供据此构建的 ARM64 APK。
+本仓库对 **DSH Go 2.3.0** 做若干修补，并提供据此构建的 ARM64 APK。
 
 ## 装哪个
 
@@ -8,10 +8,10 @@
 
 | 包 | 含补丁 | Android Shell 通道 |
 | --- | --- | --- |
-| `-root.apk` | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017` | Shizuku / 自连 ADB / KernelSU·Magisk |
-| `-noroot.apk` | `0001+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017` | 只有 Shizuku / 自连 ADB |
+| `-root.apk` | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017+0018+0019+0020` | Shizuku / 自连 ADB / KernelSU·Magisk |
+| `-noroot.apk` | `0001+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017+0018+0019+0020` | 只有 Shizuku / 自连 ADB |
 
-两者内容相同，只差 `0003` root 通道；动效都与上游 2.2.0 一致（120 Hz 满帧）。
+两者内容相同，只差 `0003` root 通道；动效都与上游 2.3.0 一致（120 Hz 满帧）。
 
 两个包都预装了两个原生插件。快捷入口是输入框上方那一行最末的「插件」胶囊（点开就是两个面板）；
 「设置 › 插件」页、「全部功能」页和对话详情「插件」页签里也都能进：
@@ -71,7 +71,7 @@
   登录凭据和 API Key；聊天渠道与运行中会话一并解绑。运行时 rootfs 里的桥接由
   `scripts/inject-plugins.py` 同步替换为打补丁后的版本，并补入新桥接文件
   `lib/index.js`、`lib/usage-records.js`、`lib/audit.js`（保留 `lib/session-deletion.js`；
-  runtimeVersion 追加 `-r26`，旧版升级会重新解包 runtime）。
+  runtimeVersion 追加 `-r28`，旧版升级会重新解包 runtime）。
 - `0012` **归档会话强制删除**：归档对话操作面板新增「强制删除」，删除失败弹窗里也提供
   「强制删除」重试；主机只对已归档会话接受 `force: true`，跳过运行状态、活动目标、
   定时任务与校验，直接删除并清理缓存/查询/工作区索引与子代理会话（runtime
@@ -92,7 +92,7 @@
   批量选择与确认；附件、工作区、技能、插件、备份等删除后不可恢复的项目仅手动勾选。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
-最新版本 `v2.2.0-r27`（同版双包，预装模型管理/技能管理，Agent 可卸载并清空聊天/凭据，归档会话强制删除与存储空间清理，用量与费用、回答版本树、操作审计与存储管理）由
+最新版本 `v2.3.0-r28`（同步上游 2.3.0，预装模型管理/技能管理，Agent 可卸载并清空聊天/凭据，归档会话强制删除与存储空间清理，用量与费用、回答版本树、操作审计与存储管理）由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -101,9 +101,9 @@
 | 项 | 值 |
 | --- | --- |
 | 上游项目 | https://github.com/ccch1mneyyy/dsh-go |
-| 基线版本 | `v2.2.0`（2026-12-20 发布） |
-| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v2.2.0` |
-| 源码包 SHA-256 | `ccecd978746be821311d0b2c50b032644cac2c586d48f2613f8d6af310a33a` |
+| 基线版本 | `v2.3.0`（2026-12-22 发布） |
+| 源码包 | `https://codeload.github.com/ccch1mneyyy/dsh-go/tar.gz/refs/tags/v2.3.0` |
+| 源码包 SHA-256 | `0ee8b66832788ca3cb93658d32cbf8f7a3fd6b3b5a130956c7c6f020b11f04cb` |
 | 上游许可 | GNU AGPL-3.0（见 [LICENSE](LICENSE)） |
 | 上游作者 | ccch1mneyyy 及贡献者 |
 
@@ -213,22 +213,22 @@ scripts/fetch-upstream.sh
 # 2. 在隔离包里验证关闭语义
 scripts/verify-patch.sh work/upstream-src
 
-# 3. 准备运行环境包（从官方 2.2.0 APK 提取，运行环境与 App 版本绑定，不能跨版本混用）
+# 3. 准备运行环境包（从官方 2.3.0 APK 提取，运行环境与 App 版本绑定，不能跨版本混用）
 #    见 docs/BUILD.md 的「运行环境包」一节
 
 # 4. 构建（flutter build apk --release 在 AGP 9.1.0 下会丢 manifest，走 AAB + bundletool，见 docs/BUILD.md）
 cd work/upstream-src/app
 flutter build appbundle --release --flavor arm64 --target-platform android-arm64 \
-  --build-name 2.2.0 --build-number 12212101 \
-  --dart-define=DSH_APP_VERSION=2.2.0+12212101
+  --build-name 2.3.0 --build-number 12212101 \
+  --dart-define=DSH_APP_VERSION=2.3.0+12212101
 ```
 
 ### 云端构建（推荐）
 
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 `ubuntu-24.04`
-上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 2.2.0 APK 提取
+上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 2.3.0 APK 提取
 运行环境包并校验摘要 → Flutter 3.47.7 / JDK 17 构建 AAB → bundletool 1.18.3 转通用 APK →
-校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.2.0-r27`。
+校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.3.0-r28`。
 本地化文件由 `python3 tool/l10n_merge.py` 在构建前重新生成，root 新增文案才能编译。
 推送 `main` 上的补丁/脚本/工作流变更会自动触发，也可在 Actions 页手动触发。
 不需要自托管构建机，也不需要上游的签名密钥。
@@ -240,22 +240,19 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 > 现在仓库里**最新可用**的是 `v1.8.2-r5`（含 root）与 `v1.8.2-r6`（无 root）。
 > 两者签名各不相同，互相升级要卸载一次。
 
-### v2.2.0-r27（当前推荐，一个 Release 两个包）
+### v2.3.0-r28（当前推荐，一个 Release 两个包）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.2.0-r27>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.3.0-r28>
 
 | 项 | `-root` | `-noroot` |
 | --- | --- | --- |
-| 文件名 | `dsh-go-2.2.0-arm64-r27-root.apk` | `dsh-go-2.2.0-arm64-r27-noroot.apk` |
+| 文件名 | `dsh-go-2.3.0-arm64-r28-root.apk` | `dsh-go-2.3.0-arm64-r28-noroot.apk` |
 | 含补丁 | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017+0018+0019+0020` | `0001+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017+0018+0019+0020` |
 | Android Shell | Shizuku / 自连 ADB / KernelSU·Magisk | 只有 Shizuku / 自连 ADB |
 | 签名 | `CN=DSH Go Patched`（SHA-256 `44:0E:F4:87…33:21:AE`） | 同左 |
 | 大小 / SHA-256 | 见该 Release 的 'SHA256SUMS'（构建后回填） | 同左 |
 
-本版新增：用量与费用、回答版本树、操作审计、存储管理。存储管理里附件/工作区/技能/
-插件/备份等删除后不可恢复的项目仅手动勾选清理。
-
-修复：存储空间清理 › 工作区展开时因逐条列出全部嵌套文件导致闪退，现只列顶层文件和目录汇总。
+本版同步上游 2.3.0，并保留用量与费用、回答版本树、操作审计、存储管理；模型管理错误详情支持一键复制；存储空间清理 › 工作区展开不再闪退。存储管理里附件/工作区/技能/插件/备份等不可恢复项仅手动勾选清理。
 
 ### v2.2.0-r25（上一版，一个 Release 两个包）
 
@@ -487,4 +484,4 @@ sh scripts/check-upstream.sh
 
 构建链路中的三处非标准绕行（aarch64 宿主上运行 x86_64 `gen_snapshot`、从官方 APK 提取运行环境包、
 AGP 9.1.0 的 APK 打包缺 manifest 而改走 AAB + bundletool）记录在 [docs/BUILD.md](docs/BUILD.md)。
-修改基于上游 `v2.2.0`，全部改动都在这几个补丁里，配合上游源码包即为完整的对应源码。
+修改基于上游 `v2.3.0`，全部改动都在这几个补丁里，配合上游源码包即为完整的对应源码。

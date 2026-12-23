@@ -1703,7 +1703,7 @@ export function apply(ctx) {
           label: { $: 'data.errorTitle' },
           expanded: false,
           children: [
-            { type: 'actions', items: [{ label: { zh: '复制错误详情', en: 'Copy errors' }, action: 'copy-errors', icon: 'copy' }] },
+            { type: 'actions', items: [{ label: zh ? '复制错误详情' : 'Copy errors', action: 'copy-errors', icon: 'copy' }] },
             { type: 'stack', children: { $: 'data.errorBlocks' } },
           ],
         })
