@@ -3,6 +3,21 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.3.0-r30 — 修复已打开对话的提示词增强预设来源（双包）
+
+**修复**
+
+- r29 的 0021 用 `newChatPresetToApply(ref.read(agentPresetsProvider).value, null)` 取
+  预设；但 `agentPresetsProvider` 是 `FutureProvider.autoDispose`，只有新对话页
+  `new_chat_options` 在 watch，进入已有对话后值为 null，`newChatPresetToApply` 返回
+  null，`createSession()` 仍回退到失效的 `agent-preset-registry.selectedDefault`
+  （armor-n35），于是还是 `agent-preset/not-found`。
+- 0022：`_enhancePrompt` 先读 `sessionModesProvider(sessionId).agentPreset`（来自该会话的
+  projections）；新对话或无值时再走 `newChatPresetToApply(presets, picked)`，最后兜底
+  `standard`。`enhancePromptWithModel` 的 `agentPreset` 参数保持。
+- 构建元数据：`RELEASE_TAG=v2.3.0-r30`，APK 名 `dsh-go-2.3.0-arm64-r30-*.apk`，
+  `PATCH_SUFFIX = "-r30"`。
+
 ## v2.3.0-r29 — 修复提示词增强：临时会话未带 Agent 预设（双包）
 
 **修复**

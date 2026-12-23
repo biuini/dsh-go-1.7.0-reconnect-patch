@@ -30,8 +30,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.3.0-r29
-  RELEASE_TITLE: 'DSH Go 2.3.0-r29 修提示词增强预设回退 + 同步上游 2.3.0 + 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 模型/技能管理 + Agent 卸载清理 + 归档会话强制删除 + 存储空间清理 + 用量与费用 + 回答版本树 + 操作审计 + 存储管理（含 Root / 无 Root 双包）'
+  RELEASE_TAG: v2.3.0-r30
+  RELEASE_TITLE: 'DSH Go 2.3.0-r30 修提示词增强当前会话预设 + 同步上游 2.3.0 + 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 模型/技能管理 + Agent 卸载清理 + 归档会话强制删除 + 存储空间清理 + 用量与费用 + 回答版本树 + 操作审计 + 存储管理（含 Root / 无 Root 双包）'
 
 jobs:
   apk:
@@ -46,13 +46,13 @@ jobs:
         include:
           # RootAccessGate unlocked for the root variant (0003).
           - variant: root
-            apk_name: dsh-go-2.3.0-arm64-r29-root.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch'
+            apk_name: dsh-go-2.3.0-arm64-r30-root.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.3.0-arm64-r29-noroot.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch'
+            apk_name: dsh-go-2.3.0-arm64-r30-noroot.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
             l10n: 'true'
     steps:
       # persist-credentials stays on: the last step pushes the merged SHA256SUMS
@@ -334,7 +334,8 @@ jobs:
           - 操作审计：设置 › 通用 ›「操作审计」记录权限/工具/插件操作，支持分类/结果/时间/关键词筛选与导出；仅存固定元数据，不记对话正文、工具参数或凭据（0016）
           - 存储管理：存储空间清理升级为可勾选管理页，提供存储概览、按修改时间筛选、附件/工作区/技能/插件/备份/审计日志分组与批量清理（0017）
           - 修复：存储空间清理 › 工作区展开时因逐条列出全部嵌套文件导致闪退，现只列顶层文件和目录汇总（0020）
-          - 同步上游 2.3.0（含手机/桌面端更新），本仓库 0001..0021 全部保留
+          - 同步上游 2.3.0（含手机/桌面端更新），本仓库 0001..0022 全部保留
+          - 修复：已打开对话的提示词增强从 sessionModesProvider 读当前会话的 Agent 预设（agentPresetsProvider 是 autoDispose，当前对话未 watch 时为 null）（0022）
           - 修复：提示词增强临时会话未带 Agent 预设，默认预设不可用时报 agent-preset/not-found 导致功能失效（0021）
 
           签名固定（CN=DSH Go Patched）：本仓库 r9 及之后的版本可直接覆盖升级，不必卸载。
@@ -417,5 +418,5 @@ jobs:
             exit 0
           fi
           git add SHA256SUMS
-          git commit -m "chore: SHA256SUMS for the v2.3.0-r29 artifacts"
+          git commit -m "chore: SHA256SUMS for the v2.3.0-r30 artifacts"
           git push origin "HEAD:${GITHUB_REF_NAME}"

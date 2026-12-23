@@ -1,0 +1,19 @@
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre22/app/lib/ui/chat/chat_screen.dart test230b/app/lib/ui/chat/chat_screen.dart
+--- a/app/lib/ui/chat/chat_screen.dart	2026-12-23 22:12:01.777101364 +0800
++++ b/app/lib/ui/chat/chat_screen.dart	2026-12-23 23:46:35.193099200 +0800
+@@ -1840,7 +1840,14 @@
+       return;
+     }
+     final draftKey = _draftKey;
+-    final preset = newChatPresetToApply(ref.read(agentPresetsProvider).value, null);
++    // An open conversation knows its own agent preset (session projections);
++    // the presets list is an autoDispose provider that only a new-chat screen
++    // watches. Fall back to the new-chat pick, then to the base preset.
++    final picked = sessionId == null ? ref.read(pendingNewChatModesProvider).preset : null;
++    final preset =
++        (sessionId == null ? null : ref.read(sessionModesProvider(sessionId)).agentPreset) ??
++        newChatPresetToApply(ref.read(agentPresetsProvider).value, picked) ??
++        'standard';
+     setState(() => _enhancingPrompt = true);
+     try {
+       final enhanced = await enhancePromptWithModel(client, draft: draft, selection: effective, agentPreset: preset);

@@ -71,7 +71,7 @@
   登录凭据和 API Key；聊天渠道与运行中会话一并解绑。运行时 rootfs 里的桥接由
   `scripts/inject-plugins.py` 同步替换为打补丁后的版本，并补入新桥接文件
   `lib/index.js`、`lib/usage-records.js`、`lib/audit.js`（保留 `lib/session-deletion.js`；
-  runtimeVersion 追加 `-r29`，旧版升级会重新解包 runtime）。
+  runtimeVersion 追加 `-r30`，旧版升级会重新解包 runtime）。
 - `0012` **归档会话强制删除**：归档对话操作面板新增「强制删除」，删除失败弹窗里也提供
   「强制删除」重试；主机只对已归档会话接受 `force: true`，跳过运行状态、活动目标、
   定时任务与校验，直接删除并清理缓存/查询/工作区索引与子代理会话（runtime
@@ -92,7 +92,7 @@
   批量选择与确认；附件、工作区、技能、插件、备份等删除后不可恢复的项目仅手动勾选。
 
 **历史版本**：`v1.7.0-r1/r2/r3` 对应上游 1.7.0；`v1.8.1-r1`–`r6` 已弃用（见上表）。
-最新版本 `v2.3.0-r29`（同步上游 2.3.0，预装模型管理/技能管理，Agent 可卸载并清空聊天/凭据，归档会话强制删除与存储空间清理，用量与费用、回答版本树、操作审计与存储管理）由
+最新版本 `v2.3.0-r30`（同步上游 2.3.0，预装模型管理/技能管理，Agent 可卸载并清空聊天/凭据，归档会话强制删除与存储空间清理，用量与费用、回答版本树、操作审计与存储管理）由
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 GitHub Actions
 上构建。
 
@@ -228,7 +228,7 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 [.github/workflows/build-patched-apk.yml](.github/workflows/build-patched-apk.yml) 在 `ubuntu-24.04`
 上完成全部构建：拉取并校验上游源码 → 顺序应用 `patches/*.patch` → 从官方 2.3.0 APK 提取
 运行环境包并校验摘要 → Flutter 3.47.7 / JDK 17 构建 AAB → bundletool 1.18.3 转通用 APK →
-校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.3.0-r29`。
+校验 APK 结构 → 上传 Actions artifact 并发布到 Release `v2.3.0-r30`。
 本地化文件由 `python3 tool/l10n_merge.py` 在构建前重新生成，root 新增文案才能编译。
 推送 `main` 上的补丁/脚本/工作流变更会自动触发，也可在 Actions 页手动触发。
 不需要自托管构建机，也不需要上游的签名密钥。
@@ -240,19 +240,19 @@ flutter build appbundle --release --flavor arm64 --target-platform android-arm64
 > 现在仓库里**最新可用**的是 `v1.8.2-r5`（含 root）与 `v1.8.2-r6`（无 root）。
 > 两者签名各不相同，互相升级要卸载一次。
 
-### v2.3.0-r29（当前推荐，一个 Release 两个包）
+### v2.3.0-r30（当前推荐，一个 Release 两个包）
 
-Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.3.0-r29>
+Release：<https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/tag/v2.3.0-r30>
 
 | 项 | `-root` | `-noroot` |
 | --- | --- | --- |
-| 文件名 | `dsh-go-2.3.0-arm64-r29-root.apk` | `dsh-go-2.3.0-arm64-r29-noroot.apk` |
-| 含补丁 | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017+0018+0019+0020+0021` | `0001+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017+0018+0019+0020+0021` |
+| 文件名 | `dsh-go-2.3.0-arm64-r30-root.apk` | `dsh-go-2.3.0-arm64-r30-noroot.apk` |
+| 含补丁 | `0001+0003+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017+0018+0019+0020+0021+0022` | `0001+0004+0005+0006+0007+0008+0009+0010+0011+0012+0013+0014+0015+0016+0017+0018+0019+0020+0021+0022` |
 | Android Shell | Shizuku / 自连 ADB / KernelSU·Magisk | 只有 Shizuku / 自连 ADB |
 | 签名 | `CN=DSH Go Patched`（SHA-256 `44:0E:F4:87…33:21:AE`） | 同左 |
 | 大小 / SHA-256 | 见该 Release 的 'SHA256SUMS'（构建后回填） | 同左 |
 
-本版修复提示词增强：临时会话显式带上 newChatPresetToApply() 选出的有效 Agent 预设（默认预设不可用不再报 agent-preset/not-found）。同步上游 2.3.0，并保留用量与费用、回答版本树、操作审计、存储管理；模型管理错误详情支持一键复制；存储空间清理 › 工作区展开不再闪退。
+本版修复已打开对话的提示词增强：从 sessionModesProvider 读当前会话的 Agent 预设传给临时会话（修复 r29 的 autoDispose provider 为 null 问题）。同步上游 2.3.0，并保留用量与费用、回答版本树、操作审计、存储管理；模型管理错误详情支持一键复制；存储空间清理 › 工作区展开不再闪退。
 
 ### v2.2.0-r25（上一版，一个 Release 两个包）
 
