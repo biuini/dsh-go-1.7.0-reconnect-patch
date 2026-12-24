@@ -1,6 +1,6 @@
 # Builds the patched ARM64 APK without needing a self-hosted runner or the
-# upstream release secrets: upstream v2.3.0 source + the patches in this
-# repo, runtime bundle lifted from the official v2.3.0 APK, Flutter 3.47.7 on
+# upstream release secrets: upstream v2.3.3 source + the patches in this
+# repo, runtime bundle lifted from the official v2.3.3 APK, Flutter 3.47.7 on
 # a hosted runner, then bundletool for a universal signed APK.
 name: Build patched APK
 
@@ -30,8 +30,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.3.0-r30
-  RELEASE_TITLE: 'DSH Go 2.3.0-r30 修提示词增强当前会话预设 + 同步上游 2.3.0 + 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 模型/技能管理 + Agent 卸载清理 + 归档会话强制删除 + 存储空间清理 + 用量与费用 + 回答版本树 + 操作审计 + 存储管理（含 Root / 无 Root 双包）'
+  RELEASE_TAG: v2.3.3-r31
+  RELEASE_TITLE: 'DSH Go 2.3.3-r31 同步上游 2.3.3 + 长期记忆/网状记忆库 + 模型手动勾选测试通断 + 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 模型/技能管理 + Agent 卸载清理 + 归档会话强制删除 + 存储空间清理 + 回答版本树 + 操作审计 + 存储管理（含 Root / 无 Root 双包；移除用量与费用）'
 
 jobs:
   apk:
@@ -46,13 +46,13 @@ jobs:
         include:
           # RootAccessGate unlocked for the root variant (0003).
           - variant: root
-            apk_name: dsh-go-2.3.0-arm64-r30-root.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
+            apk_name: dsh-go-2.3.3-arm64-r31-root.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.3.0-arm64-r30-noroot.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0014-usage-cost-panel.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
+            apk_name: dsh-go-2.3.3-arm64-r31-noroot.apk
+            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
             l10n: 'true'
     steps:
       # persist-credentials stays on: the last step pushes the merged SHA256SUMS
@@ -62,7 +62,7 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Fetch and patch upstream v2.3.0
+      - name: Fetch and patch upstream v2.3.3
         run: |
           set -euo pipefail
           . ./upstream.env
@@ -89,13 +89,13 @@ jobs:
           done
 
       # The runtime bundle (proot rootfs + JNI libs) is version-bound to the
-      # app. Taking it from the official 2.3.0 APK guarantees the manifest
+      # app. Taking it from the official 2.3.3 APK guarantees the manifest
       # digests match, without running upstream's runtime build pipeline.
       - name: Extract runtime bundle from the official APK
         run: |
           set -euo pipefail
           curl -fL --retry 5 --retry-delay 3 -o official-arm64.apk \
-            https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/download/upstream-source-v2.3.0/dsh-go-2.3.0-arm64.apk
+            https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/download/upstream-source-v2.3.3/dsh-go-2.3.3-arm64.apk
           mkdir -p upstream/runtime/out/arm64-v8a/assets/runtime \
                    upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a \
                    upstream/runtime/out-tawcroot/jniLibs/arm64-v8a \
@@ -171,7 +171,7 @@ jobs:
           # A patch that adds a string but forgets its ARB change compiles locally
           # only by accident of a stale gen/ tree; catch it here with the getter
           # the UI actually calls.
-          for key in viewModelVendorGroup viewModelSearchHint chatEnhancePrompt shellForceDelete storageCleanupTitle usageCostTitle auditTitle chatReplyVersionTree storageCleanupOverview; do
+          for key in viewModelVendorGroup viewModelSearchHint chatEnhancePrompt shellForceDelete storageCleanupTitle auditTitle chatReplyVersionTree storageCleanupOverview; do
             grep -q "$key" lib/l10n/gen/app_localizations.dart \
               || { echo "::error::L10n is missing $key — does the patch carry its ARB change?" >&2; exit 1; }
           done
@@ -209,8 +209,8 @@ jobs:
           max=3
           until flutter build appbundle --release --flavor arm64 \
               --target-platform android-arm64 \
-              --build-name 2.3.0 --build-number "$build_number" \
-              --dart-define="DSH_APP_VERSION=2.3.0+$build_number"; do
+              --build-name 2.3.3 --build-number "$build_number" \
+              --dart-define="DSH_APP_VERSION=2.3.3+$build_number"; do
             code=$?
             if [ "$attempt" -ge "$max" ]; then
               echo "bundle failed after $attempt attempts (last exit $code)" >&2
@@ -279,7 +279,7 @@ jobs:
               assert libs and z.getinfo(libs[0]).file_size > 10_000_000, 'libapp.so missing/too small'
               manifest = json.loads(z.read('assets/runtime/manifest.json'))
               assert manifest.get('preinstalledPlugins') == [
-                  'dsh-go-model-organizer', 'local-skill-manager',
+                  'dsh-go-model-organizer', 'local-skill-manager', 'dsh-go-memory',
               ], 'preinstalled plugins missing from runtime manifest'
               print(f'APK verified: {len(names)} entries, libapp.so={z.getinfo(libs[0]).file_size}')
           PY
@@ -309,7 +309,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > RELEASE_NOTES.md <<'EOF'
-          DSH Go 2.3.0，基于上游 v2.3.0。同一版两个包，按手机的授权方式选一个装：
+          DSH Go 2.3.3，基于上游 v2.3.3。同一版两个包，按手机的授权方式选一个装：
 
           | 包 | Android Shell 通道 |
           | --- | --- |
@@ -323,19 +323,21 @@ jobs:
           - 启动：链接转换做完后不再永久跳过 tawcroot（0007）；空 l2s store 不再遍历整个 rootfs（0008）
           - 思考模式：输入框上方胶囊行加一颗「思考模式」胶囊，点开直接换档（0009）
           - 提示词增强：输入框旁一颗增强按钮，用当前模型把草稿改写成可直接执行的提示词（0010）
-          - 预装「模型管理」：五大类模型列表、渠道筛选/启停/排序、通断测试、批量清理、报错翻译；错误详情支持一键复制
+          - 预装「模型管理」：五大类模型列表、渠道筛选/启停/排序、通断测试、批量清理、报错翻译；错误详情支持一键复制；编辑模式可勾选模型后「测试选中」
           - 预装「技能管理」：技能分类、一键启用、更新检查、重复技能清理
           - 快捷入口：输入框上方「插件」胶囊里直接开两张面板；对话详情「插件」页与「全部功能」页也可进
           - Agent 可卸载：Agent 设置页 / 版本卡片里一键卸载本应用安装的 Claude SDK、Codex、Pi、Antigravity，并同时清空该 Agent 的聊天记录、登录凭据和 API Key
           - 归档会话强制删除：已归档对话的操作面板与删除失败提示里可「强制删除」，跳过运行状态、活动目标与定时任务检查（0012）
           - 存储空间清理：设置 › 通用 › 存储空间清理，按分类查看并清理应用缓存、临时文件、图片快照、市场目录缓存、引擎缓存与日志；对话、附件、技能、备份和设置不动（0013）
-          - 用量与费用：设置 › 通用 ›「用量与费用」按日/按月统计 Token 与估算费用（DeepSeek 官方定价），查看模型明细并筛选记录（0014）
           - 回答版本树：同一回答的重答/编辑版本汇成版本树，可切换版本并排对比两版逐行差异（0015）
           - 操作审计：设置 › 通用 ›「操作审计」记录权限/工具/插件操作，支持分类/结果/时间/关键词筛选与导出；仅存固定元数据，不记对话正文、工具参数或凭据（0016）
           - 存储管理：存储空间清理升级为可勾选管理页，提供存储概览、按修改时间筛选、附件/工作区/技能/插件/备份/审计日志分组与批量清理（0017）
           - 修复：存储空间清理 › 工作区展开时因逐条列出全部嵌套文件导致闪退，现只列顶层文件和目录汇总（0020）
-          - 同步上游 2.3.0（含手机/桌面端更新），本仓库 0001..0022 全部保留
-          - 修复：已打开对话的提示词增强从 sessionModesProvider 读当前会话的 Agent 预设（agentPresetsProvider 是 autoDispose，当前对话未 watch 时为 null）（0022）
+          - 同步上游 2.3.3（Skydive 后台屏、操控权限、主屏/语音默认、连接状态）
+          - 新增「长期记忆」原生插件（dsh-go-memory）：手动新建/编辑节点、自动提炼（每轮结束用默认模型蒸馏，或从当前对话手动提炼）；网状记忆库（节点、连边、向量维度、检索权重、搜索调试）；请求时自动注入相关记忆；节点按标题/正文/标签筛选并支持多选标签过滤；卡片就地编辑标题、正文与标签
+          - 模型管理新增「测试选中」：在编辑模式勾选任意模型（可跨渠道）后只测所选通断
+          - 移除「用量与费用」面板及其桥接记录/客户端 API（原 0014）
+          - 保留 0001..0022 其余修补（含提示词增强、存储管理、回答版本树、操作审计、Agent 卸载、强制删除等）
           - 修复：提示词增强临时会话未带 Agent 预设，默认预设不可用时报 agent-preset/not-found 导致功能失效（0021）
 
           签名固定（CN=DSH Go Patched）：本仓库 r9 及之后的版本可直接覆盖升级，不必卸载。
@@ -418,5 +420,5 @@ jobs:
             exit 0
           fi
           git add SHA256SUMS
-          git commit -m "chore: SHA256SUMS for the v2.3.0-r30 artifacts"
+          git commit -m "chore: SHA256SUMS for the v2.3.3-r31 artifacts"
           git push origin "HEAD:${GITHUB_REF_NAME}"

@@ -36,20 +36,19 @@ import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager")
+PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager", "dsh-go-memory")
 PLUGINS_DIR = ROOT / "plugins"
 TARGET_DIR = "opt/dsh-go/plugins"
 OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
 ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r30"
+PATCH_SUFFIX = "-r31"
 # Bridge entry points that must come from the patched source tree (the agent
 # backends under lib/agents and lib/vendor/agent-backends are collected too).
 BRIDGE_ENTRY_FILES = (
     "lib/index.js",
     "lib/session-deletion.js",
-    "lib/usage-records.js",
     "lib/audit.js",
 )
 # 2026-12-20T00:00:00Z; keeps the injected members deterministic.
@@ -296,8 +295,8 @@ def main(argv):
                 raise SystemExit("inject-plugins: %s not found in rootfs" % OVERLAY)
             if bridge_seen == 0:
                 raise SystemExit("inject-plugins: rootfs has no %s tree" % BRIDGE_PREFIX)
-            # New bridge modules (usage-records.js, audit.js) are not in the
-            # prebuilt rootfs yet: append them next to the replaced files.
+            # New bridge modules (audit.js, etc.) are not in the prebuilt
+            # rootfs yet: append them next to the replaced files.
             for rel in sorted(set(bridge) - replaced):
                 payload = bridge[rel]
                 tar_out.addfile(file_info(BRIDGE_PREFIX + "/" + rel, len(payload)), io.BytesIO(payload))

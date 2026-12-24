@@ -1254,6 +1254,13 @@ export function apply(ctx) {
           label: pick({ zh: allChecked ? '取消全选' : '全选', en: allChecked ? 'Clear' : 'All' }),
           action: 'select-all',
         })
+        if (selected.size > 0) {
+          out.editActions.push({
+            label: pick({ zh: `测试选中 ${selected.size}`, en: `Test selected ${selected.size}` }),
+            action: 'test-selected',
+            icon: testRun ? 'stop' : 'check',
+          })
+        }
       }
 
       if (deleteMode && selected.size > 0) {
@@ -1634,6 +1641,92 @@ export function apply(ctx) {
       return { open: 'panel:err' }
     })
 
+    function cancelModelTest(zh, locale) {
+      if (!testRun) return reply(zh ? '没有在测试' : 'No test running', buildData(rowsCache, locale))
+      testRun.cancelled = true
+      try { testRun.controller?.abort() } catch {}
+      testRun = null
+      testResults.clear()
+      testingKeys.clear()
+      slowKeys.clear()
+      deletedDuringTest.clear()
+      trQueue.length = 0   // 取消后不再翻上一批的报错
+      const out0 = buildData(rowsCache, locale)
+      loadModels().then((r) => { rowsCache = r.rows; pushAll(locale, true) }).catch(() => {})
+      return reply(zh ? '已取消测试' : 'Test cancelled', out0)
+    }
+
+    // 共用测试队列：targets = [[providerId, modelId, cat], ...]；rows 用于按当前面板状态重建画面。
+    function startModelTest(rows, targets, scopeName, locale, zh) {
+      if (testRun) return cancelModelTest(zh, locale)
+      if (!Array.isArray(targets) || targets.length === 0) {
+        return reply(zh ? '当前没有可测试的模型' : 'Nothing to test', buildData(rows, locale))
+      }
+      const run = { cancelled: false, controller: new AbortController() }
+      testRun = run
+      deletedDuringTest.clear()
+      testLocale = locale
+      // 后台并发跑，遇到账户限流整体退避，避免整批全红
+      const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+      const worker = async (queue, counter) => {
+        while (queue.length > 0 && !run.cancelled) {
+          while (Date.now() < run.pauseUntil && !run.cancelled) await sleep(200)
+          const next = queue.shift()
+          if (!next) break
+          const nk = `${next[0]}:${next[1]}`
+          if (deletedDuringTest.has(nk)) continue
+          testingKeys.add(nk); pushAll(locale)
+          let t0 = Date.now()
+          let res = await testModel(next[0], next[1], run, next[2])
+          let dur = Date.now() - t0
+          testingKeys.delete(nk)
+          if (!res.cancelled && !res.ok && isRateLimited(res.error)) {
+            for (let attempt = 0; attempt < 2 && !run.cancelled; attempt++) {
+              await sleep(1500 * (attempt + 1))
+              testingKeys.add(nk); pushAll(locale)
+              t0 = Date.now()
+              res = await testModel(next[0], next[1], run, next[2])
+              dur = Date.now() - t0
+              testingKeys.delete(nk)
+              if (res.ok || res.cancelled || !isRateLimited(res.error)) break
+            }
+            if (!res.ok && !res.cancelled && isRateLimited(res.error)) {
+              run.rateLimited = (run.rateLimited ?? 0) + 1
+              run.pauseUntil = Date.now() + 10000
+              await sleep(10000)
+              if (!run.cancelled) {
+                testingKeys.add(nk); pushAll(locale)
+                t0 = Date.now()
+                res = await testModel(next[0], next[1], run, next[2])
+                dur = Date.now() - t0
+                testingKeys.delete(nk)
+              }
+            }
+          }
+          if (res.cancelled || run.cancelled) break
+          if (res.ok) counter.ok++
+          counter.done++
+          if (!res.ok && res.error) scheduleTranslate(nk, res.error, locale)
+          pushAll(locale)
+          await sleep(dur > 600 ? 0 : Math.min(200, 600 - dur))
+        }
+      }
+      const queue = [...targets]
+      const counter = { ok: 0, done: 0 }
+      Promise.all(Array.from({ length: TEST_CONCURRENCY }, () => worker(queue, counter)))
+        .then(() => {
+          if (testRun === run) { testRun = null; deletedDuringTest.clear() }
+          slowKeys.clear(); pushAll(locale, true)
+        })
+        .catch(() => { if (testRun === run) { testRun = null; deletedDuringTest.clear() }; slowKeys.clear(); pushAll(locale, true) })
+      return reply(
+        zh
+          ? `${scopeName}：开始测试 ${targets.length} 个模型，再点一次可取消`
+          : `${scopeName}: testing ${targets.length} model(s); tap again to cancel`,
+        buildData(rows, locale),
+      )
+    }
+
     dshGo.panel('models', {
       view: (s, caps) => {
         // 拉取视图 = 面板被打开：同步复位到当前模型所在渠道，并立即重绘（不等下一次刷新）
@@ -1857,138 +1950,71 @@ export function apply(ctx) {
         },
 
 
-        // 测试当前视图内所有模型的通断（并发 4，逐个回写结果）
+        // 测试当前视图内所有模型的通断（并发 3，逐个回写结果）
         // 面板动作有 3 秒响应窗口：loadModels 要逐模型 resolveModelInfo，模型多时轻松超时，
         // App 报「模型管理没有响应」。这里同步返回（先用 rowsCache 立即出帧），
         // 重读引擎等慢活全部放后台，完成后再 pushAll 推帧。
         'test-visible': (s, event) => {
           const zh = !String(event.locale ?? '').startsWith('en')
-          // 正在测试 → 再点即取消：标记 + 中断在途请求
-          if (testRun) {
-            testRun.cancelled = true
-            try { testRun.controller?.abort() } catch {}
-            testRun = null
-            testResults.clear()
-            testingKeys.clear()
-            slowKeys.clear()
-            deletedDuringTest.clear()
-            trQueue.length = 0   // 取消后不再翻上一批的报错
-            const out0 = buildData(rowsCache, event.locale)   // 用缓存立即出帧，结果已清空
-            loadModels().then((r) => { rowsCache = r.rows; pushAll(event.locale, true) }).catch(() => {})
-            return reply(zh ? '已取消测试' : 'Test cancelled', out0)
-          }
-
+          if (testRun) return cancelModelTest(zh, event.locale)
           // 测试范围：永远只测一个渠道，不跨渠道。
           // 渠道框选了哪个就测哪个；没选（显示全部）时用当前会话正在用的渠道，
-          // 再没有就取列表第一个。以前没筛选时会一次测全部 254 个模型——费额度、还慢。
+          // 再没有就取列表第一个。
           const testScopeProvider = (rows) => {
             if (currentProvider) return currentProvider
             const sel = currentSelection?.provider
             if (sel) return sel
             return orderedProviderIds(rows)[0] ?? ''
           }
-
-          // 起测试队列：rows 用面板缓存（轮询保持最新），全程同步、不 await 慢活
           const beginTest = (rows, locale) => {
             const scopePid = testScopeProvider(rows)
             const rows2 = scopePid ? rows.filter((r) => r.providerId === scopePid) : rows
-            if (rows2.length === 0) return { toast: zh ? '当前没有可测试的模型' : 'Nothing to test' }
-            const run = { cancelled: false, controller: new AbortController() }
-            testRun = run
-            deletedDuringTest.clear()
-            // 测试顺序 = 当前显示顺序（厂家聚合+型号排序后，每类全部模型），
-            // 这样每个测完的红点都在可见列表里，支持边测边删
+            if (rows2.length === 0) return reply(zh ? '当前没有可测试的模型' : 'Nothing to test', buildData(rows, locale))
             const vb = getViewBase(rows, scopePid)
             const targets = []
             for (const cat of CATEGORIES) {
               const bucket = vb.groups[cat.key] ?? []
               for (const r of bucket) targets.push([r.providerId, r.model, r.cat])
             }
-            if (targets.length === 0) { testRun = null; return { toast: zh ? '当前没有可测试的模型' : 'Nothing to test' } }
-            testLocale = locale
-
-            // 后台并发跑，遇到账户限流整体退避，避免整批全红
-            const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
-            const worker = async (queue, counter) => {
-            while (queue.length > 0 && !run.cancelled) {
-              // 全批暂停中：等它过去
-              while (Date.now() < run.pauseUntil && !run.cancelled) await sleep(200)
-              const next = queue.shift()
-              if (!next) break
-              const nk = `${next[0]}:${next[1]}`
-              // 边测边删：这个模型测试开始后已被删掉，跳过，不白耗额度
-              if (deletedDuringTest.has(nk)) continue
-              // 不再 force：3 个 worker 同时完成时 force 会连推好几帧，超过桥的 4 Hz 上限，
-              // 反而可能被判违规降级。统一走 400ms 节流，最终结果由收尾的 force 保证必达。
-              testingKeys.add(nk); pushAll(locale)
-              let t0 = Date.now()
-              let res = await testModel(next[0], next[1], run, next[2])
-              let dur = Date.now() - t0
-              testingKeys.delete(nk)
-              // 限流：退避重试 2 次；仍限流则整批暂停 10 秒，暂停后补试 1 次
-              if (!res.cancelled && !res.ok && isRateLimited(res.error)) {
-                for (let attempt = 0; attempt < 2 && !run.cancelled; attempt++) {
-                  await sleep(1500 * (attempt + 1))
-                  testingKeys.add(nk); pushAll(locale)
-                  t0 = Date.now()
-                  res = await testModel(next[0], next[1], run, next[2])
-                  dur = Date.now() - t0
-                  testingKeys.delete(nk)
-                  if (res.ok || res.cancelled || !isRateLimited(res.error)) break
-                }
-                if (!res.ok && !res.cancelled && isRateLimited(res.error)) {
-                  run.rateLimited = (run.rateLimited ?? 0) + 1
-                  run.pauseUntil = Date.now() + 10000
-                  await sleep(10000)
-                  if (!run.cancelled) {
-                    testingKeys.add(nk); pushAll(locale)
-                    t0 = Date.now()
-                    res = await testModel(next[0], next[1], run, next[2])
-                    dur = Date.now() - t0
-                    testingKeys.delete(nk)
-                  }
-                }
-              }
-              if (res.cancelled || run.cancelled) break
-              if (res.ok) counter.ok++
-              counter.done++
-              // 失败项丢给后台翻译队列（不阻塞测试），译好会自己刷帧
-              if (!res.ok && res.error) scheduleTranslate(nk, res.error, locale)
-              pushAll(locale)   // 测完一个就推它的红点（走节流），支持边测边删
-              // 间隔按上一轮耗时自适应：慢模型已经把接口压住了，不再额外空等拖长整批
-              await sleep(dur > 600 ? 0 : Math.min(200, 600 - dur))
-            }
+            if (targets.length === 0) return reply(zh ? '当前没有可测试的模型' : 'Nothing to test', buildData(rows, locale))
+            const hit = rows2.find((r) => r.providerId === scopePid)
+            return startModelTest(rows, targets, hit?.provider ?? scopePid, locale, zh)
           }
-            const queue = [...targets]
-            const counter = { ok: 0, done: 0 }
-            // 并发 worker 数用常量，避免热门渠道把服务端打限流、整批 sleep(10s) 看着像卡死
-            Promise.all(Array.from({ length: TEST_CONCURRENCY }, () => worker(queue, counter)))
-              .then(() => {
-                if (testRun === run) { testRun = null; deletedDuringTest.clear() }
-                slowKeys.clear(); pushAll(locale, true)
-              })
-              .catch(() => { if (testRun === run) { testRun = null; deletedDuringTest.clear() }; slowKeys.clear(); pushAll(locale, true) })
-
-            const scopeName = (() => {
-              try {
-                const hit = rows2.find((r) => r.providerId === scopePid)
-                return hit?.provider ?? scopePid
-              } catch { return scopePid }
-            })()
-            return reply(
-              zh
-                ? `${scopeName}：开始测试 ${targets.length} 个模型，再点一次可取消`
-                : `${scopeName}: testing ${targets.length} model(s); tap again to cancel`,
-              buildData(rows, locale),
-            )
-          }
-
-          // 有缓存：同步起测（不碰引擎，绝不超过 3 秒窗口）；
-          // 没缓存（刚开面板就读失败）：先出帧，后台重读完再起测
           if (rowsCache.length > 0) return beginTest(rowsCache, event.locale)
           loadModels().then((r) => {
             rowsCache = r.rows
             beginTest(r.rows, event.locale)
+            pushAll(event.locale, true)
+          }).catch(() => {})
+          return reply(zh ? '正在读取模型列表…' : 'Loading models…', buildData(rowsCache, event.locale))
+        },
+
+        // 手动勾选模型后只测所选（可跨渠道），点位沿用 test-visible 的三色结果
+        'test-selected': (s, event) => {
+          const zh = !String(event.locale ?? '').startsWith('en')
+          if (testRun) return cancelModelTest(zh, event.locale)
+          const begin = (rows, locale) => {
+            const vb = getViewBase(rows, '')
+            const catOf = new Map()
+            for (const cat of CATEGORIES) {
+              for (const r of (vb.groups[cat.key] ?? [])) catOf.set(`${r.providerId}:${r.model}`, r.cat)
+            }
+            const targets = []
+            for (const key of selected) {
+              const idx = key.indexOf(':')
+              if (idx <= 0) continue
+              const providerId = key.slice(0, idx)
+              const model = key.slice(idx + 1)
+              if (!rows.some((r) => r.providerId === providerId && r.model === model)) continue
+              targets.push([providerId, model, catOf.get(key) ?? 'chat'])
+            }
+            if (targets.length === 0) return reply(zh ? '请先勾选要测试的模型' : 'Select models to test first', buildData(rows, locale))
+            return startModelTest(rows, targets, zh ? '选中的模型' : 'Selected', locale, zh)
+          }
+          if (rowsCache.length > 0) return begin(rowsCache, event.locale)
+          loadModels().then((r) => {
+            rowsCache = r.rows
+            begin(r.rows, event.locale)
             pushAll(event.locale, true)
           }).catch(() => {})
           return reply(zh ? '正在读取模型列表…' : 'Loading models…', buildData(rowsCache, event.locale))

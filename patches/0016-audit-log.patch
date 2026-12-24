@@ -1,8 +1,6 @@
-diff --git a/app/lib/l10n/parts/audit_en.arb b/app/lib/l10n/parts/audit_en.arb
-new file mode 100644
-index 0000000..ab17a18
---- /dev/null
-+++ b/app/lib/l10n/parts/audit_en.arb
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/audit_en.arb seq233/app/lib/l10n/parts/audit_en.arb
+--- a/app/lib/l10n/parts/audit_en.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/audit_en.arb	2026-12-24 16:36:04.204682131 +0800
 @@ -0,0 +1,25 @@
 +{
 +  "auditTitle": "Audit log",
@@ -29,11 +27,9 @@ index 0000000..ab17a18
 +  "auditFilterKeyword": "Search summary, tool, plugin…",
 +  "auditSession": "Session"
 +}
-diff --git a/app/lib/l10n/parts/audit_es.arb b/app/lib/l10n/parts/audit_es.arb
-new file mode 100644
-index 0000000..f3ec6b6
---- /dev/null
-+++ b/app/lib/l10n/parts/audit_es.arb
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/audit_es.arb seq233/app/lib/l10n/parts/audit_es.arb
+--- a/app/lib/l10n/parts/audit_es.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/audit_es.arb	2026-12-24 16:36:04.204682131 +0800
 @@ -0,0 +1,25 @@
 +{
 +  "auditTitle": "Registro de auditoría",
@@ -60,11 +56,9 @@ index 0000000..f3ec6b6
 +  "auditFilterKeyword": "Buscar resumen, herramienta, complemento…",
 +  "auditSession": "Sesión"
 +}
-diff --git a/app/lib/l10n/parts/audit_ja.arb b/app/lib/l10n/parts/audit_ja.arb
-new file mode 100644
-index 0000000..d4f42d5
---- /dev/null
-+++ b/app/lib/l10n/parts/audit_ja.arb
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/audit_ja.arb seq233/app/lib/l10n/parts/audit_ja.arb
+--- a/app/lib/l10n/parts/audit_ja.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/audit_ja.arb	2026-12-24 16:36:04.204682131 +0800
 @@ -0,0 +1,25 @@
 +{
 +  "auditTitle": "操作監査",
@@ -91,11 +85,9 @@ index 0000000..d4f42d5
 +  "auditFilterKeyword": "概要・ツール・プラグインを検索…",
 +  "auditSession": "セッション"
 +}
-diff --git a/app/lib/l10n/parts/audit_ko.arb b/app/lib/l10n/parts/audit_ko.arb
-new file mode 100644
-index 0000000..eb5ab03
---- /dev/null
-+++ b/app/lib/l10n/parts/audit_ko.arb
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/audit_ko.arb seq233/app/lib/l10n/parts/audit_ko.arb
+--- a/app/lib/l10n/parts/audit_ko.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/audit_ko.arb	2026-12-24 16:36:04.204682131 +0800
 @@ -0,0 +1,25 @@
 +{
 +  "auditTitle": "작업 감사",
@@ -122,11 +114,9 @@ index 0000000..eb5ab03
 +  "auditFilterKeyword": "요약, 도구, 플러그인 검색…",
 +  "auditSession": "세션"
 +}
-diff --git a/app/lib/l10n/parts/audit_ru.arb b/app/lib/l10n/parts/audit_ru.arb
-new file mode 100644
-index 0000000..bd733f7
---- /dev/null
-+++ b/app/lib/l10n/parts/audit_ru.arb
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/audit_ru.arb seq233/app/lib/l10n/parts/audit_ru.arb
+--- a/app/lib/l10n/parts/audit_ru.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/audit_ru.arb	2026-12-24 16:36:04.204682131 +0800
 @@ -0,0 +1,25 @@
 +{
 +  "auditTitle": "Журнал аудита",
@@ -153,11 +143,9 @@ index 0000000..bd733f7
 +  "auditFilterKeyword": "Поиск по сводке, инструменту, плагину…",
 +  "auditSession": "Сессия"
 +}
-diff --git a/app/lib/l10n/parts/audit_zh.arb b/app/lib/l10n/parts/audit_zh.arb
-new file mode 100644
-index 0000000..50367f2
---- /dev/null
-+++ b/app/lib/l10n/parts/audit_zh.arb
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/audit_zh.arb seq233/app/lib/l10n/parts/audit_zh.arb
+--- a/app/lib/l10n/parts/audit_zh.arb	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/l10n/parts/audit_zh.arb	2026-12-24 16:36:04.204682131 +0800
 @@ -0,0 +1,25 @@
 +{
 +  "auditTitle": "操作审计",
@@ -184,83 +172,75 @@ index 0000000..50367f2
 +  "auditFilterKeyword": "搜索摘要、工具、插件…",
 +  "auditSession": "会话"
 +}
-diff --git a/app/lib/l10n/parts/search_en.arb b/app/lib/l10n/parts/search_en.arb
-index 9484b3c..adf28b9 100644
---- a/app/lib/l10n/parts/search_en.arb
-+++ b/app/lib/l10n/parts/search_en.arb
-@@ -136,5 +136,6 @@
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/search_en.arb seq233/app/lib/l10n/parts/search_en.arb
+--- a/app/lib/l10n/parts/search_en.arb	2026-12-24 16:37:48.708682091 +0800
++++ b/app/lib/l10n/parts/search_en.arb	2026-12-24 16:37:24.016682100 +0800
+@@ -135,5 +135,6 @@
+   "searchKwSlimMode": "simple,simplify,hide,declutter,too many features,bloat,companion,room,tavern,pet,whale island,community,forum",
    "searchKwAgents": "agents,Claude,Codex,Antigravity,agy,external agent,agent sign-in,permission mode",
    "searchKwAgentChannels": "custom channel,third-party channel,relay,aggregator,API key,official sign-in,OAuth,local gateway,switch channel",
-   "searchKwStorageCleanup": "storage,cleanup,cache,temp,files,space,junk",
--  "searchKwUsageCost": "usage,cost,spend,tokens,billing,estimate,ledger"
-+  "searchKwUsageCost": "usage,cost,spend,tokens,billing,estimate,ledger",
+-  "searchKwStorageCleanup": "storage,cleanup,cache,temp,files,space,junk"
++  "searchKwStorageCleanup": "storage,cleanup,cache,temp,files,space,junk",
 +  "searchKwAudit": "audit,audit log,activity,history,permission,tool,plugin,export"
  }
-diff --git a/app/lib/l10n/parts/search_es.arb b/app/lib/l10n/parts/search_es.arb
-index a2535fb..e93ccaa 100644
---- a/app/lib/l10n/parts/search_es.arb
-+++ b/app/lib/l10n/parts/search_es.arb
-@@ -129,5 +129,6 @@
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/search_es.arb seq233/app/lib/l10n/parts/search_es.arb
+--- a/app/lib/l10n/parts/search_es.arb	2026-12-24 16:37:48.708682091 +0800
++++ b/app/lib/l10n/parts/search_es.arb	2026-12-24 16:37:24.016682100 +0800
+@@ -128,5 +128,6 @@
+   "searchKwSlimMode": "simple,simplificar,ocultar,reducir,demasiadas funciones,compañero,sala,taberna,mascota,Isla de la Ballena,comunidad,foro",
    "searchKwAgents": "agentes,Claude,Codex,Antigravity,agy,agente externo,inicio de sesión de agente,modo de permisos",
    "searchKwAgentChannels": "canal personalizado,canal de terceros,retransmisor,agregador,clave API,inicio de sesión oficial,OAuth,puerta de enlace local,cambiar canal",
-   "searchKwStorageCleanup": "almacenamiento,limpieza,caché,temporales,espacio,basura",
--  "searchKwUsageCost": "uso,coste,gasto,tokens,factura,estimación"
-+  "searchKwUsageCost": "uso,coste,gasto,tokens,factura,estimación",
+-  "searchKwStorageCleanup": "almacenamiento,limpieza,caché,temporales,espacio,basura"
++  "searchKwStorageCleanup": "almacenamiento,limpieza,caché,temporales,espacio,basura",
 +  "searchKwAudit": "auditoría,registro,historial,permisos,herramienta,complemento"
  }
-diff --git a/app/lib/l10n/parts/search_ja.arb b/app/lib/l10n/parts/search_ja.arb
-index 3237516..a145c1c 100644
---- a/app/lib/l10n/parts/search_ja.arb
-+++ b/app/lib/l10n/parts/search_ja.arb
-@@ -129,5 +129,6 @@
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/search_ja.arb seq233/app/lib/l10n/parts/search_ja.arb
+--- a/app/lib/l10n/parts/search_ja.arb	2026-12-24 16:37:48.708682091 +0800
++++ b/app/lib/l10n/parts/search_ja.arb	2026-12-24 16:37:24.016682100 +0800
+@@ -128,5 +128,6 @@
+   "searchKwSlimMode": "シンプル,簡潔,非表示,機能が多い,コンパニオン,ルーム,タバーン,デスクトップペット,クジラ島,コミュニティ,フォーラム",
    "searchKwAgents": "エージェント,Claude,Codex,Antigravity,agy,外部エージェント,エージェントログイン,権限モード",
    "searchKwAgentChannels": "カスタムチャンネル,サードパーティチャンネル,リレー,APIキー,公式ログイン,OAuth,ローカルゲートウェイ,チャンネル切替",
-   "searchKwStorageCleanup": "ストレージ,整理,キャッシュ,一時ファイル,容量,ゴミ",
--  "searchKwUsageCost": "使用量,費用,コスト,トークン,料金,見積もり"
-+  "searchKwUsageCost": "使用量,費用,コスト,トークン,料金,見積もり",
+-  "searchKwStorageCleanup": "ストレージ,整理,キャッシュ,一時ファイル,容量,ゴミ"
++  "searchKwStorageCleanup": "ストレージ,整理,キャッシュ,一時ファイル,容量,ゴミ",
 +  "searchKwAudit": "監査,操作履歴,権限,ツール,プラグイン,ログ"
  }
-diff --git a/app/lib/l10n/parts/search_ko.arb b/app/lib/l10n/parts/search_ko.arb
-index a4c3a5e..aac8796 100644
---- a/app/lib/l10n/parts/search_ko.arb
-+++ b/app/lib/l10n/parts/search_ko.arb
-@@ -129,5 +129,6 @@
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/search_ko.arb seq233/app/lib/l10n/parts/search_ko.arb
+--- a/app/lib/l10n/parts/search_ko.arb	2026-12-24 16:37:48.708682091 +0800
++++ b/app/lib/l10n/parts/search_ko.arb	2026-12-24 16:37:24.016682100 +0800
+@@ -128,5 +128,6 @@
+   "searchKwSlimMode": "간편,간단히,숨기기,정리,기능 많음,컴패니언,하우스,태번,데스크톱 펫,펫,고래섬,커뮤니티,포럼,simple mode",
    "searchKwAgents": "에이전트,Agent,Claude,Codex,Antigravity,agy,외부 에이전트,에이전트 로그인,권한 모드,권한 건너뛰기",
    "searchKwAgentChannels": "사용자 지정 채널,서드파티 채널,릴레이,집계 서비스,API 키,공식 로그인,OAuth,로컬 게이트웨이,채널 전환",
-   "searchKwStorageCleanup": "저장 공간,정리,캐시,임시 파일,용량,쓰레기",
--  "searchKwUsageCost": "사용량,비용,요금,토큰,지출,예상"
-+  "searchKwUsageCost": "사용량,비용,요금,토큰,지출,예상",
+-  "searchKwStorageCleanup": "저장 공간,정리,캐시,임시 파일,용량,쓰레기"
++  "searchKwStorageCleanup": "저장 공간,정리,캐시,임시 파일,용량,쓰레기",
 +  "searchKwAudit": "감사,작업 기록,권한,도구,플러그인,로그"
  }
-diff --git a/app/lib/l10n/parts/search_ru.arb b/app/lib/l10n/parts/search_ru.arb
-index caede09..92f84db 100644
---- a/app/lib/l10n/parts/search_ru.arb
-+++ b/app/lib/l10n/parts/search_ru.arb
-@@ -129,5 +129,6 @@
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/search_ru.arb seq233/app/lib/l10n/parts/search_ru.arb
+--- a/app/lib/l10n/parts/search_ru.arb	2026-12-24 16:37:48.712682091 +0800
++++ b/app/lib/l10n/parts/search_ru.arb	2026-12-24 16:37:24.016682100 +0800
+@@ -128,5 +128,6 @@
+   "searchKwSlimMode": "простой,упростить,скрыть,лишнее,компаньон,комната,таверна,питомец,остров китов,сообщество,форум",
    "searchKwAgents": "агенты,Claude,Codex,Antigravity,agy,внешний агент,вход агента,режим доступа",
    "searchKwAgentChannels": "свой канал,сторонний канал,ретранслятор,агрегатор,API-ключ,официальный вход,OAuth,локальный шлюз,сменить канал",
-   "searchKwStorageCleanup": "память,очистка,кэш,временные файлы,место,мусор",
--  "searchKwUsageCost": "использование,стоимость,расходы,токены,счет,оценка"
-+  "searchKwUsageCost": "использование,стоимость,расходы,токены,счет,оценка",
+-  "searchKwStorageCleanup": "память,очистка,кэш,временные файлы,место,мусор"
++  "searchKwStorageCleanup": "память,очистка,кэш,временные файлы,место,мусор",
 +  "searchKwAudit": "аудит,журнал,история,разрешения,инструменты,плагины"
  }
-diff --git a/app/lib/l10n/parts/search_zh.arb b/app/lib/l10n/parts/search_zh.arb
-index 5803b31..7ab50c3 100644
---- a/app/lib/l10n/parts/search_zh.arb
-+++ b/app/lib/l10n/parts/search_zh.arb
-@@ -136,5 +136,6 @@
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/l10n/parts/search_zh.arb seq233/app/lib/l10n/parts/search_zh.arb
+--- a/app/lib/l10n/parts/search_zh.arb	2026-12-24 16:37:48.712682091 +0800
++++ b/app/lib/l10n/parts/search_zh.arb	2026-12-24 16:37:24.016682100 +0800
+@@ -135,5 +135,6 @@
+   "searchKwSlimMode": "精简,简洁,收起,隐藏,功能太多,臃肿,伙伴,小屋,酒馆,桌宠,宠物,鲸屿,社区,论坛",
    "searchKwAgents": "Agent,Claude,Codex,Antigravity,agy,外部 Agent,登录 Agent,权限模式,跳过权限",
    "searchKwAgentChannels": "自定义渠道,第三方渠道,第三方中转,中转站,聚合站,API Key,官方登录,OAuth,本地网关,切换渠道",
-   "searchKwStorageCleanup": "存储,清理,缓存,临时文件,空间,垃圾",
--  "searchKwUsageCost": "用量,费用,花费,成本,Token,token,消耗,账单"
-+  "searchKwUsageCost": "用量,费用,花费,成本,Token,token,消耗,账单",
+-  "searchKwStorageCleanup": "存储,清理,缓存,临时文件,空间,垃圾"
++  "searchKwStorageCleanup": "存储,清理,缓存,临时文件,空间,垃圾",
 +  "searchKwAudit": "审计,操作记录,权限记录,工具记录,插件记录,日志"
  }
-diff --git a/app/lib/state/audit_state.dart b/app/lib/state/audit_state.dart
-new file mode 100644
-index 0000000..e2c9dc3
---- /dev/null
-+++ b/app/lib/state/audit_state.dart
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/state/audit_state.dart seq233/app/lib/state/audit_state.dart
+--- a/app/lib/state/audit_state.dart	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/state/audit_state.dart	2026-12-24 16:36:04.208682131 +0800
 @@ -0,0 +1,203 @@
 +// Local permission/tool/plugin audit log: filter, day grouping, provider and
 +// JSONL export. Only the active local host is read; a remote host has no local
@@ -465,11 +445,10 @@ index 0000000..e2c9dc3
 +  final channel = ref.watch(filesChannelProvider);
 +  return (filter) => saveAuditExport(connection: connection, channel: channel, filter: filter);
 +});
-diff --git a/app/lib/ui/features/permission_page.dart b/app/lib/ui/features/permission_page.dart
-index 0d05fb7..c67fa08 100644
---- a/app/lib/ui/features/permission_page.dart
-+++ b/app/lib/ui/features/permission_page.dart
-@@ -29,6 +29,7 @@ import '../common/list_page_row.dart';
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/ui/features/permission_page.dart seq233/app/lib/ui/features/permission_page.dart
+--- a/app/lib/ui/features/permission_page.dart	2026-12-23 18:12:33.000000000 +0800
++++ b/app/lib/ui/features/permission_page.dart	2026-12-24 16:36:04.208682131 +0800
+@@ -29,6 +29,7 @@
  import '../common/risk_notice.dart';
  import '../phone/phone_control_screen.dart' show PhoneConfirmModeText;
  import '../settings/index/settings_pages.dart' show openSpot;
@@ -477,7 +456,7 @@ index 0d05fb7..c67fa08 100644
  import '../settings/index/spots.dart';
  import '../shell/page_frame.dart';
  import '../theme/app_icons.dart';
-@@ -224,6 +225,16 @@ class _PermissionPageState extends ConsumerState<PermissionPage> {
+@@ -224,6 +225,16 @@
        subtitle: Text(l10n.featuresPermissionsSubtitle),
        actions: const [AskAiButton(AskAiTopic.fullAccess)],
        children: [
@@ -494,11 +473,9 @@ index 0d05fb7..c67fa08 100644
          if (!connected)
            const FeatureOffline()
          else if (value == null && state.hasError)
-diff --git a/app/lib/ui/settings/audit_page.dart b/app/lib/ui/settings/audit_page.dart
-new file mode 100644
-index 0000000..292a3b5
---- /dev/null
-+++ b/app/lib/ui/settings/audit_page.dart
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/ui/settings/audit_page.dart seq233/app/lib/ui/settings/audit_page.dart
+--- a/app/lib/ui/settings/audit_page.dart	1970-01-01 08:00:00.000000000 +0800
++++ b/app/lib/ui/settings/audit_page.dart	2026-12-24 16:36:04.208682131 +0800
 @@ -0,0 +1,366 @@
 +// 操作审计: the local permission/tool/plugin audit log from the bridge,
 +// grouped by local day with category, outcome, time and keyword filters, a
@@ -866,11 +843,10 @@ index 0000000..292a3b5
 +    );
 +  }
 +}
-diff --git a/app/lib/ui/settings/index/settings_pages.dart b/app/lib/ui/settings/index/settings_pages.dart
-index 02891fb..339ecb2 100644
---- a/app/lib/ui/settings/index/settings_pages.dart
-+++ b/app/lib/ui/settings/index/settings_pages.dart
-@@ -29,6 +29,7 @@ import '../../remote/model_channels_page.dart';
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/ui/settings/index/settings_pages.dart seq233/app/lib/ui/settings/index/settings_pages.dart
+--- a/app/lib/ui/settings/index/settings_pages.dart	2026-12-24 16:37:48.716682091 +0800
++++ b/app/lib/ui/settings/index/settings_pages.dart	2026-12-24 16:37:24.020682100 +0800
+@@ -29,6 +29,7 @@
  import '../../remote/remote_screen.dart';
  import '../../share_hosted/hosted_links_page.dart';
  import '../about_page.dart';
@@ -878,29 +854,28 @@ index 02891fb..339ecb2 100644
  import '../appearance/appearance_page.dart';
  import '../background_guide_page.dart';
  import '../diagnostics_page.dart';
-@@ -96,6 +97,7 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
+@@ -94,6 +95,7 @@
+   SettingsPageId.interface => const InterfacePage(),
    SettingsPageId.privacy => const PrivacyPage(),
    SettingsPageId.storageCleanup => const StorageCleanupPage(),
-   SettingsPageId.usageCost => const UsageCostPage(),
 +  SettingsPageId.audit => const AuditPage(),
    SettingsPageId.about => const AboutPage(),
  };
  
-diff --git a/app/lib/ui/settings/index/spots.dart b/app/lib/ui/settings/index/spots.dart
-index 595b0ae..4308858 100644
---- a/app/lib/ui/settings/index/spots.dart
-+++ b/app/lib/ui/settings/index/spots.dart
-@@ -100,6 +100,7 @@ enum SettingsPageId {
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/ui/settings/index/spots.dart seq233/app/lib/ui/settings/index/spots.dart
+--- a/app/lib/ui/settings/index/spots.dart	2026-12-24 16:37:48.716682091 +0800
++++ b/app/lib/ui/settings/index/spots.dart	2026-12-24 16:37:24.020682100 +0800
+@@ -99,6 +99,7 @@
+   privacy,
    sharedLinks,
    storageCleanup,
-   usageCost,
 +  audit,
    engine,
    remote,
    engineParams,
-@@ -635,6 +636,14 @@ final _pages = <SettingsPageMeta>[
+@@ -626,6 +627,14 @@
      freq: Freq.medium,
-     links: const ['usage-cost'],
+     links: const ['storage-cleanup'],
    ),
 +  SettingsPageMeta(
 +    SettingsPageId.audit,
@@ -913,7 +888,7 @@ index 595b0ae..4308858 100644
    // 主机
    SettingsPageMeta(
      SettingsPageId.engine,
-@@ -814,6 +823,12 @@ abstract final class Spots {
+@@ -805,6 +814,12 @@
      keywords: (l) => l.searchKwPhoneConfirmEntry,
      androidOnly: true,
    );
@@ -926,7 +901,7 @@ index 595b0ae..4308858 100644
  
    // 个性化.
    static final visualReplies = SettingSpot(
-@@ -1413,6 +1428,7 @@ final _rows = <SettingSpot>[
+@@ -1404,6 +1419,7 @@
    Spots.permissionDefault,
    Spots.phoneFiles,
    Spots.permissionPhoneConfirm,
@@ -934,21 +909,20 @@ index 595b0ae..4308858 100644
    Spots.visualReplies,
    Spots.phoneA11yRestore,
    Spots.phoneConfirm,
-diff --git a/app/lib/ui/settings/settings_screen.dart b/app/lib/ui/settings/settings_screen.dart
-index 9303867..0c7f73f 100644
---- a/app/lib/ui/settings/settings_screen.dart
-+++ b/app/lib/ui/settings/settings_screen.dart
-@@ -77,6 +77,7 @@ import 'index/spot_anchor.dart' show SpotFocus;
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/lib/ui/settings/settings_screen.dart seq233/app/lib/ui/settings/settings_screen.dart
+--- a/app/lib/ui/settings/settings_screen.dart	2026-12-24 16:37:48.716682091 +0800
++++ b/app/lib/ui/settings/settings_screen.dart	2026-12-24 16:37:24.020682100 +0800
+@@ -77,6 +77,7 @@
  import 'search/settings_search_page.dart';
  import 'settings_widgets.dart';
  import 'storage_cleanup_page.dart';
 +import 'audit_page.dart';
- import 'usage_cost_page.dart';
  import 'system_access_page.dart';
  import 'voice_settings_page.dart';
-@@ -384,6 +385,12 @@ class SettingsScreen extends ConsumerWidget {
-               spot: SettingsIndex.entry(SettingsPageId.usageCost),
-               onTap: () => _push(context, const UsageCostPage()),
+ 
+@@ -377,6 +378,12 @@
+               spot: SettingsIndex.entry(SettingsPageId.storageCleanup),
+               onTap: () => _push(context, const StorageCleanupPage()),
              ),
 +            SettingsTile(
 +              icon: AppIcons.history,
@@ -959,11 +933,9 @@ index 9303867..0c7f73f 100644
              ...nativeSettingsItems(context, ref, groups: const ['general'], tint: SettingsHues.general),
            ],
          ),
-diff --git a/app/test/settings/audit_page_test.dart b/app/test/settings/audit_page_test.dart
-new file mode 100644
-index 0000000..0aa59b7
---- /dev/null
-+++ b/app/test/settings/audit_page_test.dart
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/test/settings/audit_page_test.dart seq233/app/test/settings/audit_page_test.dart
+--- a/app/test/settings/audit_page_test.dart	1970-01-01 08:00:00.000000000 +0800
++++ b/app/test/settings/audit_page_test.dart	2026-12-24 16:36:04.208682131 +0800
 @@ -0,0 +1,222 @@
 +import 'dart:async';
 +
@@ -1187,10 +1159,9 @@ index 0000000..0aa59b7
 +    expect(calls, 2);
 +  });
 +}
-diff --git a/app/test/settings/index/index_sync_test.dart b/app/test/settings/index/index_sync_test.dart
-index 673814d..6fa1605 100644
---- a/app/test/settings/index/index_sync_test.dart
-+++ b/app/test/settings/index/index_sync_test.dart
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/test/settings/index/index_sync_test.dart seq233/app/test/settings/index/index_sync_test.dart
+--- a/app/test/settings/index/index_sync_test.dart	2026-12-23 18:12:33.000000000 +0800
++++ b/app/test/settings/index/index_sync_test.dart	2026-12-24 16:37:24.020682100 +0800
 @@ -8,6 +8,7 @@
  import 'package:dsh_app/l10n/l10n.dart';
  import 'package:dsh_app/runtime/runtime_bridge.dart';
@@ -1199,7 +1170,7 @@ index 673814d..6fa1605 100644
  import 'package:dsh_app/state/account_state.dart';
  import 'package:dsh_app/state/balance_state.dart';
  import 'package:dsh_app/state/connection_state.dart';
-@@ -27,6 +28,7 @@ import 'package:dsh_app/ui/providers/providers_page.dart';
+@@ -26,6 +27,7 @@
  import 'package:dsh_app/ui/remote/remote_screen.dart';
  import 'package:dsh_app/ui/settings/appearance/appearance_page.dart';
  import 'package:dsh_app/ui/settings/about_page.dart';
@@ -1207,17 +1178,17 @@ index 673814d..6fa1605 100644
  import 'package:dsh_app/ui/settings/background_guide_page.dart';
  import 'package:dsh_app/ui/settings/notification_settings.dart';
  import 'package:dsh_app/ui/settings/interface_page.dart';
-@@ -76,6 +78,8 @@ final Map<SettingsPageId, List<String Function(L10n)>> _unlisted = {
+@@ -72,6 +74,8 @@
+   ],
+   SettingsPageId.pets: [(l) => l.botsPetShowNow, (l) => l.botsPetSwitchDisabled, (l) => l.botsPetHiddenToday],
    SettingsPageId.remote: [(l) => l.remoteWebConsole],
-   // 用量与费用: summary/detail rows come from the live ledger, not fixed settings.
-   SettingsPageId.usageCost: [(l) => l.usageCostNoRecords],
 +  // 操作审计: the empty row appears when the ledger has no matching events.
 +  SettingsPageId.audit: [(l) => l.auditNoRecords],
  };
  
  /// Entries whose row shows the thing itself rather than the page's name
-@@ -266,6 +270,20 @@ void main() {
-     );
+@@ -248,6 +252,20 @@
+     await _check(tester, SettingsPageId.about, () => _app(tester, const AboutPage(), _running()));
    });
  
 +  testWidgets('操作审计', (tester) async {
@@ -1237,11 +1208,9 @@ index 673814d..6fa1605 100644
    testWidgets('主题', (tester) async {
      await _check(tester, SettingsPageId.appearance, () => _app(tester, const AppearancePage(), _running()));
    });
-diff --git a/app/test/state/audit_state_test.dart b/app/test/state/audit_state_test.dart
-new file mode 100644
-index 0000000..2927a9c
---- /dev/null
-+++ b/app/test/state/audit_state_test.dart
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/app/test/state/audit_state_test.dart seq233/app/test/state/audit_state_test.dart
+--- a/app/test/state/audit_state_test.dart	1970-01-01 08:00:00.000000000 +0800
++++ b/app/test/state/audit_state_test.dart	2026-12-24 16:36:04.208682131 +0800
 @@ -0,0 +1,179 @@
 +import 'dart:convert';
 +import 'dart:io';
@@ -1422,11 +1391,10 @@ index 0000000..2927a9c
 +    });
 +  });
 +}
-diff --git a/packages/dsh_client/lib/dsh_client.dart b/packages/dsh_client/lib/dsh_client.dart
-index 84ebc63..2434224 100644
---- a/packages/dsh_client/lib/dsh_client.dart
-+++ b/packages/dsh_client/lib/dsh_client.dart
-@@ -23,6 +23,7 @@ export 'src/gateway_api.dart';
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/packages/dsh_client/lib/dsh_client.dart seq233/packages/dsh_client/lib/dsh_client.dart
+--- a/packages/dsh_client/lib/dsh_client.dart	2026-12-23 18:12:33.000000000 +0800
++++ b/packages/dsh_client/lib/dsh_client.dart	2026-12-24 16:36:04.208682131 +0800
+@@ -23,6 +23,7 @@
  export 'src/remote_account_api.dart';
  export 'src/agent_team_api.dart';
  export 'src/agent_transcript.dart';
@@ -1434,11 +1402,9 @@ index 84ebc63..2434224 100644
  export 'src/carrier.dart';
  export 'src/client_inventory_api.dart';
  export 'src/companion_api.dart';
-diff --git a/packages/dsh_client/lib/src/audit_api.dart b/packages/dsh_client/lib/src/audit_api.dart
-new file mode 100644
-index 0000000..d067888
---- /dev/null
-+++ b/packages/dsh_client/lib/src/audit_api.dart
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/packages/dsh_client/lib/src/audit_api.dart seq233/packages/dsh_client/lib/src/audit_api.dart
+--- a/packages/dsh_client/lib/src/audit_api.dart	1970-01-01 08:00:00.000000000 +0800
++++ b/packages/dsh_client/lib/src/audit_api.dart	2026-12-24 16:36:04.208682131 +0800
 @@ -0,0 +1,182 @@
 +/// Local permission/tool/plugin audit log written by the dsh-go bridge.
 +///
@@ -1622,11 +1588,9 @@ index 0000000..d067888
 +    return response.text;
 +  }
 +}
-diff --git a/packages/dsh_client/test/audit_api_test.dart b/packages/dsh_client/test/audit_api_test.dart
-new file mode 100644
-index 0000000..b9c4a9b
---- /dev/null
-+++ b/packages/dsh_client/test/audit_api_test.dart
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/packages/dsh_client/test/audit_api_test.dart seq233/packages/dsh_client/test/audit_api_test.dart
+--- a/packages/dsh_client/test/audit_api_test.dart	1970-01-01 08:00:00.000000000 +0800
++++ b/packages/dsh_client/test/audit_api_test.dart	2026-12-24 16:36:04.208682131 +0800
 @@ -0,0 +1,181 @@
 +import 'dart:convert';
 +import 'dart:typed_data';
@@ -1809,11 +1773,9 @@ index 0000000..b9c4a9b
 +    await expectLater(client.listAuditEvents(), throwsA(isA<DshProtocolException>()));
 +  });
 +}
-diff --git a/runtime/bridge/dsh-go-bridge/lib/audit.js b/runtime/bridge/dsh-go-bridge/lib/audit.js
-new file mode 100644
-index 0000000..a257e5a
---- /dev/null
-+++ b/runtime/bridge/dsh-go-bridge/lib/audit.js
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/runtime/bridge/dsh-go-bridge/lib/audit.js seq233/runtime/bridge/dsh-go-bridge/lib/audit.js
+--- a/runtime/bridge/dsh-go-bridge/lib/audit.js	1970-01-01 08:00:00.000000000 +0800
++++ b/runtime/bridge/dsh-go-bridge/lib/audit.js	2026-12-24 16:36:04.212682131 +0800
 @@ -0,0 +1,458 @@
 +// Local permission and operation audit log (monthly JSONL). Fixed metadata only:
 +// never chat text, tool arguments/output, keys, tokens, or cookies.
@@ -2273,20 +2235,19 @@ index 0000000..a257e5a
 +
 +  return { append, list, export: exportText, handle, observeEngineEvent };
 +}
-diff --git a/runtime/bridge/dsh-go-bridge/lib/index.js b/runtime/bridge/dsh-go-bridge/lib/index.js
-index f1da9a4..2661000 100644
---- a/runtime/bridge/dsh-go-bridge/lib/index.js
-+++ b/runtime/bridge/dsh-go-bridge/lib/index.js
-@@ -52,7 +52,7 @@ const VERSION = JSON.parse(readFileSync(new URL("../package.json", import.meta.u
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/runtime/bridge/dsh-go-bridge/lib/index.js seq233/runtime/bridge/dsh-go-bridge/lib/index.js
+--- a/runtime/bridge/dsh-go-bridge/lib/index.js	2026-12-23 18:12:33.000000000 +0800
++++ b/runtime/bridge/dsh-go-bridge/lib/index.js	2026-12-24 16:37:24.020682100 +0800
+@@ -52,7 +52,7 @@
  const CAPABILITIES = [
    "inventory", "occupancy", "native-ui", "native-stream", "native-media", "native-files",
    "native-mentions", "native-fences", "native-hooks", "native-storage", "native-canvas", "native-attachments",
--  "plugin-config", "session-deletion", "usage-records", "companion", "companion-prompt-context", "companion-recall", "companion-signals",
-+  "plugin-config", "session-deletion", "usage-records", "audit-log", "companion", "companion-prompt-context", "companion-recall", "companion-signals",
+-  "plugin-config", "session-deletion", "companion", "companion-prompt-context", "companion-recall", "companion-signals",
++  "plugin-config", "session-deletion", "audit-log", "companion", "companion-prompt-context", "companion-recall", "companion-signals",
    "speech", "exec-hosts", "agent-backends",
  ];
  const ORIGINAL = Symbol.for("cordis.original");
-@@ -72,8 +72,10 @@ const int = (v) => Math.round(num(v));
+@@ -72,8 +72,10 @@
  const PLUGIN_CONFIG_BASE = `${PREFIX}/v1/plugin-config`;
  const SESSIONS_ROOT = `${PREFIX}/v1/sessions`;
  const SPEECH_ROOT = `${PREFIX}/v1/speech`;
@@ -2297,7 +2258,7 @@ index f1da9a4..2661000 100644
  
  // Keep 503 unavailable bodies lightweight so plugin-config.js and session-deletion.js
  // can be lazily imported on their first matching request.
-@@ -198,15 +200,15 @@ function readBody(req, limit) {
+@@ -198,15 +200,15 @@
    });
  }
  
@@ -2317,7 +2278,7 @@ index f1da9a4..2661000 100644
    res.writeHead(status, headers);
    res.end(text);
  }
-@@ -381,12 +383,26 @@ export function apply(ctx, config) {
+@@ -381,12 +383,26 @@
    });
    ctx.on('agent/inbox/discarded', ({ agent, message }) => companionPrompt.discard(agent, message));
    const usage = createUsage();
@@ -2344,9 +2305,9 @@ index f1da9a4..2661000 100644
    ctx.on('agent/disposed', ({ agent }) => companionPrompt.retire(agent));
    const companionSignals = createCompanionSignals(ctx);
    ctx.effect(() => () => companionSignals.dispose(), "dsh-go-bridge: companion signals");
-@@ -615,6 +631,9 @@ export function apply(ctx, config) {
-       if (path === `${PREFIX}/v1/usage/records`) {
-         if (await (await getUsageRecords()).handle(req, res, path)) return;
+@@ -608,6 +624,9 @@
+         if (body?.toString() !== "on" && body?.toString() !== "off") return send(res, 400);
+         return send(res, 200, usage.pull(body.toString() === "on"));
        }
 +      if (path === `${AUDIT_ROOT}/events` || path === `${AUDIT_ROOT}/export`) {
 +        if (await (await getAudit()).handle(req, res, path)) return;
@@ -2354,23 +2315,20 @@ index f1da9a4..2661000 100644
        if (path === `${SESSIONS_ROOT}/deletion` || path === `${SESSIONS_ROOT}/delete`) {
          if (await (await getSessionDeletion()).handle(req, res, path)) return;
        }
-diff --git a/runtime/bridge/dsh-go-bridge/package.json b/runtime/bridge/dsh-go-bridge/package.json
-index 2805049..18fd3d4 100644
---- a/runtime/bridge/dsh-go-bridge/package.json
-+++ b/runtime/bridge/dsh-go-bridge/package.json
-@@ -17,6 +17,7 @@
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/runtime/bridge/dsh-go-bridge/package.json seq233/runtime/bridge/dsh-go-bridge/package.json
+--- a/runtime/bridge/dsh-go-bridge/package.json	2026-12-23 18:12:33.000000000 +0800
++++ b/runtime/bridge/dsh-go-bridge/package.json	2026-12-24 16:37:24.020682100 +0800
+@@ -16,6 +16,7 @@
+     "lib/web-promise.js",
      "lib/web-array.js",
      "lib/session-deletion.js",
-     "lib/usage-records.js",
 +    "lib/audit.js",
      "lib/speech.js",
      "lib/usage.js",
      "lib/config-source.js",
-diff --git a/runtime/tests/audit.test.mjs b/runtime/tests/audit.test.mjs
-new file mode 100644
-index 0000000..4cb867e
---- /dev/null
-+++ b/runtime/tests/audit.test.mjs
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/runtime/tests/audit.test.mjs seq233/runtime/tests/audit.test.mjs
+--- a/runtime/tests/audit.test.mjs	1970-01-01 08:00:00.000000000 +0800
++++ b/runtime/tests/audit.test.mjs	2026-12-24 16:36:04.212682131 +0800
 @@ -0,0 +1,248 @@
 +// Local audit log store, bridge routes and engine event mapping.
 +//   node --test runtime/tests/audit.test.mjs
@@ -2620,16 +2578,15 @@ index 0000000..4cb867e
 +  assert.equal(await audit.observeEngineEvent({ type: "tool/result", data: { message: { isError: false } } }), undefined);
 +  assert.equal((await audit.list()).length, 0);
 +});
-diff --git a/runtime/tests/bridge-http-errors.test.mjs b/runtime/tests/bridge-http-errors.test.mjs
-index 32405a3..d2df735 100644
---- a/runtime/tests/bridge-http-errors.test.mjs
-+++ b/runtime/tests/bridge-http-errors.test.mjs
-@@ -222,7 +222,7 @@ test('capabilities advertise implemented families independently of service avail
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' pre16/runtime/tests/bridge-http-errors.test.mjs seq233/runtime/tests/bridge-http-errors.test.mjs
+--- a/runtime/tests/bridge-http-errors.test.mjs	2026-12-23 18:12:33.000000000 +0800
++++ b/runtime/tests/bridge-http-errors.test.mjs	2026-12-24 16:37:24.020682100 +0800
+@@ -222,7 +222,7 @@
    assert.deepEqual(response.body, {v: 1, bridge: version, capabilities: [
      'inventory', 'occupancy', 'native-ui', 'native-stream', 'native-media', 'native-files',
      'native-mentions', 'native-fences', 'native-hooks', 'native-storage', 'native-canvas', 'native-attachments',
--    'plugin-config', 'session-deletion', 'usage-records', 'companion', 'companion-prompt-context', 'companion-recall', 'companion-signals',
-+    'plugin-config', 'session-deletion', 'usage-records', 'audit-log', 'companion', 'companion-prompt-context', 'companion-recall', 'companion-signals',
+-    'plugin-config', 'session-deletion', 'companion', 'companion-prompt-context', 'companion-recall', 'companion-signals',
++    'plugin-config', 'session-deletion', 'audit-log', 'companion', 'companion-prompt-context', 'companion-recall', 'companion-signals',
      'speech', 'exec-hosts', 'agent-backends',
    ]});
    assert.equal(response.headers.get('cache-control'), 'no-store');

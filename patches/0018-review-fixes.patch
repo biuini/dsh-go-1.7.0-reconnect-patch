@@ -1,8 +1,7 @@
-diff --git a/app/lib/state/reply_version_text.dart b/app/lib/state/reply_version_text.dart
-index f077869..851e093 100644
---- a/app/lib/state/reply_version_text.dart
-+++ b/app/lib/state/reply_version_text.dart
-@@ -3,12 +3,14 @@ import 'package:dsh_client/dsh_client.dart';
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' after17/app/lib/state/reply_version_text.dart after18/app/lib/state/reply_version_text.dart
+--- a/app/lib/state/reply_version_text.dart	2026-12-24 16:37:48.720682091 +0800
++++ b/app/lib/state/reply_version_text.dart	2026-12-24 16:39:43.320682047 +0800
+@@ -3,12 +3,14 @@
  import 'reply_versions_state.dart';
  
  /// The human prompt and its reply for one version, read from the Host log.
@@ -18,7 +17,7 @@ index f077869..851e093 100644
  }
  
  /// Reads one version's transcript. Null means the version's content is not
-@@ -33,8 +35,12 @@ class HostReplyVersionTranscriptSource implements ReplyVersionTranscriptSource {
+@@ -33,8 +35,12 @@
      );
      SessionLogEvent? prompt;
      SessionLogEvent? reply;
@@ -32,7 +31,7 @@ index f077869..851e093 100644
          prompt ??= event;
        } else if (event.type == 'assistant/message' &&
            event.seq > version.promptSeq &&
-@@ -51,6 +57,7 @@ class HostReplyVersionTranscriptSource implements ReplyVersionTranscriptSource {
+@@ -51,6 +57,7 @@
        prompt: promptCut ? promptText.substring(0, maxChars) : promptText,
        reply: replyCut ? replyText.substring(0, maxChars) : replyText,
        truncated: promptCut || replyCut,
@@ -40,11 +39,10 @@ index f077869..851e093 100644
      );
    }
  
-diff --git a/app/lib/state/storage_cleanup.dart b/app/lib/state/storage_cleanup.dart
-index 538323c..4248a4d 100644
---- a/app/lib/state/storage_cleanup.dart
-+++ b/app/lib/state/storage_cleanup.dart
-@@ -41,7 +41,8 @@ class StorageCleanupFilter {
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' after17/app/lib/state/storage_cleanup.dart after18/app/lib/state/storage_cleanup.dart
+--- a/app/lib/state/storage_cleanup.dart	2026-12-24 16:39:41.440682048 +0800
++++ b/app/lib/state/storage_cleanup.dart	2026-12-24 16:39:43.324682047 +0800
+@@ -41,7 +41,8 @@
    }
  }
  
@@ -54,7 +52,7 @@ index 538323c..4248a4d 100644
  class StorageItem {
    const StorageItem({
      required this.id,
-@@ -51,6 +52,7 @@ class StorageItem {
+@@ -51,6 +52,7 @@
      required this.bytes,
      this.modifiedAt,
      this.cleanable = true,
@@ -62,7 +60,7 @@ index 538323c..4248a4d 100644
    });
  
    final String id;
-@@ -60,6 +62,7 @@ class StorageItem {
+@@ -60,6 +62,7 @@
    final int bytes;
    final DateTime? modifiedAt;
    final bool cleanable;
@@ -70,7 +68,7 @@ index 538323c..4248a4d 100644
  }
  
  class StorageCleanupReport {
-@@ -161,6 +164,21 @@ class StorageCleanupService {
+@@ -161,6 +164,21 @@
      final roots = await _loadRoots();
      final report = await _scan(roots, filter ?? const StorageCleanupFilter());
      final byId = {for (final item in report.items) item.id: item};
@@ -92,7 +90,7 @@ index 538323c..4248a4d 100644
      var freed = 0;
      final failed = <String>[];
      for (final id in ids) {
-@@ -169,6 +187,7 @@ class StorageCleanupService {
+@@ -169,6 +187,7 @@
          failed.add(id);
          continue;
        }
@@ -100,7 +98,7 @@ index 538323c..4248a4d 100644
        try {
          if (_structuredGroups.contains(item.group)) {
            await _delegate(item);
-@@ -219,6 +238,7 @@ class StorageCleanupService {
+@@ -219,6 +238,7 @@
          rootPath: guest.dir('/root/workspace').path,
          filter: filter,
          out: items,
@@ -108,7 +106,7 @@ index 538323c..4248a4d 100644
        );
      }
      await _collectManaged(group: 'skills', provider: _skills, filter: filter, out: items);
-@@ -232,6 +252,8 @@ class StorageCleanupService {
+@@ -232,6 +252,8 @@
      var cleanableBytes = 0;
      var otherBytes = 0;
      for (final item in items) {
@@ -117,7 +115,7 @@ index 538323c..4248a4d 100644
        if (_cleanableGroups.contains(item.group)) {
          cleanableBytes += item.bytes;
        } else {
-@@ -320,6 +342,7 @@ class StorageCleanupService {
+@@ -320,6 +342,7 @@
      required String rootPath,
      required StorageCleanupFilter filter,
      required List<StorageItem> out,
@@ -125,7 +123,7 @@ index 538323c..4248a4d 100644
    }) async {
      final FileSystemEntityType type;
      try {
-@@ -344,11 +367,29 @@ class StorageCleanupService {
+@@ -344,11 +367,29 @@
        return;
      }
      if (type != FileSystemEntityType.directory) return;
@@ -156,7 +154,7 @@ index 538323c..4248a4d 100644
          out.add(
            StorageItem(
              id: '$group:${entity.path}',
-@@ -363,6 +404,25 @@ class StorageCleanupService {
+@@ -363,6 +404,25 @@
      } on FileSystemException {
        // Unreadable root or a child that vanished mid-list: keep what we have.
      }
@@ -182,7 +180,7 @@ index 538323c..4248a4d 100644
    }
  
    Future<void> _collectManaged({
-@@ -517,6 +577,16 @@ class StorageCleanupService {
+@@ -517,6 +577,16 @@
    }
  }
  
@@ -199,42 +197,10 @@ index 538323c..4248a4d 100644
  class _CleanupRoots {
    const _CleanupRoots({required this.cache, required this.temp, required this.support, required this.guest});
  
-diff --git a/app/lib/state/usage_records_state.dart b/app/lib/state/usage_records_state.dart
-index e39d774..929e8dc 100644
---- a/app/lib/state/usage_records_state.dart
-+++ b/app/lib/state/usage_records_state.dart
-@@ -94,7 +94,7 @@ class UsageReport {
- /// The exact `provider/model` entry from [pricing], else the documented
- /// DeepSeek flash/pro peak USD list price for that model name. Other models
- /// have no fallback price.
--TokenPricing? _usageRecordPrice(UsageRecord record, Map<String, TokenPricing> pricing) {
-+TokenPricing? usageRecordPrice(UsageRecord record, Map<String, TokenPricing> pricing) {
-   final key = record.pricingKey;
-   final exact = key == null ? null : pricing[key];
-   if (exact != null) return exact;
-@@ -121,7 +121,7 @@ double _recordCost(UsageRecord record, TokenPricing price) => estimateCost(
- /// Estimated cost of one record, or null when its `provider/model` route is
- /// not in [pricing] and its model has no documented DeepSeek fallback price.
- double? usageRecordCost(UsageRecord record, Map<String, TokenPricing> pricing) {
--  final price = _usageRecordPrice(record, pricing);
-+  final price = usageRecordPrice(record, pricing);
-   return price == null ? null : _recordCost(record, price);
- }
- 
-@@ -241,7 +241,7 @@ UsageAggregate _aggregateModel(String model, List<UsageRecord> rows, Map<String,
- Map<String, double> _costByCurrency(Iterable<UsageRecord> rows, Map<String, TokenPricing> pricing) {
-   final totals = <String, double>{};
-   for (final row in rows) {
--    final price = _usageRecordPrice(row, pricing);
-+    final price = usageRecordPrice(row, pricing);
-     if (price == null) continue;
-     final cost = _recordCost(row, price);
-     totals.update(price.currency, (value) => value + cost, ifAbsent: () => cost);
-diff --git a/app/lib/ui/chat/reply_version_tree_page.dart b/app/lib/ui/chat/reply_version_tree_page.dart
-index 2ac7bb5..6aa1cbf 100644
---- a/app/lib/ui/chat/reply_version_tree_page.dart
-+++ b/app/lib/ui/chat/reply_version_tree_page.dart
-@@ -4,19 +4,22 @@ import 'package:flutter/material.dart';
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' after17/app/lib/ui/chat/reply_version_tree_page.dart after18/app/lib/ui/chat/reply_version_tree_page.dart
+--- a/app/lib/ui/chat/reply_version_tree_page.dart	2026-12-24 16:37:48.724682091 +0800
++++ b/app/lib/ui/chat/reply_version_tree_page.dart	2026-12-24 16:39:43.324682047 +0800
+@@ -4,19 +4,22 @@
  import 'package:flutter_riverpod/flutter_riverpod.dart';
  
  import '../../l10n/l10n.dart';
@@ -258,7 +224,7 @@ index 2ac7bb5..6aa1cbf 100644
  class ReplyVersionTreePage extends ConsumerStatefulWidget {
    const ReplyVersionTreePage(this.sessionId, this.promptSeq, {super.key, this.state, this.source});
  
-@@ -33,7 +36,10 @@ class ReplyVersionTreePage extends ConsumerStatefulWidget {
+@@ -33,7 +36,10 @@
  
  class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
    final _selected = <ReplyVersion>[];
@@ -270,7 +236,7 @@ index 2ac7bb5..6aa1cbf 100644
    bool _loading = false;
    bool _unavailable = false;
    bool _truncated = false;
-@@ -47,6 +53,48 @@ class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
+@@ -47,6 +53,48 @@
      return client == null ? null : HostReplyVersionTranscriptSource(client);
    }
  
@@ -319,7 +285,7 @@ index 2ac7bb5..6aa1cbf 100644
    void _toggle(ReplyVersion version) {
      final next = [..._selected];
      if (next.contains(version)) {
-@@ -63,7 +111,8 @@ class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
+@@ -63,7 +111,8 @@
        _selected
          ..clear()
          ..addAll(next);
@@ -329,7 +295,7 @@ index 2ac7bb5..6aa1cbf 100644
        _loading = false;
        _unavailable = false;
        _truncated = false;
-@@ -71,6 +120,28 @@ class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
+@@ -71,6 +120,28 @@
      if (_selected.length == 2) unawaited(_compare());
    }
  
@@ -358,7 +324,7 @@ index 2ac7bb5..6aa1cbf 100644
    Future<void> _compare() async {
      final selected = List<ReplyVersion>.of(_selected);
      if (selected.length != 2) return;
-@@ -79,13 +150,16 @@ class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
+@@ -79,13 +150,16 @@
        _loading = true;
        _unavailable = false;
        _truncated = false;
@@ -376,7 +342,7 @@ index 2ac7bb5..6aa1cbf 100644
        return source.read(version);
      }
  
-@@ -106,14 +180,24 @@ class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
+@@ -106,14 +180,24 @@
        });
        return;
      }
@@ -406,7 +372,7 @@ index 2ac7bb5..6aa1cbf 100644
      });
    }
  
-@@ -127,21 +211,23 @@ class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
+@@ -127,21 +211,23 @@
    Widget build(BuildContext context) {
      final l10n = context.l10n;
      final state = widget.state ?? ref.watch(replyVersionsProvider).value;
@@ -437,7 +403,7 @@ index 2ac7bb5..6aa1cbf 100644
                    const Divider(height: 1),
                    if (_loading)
                      const Padding(
-@@ -161,7 +247,10 @@ class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
+@@ -161,7 +247,10 @@
                          style: Theme.of(context).textTheme.labelMedium,
                        ),
                      ),
@@ -449,7 +415,7 @@ index 2ac7bb5..6aa1cbf 100644
                  ],
                ),
              ),
-@@ -170,39 +259,51 @@ class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
+@@ -170,39 +259,51 @@
  
    Widget _node(BuildContext context, ReplyVersionsState state, ReplyVersionNode node, int depth) {
      final index = _selected.indexOf(node.version);
@@ -521,7 +487,7 @@ index 2ac7bb5..6aa1cbf 100644
            ),
          ),
          for (final child in node.children) _node(context, state, child, depth + 1),
-@@ -210,16 +311,16 @@ class _ReplyVersionTreePageState extends ConsumerState<ReplyVersionTreePage> {
+@@ -210,16 +311,16 @@
      );
    }
  
@@ -541,11 +507,10 @@ index 2ac7bb5..6aa1cbf 100644
        final left = line.op == ReplyDiffOp.insert
            ? ''
            : line.op == ReplyDiffOp.delete
-diff --git a/app/lib/ui/settings/storage_cleanup_page.dart b/app/lib/ui/settings/storage_cleanup_page.dart
-index 07cb3e9..1acd3f6 100644
---- a/app/lib/ui/settings/storage_cleanup_page.dart
-+++ b/app/lib/ui/settings/storage_cleanup_page.dart
-@@ -186,14 +186,36 @@ class _StorageCleanupPageState extends ConsumerState<StorageCleanupPage> {
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' after17/app/lib/ui/settings/storage_cleanup_page.dart after18/app/lib/ui/settings/storage_cleanup_page.dart
+--- a/app/lib/ui/settings/storage_cleanup_page.dart	2026-12-24 16:39:41.440682048 +0800
++++ b/app/lib/ui/settings/storage_cleanup_page.dart	2026-12-24 16:39:43.324682047 +0800
+@@ -186,14 +186,36 @@
      });
    }
  
@@ -584,7 +549,7 @@ index 07cb3e9..1acd3f6 100644
      final hasOther = selectedItems.any((item) => !_isCleanableGroup(item.group));
      final hasCleanable = selectedItems.any((item) => _isCleanableGroup(item.group));
      final confirmed = await showAppDialog<bool>(
-@@ -216,7 +238,7 @@ class _StorageCleanupPageState extends ConsumerState<StorageCleanupPage> {
+@@ -216,7 +238,7 @@
                        for (final item in selectedItems)
                          Padding(
                            padding: const EdgeInsets.only(bottom: 4),
@@ -593,7 +558,7 @@ index 07cb3e9..1acd3f6 100644
                          ),
                      ],
                    ),
-@@ -520,7 +542,8 @@ class _StorageCleanupPageState extends ConsumerState<StorageCleanupPage> {
+@@ -520,7 +542,8 @@
  
    Widget _otherGroup(BuildContext context, L10n l10n, String group, List<StorageItem> items) {
      final theme = Theme.of(context);
@@ -603,7 +568,7 @@ index 07cb3e9..1acd3f6 100644
      return ExpansionTile(
        key: ValueKey('storage-cleanup-other-$group'),
        initiallyExpanded: _expanded.contains(group),
-@@ -565,7 +588,7 @@ class _StorageCleanupPageState extends ConsumerState<StorageCleanupPage> {
+@@ -565,7 +588,7 @@
                crossAxisAlignment: CrossAxisAlignment.start,
                mainAxisSize: MainAxisSize.min,
                children: [
@@ -612,7 +577,7 @@ index 07cb3e9..1acd3f6 100644
                  const SizedBox(height: 1),
                  Text(
                    l10n.storageCleanupModifiedAt(modified),
-@@ -588,10 +611,10 @@ class _StorageCleanupPageState extends ConsumerState<StorageCleanupPage> {
+@@ -588,10 +611,10 @@
    }
  
    Widget _batchBar(BuildContext context, L10n l10n, StorageCleanupReport report) {
@@ -626,34 +591,9 @@ index 07cb3e9..1acd3f6 100644
      final bytes = selectedItems.fold<int>(0, (sum, item) => sum + item.bytes);
      final canClear = selectedItems.isNotEmpty && !_clearing;
      return SettingsSection(
-diff --git a/app/lib/ui/settings/usage_cost_page.dart b/app/lib/ui/settings/usage_cost_page.dart
-index e259894..f46c25b 100644
---- a/app/lib/ui/settings/usage_cost_page.dart
-+++ b/app/lib/ui/settings/usage_cost_page.dart
-@@ -243,9 +243,8 @@ class _UsageRecordRow extends StatelessWidget {
-     final theme = Theme.of(context);
-     final colors = DshColors.of(context);
-     final local = record.at.toLocal();
--    final key = record.pricingKey;
--    final price = key == null ? null : knownPricing[key];
-     final cost = usageRecordCost(record, knownPricing);
-+    final price = usageRecordPrice(record, knownPricing);
-     final session = record.sessionId;
-     final note = theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary);
-     return Padding(
-@@ -257,7 +256,7 @@ class _UsageRecordRow extends StatelessWidget {
-             children: [
-               Expanded(child: Text('${l10n.usageCostModel} ${record.model}', style: theme.textTheme.bodyMedium)),
-               Text(
--                cost == null || price == null ? l10n.usageCostUnpriced : formatCost(cost, price.currency),
-+                cost == null ? l10n.usageCostUnpriced : formatCost(cost, price!.currency),
-                 style: note,
-               ),
-             ],
-diff --git a/app/test/chat/reply_version_tree_test.dart b/app/test/chat/reply_version_tree_test.dart
-index 728e625..ed513ae 100644
---- a/app/test/chat/reply_version_tree_test.dart
-+++ b/app/test/chat/reply_version_tree_test.dart
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' after17/app/test/chat/reply_version_tree_test.dart after18/app/test/chat/reply_version_tree_test.dart
+--- a/app/test/chat/reply_version_tree_test.dart	2026-12-24 16:37:48.724682091 +0800
++++ b/app/test/chat/reply_version_tree_test.dart	2026-12-24 16:39:43.324682047 +0800
 @@ -1,7 +1,9 @@
  import 'package:dsh_app/l10n/l10n.dart';
 +import 'package:dsh_app/state/chat_reveal.dart';
@@ -664,7 +604,7 @@ index 728e625..ed513ae 100644
  import 'package:dsh_app/ui/chat/reply_version_tree_page.dart';
  import 'package:dsh_client/dsh_client.dart';
  import 'package:flutter/material.dart';
-@@ -95,9 +97,9 @@ Future<void> _pump(WidgetTester tester, ReplyVersionsState state, ReplyVersionTr
+@@ -95,9 +97,9 @@
  }
  
  Future<void> _pick(WidgetTester tester, String first, String second) async {
@@ -676,7 +616,7 @@ index 728e625..ed513ae 100644
    await tester.pumpAndSettle();
  }
  
-@@ -108,6 +110,7 @@ void main() {
+@@ -108,6 +110,7 @@
    test('host source reads the prompt and the next assistant text after it', () async {
      final client = _HistoryClient(
        HistoryPage([
@@ -684,7 +624,7 @@ index 728e625..ed513ae 100644
          _event(10, 'user/message', _userData('prompt')),
          _event(11, 'assistant/message', _assistantData([
            {'type': 'text', 'text': 'reply '},
-@@ -127,6 +130,7 @@ void main() {
+@@ -127,6 +130,7 @@
      expect(result!.prompt, 'prompt');
      expect(result.reply, 'reply text');
      expect(result.truncated, isFalse);
@@ -692,7 +632,7 @@ index 728e625..ed513ae 100644
      expect(client.calls, 1);
      expect(client.askedSession, 'S');
      expect(client.askedThroughSeq, 1 << 30);
-@@ -166,26 +170,30 @@ void main() {
+@@ -166,26 +170,30 @@
      expect(await source.read((sessionId: 'S', promptSeq: 2)), isNull);
    });
  
@@ -728,7 +668,7 @@ index 728e625..ed513ae 100644
      expect(find.text('  same line'), findsNWidgets(2));
      expect(find.text('- old only'), findsOneWidget);
      expect(find.text('+ new only'), findsOneWidget);
-@@ -205,7 +213,7 @@ void main() {
+@@ -205,7 +213,7 @@
      await _pick(tester, 'root', 'child');
  
      expect(find.text('会话内容不可用'), findsOneWidget);
@@ -737,7 +677,7 @@ index 728e625..ed513ae 100644
      expect(find.text('child'), findsOneWidget);
      expect(find.text('+ old reply'), findsNothing);
    });
-@@ -231,6 +239,54 @@ void main() {
+@@ -231,6 +239,54 @@
      expect(source.calls.where((version) => version.sessionId == 'child'), isEmpty);
    });
  
@@ -792,11 +732,10 @@ index 728e625..ed513ae 100644
    testWidgets('a truncated transcript is marked in the diff view', (tester) async {
      final source = _FakeSource({
        (sessionId: 'root', promptSeq: 10): const ReplyVersionText(
-diff --git a/app/test/settings/storage_cleanup_page_test.dart b/app/test/settings/storage_cleanup_page_test.dart
-index 2e69497..fbd08b7 100644
---- a/app/test/settings/storage_cleanup_page_test.dart
-+++ b/app/test/settings/storage_cleanup_page_test.dart
-@@ -202,6 +202,58 @@ void main() {
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' after17/app/test/settings/storage_cleanup_page_test.dart after18/app/test/settings/storage_cleanup_page_test.dart
+--- a/app/test/settings/storage_cleanup_page_test.dart	2026-12-24 16:39:41.440682048 +0800
++++ b/app/test/settings/storage_cleanup_page_test.dart	2026-12-24 16:39:43.324682047 +0800
+@@ -202,6 +202,58 @@
      expect(service.scanFilters, hasLength(2));
    });
  
@@ -855,45 +794,10 @@ index 2e69497..fbd08b7 100644
    testWidgets('per-item clean sends only that ID after confirmation', (tester) async {
      final items = _sampleItems();
      final service = await _pumpPage(tester, items: items);
-diff --git a/app/test/settings/usage_cost_page_test.dart b/app/test/settings/usage_cost_page_test.dart
-index f2a3d97..d1f1fb8 100644
---- a/app/test/settings/usage_cost_page_test.dart
-+++ b/app/test/settings/usage_cost_page_test.dart
-@@ -171,6 +171,29 @@ void main() {
-     expect(find.byKey(const ValueKey('usage-cost-record-m1-1')), findsOneWidget);
-   });
- 
-+  testWidgets('DeepSeek fallback price shows currency instead of unpriced', (tester) async {
-+    final now = DateTime.now();
-+    final at = DateTime(now.year, now.month, now.day, 10);
-+    final records = [
-+      _record(
-+        id: 'd1',
-+        at: at,
-+        provider: 'deepseek',
-+        model: 'deepseek-flash',
-+        uncachedInput: 1000000,
-+      ),
-+    ];
-+    await pumpPage(tester, records: (ref) async => records, tall: true);
-+    expect(find.byKey(const ValueKey('usage-cost-unpriced')), findsNothing);
-+
-+    await tester.tap(find.byKey(const ValueKey('usage-cost-model-deepseek-flash')));
-+    await tester.pumpAndSettle();
-+    final row = find.byKey(const ValueKey('usage-cost-record-d1'));
-+    expect(row, findsOneWidget);
-+    expect(find.descendant(of: row, matching: find.textContaining(r'$')), findsOneWidget);
-+    expect(find.descendant(of: row, matching: find.text(zh.usageCostUnpriced)), findsNothing);
-+  });
-+
-   testWidgets('records show totals, model groups, unpriced count and expandable rows', (tester) async {
-     final now = DateTime.now();
-     final at = DateTime(now.year, now.month, now.day, 10);
-diff --git a/app/test/state/storage_cleanup_manager_test.dart b/app/test/state/storage_cleanup_manager_test.dart
-index 15d4fc7..9c3449c 100644
---- a/app/test/state/storage_cleanup_manager_test.dart
-+++ b/app/test/state/storage_cleanup_manager_test.dart
-@@ -161,6 +161,46 @@ void main() {
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' after17/app/test/state/storage_cleanup_manager_test.dart after18/app/test/state/storage_cleanup_manager_test.dart
+--- a/app/test/state/storage_cleanup_manager_test.dart	2026-12-24 16:39:41.440682048 +0800
++++ b/app/test/state/storage_cleanup_manager_test.dart	2026-12-24 16:39:43.324682047 +0800
+@@ -161,6 +161,46 @@
      expect(workspace.existsSync(), isFalse);
    });
  
@@ -940,46 +844,41 @@ index 15d4fc7..9c3449c 100644
    test('missing paths and manager failures are failedIds without freed bytes', () async {
      final now = DateTime.now();
      final old = now.subtract(const Duration(days: 8));
-diff --git a/docs/architecture.md b/docs/architecture.md
-index fd0c754..2880171 100644
---- a/docs/architecture.md
-+++ b/docs/architecture.md
-@@ -180,6 +180,8 @@ DeepSeek 对话导入由 `packages/dsh_client/lib/src/deepseek_import_api.dart`
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' after17/docs/architecture.md after18/docs/architecture.md
+--- a/docs/architecture.md	2026-12-23 18:12:33.000000000 +0800
++++ b/docs/architecture.md	2026-12-24 16:39:43.348682047 +0800
+@@ -183,6 +183,7 @@
  | `/agent-backends`、`/agent-backends/sessions`、`/agent-backends/image` + WS `/agent-backends/channel`（owner） | `runtime/bridge/dsh-go-bridge/lib/agents/routes.js`、`hub.js`、`agent-install.js`、`package-install.js`、`claude-sdk.js`、`login.js`、`image-input.js`、`session-cost.js`、`dsh-ask.js` | `packages/dsh_client/lib/src/agent_backends_api.dart`（带类型的主机登录、自定义 ACP、安装结果/进度及可空费用；主机操作模型 `agent_host_ops.dart`）、`app/lib/state/agent_backend_state.dart`；会话跑着时 `cancel` 要带所见回合 `{instanceId,turnToken}`（来自 `attach` 和事件信封），过期目标记 skipped 不调后端，回执为 unknown/failed 时客户端 `cancel` 抛错；后端确认且该回合 `turn.end` 到达前拒收新输入，同号回合重叠的歧义保持到会话关闭；`install` 按后端独立安装 Claude SDK、Codex、Pi 或受支持 Linux 的 agy，进度以 `install-progress` 推送并按 `requestId` 对应请求，见 [安装契约](design/bridge-contract.md#外部-agent-安装)，`auth` 查登录状态或启动后端自带的登录流程（Claude 要在主机上 `claude login`）；`submit` 可带图片；后端负回执未带 `dropped:true` 时结算为 `submission-unknown`，保留暂存图片且不重发，见 [桥契约](design/bridge-contract.md#外部-agent-图片)；`cost` 为当前 live instance 最近接纳的完整会话费用报告，独立于日志裁剪，见 [费用口径](design/bridge-contract.md#外部-agent-会话费用)；桥的 hub 开会话时直接借出 stdio MCP 服务 `dsh`（工具 `ask_dsh`），独立 agent-host 则读 DSH 发布的 `ask.json` 后借出同一服务，都经桥的回环端点运行普通 DSH 会话，审批在 DSH Go 里做；测试 `runtime/tests/agent-host-*.test.mjs`、`agent-host-claude-install.test.mjs`、`packages/dsh_client/test/agent_cancel_test.dart`、`packages/dsh_client/test/agent_backend_ops_test.dart` |
  | `/companion`（记忆/召回/signals/tasks/prompt-context/screen-lines/usage/session-tools/auxiliary/lookup） | `runtime/bridge/dsh-go-bridge/lib/companion/routes.js`、`runtime/bridge/dsh-go-bridge/lib/companion/task-routes.js` | `packages/dsh_client/lib/src/companion_api.dart`、`app/lib/companion/` |
  | `/usage/collect`（POST，仅 loopback） | `runtime/bridge/dsh-go-bridge/lib/usage.js` | `app/lib/usage/usage_stats.dart` |
-+| `/usage/records`（GET 列表 / POST 追加；引擎 `session/event` 的已提交 `assistant/message` 自动追加） | `runtime/bridge/dsh-go-bridge/lib/usage-records.js`、`lib/index.js` | `packages/dsh_client/lib/src/usage_records_api.dart`、`app/lib/state/usage_records_state.dart` |
 +| `/audit/events`（GET 查询 / POST 追加）、`/audit/export`（GET NDJSON） | `runtime/bridge/dsh-go-bridge/lib/audit.js`、`lib/index.js` | `packages/dsh_client/lib/src/audit_api.dart`、`app/lib/state/audit_state.dart` |
  
  `runtime/agent-host/` 提供独立的 `dsh-go-agents serve` 入口，直接持有 AgentHub；连接关闭解除观察，会话是否回收由主机的空闲策略决定。服务仅监听指定 host，启动输出登录 URL，HTTP/WS 使用自己的 cookie 或 Bearer 鉴权；WS 只接受同源或无 Origin 请求。手机本机的 hub 挂在桥里，电脑上的是这个独立主机，同一台机器上只有一种（见 [独立 Agent 主机](design/agent-host.md)）。App 经 SSH 安装并直连它：`app/lib/remote/ssh/agent_host_package.dart`（随 App 带的程序文件，`runtime/agent-host` 本身就是资源包）、`agent_host_link.dart`（查找、安装、启动、转发）、`app/lib/state/agent_host_state.dart`（开关、自动更新）、`app/lib/ui/remote/agent_host_card.dart`；接上后 `DshClient.agentHost` 让所有外部 Agent 请求改走它。回归见 `runtime/tests/agent-host-service.test.mjs`、`agent-host-instance.test.mjs` 和 `app/test/remote/agent_host_*_test.dart`。
  
-diff --git a/docs/design/bridge-contract.md b/docs/design/bridge-contract.md
-index 5d4b789..21a4085 100644
---- a/docs/design/bridge-contract.md
-+++ b/docs/design/bridge-contract.md
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' after17/docs/design/bridge-contract.md after18/docs/design/bridge-contract.md
+--- a/docs/design/bridge-contract.md	2026-12-23 18:12:33.000000000 +0800
++++ b/docs/design/bridge-contract.md	2026-12-24 16:39:43.348682047 +0800
 @@ -12,7 +12,7 @@
      "inventory", "occupancy", "native-ui", "native-stream",
      "native-media", "native-files", "native-mentions", "native-fences",
      "native-hooks", "native-storage", "native-canvas", "native-attachments",
 -    "plugin-config", "session-deletion",
-+    "plugin-config", "session-deletion", "usage-records", "audit-log",
++    "plugin-config", "session-deletion", "audit-log",
      "companion", "companion-prompt-context", "companion-recall", "companion-signals",
      "speech", "exec-hosts", "agent-backends"
    ]
-@@ -37,6 +37,8 @@
+@@ -37,6 +37,7 @@
  | `native-attachments` | GET `/attachments/{pkg}/{token}?stream={conn}`（单次消费暂存附件，`{conn}` 为持有该附件的流连接 ID） |
  | `plugin-config` | `/plugin-config`、`/plugin-config/{entryId}` |
  | `session-deletion` | `/sessions/deletion`、`/sessions/delete` |
-+| `usage-records` | GET `/usage/records`（按 `from`/`to`/`model`/`limit` 筛选）、POST `/usage/records`（追加逐回合记录） |
 +| `audit-log` | GET/POST `/audit/events`、GET `/audit/export`（同筛选条件导出 NDJSON） |
  | `companion` | companion 状态、events、memories、context、export、screen-lines |
  | `companion-prompt-context` | `/companion/prompt-context` |
  | `companion-recall` | `/companion/recall` 及 bind/revoke/bindings |
-diff --git a/runtime/bridge/dsh-go-bridge/lib/audit.js b/runtime/bridge/dsh-go-bridge/lib/audit.js
-index a257e5a..96d3db0 100644
---- a/runtime/bridge/dsh-go-bridge/lib/audit.js
-+++ b/runtime/bridge/dsh-go-bridge/lib/audit.js
-@@ -24,7 +24,7 @@ const STRING_FIELDS = { sessionId: 128, tool: 128, plugin: 214, version: 64, err
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' after17/runtime/bridge/dsh-go-bridge/lib/audit.js after18/runtime/bridge/dsh-go-bridge/lib/audit.js
+--- a/runtime/bridge/dsh-go-bridge/lib/audit.js	2026-12-24 16:39:41.432682048 +0800
++++ b/runtime/bridge/dsh-go-bridge/lib/audit.js	2026-12-24 16:39:43.324682047 +0800
+@@ -24,7 +24,7 @@
  const IDENTIFIER = /^[A-Za-z0-9_.:@/+-]{1,214}$/;
  
  export function defaultAuditRoot() {
@@ -988,7 +887,7 @@ index a257e5a..96d3db0 100644
    return join(home, "dsh-app", "audit");
  }
  
-@@ -368,12 +368,15 @@ export function createAuditLog(ctx, { readBody, send, root = defaultAuditRoot(),
+@@ -368,12 +368,15 @@
      }
      if (type === "tool/result") {
        const data = isObject(event.data) ? event.data : {};
@@ -1007,128 +906,10 @@ index a257e5a..96d3db0 100644
        const outcome = failed ? "failed" : "ok";
        const row = baseEvent("engine", "tool", "tool.run", outcome, sessionId);
        if (name !== undefined) row.tool = name;
-diff --git a/runtime/bridge/dsh-go-bridge/lib/index.js b/runtime/bridge/dsh-go-bridge/lib/index.js
-index 2661000..838ddb8 100644
---- a/runtime/bridge/dsh-go-bridge/lib/index.js
-+++ b/runtime/bridge/dsh-go-bridge/lib/index.js
-@@ -392,8 +392,19 @@ export function apply(ctx, config) {
-       .then((audit) => audit.observeEngineEvent(event, sessionId))
-       .catch((error) => ctx.logger?.warn?.(error));
-   };
-+  let usageRecordsPromise;
-+  const getUsageRecords = () => usageRecordsPromise ??= import("./usage-records.js")
-+    .then(({ createUsageRecords }) => createUsageRecords(ctx, { readBody, send }))
-+    .catch((error) => { usageRecordsPromise = undefined; throw error; });
-+  const observeUsageRecord = (event, sessionId) => {
-+    if (event?.type !== "assistant/message") return;
-+    void getUsageRecords()
-+      .then((records) => records.observeEngineEvent(event, sessionId))
-+      .catch((error) => ctx.logger?.warn?.(error));
-+  };
-   ctx.on('session/event', (session, event) => {
-     usage.observe(event);
-+    observeUsageRecord(event, session?.id);
-     if (AUDIT_SESSION_EVENTS.has(event.type)) observeAudit(event, session?.id);
-     native.hooks.observeDshEvent(session, event);
-     if (event.type === 'user/message') companionPrompt.commit(session, event.data, event.time);
-@@ -530,7 +541,6 @@ export function apply(ctx, config) {
-     let webDisposed = false;
-     let pluginConfigPromise;
-     let sessionDeletionPromise;
--    let usageRecordsPromise;
-     let speechRoutes;
-     let speechRoutesPromise;
-     let companionRoutes;
-@@ -552,9 +562,6 @@ export function apply(ctx, config) {
-         },
-       }))
-       .catch((error) => { sessionDeletionPromise = undefined; throw error; });
--    const getUsageRecords = () => usageRecordsPromise ??= import("./usage-records.js")
--      .then(({ createUsageRecords }) => createUsageRecords(webCtx, { readBody, send }))
--      .catch((error) => { usageRecordsPromise = undefined; throw error; });
-     const getSpeechRoutes = () => speechRoutesPromise ??= import("./speech.js")
-       .then(({ createSpeechRoutes }) => {
-         const routes = createSpeechRoutes(webCtx, { send, fetch: options.speech?.fetch, apiKeyEnv: options.speech?.apiKeyEnv });
-diff --git a/runtime/bridge/dsh-go-bridge/lib/usage-records.js b/runtime/bridge/dsh-go-bridge/lib/usage-records.js
-index 32663b2..9cdf204 100644
---- a/runtime/bridge/dsh-go-bridge/lib/usage-records.js
-+++ b/runtime/bridge/dsh-go-bridge/lib/usage-records.js
-@@ -11,7 +11,7 @@ const MAX_LIMIT = 5000;
- const MAX_BODY = 64 * 1024;
- 
- export function defaultUsageRoot() {
--  const home = process.env.DSH_HOME ?? join(homedir(), ".dsh");
-+  const home = process.env.DSH_HOME?.trim() || join(homedir(), ".dsh");
-   return join(home, "dsh-app", "usage");
- }
- 
-@@ -83,6 +83,43 @@ function limitOf(value) {
-   return Math.min(Math.floor(n), MAX_LIMIT);
- }
- 
-+function isObject(value) {
-+  return value !== null && typeof value === "object" && !Array.isArray(value);
-+}
-+
-+function countOf(value) {
-+  return Number.isInteger(value) && value >= 0 ? value : 0;
-+}
-+
-+/// One record for a committed `assistant/message`; `assistant/attempt` and
-+/// screen-line mirrors add none.
-+export function usageRecordFromEvent(event, sessionId) {
-+  if (!isObject(event) || event.type !== "assistant/message") return undefined;
-+  const data = isObject(event.data) ? event.data : {};
-+  const message = isObject(data.message) ? data.message : {};
-+  const messageId = typeof message.id === "string" ? message.id : "";
-+  if (messageId.startsWith("screen:")) return undefined;
-+  const usage = isObject(data.usage) ? data.usage : undefined;
-+  if (usage === undefined) return undefined;
-+  const source = isObject(message.source) ? message.source : {};
-+  const model = typeof source.model === "string" ? source.model.trim() : "";
-+  if (model === "") return undefined;
-+  const record = {
-+    model,
-+    uncachedInput: countOf(usage.inputTokens),
-+    cacheRead: countOf(usage.cacheReadTokens),
-+    cacheWrite: countOf(usage.cacheWriteTokens),
-+    output: countOf(usage.outputTokens),
-+    source: "engine",
-+  };
-+  const provider = typeof source.provider === "string" ? source.provider.trim() : "";
-+  if (provider !== "") record.provider = provider;
-+  if (typeof sessionId === "string" && sessionId !== "") record.sessionId = sessionId;
-+  if (Number.isInteger(data.turn) && data.turn >= 0) record.turnId = `turn:${data.turn}`;
-+  if (Number.isFinite(event.time) && event.time > 1e11) record.at = new Date(event.time).toISOString();
-+  return record;
-+}
-+
- export function createUsageRecords(ctx, { readBody, send, root = defaultUsageRoot() } = {}) {
-   const file = join(root, FILE);
- 
-@@ -172,5 +209,16 @@ export function createUsageRecords(ctx, { readBody, send, root = defaultUsageRoo
-     }
-   }
- 
--  return { append, list, handle };
-+  async function observeEngineEvent(event, sessionId) {
-+    const record = usageRecordFromEvent(event, sessionId);
-+    if (record === undefined) return undefined;
-+    try {
-+      return await append(record);
-+    } catch (error) {
-+      ctx?.logger?.warn?.(error);
-+      return undefined;
-+    }
-+  }
-+
-+  return { append, list, handle, observeEngineEvent };
- }
-diff --git a/runtime/tests/audit.test.mjs b/runtime/tests/audit.test.mjs
-index 4cb867e..5454dc1 100644
---- a/runtime/tests/audit.test.mjs
-+++ b/runtime/tests/audit.test.mjs
-@@ -5,7 +5,8 @@ import { test } from "node:test";
+diff -ruN '--exclude=*.orig' '--exclude=*.rej' after17/runtime/tests/audit.test.mjs after18/runtime/tests/audit.test.mjs
+--- a/runtime/tests/audit.test.mjs	2026-12-24 16:39:41.432682048 +0800
++++ b/runtime/tests/audit.test.mjs	2026-12-24 16:39:43.324682047 +0800
+@@ -5,7 +5,8 @@
  import { appendFile, mkdtemp, readFile, rm } from "node:fs/promises";
  import { tmpdir } from "node:os";
  import { join } from "node:path";
@@ -1138,7 +919,7 @@ index 4cb867e..5454dc1 100644
  
  const EVENTS = "/dsh-go/v1/audit/events";
  const EXPORT = "/dsh-go/v1/audit/export";
-@@ -158,9 +159,25 @@ test("observeEngineEvent pairs tool calls with results and records only fixed me
+@@ -158,9 +159,25 @@
    const at = Date.parse("2026-12-22T03:00:00.000Z");
  
    await audit.observeEngineEvent({ type: "tool/call", time: at, data: { turn: 1, step: 1, callId: "c1", name: "bash", arguments: "{\"cmd\":\"hidden command\"}" } }, "s1");
@@ -1167,7 +948,7 @@ index 4cb867e..5454dc1 100644
  
    const rows = await audit.list();
    assert.equal(rows.length, 2, "one tool event per call");
-@@ -246,3 +263,14 @@ test("observeEngineEvent ignores unrelated events and never throws on malformed
+@@ -246,3 +263,14 @@
    assert.equal(await audit.observeEngineEvent({ type: "tool/result", data: { message: { isError: false } } }), undefined);
    assert.equal((await audit.list()).length, 0);
  });
@@ -1177,161 +958,6 @@ index 4cb867e..5454dc1 100644
 +  process.env.DSH_HOME = "   ";
 +  try {
 +    assert.equal(defaultAuditRoot(), join(homedir(), ".dsh", "dsh-app", "audit"));
-+  } finally {
-+    if (previous === undefined) delete process.env.DSH_HOME;
-+    else process.env.DSH_HOME = previous;
-+  }
-+});
-diff --git a/runtime/tests/usage-records.test.mjs b/runtime/tests/usage-records.test.mjs
-index 4f14094..6ccfd5d 100644
---- a/runtime/tests/usage-records.test.mjs
-+++ b/runtime/tests/usage-records.test.mjs
-@@ -2,10 +2,11 @@
- //   node --test runtime/tests/usage-records.test.mjs
- import assert from 'node:assert/strict';
- import { test } from 'node:test';
--import { appendFile, mkdtemp, rm } from 'node:fs/promises';
--import { tmpdir } from 'node:os';
-+import { appendFile, mkdtemp, readFile, rm } from 'node:fs/promises';
-+import { homedir, tmpdir } from 'node:os';
- import { join } from 'node:path';
--import { createUsageRecords } from '../bridge/dsh-go-bridge/lib/usage-records.js';
-+import { createUsageRecords, defaultUsageRoot, usageRecordFromEvent } from '../bridge/dsh-go-bridge/lib/usage-records.js';
-+import { apply } from '../bridge/dsh-go-bridge/lib/index.js';
- 
- test('append/list usage records with time and model filters', async () => {
-   const dir = await mkdtemp(join(tmpdir(), 'usage-rec-'));
-@@ -101,3 +102,135 @@ test('route handles GET/POST, rejects bad input and ignores other paths', async
- 
-   assert.equal(await store.handle(req('GET', '/dsh-go/v1/other'), {}, '/dsh-go/v1/other'), false);
- });
-+
-+
-+const committedMessage = (overrides = {}) => ({
-+  type: 'assistant/message',
-+  time: Date.parse('2026-12-22T03:00:00.000Z'),
-+  seq: 7,
-+  data: {
-+    turn: 1,
-+    step: 1,
-+    message: {
-+      id: 'm1',
-+      role: 'assistant',
-+      content: [],
-+      source: { kind: 'model', provider: 'deepseek', model: 'deepseek-chat' },
-+    },
-+    stream: [],
-+    usage: { inputTokens: 100, outputTokens: 40, cacheReadTokens: 20, cacheWriteTokens: 5 },
-+    ...overrides.data,
-+  },
-+  ...overrides,
-+});
-+
-+test('usageRecordFromEvent maps only committed assistant messages with usage', () => {
-+  const record = usageRecordFromEvent(committedMessage(), 's1');
-+  assert.equal(record.model, 'deepseek-chat');
-+  assert.equal(record.provider, 'deepseek');
-+  assert.equal(record.sessionId, 's1');
-+  assert.equal(record.uncachedInput, 100);
-+  assert.equal(record.cacheRead, 20);
-+  assert.equal(record.cacheWrite, 5);
-+  assert.equal(record.output, 40);
-+  assert.equal(record.source, 'engine');
-+  assert.equal(record.at, '2026-12-22T03:00:00.000Z');
-+  assert.equal(record.turnId, 'turn:1');
-+
-+  // An attempt is a streamed draft, not a committed message.
-+  assert.equal(usageRecordFromEvent({ ...committedMessage(), type: 'assistant/attempt' }, 's1'), undefined);
-+  // Screen lines mirror an earlier reply without a model call.
-+  assert.equal(usageRecordFromEvent(committedMessage({ data: { message: {
-+    id: 'screen:s:1', role: 'assistant', content: [], source: { kind: 'model', model: 'deepseek-chat' },
-+  } } }), 's1'), undefined);
-+  // No usage or no model means no record.
-+  assert.equal(usageRecordFromEvent(committedMessage({ data: { usage: undefined } }), 's1'), undefined);
-+  assert.equal(usageRecordFromEvent(committedMessage({ data: { message: { id: 'm', role: 'assistant', content: [], source: {} } } }), 's1'), undefined);
-+  assert.equal(usageRecordFromEvent({ type: 'user/message', data: {} }, 's1'), undefined);
-+});
-+
-+test('observeEngineEvent appends one record per committed assistant message', async (t) => {
-+  const dir = await mkdtemp(join(tmpdir(), 'usage-rec-'));
-+  t.after(() => rm(dir, { recursive: true, force: true }));
-+  const store = createUsageRecords({}, { readBody: async () => Buffer.from(''), send: () => {}, root: dir });
-+
-+  await store.observeEngineEvent({ ...committedMessage(), type: 'assistant/attempt' }, 's1');
-+  await store.observeEngineEvent(committedMessage(), 's1');
-+  await store.observeEngineEvent(committedMessage({ time: Date.parse('2026-12-22T03:00:05.000Z') }), 's1');
-+
-+  const rows = await store.list();
-+  assert.equal(rows.length, 2, 'one record per committed message');
-+  assert.equal(rows[0].sessionId, 's1');
-+  assert.equal(rows[0].uncachedInput, 100);
-+  assert.equal(rows[0].cacheRead, 20);
-+  assert.equal(rows[0].cacheWrite, 5);
-+  assert.equal(rows[0].output, 40);
-+  assert.equal(rows[0].provider, 'deepseek');
-+  assert.equal(rows[0].model, 'deepseek-chat');
-+});
-+
-+test('apply wires committed assistant messages into the usage ledger once', async (t) => {
-+  const dir = await mkdtemp(join(tmpdir(), 'usage-bridge-'));
-+  const previous = process.env.DSH_HOME;
-+  process.env.DSH_HOME = dir;
-+  const stops = [];
-+  const handlers = new Map();
-+  const ctx = {
-+    webServer: {
-+      tapIndex() { return () => {}; },
-+      register() { return () => {}; },
-+      registerUpgrade() { return () => {}; },
-+    },
-+    logger: { warn() {}, error() {} },
-+    on(type, fn) { handlers.set(type, fn); },
-+    provide() {},
-+    get() {},
-+    inject(deps, callback) { if (deps.every(name => (ctx.get(name) ?? ctx[name]) !== undefined)) callback(ctx); },
-+    effect(start) { const stop = start(); if (typeof stop === 'function') stops.push(stop); },
-+  };
-+  try {
-+    apply(ctx, { persist: false, guardRoutes: false });
-+    const onSessionEvent = handlers.get('session/event');
-+    assert.equal(typeof onSessionEvent, 'function');
-+    const session = { id: 's1' };
-+    onSessionEvent(session, { ...committedMessage(), type: 'assistant/attempt' });
-+    onSessionEvent(session, committedMessage());
-+
-+    const file = join(dir, 'dsh-app', 'usage', 'usage.v1.jsonl');
-+    const deadline = Date.now() + 3000;
-+    let rows = [];
-+    while (Date.now() < deadline) {
-+      try {
-+        rows = (await readFile(file, 'utf8')).split('\n').filter((line) => line.trim() !== '').map((line) => JSON.parse(line));
-+      } catch {
-+        rows = [];
-+      }
-+      if (rows.length > 0) break;
-+      await new Promise((resolve) => setTimeout(resolve, 10));
-+    }
-+    assert.equal(rows.length, 1, 'one record per committed message; attempts add none');
-+    assert.equal(rows[0].sessionId, 's1');
-+    assert.equal(rows[0].model, 'deepseek-chat');
-+    assert.equal(rows[0].provider, 'deepseek');
-+    assert.equal(rows[0].uncachedInput, 100);
-+    assert.equal(rows[0].cacheRead, 20);
-+    assert.equal(rows[0].cacheWrite, 5);
-+    assert.equal(rows[0].output, 40);
-+  } finally {
-+    while (stops.length) stops.pop()();
-+    if (previous === undefined) delete process.env.DSH_HOME;
-+    else process.env.DSH_HOME = previous;
-+    await rm(dir, { recursive: true, force: true });
-+  }
-+});
-+
-+test('defaultUsageRoot ignores an empty DSH_HOME', () => {
-+  const previous = process.env.DSH_HOME;
-+  process.env.DSH_HOME = '   ';
-+  try {
-+    assert.equal(defaultUsageRoot(), join(homedir(), '.dsh', 'dsh-app', 'usage'));
 +  } finally {
 +    if (previous === undefined) delete process.env.DSH_HOME;
 +    else process.env.DSH_HOME = previous;

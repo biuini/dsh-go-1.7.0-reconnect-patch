@@ -55,16 +55,3 @@ index 292a3b5..9bcf095 100644
  import 'package:flutter/material.dart';
  import 'package:flutter_riverpod/flutter_riverpod.dart';
  
-diff --git a/app/lib/ui/settings/usage_cost_page.dart b/app/lib/ui/settings/usage_cost_page.dart
-index f46c25b..7d9852b 100644
---- a/app/lib/ui/settings/usage_cost_page.dart
-+++ b/app/lib/ui/settings/usage_cost_page.dart
-@@ -4,7 +4,7 @@
- 
- import 'dart:async';
- 
--import 'package:dsh_client/dsh_client.dart';
-+import 'package:dsh_client/dsh_client.dart' hide SettingsSection;
- import 'package:flutter/material.dart';
- import 'package:flutter_riverpod/flutter_riverpod.dart';
- 
