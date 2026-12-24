@@ -30,8 +30,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.3.3-r31
-  RELEASE_TITLE: 'DSH Go 2.3.3-r31 同步上游 2.3.3 + 长期记忆/网状记忆库 + 模型手动勾选测试通断 + 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 模型/技能管理 + Agent 卸载清理 + 归档会话强制删除 + 存储空间清理 + 回答版本树 + 操作审计 + 存储管理（含 Root / 无 Root 双包；移除用量与费用）'
+  RELEASE_TAG: v2.3.3-r32
+  RELEASE_TITLE: 'DSH Go 2.3.3-r32 同步上游 2.3.3 + 模型手动勾选测试通断 + 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 模型/技能管理 + Agent 卸载清理 + 归档会话强制删除 + 存储空间清理 + 回答版本树 + 操作审计 + 存储管理（含 Root / 无 Root 双包；移除用量与费用与长期记忆）'
 
 jobs:
   apk:
@@ -46,12 +46,12 @@ jobs:
         include:
           # RootAccessGate unlocked for the root variant (0003).
           - variant: root
-            apk_name: dsh-go-2.3.3-arm64-r31-root.apk
+            apk_name: dsh-go-2.3.3-arm64-r32-root.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.3.3-arm64-r31-noroot.apk
+            apk_name: dsh-go-2.3.3-arm64-r32-noroot.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
             l10n: 'true'
     steps:
@@ -279,7 +279,7 @@ jobs:
               assert libs and z.getinfo(libs[0]).file_size > 10_000_000, 'libapp.so missing/too small'
               manifest = json.loads(z.read('assets/runtime/manifest.json'))
               assert manifest.get('preinstalledPlugins') == [
-                  'dsh-go-model-organizer', 'local-skill-manager', 'dsh-go-memory',
+                  'dsh-go-model-organizer', 'local-skill-manager',
               ], 'preinstalled plugins missing from runtime manifest'
               print(f'APK verified: {len(names)} entries, libapp.so={z.getinfo(libs[0]).file_size}')
           PY
@@ -334,7 +334,7 @@ jobs:
           - 存储管理：存储空间清理升级为可勾选管理页，提供存储概览、按修改时间筛选、附件/工作区/技能/插件/备份/审计日志分组与批量清理（0017）
           - 修复：存储空间清理 › 工作区展开时因逐条列出全部嵌套文件导致闪退，现只列顶层文件和目录汇总（0020）
           - 同步上游 2.3.3（Skydive 后台屏、操控权限、主屏/语音默认、连接状态）
-          - 新增「长期记忆」原生插件（dsh-go-memory）：手动新建/编辑节点、自动提炼（每轮结束用默认模型蒸馏，或从当前对话手动提炼）；网状记忆库（节点、连边、向量维度、检索权重、搜索调试）；请求时自动注入相关记忆；节点按标题/正文/标签筛选并支持多选标签过滤；卡片就地编辑标题、正文与标签
+          - 已移除长期记忆插件（dsh-go-memory）
           - 模型管理新增「测试选中」：在编辑模式勾选任意模型（可跨渠道）后只测所选通断
           - 移除「用量与费用」面板及其桥接记录/客户端 API（原 0014）
           - 保留 0001..0022 其余修补（含提示词增强、存储管理、回答版本树、操作审计、Agent 卸载、强制删除等）
@@ -420,5 +420,5 @@ jobs:
             exit 0
           fi
           git add SHA256SUMS
-          git commit -m "chore: SHA256SUMS for the v2.3.3-r31 artifacts"
+          git commit -m "chore: SHA256SUMS for the v2.3.3-r32 artifacts"
           git push origin "HEAD:${GITHUB_REF_NAME}"

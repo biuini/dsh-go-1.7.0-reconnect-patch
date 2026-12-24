@@ -3,6 +3,15 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.3.3-r32 — 移除长期记忆插件（双包）
+
+- 移除 `dsh-go-memory` 原生插件（目录、注入脚本、rootfs manifest、overlay 与发布说明），
+  rootfs 预装插件恢复为 `dsh-go-model-organizer` 与 `local-skill-manager`。
+- 其余与 v2.3.3-r31 相同：同步上游 2.3.3、模型管理编辑模式「测试选中」通断、
+  回答版本树、操作审计、存储管理、提示词增强修复；不包含用量与费用。
+- 构建元数据：`RELEASE_TAG=v2.3.3-r32`，APK 名 `dsh-go-2.3.3-arm64-r32-*.apk`，
+  `PATCH_SUFFIX="-r32"`。
+
 ## v2.3.3-r31 — 同步上游 2.3.3 + 长期记忆/网状记忆库 + 模型手动测试通断 + 移除用量与费用（双包）
 
 **同步**

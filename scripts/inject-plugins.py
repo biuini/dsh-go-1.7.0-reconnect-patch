@@ -36,14 +36,14 @@ import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager", "dsh-go-memory")
+PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager")
 PLUGINS_DIR = ROOT / "plugins"
 TARGET_DIR = "opt/dsh-go/plugins"
 OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
 ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r31"
+PATCH_SUFFIX = "-r32"
 # Bridge entry points that must come from the patched source tree (the agent
 # backends under lib/agents and lib/vendor/agent-backends are collected too).
 BRIDGE_ENTRY_FILES = (

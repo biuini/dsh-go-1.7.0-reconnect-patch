@@ -1,4 +1,0 @@
-# id: any unique id; name: must equal "name" in package.json.
-- insert:
-    - id: dsh-go-memory
-      name: dsh-go-memory
