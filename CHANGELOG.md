@@ -3,6 +3,20 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.3.3-r35 — 中转网关页加「打开管理界面」入口（双包）
+
+- 中转网关页在网关运行后新增「打开管理界面」一行：一键用系统浏览器/内置
+  Custom Tab 打开 magpie 自带 Web UI（`http://127.0.0.1:<管理端口>/?k=<webKey>`），
+  **跳转登录（OAuth）获取 API Key、签到助手、路由分组**等完整功能都在 magpie
+  Web UI 里；原生页 v1 只覆盖「预设 + API Key」与用量摘要。
+- 其余与 v2.3.3-r34 相同：内置 magpie 网关（rootfs `opt/dsh-go/magpie/magpie`，
+  覆盖升级同步）、多供应商聚合、原生管理页、一键接入对话、模型手动勾选测试通断、
+  断连恢复、厂商分区与搜索、思考模式胶囊、提示词增强、模型/技能管理、Agent 卸载
+  清理、归档会话强制删除、存储空间清理、回答版本树、操作审计、存储管理；仍不含
+  用量与费用、长期记忆。
+- 构建元数据：`RELEASE_TAG=v2.3.3-r35`，APK 名 `dsh-go-2.3.3-arm64-r35-*.apk`，
+  `PATCH_SUFFIX="-r35"`。
+
 ## v2.3.3-r34 — 修复覆盖升级后 magpie 网关二进制缺失（双包）
 
 - **根因**：App 升级引擎时只同步白名单目录（`EngineUpgrade.kt` 的

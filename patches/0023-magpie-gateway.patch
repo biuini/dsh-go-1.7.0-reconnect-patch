@@ -1,9 +1,9 @@
 diff --git a/app/lib/l10n/parts/magpie_en.arb b/app/lib/l10n/parts/magpie_en.arb
 new file mode 100644
-index 0000000..431f07f
+index 0000000..457f393
 --- /dev/null
 +++ b/app/lib/l10n/parts/magpie_en.arb
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,36 @@
 +{
 +  "magpieTitle": "Relay gateway",
 +  "magpieRunning": "Gateway running",
@@ -35,14 +35,17 @@ index 0000000..431f07f
 +  "magpieAttachHint": "Register the gateway's models as a chat channel",
 +  "magpieAttachDone": "Attached; the models are in the model manager",
 +  "magpieAttachFailed": "Attach failed: check the gateway runs and has a provider",
-+  "magpieActionFailed": "The action failed"
++  "magpieActionFailed": "The action failed",
++  "magpieOpenAdmin": "Open admin page",
++  "magpieOpenAdminHint": "Sign-in, check-in assistant and routing groups live there",
++  "magpieOpenAdminFailed": "Couldn't open the browser"
 +}
 diff --git a/app/lib/l10n/parts/magpie_es.arb b/app/lib/l10n/parts/magpie_es.arb
 new file mode 100644
-index 0000000..8e7f2e6
+index 0000000..68707f8
 --- /dev/null
 +++ b/app/lib/l10n/parts/magpie_es.arb
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,36 @@
 +{
 +  "magpieTitle": "Pasarela de retransmisión",
 +  "magpieRunning": "Pasarela en ejecución",
@@ -74,14 +77,17 @@ index 0000000..8e7f2e6
 +  "magpieAttachHint": "Registra los modelos de la pasarela como un canal de chat",
 +  "magpieAttachDone": "Conectado; los modelos están en el gestor de modelos",
 +  "magpieAttachFailed": "Conexión fallida: comprueba que la pasarela funciona y tiene un proveedor",
-+  "magpieActionFailed": "La acción falló"
++  "magpieActionFailed": "La acción falló",
++  "magpieOpenAdmin": "Abrir panel de administración",
++  "magpieOpenAdminHint": "El inicio de sesión, el asistente de check-in y los grupos de enrutamiento están ahí",
++  "magpieOpenAdminFailed": "No se pudo abrir el navegador"
 +}
 diff --git a/app/lib/l10n/parts/magpie_ja.arb b/app/lib/l10n/parts/magpie_ja.arb
 new file mode 100644
-index 0000000..c89f847
+index 0000000..b303866
 --- /dev/null
 +++ b/app/lib/l10n/parts/magpie_ja.arb
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,36 @@
 +{
 +  "magpieTitle": "中継ゲートウェイ",
 +  "magpieRunning": "ゲートウェイ実行中",
@@ -113,14 +119,17 @@ index 0000000..c89f847
 +  "magpieAttachHint": "ゲートウェイのモデルをチャットチャンネルとして登録",
 +  "magpieAttachDone": "接続しました。モデルはモデル管理に表示されます",
 +  "magpieAttachFailed": "接続に失敗：ゲートウェイの実行とプロバイダーの追加を確認してください",
-+  "magpieActionFailed": "操作に失敗しました"
++  "magpieActionFailed": "操作に失敗しました",
++  "magpieOpenAdmin": "管理画面を開く",
++  "magpieOpenAdminHint": "ログイン認証・チェックイン・ルーティンググループはこちら",
++  "magpieOpenAdminFailed": "ブラウザを開けませんでした"
 +}
 diff --git a/app/lib/l10n/parts/magpie_ko.arb b/app/lib/l10n/parts/magpie_ko.arb
 new file mode 100644
-index 0000000..82e5597
+index 0000000..240d9b2
 --- /dev/null
 +++ b/app/lib/l10n/parts/magpie_ko.arb
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,36 @@
 +{
 +  "magpieTitle": "중계 게이트웨이",
 +  "magpieRunning": "게이트웨이 실행 중",
@@ -152,14 +161,17 @@ index 0000000..82e5597
 +  "magpieAttachHint": "게이트웨이 모델을 대화 채널로 등록합니다",
 +  "magpieAttachDone": "연결되었습니다. 모델 관리에서 확인할 수 있습니다",
 +  "magpieAttachFailed": "연결 실패: 게이트웨이 실행과 공급자 추가를 확인하세요",
-+  "magpieActionFailed": "작업에 실패했습니다"
++  "magpieActionFailed": "작업에 실패했습니다",
++  "magpieOpenAdmin": "관리 화면 열기",
++  "magpieOpenAdminHint": "로그인 인증, 출석 도우미, 라우팅 그룹이 여기에 있습니다",
++  "magpieOpenAdminFailed": "브라우저를 열지 못했습니다"
 +}
 diff --git a/app/lib/l10n/parts/magpie_ru.arb b/app/lib/l10n/parts/magpie_ru.arb
 new file mode 100644
-index 0000000..5a22afa
+index 0000000..2543f38
 --- /dev/null
 +++ b/app/lib/l10n/parts/magpie_ru.arb
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,36 @@
 +{
 +  "magpieTitle": "Шлюз-ретранслятор",
 +  "magpieRunning": "Шлюз работает",
@@ -191,14 +203,17 @@ index 0000000..5a22afa
 +  "magpieAttachHint": "Зарегистрировать модели шлюза как канал чата",
 +  "magpieAttachDone": "Подключено; модели видны в управлении моделями",
 +  "magpieAttachFailed": "Не удалось подключить: проверьте работу шлюза и наличие поставщика",
-+  "magpieActionFailed": "Действие не удалось"
++  "magpieActionFailed": "Действие не удалось",
++  "magpieOpenAdmin": "Открыть панель управления",
++  "magpieOpenAdminHint": "Вход по аккаунту, помощник чек-инов и группы маршрутизации — там",
++  "magpieOpenAdminFailed": "Не удалось открыть браузер"
 +}
 diff --git a/app/lib/l10n/parts/magpie_zh.arb b/app/lib/l10n/parts/magpie_zh.arb
 new file mode 100644
-index 0000000..f2c8a13
+index 0000000..e8169a7
 --- /dev/null
 +++ b/app/lib/l10n/parts/magpie_zh.arb
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,36 @@
 +{
 +  "magpieTitle": "中转网关",
 +  "magpieRunning": "网关运行中",
@@ -230,7 +245,10 @@ index 0000000..f2c8a13
 +  "magpieAttachHint": "把网关的模型注册为一个对话渠道",
 +  "magpieAttachDone": "已接入，模型在模型管理里可见",
 +  "magpieAttachFailed": "接入失败：确认网关在运行且已添加供应商",
-+  "magpieActionFailed": "操作失败"
++  "magpieActionFailed": "操作失败",
++  "magpieOpenAdmin": "打开管理界面",
++  "magpieOpenAdminHint": "登录授权、签到助手、路由分组都在里面",
++  "magpieOpenAdminFailed": "打不开浏览器"
 +}
 diff --git a/app/lib/l10n/parts/search_en.arb b/app/lib/l10n/parts/search_en.arb
 index f3aebde..14311b1 100644
@@ -306,10 +324,10 @@ index 9b2f38d..be3d9d5 100644
  }
 diff --git a/app/lib/state/magpie_state.dart b/app/lib/state/magpie_state.dart
 new file mode 100644
-index 0000000..51aae44
+index 0000000..5788baf
 --- /dev/null
 +++ b/app/lib/state/magpie_state.dart
-@@ -0,0 +1,316 @@
+@@ -0,0 +1,329 @@
 +// Built-in magpie gateway state: lifecycle through the bridge routes and the
 +// provider/caller-key admin through magpie's own loopback web API. Local host
 +// only — a remote engine cannot be reached on 127.0.0.1.
@@ -564,6 +582,19 @@ index 0000000..51aae44
 +    await _invalidate();
 +  }
 +
++  /// The URL of magpie's own web UI, keyed in: sign-in (OAuth) providers,
++  /// the check-in assistant and routing groups live there, not in this page.
++  Future<Uri> adminUri() async {
++    final status = await _ref.read(magpieStatusProvider.future);
++    if (status == null) throw const DshRemoteException('unavailable', 'no gateway');
++    final key = await _client.magpieWebKey();
++    final webKey = key.webKey;
++    if (webKey == null || webKey.isEmpty) {
++      throw const DshRemoteException('unavailable', 'no web key');
++    }
++    return Uri.parse('http://127.0.0.1:${status.webPort}/?k=$webKey');
++  }
++
 +  /// Registers or refreshes the Magpie channel: openai endpoint on the
 +  /// gateway port, models asked from the gateway. The caller key is created
 +  /// on the first attach (its secret shown once) and kept by the channel
@@ -675,10 +706,10 @@ index 6572a32..ab170c1 100644
      SettingsPageId.engine,
 diff --git a/app/lib/ui/settings/magpie_gateway_page.dart b/app/lib/ui/settings/magpie_gateway_page.dart
 new file mode 100644
-index 0000000..ece261a
+index 0000000..cc82e22
 --- /dev/null
 +++ b/app/lib/ui/settings/magpie_gateway_page.dart
-@@ -0,0 +1,365 @@
+@@ -0,0 +1,390 @@
 +// 中转网关: the built-in magpie gateway's lifecycle, providers, caller keys
 +// and usage, plus the one-tap channel attach that hands the gateway's models
 +// to the conversation. Local host only.
@@ -689,6 +720,7 @@ index 0000000..ece261a
 +import 'package:flutter/material.dart';
 +import 'package:flutter/services.dart';
 +import 'package:flutter_riverpod/flutter_riverpod.dart';
++import 'package:url_launcher/url_launcher.dart';
 +
 +import '../../l10n/l10n.dart';
 +import '../../state/magpie_state.dart';
@@ -838,6 +870,22 @@ index 0000000..ece261a
 +    );
 +  }
 +
++  Future<void> _openAdmin() async {
++    final l10n = context.l10n;
++    await _run(() async {
++      final uri = await ref.read(magpieGatewayActionsProvider).adminUri();
++      var opened = false;
++      for (final mode in [LaunchMode.inAppBrowserView, LaunchMode.externalApplication]) {
++        try {
++          if (await launchUrl(uri, mode: mode)) { opened = true; break; }
++        } catch (_) {
++          // No Custom Tabs provider: try the next mode.
++        }
++      }
++      if (!opened) throw const DshRemoteException('failed', 'cannot open browser');
++    }, failed: l10n.magpieOpenAdminFailed);
++  }
++
 +  Future<void> _attach() async {
 +    final l10n = context.l10n;
 +    await _run(
@@ -923,6 +971,14 @@ index 0000000..ece261a
 +              icon: AppIcons.refresh,
 +              title: l10n.magpieRestart,
 +              onTap: _busy ? null : () => unawaited(_restart()),
++            ),
++          if (running)
++            SettingsTile(
++              key: const ValueKey('magpie-open-admin'),
++              icon: AppIcons.openExternal,
++              title: l10n.magpieOpenAdmin,
++              subtitle: l10n.magpieOpenAdminHint,
++              onTap: _busy ? null : () => unawaited(_openAdmin()),
 +            ),
 +        ],
 +      ),
