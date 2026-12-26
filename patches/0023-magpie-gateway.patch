@@ -675,10 +675,10 @@ index 6572a32..ab170c1 100644
      SettingsPageId.engine,
 diff --git a/app/lib/ui/settings/magpie_gateway_page.dart b/app/lib/ui/settings/magpie_gateway_page.dart
 new file mode 100644
-index 0000000..93b3812
+index 0000000..ece261a
 --- /dev/null
 +++ b/app/lib/ui/settings/magpie_gateway_page.dart
-@@ -0,0 +1,363 @@
+@@ -0,0 +1,365 @@
 +// 中转网关: the built-in magpie gateway's lifecycle, providers, caller keys
 +// and usage, plus the one-tap channel attach that hands the gateway's models
 +// to the conversation. Local host only.
@@ -855,25 +855,27 @@ index 0000000..93b3812
 +    return AppPage.list(
 +      title: l10n.magpieTitle,
 +      children: [
-+        status.when(
++        ...status.when(
 +          data: (value) => value == null
-+              ? SettingsSection(
-+                  children: [
-+                    SettingsTile(
-+                      key: const ValueKey('magpie-unavailable'),
-+                      icon: AppIcons.engine,
-+                      title: l10n.magpieUnavailable,
-+                    ),
-+                  ],
-+                )
++              ? <Widget>[
++                  SettingsSection(
++                    children: [
++                      SettingsTile(
++                        key: const ValueKey('magpie-unavailable'),
++                        icon: AppIcons.engine,
++                        title: l10n.magpieUnavailable,
++                      ),
++                    ],
++                  ),
++                ]
 +              : _statusSections(l10n, value, admin),
-+          loading: () => const [
++          loading: () => const <Widget>[
 +            Padding(
 +              padding: EdgeInsets.all(24),
 +              child: Center(child: CircularProgressIndicator(key: ValueKey('magpie-loading'))),
 +            ),
 +          ],
-+          error: (_, _) => [
++          error: (_, _) => <Widget>[
 +            SettingsSection(
 +              children: [
 +                SettingsTile(
@@ -1038,7 +1040,7 @@ index 0000000..93b3812
 +        ],
 +      ),
 +      loading: () => const SettingsSection(children: [SettingsTile(icon: AppIcons.chart, title: '…')]),
-+      error: (_, _) => const [],
++      error: (_, _) => const SizedBox.shrink(),
 +    );
 +  }
 +}
