@@ -306,10 +306,10 @@ index 9b2f38d..be3d9d5 100644
  }
 diff --git a/app/lib/state/magpie_state.dart b/app/lib/state/magpie_state.dart
 new file mode 100644
-index 0000000..79daa1a
+index 0000000..51aae44
 --- /dev/null
 +++ b/app/lib/state/magpie_state.dart
-@@ -0,0 +1,315 @@
+@@ -0,0 +1,316 @@
 +// Built-in magpie gateway state: lifecycle through the bridge routes and the
 +// provider/caller-key admin through magpie's own loopback web API. Local host
 +// only — a remote engine cannot be reached on 127.0.0.1.
@@ -328,9 +328,10 @@ index 0000000..79daa1a
 +
 +// Local JSON readers (the package's json.dart helpers are not exported).
 +Map<String, Object?>? _asMap(Object? value) => value is Map<String, Object?> ? value : null;
-+Map<String, Object?> __asMapOrEmpty(Object? value) => _asMap(value) ?? const {};
-+String? __asString(Object? value) => value is String ? value : null;
-+int? __asInt(Object? value) => value is int ? value : null;
++Map<String, Object?> _asMapOrEmpty(Object? value) => _asMap(value) ?? const {};
++String? _asString(Object? value) => value is String ? value : null;
++int? _asInt(Object? value) => value is int ? value : null;
++List<Object?> _asList(Object? value) => value is List<Object?> ? value : const [];
 +
 +/// Loopback admin client for magpie's own web API. Auth is the web cookie the
 +/// bridge mints on first start (`magpie_web_<port>=<key>`); the process only
@@ -435,8 +436,8 @@ index 0000000..79daa1a
 +  factory MagpieProviders.fromJson(Object? value) {
 +    final json = _asMapOrEmpty(value);
 +    return MagpieProviders(
-+      providers: asListOrEmpty(json['providers']).map(MagpieProvider.fromJson).toList(growable: false),
-+      presets: asListOrEmpty(json['presets']).map(MagpiePreset.fromJson).toList(growable: false),
++      providers: _asList(json['providers']).map(MagpieProvider.fromJson).toList(growable: false),
++      presets: _asList(json['presets']).map(MagpiePreset.fromJson).toList(growable: false),
 +    );
 +  }
 +
@@ -462,7 +463,7 @@ index 0000000..79daa1a
 +
 +  factory MagpieCallerKeys.fromJson(Object? value) {
 +    final json = _asMapOrEmpty(value);
-+    return MagpieCallerKeys(keys: asListOrEmpty(json['keys']).map(MagpieCallerKey.fromJson).toList(growable: false));
++    return MagpieCallerKeys(keys: _asList(json['keys']).map(MagpieCallerKey.fromJson).toList(growable: false));
 +  }
 +
 +  final List<MagpieCallerKey> keys;
@@ -1042,7 +1043,7 @@ index 0000000..93b3812
 +  }
 +}
 diff --git a/app/lib/ui/settings/settings_screen.dart b/app/lib/ui/settings/settings_screen.dart
-index aa7554b..e5bf47c 100644
+index aa7554b..8d73694 100644
 --- a/app/lib/ui/settings/settings_screen.dart
 +++ b/app/lib/ui/settings/settings_screen.dart
 @@ -78,6 +78,7 @@ import 'search/settings_search_page.dart';
@@ -1058,7 +1059,7 @@ index aa7554b..e5bf47c 100644
                onTap: () => _push(context, const AuditPage()),
              ),
 +            SettingsTile(
-+              icon: AppIcons.server,
++              icon: AppIcons.engine,
 +              tint: SettingsHues.general,
 +              spot: SettingsIndex.entry(SettingsPageId.magpieGateway),
 +              onTap: () => _push(context, const MagpieGatewayPage()),
