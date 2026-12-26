@@ -3,6 +3,38 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.3.3-r33 — 内置 magpie 中转网关（双包）
+
+- **内置 magpie 中转网关**（`0023-magpie-gateway.patch` + rootfs 注入）：把
+  [yetone/magpie](https://github.com/yetone/magpie)（MIT，Go 静态二进制
+  `magpie-cli-linux-arm64` v0.1.7708，CI 下载并校验 SHA-256）装进 rootfs
+  `opt/magpie/magpie`，由引擎桥 `runtime/bridge/dsh-go-bridge/lib/magpie.js`
+  管理生命周期（默认关闭；开启后随引擎启动，引擎停止时一并退出）。
+- **桥接路由** `/dsh-go/v1/magpie/{status,start,stop,config,key}`；配置存
+  `$DSH_HOME/dsh-app/magpie/config.v1.json`（enabled / 管理端口 8318 /
+  网关端口 8321 / webKey），magpie 数据目录重定向到
+  `$DSH_HOME/dsh-app/magpie/home`，rootfs 重解压不丢账号。
+- **设置 › 中转网关**（`SettingsPageId.magpieGateway`，Dart 原生完整管理页）：
+  状态卡（运行/内存/开关/重启/端口编辑）、供应商列表（从 magpie 预设目录
+  添加，`POST /api/provider/save`）、调用密钥列表、今日用量摘要（请求数 /
+  花费）、一键「接入对话」（自动创建 magpie 调用密钥并把
+  `http://127.0.0.1:<网关端口>/v1` 注册为模型渠道，模型列表实时从网关拉取）。
+  仅本机引擎支持；远程引擎显示不可用。
+- **注入脚本**：`inject-plugins.py` 新增 `--magpie-bin`（校验 ELF 头），
+  manifest 记录 `magpieBytes` / `magpieSha256`；`PATCH_SUFFIX="-r33"`；
+  `BRIDGE_ENTRY_FILES` 加入 `lib/magpie.js`。
+- **l10n**：`magpie_*.arb` 六语言 + 搜索词 `searchKwMagpieGateway`；l10n 检查
+  117 parts / 12112 keys 通过。
+- **测试**：桥接 `runtime/tests/magpie.test.mjs`（配置校验、假二进制启停、
+  路由守卫，3 项）；`packages/dsh_client/test/magpie_api_test.dart`（状态解析、
+  404→null、错误映射、config 载荷、启停路由，5 项）；app 侧
+  `magpie_state_test.dart`（JSON 解析）与 `index_sync_test.dart` 中转网关页
+  （zh/en 双语）。
+- 已知边界：仅本机引擎；不覆盖 magpie 的路由分组 UI（可用其 Web UI）；
+  APK 体积 +≈50 MB（二进制 120 MB，xz 压缩后）。
+- 构建元数据：`RELEASE_TAG=v2.3.3-r33`，APK 名 `dsh-go-2.3.3-arm64-r33-*.apk`，
+  `PATCH_SUFFIX="-r33"`。
+
 ## v2.3.3-r32 — 移除长期记忆插件（双包）
 
 - 移除 `dsh-go-memory` 原生插件（目录、注入脚本、rootfs manifest、overlay 与发布说明），

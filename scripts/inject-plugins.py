@@ -39,17 +39,19 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager")
 PLUGINS_DIR = ROOT / "plugins"
 TARGET_DIR = "opt/dsh-go/plugins"
+MAGPIE_TARGET = "opt/magpie/magpie"
 OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
 ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r32"
+PATCH_SUFFIX = "-r33"
 # Bridge entry points that must come from the patched source tree (the agent
 # backends under lib/agents and lib/vendor/agent-backends are collected too).
 BRIDGE_ENTRY_FILES = (
     "lib/index.js",
     "lib/session-deletion.js",
     "lib/audit.js",
+    "lib/magpie.js",
 )
 # 2026-12-20T00:00:00Z; keeps the injected members deterministic.
 FIXED_MTIME = 1766188800
@@ -195,9 +197,20 @@ def add_plugins(tar_out):
 
 
 def main(argv):
-    if len(argv) != 2:
+    args = [a for a in argv[1:] if a != "--magpie-bin"]
+    bin_path = None
+    if "--magpie-bin" in argv[1:]:
+        index = argv.index("--magpie-bin")
+        if index + 1 >= len(argv):
+            raise SystemExit("inject-plugins: --magpie-bin needs a path")
+        bin_path = Path(argv[index + 1])
+        args = [a for a in argv[1:] if a not in ("--magpie-bin", argv[index + 1])]
+    if len(args) != 1:
         raise SystemExit(__doc__)
-    flavor = Path(argv[1])
+    flavor = Path(args[0])
+    magpie = bin_path.read_bytes() if bin_path else None
+    if magpie is not None and not magpie.startswith(b"\x7fELF"):
+        raise SystemExit("inject-plugins: --magpie-bin is not an ELF binary")
     assets = flavor / "assets" / "runtime"
     manifest_path = assets / "manifest.json"
     if not manifest_path.is_file():
@@ -309,6 +322,12 @@ def main(argv):
             for key in counts:
                 counts[key] += added_counts[key]
             uncompressed += added_size
+            if magpie is not None:
+                tar_out.addfile(dir_info("opt/magpie"))
+                tar_out.addfile(file_info(MAGPIE_TARGET, len(magpie), mode=0o755), io.BytesIO(magpie))
+                counts["dir"] += 1
+                counts["file"] += 1
+                uncompressed += len(magpie)
 
         tar_bytes = tmp_tar.stat().st_size
         tar_sha = sha256_file(tmp_tar)
@@ -342,6 +361,9 @@ def main(argv):
     manifest["runtimeVersion"] = version
     manifest["patchedBridge"] = bridge_sha
     manifest["patchedEngineDeletion"] = engine_deletion_sha
+    if magpie is not None:
+        manifest["magpieBytes"] = len(magpie)
+        manifest["magpieSha256"] = hashlib.sha256(magpie).hexdigest()
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print("inject-plugins: injected %s + %d bridge files (runtime %s)" % (", ".join(PLUGIN_NAMES), len(replaced), version))

@@ -1,0 +1,1859 @@
+diff --git a/app/lib/l10n/parts/magpie_en.arb b/app/lib/l10n/parts/magpie_en.arb
+new file mode 100644
+index 0000000..431f07f
+--- /dev/null
++++ b/app/lib/l10n/parts/magpie_en.arb
+@@ -0,0 +1,33 @@
++{
++  "magpieTitle": "Relay gateway",
++  "magpieRunning": "Gateway running",
++  "magpieStopped": "Gateway stopped",
++  "magpieEnabledStopped": "Enabled, waiting to start",
++  "magpieDisabled": "Disabled",
++  "magpieUnavailable": "The relay gateway needs the local engine",
++  "magpieLoadFailed": "Reading the gateway state failed",
++  "magpiePortsTitle": "Ports",
++  "magpieWebPort": "Admin port",
++  "magpieGatewayPort": "Gateway port",
++  "magpiePortInvalid": "Ports must be between 1024 and 65535",
++  "magpieRestart": "Restart gateway",
++  "magpieRestartDone": "Gateway restarted",
++  "magpieProvidersTitle": "Providers",
++  "magpieNoProviders": "No providers yet; add one first",
++  "magpieAddProvider": "Add provider",
++  "magpiePresetLabel": "Vendor",
++  "magpieKeyLabel": "API key",
++  "magpieKeyRequired": "Paste an API key first",
++  "magpieProviderAdded": "Provider added",
++  "magpieProviderDeleted": "Provider deleted",
++  "magpieCallerKeysTitle": "Caller keys",
++  "magpieNoCallerKeys": "No caller keys yet",
++  "magpieUsageTitle": "Usage today",
++  "magpieUsageCalls": "Requests",
++  "magpieUsageCost": "Spent",
++  "magpieAttach": "Attach to chats",
++  "magpieAttachHint": "Register the gateway's models as a chat channel",
++  "magpieAttachDone": "Attached; the models are in the model manager",
++  "magpieAttachFailed": "Attach failed: check the gateway runs and has a provider",
++  "magpieActionFailed": "The action failed"
++}
+diff --git a/app/lib/l10n/parts/magpie_es.arb b/app/lib/l10n/parts/magpie_es.arb
+new file mode 100644
+index 0000000..8e7f2e6
+--- /dev/null
++++ b/app/lib/l10n/parts/magpie_es.arb
+@@ -0,0 +1,33 @@
++{
++  "magpieTitle": "Pasarela de retransmisión",
++  "magpieRunning": "Pasarela en ejecución",
++  "magpieStopped": "Pasarela detenida",
++  "magpieEnabledStopped": "Activada, esperando arranque",
++  "magpieDisabled": "Desactivada",
++  "magpieUnavailable": "La pasarela requiere el motor local",
++  "magpieLoadFailed": "No se pudo leer el estado de la pasarela",
++  "magpiePortsTitle": "Puertos",
++  "magpieWebPort": "Puerto de administración",
++  "magpieGatewayPort": "Puerto de la pasarela",
++  "magpiePortInvalid": "Los puertos deben estar entre 1024 y 65535",
++  "magpieRestart": "Reiniciar pasarela",
++  "magpieRestartDone": "Pasarela reiniciada",
++  "magpieProvidersTitle": "Proveedores",
++  "magpieNoProviders": "Aún no hay proveedores; añade uno primero",
++  "magpieAddProvider": "Añadir proveedor",
++  "magpiePresetLabel": "Proveedor",
++  "magpieKeyLabel": "Clave de API",
++  "magpieKeyRequired": "Pega primero una clave de API",
++  "magpieProviderAdded": "Proveedor añadido",
++  "magpieProviderDeleted": "Proveedor eliminado",
++  "magpieCallerKeysTitle": "Claves de llamada",
++  "magpieNoCallerKeys": "Aún no hay claves de llamada",
++  "magpieUsageTitle": "Uso de hoy",
++  "magpieUsageCalls": "Solicitudes",
++  "magpieUsageCost": "Gasto",
++  "magpieAttach": "Conectar a los chats",
++  "magpieAttachHint": "Registra los modelos de la pasarela como un canal de chat",
++  "magpieAttachDone": "Conectado; los modelos están en el gestor de modelos",
++  "magpieAttachFailed": "Conexión fallida: comprueba que la pasarela funciona y tiene un proveedor",
++  "magpieActionFailed": "La acción falló"
++}
+diff --git a/app/lib/l10n/parts/magpie_ja.arb b/app/lib/l10n/parts/magpie_ja.arb
+new file mode 100644
+index 0000000..c89f847
+--- /dev/null
++++ b/app/lib/l10n/parts/magpie_ja.arb
+@@ -0,0 +1,33 @@
++{
++  "magpieTitle": "中継ゲートウェイ",
++  "magpieRunning": "ゲートウェイ実行中",
++  "magpieStopped": "ゲートウェイ停止中",
++  "magpieEnabledStopped": "有効、起動待ち",
++  "magpieDisabled": "無効",
++  "magpieUnavailable": "中継ゲートウェイはローカルエンジンのみ対応",
++  "magpieLoadFailed": "ゲートウェイ状態の読み取りに失敗",
++  "magpiePortsTitle": "ポート設定",
++  "magpieWebPort": "管理ポート",
++  "magpieGatewayPort": "ゲートウェイポート",
++  "magpiePortInvalid": "ポートは 1024〜65535 の範囲で指定してください",
++  "magpieRestart": "ゲートウェイを再起動",
++  "magpieRestartDone": "ゲートウェイを再起動しました",
++  "magpieProvidersTitle": "プロバイダー",
++  "magpieNoProviders": "プロバイダーがまだありません。追加してください",
++  "magpieAddProvider": "プロバイダーを追加",
++  "magpiePresetLabel": "ベンダー",
++  "magpieKeyLabel": "API キー",
++  "magpieKeyRequired": "先に API キーを貼り付けてください",
++  "magpieProviderAdded": "プロバイダーを追加しました",
++  "magpieProviderDeleted": "プロバイダーを削除しました",
++  "magpieCallerKeysTitle": "呼び出しキー",
++  "magpieNoCallerKeys": "呼び出しキーはまだありません",
++  "magpieUsageTitle": "今日の利用状況",
++  "magpieUsageCalls": "リクエスト数",
++  "magpieUsageCost": "費用",
++  "magpieAttach": "チャットに接続",
++  "magpieAttachHint": "ゲートウェイのモデルをチャットチャンネルとして登録",
++  "magpieAttachDone": "接続しました。モデルはモデル管理に表示されます",
++  "magpieAttachFailed": "接続に失敗：ゲートウェイの実行とプロバイダーの追加を確認してください",
++  "magpieActionFailed": "操作に失敗しました"
++}
+diff --git a/app/lib/l10n/parts/magpie_ko.arb b/app/lib/l10n/parts/magpie_ko.arb
+new file mode 100644
+index 0000000..82e5597
+--- /dev/null
++++ b/app/lib/l10n/parts/magpie_ko.arb
+@@ -0,0 +1,33 @@
++{
++  "magpieTitle": "중계 게이트웨이",
++  "magpieRunning": "게이트웨이 실행 중",
++  "magpieStopped": "게이트웨이 중지됨",
++  "magpieEnabledStopped": "켜짐, 시작 대기 중",
++  "magpieDisabled": "꺼짐",
++  "magpieUnavailable": "중계 게이트웨이는 로컬 엔진에서만 사용할 수 있습니다",
++  "magpieLoadFailed": "게이트웨이 상태를 읽지 못했습니다",
++  "magpiePortsTitle": "포트 설정",
++  "magpieWebPort": "관리 포트",
++  "magpieGatewayPort": "게이트웨이 포트",
++  "magpiePortInvalid": "포트는 1024~65535 사이여야 합니다",
++  "magpieRestart": "게이트웨이 재시작",
++  "magpieRestartDone": "게이트웨이를 재시작했습니다",
++  "magpieProvidersTitle": "공급자",
++  "magpieNoProviders": "공급자가 아직 없습니다. 먼저 추가하세요",
++  "magpieAddProvider": "공급자 추가",
++  "magpiePresetLabel": "공급사",
++  "magpieKeyLabel": "API 키",
++  "magpieKeyRequired": "먼저 API 키를 붙여넣으세요",
++  "magpieProviderAdded": "공급자가 추가되었습니다",
++  "magpieProviderDeleted": "공급자가 삭제되었습니다",
++  "magpieCallerKeysTitle": "호출 키",
++  "magpieNoCallerKeys": "호출 키가 아직 없습니다",
++  "magpieUsageTitle": "오늘 사용량",
++  "magpieUsageCalls": "요청 수",
++  "magpieUsageCost": "비용",
++  "magpieAttach": "대화에 연결",
++  "magpieAttachHint": "게이트웨이 모델을 대화 채널로 등록합니다",
++  "magpieAttachDone": "연결되었습니다. 모델 관리에서 확인할 수 있습니다",
++  "magpieAttachFailed": "연결 실패: 게이트웨이 실행과 공급자 추가를 확인하세요",
++  "magpieActionFailed": "작업에 실패했습니다"
++}
+diff --git a/app/lib/l10n/parts/magpie_ru.arb b/app/lib/l10n/parts/magpie_ru.arb
+new file mode 100644
+index 0000000..5a22afa
+--- /dev/null
++++ b/app/lib/l10n/parts/magpie_ru.arb
+@@ -0,0 +1,33 @@
++{
++  "magpieTitle": "Шлюз-ретранслятор",
++  "magpieRunning": "Шлюз работает",
++  "magpieStopped": "Шлюз остановлен",
++  "magpieEnabledStopped": "Включён, ожидает запуска",
++  "magpieDisabled": "Выключен",
++  "magpieUnavailable": "Шлюз доступен только с локальным движком",
++  "magpieLoadFailed": "Не удалось прочитать состояние шлюза",
++  "magpiePortsTitle": "Порты",
++  "magpieWebPort": "Порт управления",
++  "magpieGatewayPort": "Порт шлюза",
++  "magpiePortInvalid": "Порты должны быть от 1024 до 65535",
++  "magpieRestart": "Перезапустить шлюз",
++  "magpieRestartDone": "Шлюз перезапущен",
++  "magpieProvidersTitle": "Поставщики",
++  "magpieNoProviders": "Поставщиков пока нет; сначала добавьте",
++  "magpieAddProvider": "Добавить поставщика",
++  "magpiePresetLabel": "Поставщик",
++  "magpieKeyLabel": "API-ключ",
++  "magpieKeyRequired": "Сначала вставьте API-ключ",
++  "magpieProviderAdded": "Поставщик добавлен",
++  "magpieProviderDeleted": "Поставщик удалён",
++  "magpieCallerKeysTitle": "Ключи вызова",
++  "magpieNoCallerKeys": "Ключей вызова пока нет",
++  "magpieUsageTitle": "Использование за сегодня",
++  "magpieUsageCalls": "Запросы",
++  "magpieUsageCost": "Расходы",
++  "magpieAttach": "Подключить к чатам",
++  "magpieAttachHint": "Зарегистрировать модели шлюза как канал чата",
++  "magpieAttachDone": "Подключено; модели видны в управлении моделями",
++  "magpieAttachFailed": "Не удалось подключить: проверьте работу шлюза и наличие поставщика",
++  "magpieActionFailed": "Действие не удалось"
++}
+diff --git a/app/lib/l10n/parts/magpie_zh.arb b/app/lib/l10n/parts/magpie_zh.arb
+new file mode 100644
+index 0000000..f2c8a13
+--- /dev/null
++++ b/app/lib/l10n/parts/magpie_zh.arb
+@@ -0,0 +1,33 @@
++{
++  "magpieTitle": "中转网关",
++  "magpieRunning": "网关运行中",
++  "magpieStopped": "网关已停止",
++  "magpieEnabledStopped": "已开启，等待启动",
++  "magpieDisabled": "已关闭",
++  "magpieUnavailable": "仅本机引擎支持中转网关",
++  "magpieLoadFailed": "读取网关状态失败",
++  "magpiePortsTitle": "端口设置",
++  "magpieWebPort": "管理端口",
++  "magpieGatewayPort": "网关端口",
++  "magpiePortInvalid": "端口需要在 1024 到 65535 之间",
++  "magpieRestart": "重启网关",
++  "magpieRestartDone": "网关已重启",
++  "magpieProvidersTitle": "供应商",
++  "magpieNoProviders": "还没有供应商，先添加一个",
++  "magpieAddProvider": "添加供应商",
++  "magpiePresetLabel": "厂商",
++  "magpieKeyLabel": "API Key",
++  "magpieKeyRequired": "请先粘贴 API Key",
++  "magpieProviderAdded": "供应商已添加",
++  "magpieProviderDeleted": "供应商已删除",
++  "magpieCallerKeysTitle": "调用密钥",
++  "magpieNoCallerKeys": "还没有调用密钥",
++  "magpieUsageTitle": "今日用量",
++  "magpieUsageCalls": "请求数",
++  "magpieUsageCost": "花费",
++  "magpieAttach": "接入对话",
++  "magpieAttachHint": "把网关的模型注册为一个对话渠道",
++  "magpieAttachDone": "已接入，模型在模型管理里可见",
++  "magpieAttachFailed": "接入失败：确认网关在运行且已添加供应商",
++  "magpieActionFailed": "操作失败"
++}
+diff --git a/app/lib/l10n/parts/search_en.arb b/app/lib/l10n/parts/search_en.arb
+index f3aebde..14311b1 100644
+--- a/app/lib/l10n/parts/search_en.arb
++++ b/app/lib/l10n/parts/search_en.arb
+@@ -136,5 +136,6 @@
+   "searchKwAgents": "agents,Claude,Codex,Antigravity,agy,external agent,agent sign-in,permission mode",
+   "searchKwAgentChannels": "custom channel,third-party channel,relay,aggregator,API key,official sign-in,OAuth,local gateway,switch channel",
+   "searchKwStorageCleanup": "storage,cleanup,cache,temp,files,space,junk",
+-  "searchKwAudit": "audit,audit log,activity,history,permission,tool,plugin,export"
++  "searchKwAudit": "audit,audit log,activity,history,permission,tool,plugin,export",
++  "searchKwMagpieGateway": "relay,gateway,magpie,proxy,pool,providers"
+ }
+diff --git a/app/lib/l10n/parts/search_es.arb b/app/lib/l10n/parts/search_es.arb
+index 868c7d7..fa2ce53 100644
+--- a/app/lib/l10n/parts/search_es.arb
++++ b/app/lib/l10n/parts/search_es.arb
+@@ -129,5 +129,6 @@
+   "searchKwAgents": "agentes,Claude,Codex,Antigravity,agy,agente externo,inicio de sesión de agente,modo de permisos",
+   "searchKwAgentChannels": "canal personalizado,canal de terceros,retransmisor,agregador,clave API,inicio de sesión oficial,OAuth,puerta de enlace local,cambiar canal",
+   "searchKwStorageCleanup": "almacenamiento,limpieza,caché,temporales,espacio,basura",
+-  "searchKwAudit": "auditoría,registro,historial,permisos,herramienta,complemento"
++  "searchKwAudit": "auditoría,registro,historial,permisos,herramienta,complemento",
++  "searchKwMagpieGateway": "pasarela,puerta de enlace,magpie,proxy"
+ }
+diff --git a/app/lib/l10n/parts/search_ja.arb b/app/lib/l10n/parts/search_ja.arb
+index 12a2d1c..2456382 100644
+--- a/app/lib/l10n/parts/search_ja.arb
++++ b/app/lib/l10n/parts/search_ja.arb
+@@ -129,5 +129,6 @@
+   "searchKwAgents": "エージェント,Claude,Codex,Antigravity,agy,外部エージェント,エージェントログイン,権限モード",
+   "searchKwAgentChannels": "カスタムチャンネル,サードパーティチャンネル,リレー,APIキー,公式ログイン,OAuth,ローカルゲートウェイ,チャンネル切替",
+   "searchKwStorageCleanup": "ストレージ,整理,キャッシュ,一時ファイル,容量,ゴミ",
+-  "searchKwAudit": "監査,操作履歴,権限,ツール,プラグイン,ログ"
++  "searchKwAudit": "監査,操作履歴,権限,ツール,プラグイン,ログ",
++  "searchKwMagpieGateway": "中継,ゲートウェイ,magpie,プロキシ"
+ }
+diff --git a/app/lib/l10n/parts/search_ko.arb b/app/lib/l10n/parts/search_ko.arb
+index e2a9e05..8dbadf4 100644
+--- a/app/lib/l10n/parts/search_ko.arb
++++ b/app/lib/l10n/parts/search_ko.arb
+@@ -129,5 +129,6 @@
+   "searchKwAgents": "에이전트,Agent,Claude,Codex,Antigravity,agy,외부 에이전트,에이전트 로그인,권한 모드,권한 건너뛰기",
+   "searchKwAgentChannels": "사용자 지정 채널,서드파티 채널,릴레이,집계 서비스,API 키,공식 로그인,OAuth,로컬 게이트웨이,채널 전환",
+   "searchKwStorageCleanup": "저장 공간,정리,캐시,임시 파일,용량,쓰레기",
+-  "searchKwAudit": "감사,작업 기록,권한,도구,플러그인,로그"
++  "searchKwAudit": "감사,작업 기록,권한,도구,플러그인,로그",
++  "searchKwMagpieGateway": "중계,게이트웨이,magpie,프록시"
+ }
+diff --git a/app/lib/l10n/parts/search_ru.arb b/app/lib/l10n/parts/search_ru.arb
+index b6259a6..b222e00 100644
+--- a/app/lib/l10n/parts/search_ru.arb
++++ b/app/lib/l10n/parts/search_ru.arb
+@@ -129,5 +129,6 @@
+   "searchKwAgents": "агенты,Claude,Codex,Antigravity,agy,внешний агент,вход агента,режим доступа",
+   "searchKwAgentChannels": "свой канал,сторонний канал,ретранслятор,агрегатор,API-ключ,официальный вход,OAuth,локальный шлюз,сменить канал",
+   "searchKwStorageCleanup": "память,очистка,кэш,временные файлы,место,мусор",
+-  "searchKwAudit": "аудит,журнал,история,разрешения,инструменты,плагины"
++  "searchKwAudit": "аудит,журнал,история,разрешения,инструменты,плагины",
++  "searchKwMagpieGateway": "шлюз,ретранслятор,magpie,прокси"
+ }
+diff --git a/app/lib/l10n/parts/search_zh.arb b/app/lib/l10n/parts/search_zh.arb
+index 9b2f38d..be3d9d5 100644
+--- a/app/lib/l10n/parts/search_zh.arb
++++ b/app/lib/l10n/parts/search_zh.arb
+@@ -136,5 +136,6 @@
+   "searchKwAgents": "Agent,Claude,Codex,Antigravity,agy,外部 Agent,登录 Agent,权限模式,跳过权限",
+   "searchKwAgentChannels": "自定义渠道,第三方渠道,第三方中转,中转站,聚合站,API Key,官方登录,OAuth,本地网关,切换渠道",
+   "searchKwStorageCleanup": "存储,清理,缓存,临时文件,空间,垃圾",
+-  "searchKwAudit": "审计,操作记录,权限记录,工具记录,插件记录,日志"
++  "searchKwAudit": "审计,操作记录,权限记录,工具记录,插件记录,日志",
++  "searchKwMagpieGateway": "中转,网关,中转站,magpie,聚合,供应商池"
+ }
+diff --git a/app/lib/state/magpie_state.dart b/app/lib/state/magpie_state.dart
+new file mode 100644
+index 0000000..79daa1a
+--- /dev/null
++++ b/app/lib/state/magpie_state.dart
+@@ -0,0 +1,315 @@
++// Built-in magpie gateway state: lifecycle through the bridge routes and the
++// provider/caller-key admin through magpie's own loopback web API. Local host
++// only — a remote engine cannot be reached on 127.0.0.1.
++
++import 'dart:convert';
++import 'dart:io';
++
++import 'package:dsh_client/dsh_client.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++
++import 'connection_state.dart';
++import 'model_channels_state.dart';
++
++const magpieChannelMarker = 'magpie-gateway';
++const magpieCallerKeyName = 'dsh-go';
++
++// Local JSON readers (the package's json.dart helpers are not exported).
++Map<String, Object?>? _asMap(Object? value) => value is Map<String, Object?> ? value : null;
++Map<String, Object?> __asMapOrEmpty(Object? value) => _asMap(value) ?? const {};
++String? __asString(Object? value) => value is String ? value : null;
++int? __asInt(Object? value) => value is int ? value : null;
++
++/// Loopback admin client for magpie's own web API. Auth is the web cookie the
++/// bridge mints on first start (`magpie_web_<port>=<key>`); the process only
++/// listens on 127.0.0.1.
++class MagpieAdmin {
++  MagpieAdmin({required this.webPort, required this.webKey});
++
++  final int webPort;
++  final String webKey;
++
++  static const _timeout = Duration(seconds: 12);
++
++  Future<Map<String, dynamic>> _call(String method, String path, [Object? body]) async {
++    final client = HttpClient()..connectionTimeout = _timeout;
++    try {
++      final request = await client.openUrl(method, Uri.parse('http://127.0.0.1:$webPort$path'));
++      request.headers.set(HttpHeaders.cookieHeader, 'magpie_web_$webPort=$webKey');
++      if (body != null) {
++        request.headers.contentType = ContentType.json;
++        request.write(jsonEncode(body));
++      }
++      final response = await request.close().timeout(_timeout);
++      final text = await response.transform(utf8.decoder).join().timeout(_timeout);
++      if (response.statusCode != 200) {
++        throw DshRemoteException('magpie-admin', 'magpie admin $path failed', {
++          'status': response.statusCode,
++        });
++      }
++      final decoded = jsonDecode(text);
++      return decoded is Map<String, dynamic> ? decoded : <String, dynamic>{};
++    } finally {
++      client.close(force: true);
++    }
++  }
++
++  Future<MagpieProviders> providers() async {
++    final body = await _call('GET', '/api/providers');
++    return MagpieProviders.fromJson(body);
++  }
++
++  /// Adds a provider from a preset (a preset needs nothing but the key).
++  Future<void> addProvider(String presetId, String key) =>
++      _call('POST', '/api/provider/save', {'preset': presetId, 'key': key});
++
++  Future<void> deleteProvider(String id) => _call('POST', '/api/providers/delete', {'ids': [id]});
++
++  Future<MagpieCallerKeys> callerKeys() async {
++    final body = await _call('GET', '/api/caller-keys');
++    return MagpieCallerKeys.fromJson(body);
++  }
++
++  /// Creates a caller key and returns its generated secret.
++  Future<String> createCallerKey(String name) async {
++    final body = await _call('POST', '/api/caller-keys/save', {'key': '', 'name': name});
++    final secret = body['secret'];
++    if (secret is String && secret.isNotEmpty) return secret;
++    throw const DshRemoteException('magpie-admin', 'magpie did not return a caller key');
++  }
++
++  Future<MagpieUsage> usageRecap() async {
++    final body = await _call('GET', '/api/usage/recap');
++    return MagpieUsage.fromJson(body);
++  }
++}
++
++/// One gateway provider: enough for the list row, never its key.
++class MagpieProvider {
++  const MagpieProvider({required this.id, required this.name, this.preset, this.host});
++
++  factory MagpieProvider.fromJson(Object? value) {
++    final json = _asMapOrEmpty(value);
++    return MagpieProvider(
++      id: _asString(json['id']) ?? '',
++      name: _asString(json['name']) ?? '',
++      preset: _asString(json['preset']),
++      host: _asString(json['host']),
++    );
++  }
++
++  final String id;
++  final String name;
++  final String? preset;
++  final String? host;
++}
++
++/// A vendor template the user can add with just a key.
++class MagpiePreset {
++  const MagpiePreset({required this.id, required this.name});
++
++  factory MagpiePreset.fromJson(Object? value) {
++    final json = _asMapOrEmpty(value);
++    return MagpiePreset(id: _asString(json['id']) ?? '', name: _asString(json['name']) ?? '');
++  }
++
++  final String id;
++  final String name;
++}
++
++class MagpieProviders {
++  const MagpieProviders({required this.providers, required this.presets});
++
++  factory MagpieProviders.fromJson(Object? value) {
++    final json = _asMapOrEmpty(value);
++    return MagpieProviders(
++      providers: asListOrEmpty(json['providers']).map(MagpieProvider.fromJson).toList(growable: false),
++      presets: asListOrEmpty(json['presets']).map(MagpiePreset.fromJson).toList(growable: false),
++    );
++  }
++
++  final List<MagpieProvider> providers;
++  final List<MagpiePreset> presets;
++}
++
++/// One caller key: the secret is shown once at creation, so the row carries
++/// only the name (the channel keeps the secret).
++class MagpieCallerKey {
++  const MagpieCallerKey({required this.name});
++
++  factory MagpieCallerKey.fromJson(Object? value) {
++    final json = _asMapOrEmpty(value);
++    return MagpieCallerKey(name: _asString(json['name']) ?? _asString(json['key']) ?? '');
++  }
++
++  final String name;
++}
++
++class MagpieCallerKeys {
++  const MagpieCallerKeys({required this.keys});
++
++  factory MagpieCallerKeys.fromJson(Object? value) {
++    final json = _asMapOrEmpty(value);
++    return MagpieCallerKeys(keys: asListOrEmpty(json['keys']).map(MagpieCallerKey.fromJson).toList(growable: false));
++  }
++
++  final List<MagpieCallerKey> keys;
++}
++
++/// The usage recap line: today's request count and cost.
++class MagpieUsage {
++  const MagpieUsage({required this.calls, required this.errors, required this.cost});
++
++  factory MagpieUsage.fromJson(Object? value) {
++    final json = _asMapOrEmpty(value);
++    return MagpieUsage(
++      calls: _asInt(json['calls']) ?? 0,
++      errors: _asInt(json['errors']) ?? 0,
++      cost: ((json['cost'] ?? 0) as num).toDouble(),
++    );
++  }
++
++  final int calls;
++  final int errors;
++  final double cost;
++}
++
++/// The gateway lifecycle on the active local host. Null without a local DSH
++/// connection or a bridge without the route, an explicit "no gateway here".
++final magpieStatusProvider = FutureProvider.autoDispose<MagpieStatus?>((ref) async {
++  final connection = ref.watch(activeConnectionProvider).value;
++  if (connection == null || !connection.hasDsh || !connection.isLocal) return null;
++  try {
++    return await connection.client.magpieStatus();
++  } on DshRemoteException catch (error) {
++    if (error.code == 'unavailable') return null;
++    rethrow;
++  }
++});
++
++/// The admin client while the gateway runs; null otherwise (the admin API is
++/// the process's own web server).
++final magpieAdminProvider = FutureProvider.autoDispose<MagpieAdmin?>((ref) async {
++  final connection = ref.watch(activeConnectionProvider).value;
++  final status = await ref.watch(magpieStatusProvider.future);
++  if (connection == null || status == null || !status.running) return null;
++  final key = await connection.client.magpieWebKey();
++  final webKey = key.webKey;
++  if (webKey == null || webKey.isEmpty) return null;
++  return MagpieAdmin(webPort: status.webPort, webKey: webKey);
++});
++
++/// What the gateway page does. Each call refreshes what it changed.
++class MagpieGatewayActions {
++  MagpieGatewayActions(this._ref);
++
++  final Ref _ref;
++
++  DshClient get _client {
++    final connection = _ref.read(activeConnectionProvider).value;
++    if (connection == null || !connection.hasDsh) {
++      throw const DshRemoteException('unavailable', 'no dsh connection');
++    }
++    return connection.client;
++  }
++
++  Future<void> _invalidate() async {
++    _ref.invalidate(magpieStatusProvider);
++    _ref.invalidate(magpieAdminProvider);
++  }
++
++  Future<MagpieStatus> setEnabled(bool enabled) async {
++    final status = await _client.saveMagpieConfig(enabled: enabled);
++    await _invalidate();
++    return status;
++  }
++
++  Future<void> restart() async {
++    final current = await _ref.read(magpieStatusProvider.future);
++    if (current == null) throw const DshRemoteException('unavailable', 'no gateway');
++    if (current.running) await _client.stopMagpie();
++    await _client.startMagpie();
++    await _invalidate();
++  }
++
++  Future<void> savePorts({required int webPort, required int gatewayPort}) async {
++    await _client.saveMagpieConfig(webPort: webPort, gatewayPort: gatewayPort);
++    await _invalidate();
++  }
++
++  Future<void> addProvider(String presetId, String key) async {
++    final admin = await _ref.read(magpieAdminProvider.future);
++    if (admin == null) throw const DshRemoteException('unavailable', 'gateway not running');
++    await admin.addProvider(presetId, key);
++    await _invalidate();
++  }
++
++  Future<void> deleteProvider(String id) async {
++    final admin = await _ref.read(magpieAdminProvider.future);
++    if (admin == null) throw const DshRemoteException('unavailable', 'gateway not running');
++    await admin.deleteProvider(id);
++    await _invalidate();
++  }
++
++  /// Registers or refreshes the Magpie channel: openai endpoint on the
++  /// gateway port, models asked from the gateway. The caller key is created
++  /// on the first attach (its secret shown once) and kept by the channel
++  /// afterwards; a later attach re-reads models with the stored key.
++  Future<String> attachToChat() async {
++    final status = await _ref.read(magpieStatusProvider.future);
++    if (status == null) throw const DshRemoteException('unavailable', 'no gateway');
++    final admin = await _ref.read(magpieAdminProvider.future);
++    if (admin == null) throw const DshRemoteException('unavailable', 'gateway not running');
++    final endpoints = {'openai': 'http://127.0.0.1:${status.gatewayPort}/v1'};
++    final actions = ModelChannelActions(_ref);
++    final channels = await _ref.read(modelChannelsProvider.future);
++    final existing = channels?.channels
++        .where((channel) => channel.note == magpieChannelMarker)
++        .firstOrNull;
++    String? callerKey;
++    String? savedKeyId;
++    if (existing == null) {
++      final keys = await admin.callerKeys();
++      final keyExists = keys.keys.any((key) => key.name == magpieCallerKeyName);
++      if (keyExists) {
++        throw const DshRemoteException('magpie-key-exists', 'caller key exists but the channel is gone');
++      }
++      callerKey = await admin.createCallerKey(magpieCallerKeyName);
++    } else {
++      savedKeyId = existing.id;
++    }
++    final models = await actions.models(
++      endpoints,
++      key: callerKey,
++      channelId: savedKeyId,
++    );
++    if (models.isEmpty) {
++      throw const DshRemoteException('magpie-no-models', 'gateway lists no models yet');
++    }
++    await actions.save(
++      id: existing?.id,
++      name: existing?.name ?? 'Magpie',
++      endpoints: endpoints,
++      models: models,
++      key: callerKey,
++      note: magpieChannelMarker,
++    );
++    return existing?.name ?? 'Magpie';
++  }
++}
++
++final magpieGatewayActionsProvider = Provider<MagpieGatewayActions>(
++  (ref) => MagpieGatewayActions(ref),
++);
++
++final magpieProvidersProvider = FutureProvider.autoDispose.family<MagpieProviders, MagpieAdmin>(
++  (ref, admin) => admin.providers(),
++);
++
++final magpieCallerKeysProvider = FutureProvider.autoDispose.family<MagpieCallerKeys, MagpieAdmin>(
++  (ref, admin) => admin.callerKeys(),
++);
++
++final magpieUsageProvider = FutureProvider.autoDispose.family<MagpieUsage, MagpieAdmin>(
++  (ref, admin) => admin.usageRecap(),
++);
+diff --git a/app/lib/ui/settings/index/settings_pages.dart b/app/lib/ui/settings/index/settings_pages.dart
+index 817ec59..8b52c0d 100644
+--- a/app/lib/ui/settings/index/settings_pages.dart
++++ b/app/lib/ui/settings/index/settings_pages.dart
+@@ -30,6 +30,7 @@ import '../../remote/remote_screen.dart';
+ import '../../share_hosted/hosted_links_page.dart';
+ import '../about_page.dart';
+ import '../audit_page.dart';
++import '../magpie_gateway_page.dart';
+ import '../appearance/appearance_page.dart';
+ import '../background_guide_page.dart';
+ import '../diagnostics_page.dart';
+@@ -96,6 +97,7 @@ Widget settingsPage(SettingsPageId id, {String? sessionId}) => switch (id) {
+   SettingsPageId.privacy => const PrivacyPage(),
+   SettingsPageId.storageCleanup => const StorageCleanupPage(),
+   SettingsPageId.audit => const AuditPage(),
++  SettingsPageId.magpieGateway => const MagpieGatewayPage(),
+   SettingsPageId.about => const AboutPage(),
+ };
+ 
+diff --git a/app/lib/ui/settings/index/spots.dart b/app/lib/ui/settings/index/spots.dart
+index 6572a32..ab170c1 100644
+--- a/app/lib/ui/settings/index/spots.dart
++++ b/app/lib/ui/settings/index/spots.dart
+@@ -100,6 +100,7 @@ enum SettingsPageId {
+   sharedLinks,
+   storageCleanup,
+   audit,
++  magpieGateway,
+   engine,
+   remote,
+   engineParams,
+@@ -635,6 +636,14 @@ final _pages = <SettingsPageMeta>[
+     freq: Freq.medium,
+     links: const ['audit'],
+   ),
++  SettingsPageMeta(
++    SettingsPageId.magpieGateway,
++    title: (l) => l.magpieTitle,
++    group: _general,
++    keywords: (l) => l.searchKwMagpieGateway,
++    freq: Freq.medium,
++    links: const ['magpie'],
++  ),
+   // 主机
+   SettingsPageMeta(
+     SettingsPageId.engine,
+diff --git a/app/lib/ui/settings/magpie_gateway_page.dart b/app/lib/ui/settings/magpie_gateway_page.dart
+new file mode 100644
+index 0000000..93b3812
+--- /dev/null
++++ b/app/lib/ui/settings/magpie_gateway_page.dart
+@@ -0,0 +1,363 @@
++// 中转网关: the built-in magpie gateway's lifecycle, providers, caller keys
++// and usage, plus the one-tap channel attach that hands the gateway's models
++// to the conversation. Local host only.
++
++import 'dart:async';
++
++import 'package:dsh_client/dsh_client.dart' hide SettingsSection;
++import 'package:flutter/material.dart';
++import 'package:flutter/services.dart';
++import 'package:flutter_riverpod/flutter_riverpod.dart';
++
++import '../../l10n/l10n.dart';
++import '../../state/magpie_state.dart';
++import '../common/brief_notice.dart';
++import '../shell/page_frame.dart';
++import '../theme/app_icons.dart';
++import 'settings_widgets.dart';
++
++class MagpieGatewayPage extends ConsumerStatefulWidget {
++  const MagpieGatewayPage({super.key});
++
++  @override
++  ConsumerState<MagpieGatewayPage> createState() => _MagpieGatewayPageState();
++}
++
++class _MagpieGatewayPageState extends ConsumerState<MagpieGatewayPage> {
++  bool _busy = false;
++
++  void _notice(String message) => ScaffoldMessenger.maybeOf(context)?.showBriefNotice(message);
++
++  Future<void> _run(Future<void> Function() action, {String? done, required String failed}) async {
++    if (_busy) return;
++    setState(() => _busy = true);
++    final messenger = ScaffoldMessenger.maybeOf(context);
++    try {
++      await action();
++      if (done != null) messenger?.showBriefNotice(done);
++    } catch (_) {
++      messenger?.showBriefNotice(failed);
++    } finally {
++      if (mounted) setState(() => _busy = false);
++    }
++  }
++
++  Future<void> _toggle(bool enabled) => _run(
++        () => ref.read(magpieGatewayActionsProvider).setEnabled(enabled),
++        failed: context.l10n.magpieActionFailed,
++      );
++
++  Future<void> _restart() => _run(
++        () => ref.read(magpieGatewayActionsProvider).restart(),
++        done: context.l10n.magpieRestartDone,
++        failed: context.l10n.magpieActionFailed,
++      );
++
++  Future<void> _editPorts(MagpieStatus status) async {
++    final l10n = context.l10n;
++    final web = TextEditingController(text: '${status.webPort}');
++    final gateway = TextEditingController(text: '${status.gatewayPort}');
++    final saved = await showDialog<bool>(
++      context: context,
++      builder: (dialogContext) => AlertDialog(
++        key: const ValueKey('magpie-ports-dialog'),
++        title: Text(l10n.magpiePortsTitle),
++        content: Column(
++          mainAxisSize: MainAxisSize.min,
++          children: [
++            TextField(
++              key: const ValueKey('magpie-web-port'),
++              controller: web,
++              decoration: InputDecoration(labelText: l10n.magpieWebPort),
++              keyboardType: TextInputType.number,
++              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
++            ),
++            TextField(
++              key: const ValueKey('magpie-gateway-port'),
++              controller: gateway,
++              decoration: InputDecoration(labelText: l10n.magpieGatewayPort),
++              keyboardType: TextInputType.number,
++              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
++            ),
++          ],
++        ),
++        actions: [
++          TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l10n.commonCancel)),
++          TextButton(onPressed: () => Navigator.of(dialogContext).pop(true), child: Text(l10n.commonSave)),
++        ],
++      ),
++    );
++    web.dispose();
++    gateway.dispose();
++    if (saved != true) return;
++    final webPort = int.tryParse(web.text);
++    final gatewayPort = int.tryParse(gateway.text);
++    if (webPort == null || gatewayPort == null || webPort < 1024 || gatewayPort < 1024 || webPort > 65535 || gatewayPort > 65535) {
++      _notice(l10n.magpiePortInvalid);
++      return;
++    }
++    await _run(
++      () => ref.read(magpieGatewayActionsProvider).savePorts(webPort: webPort, gatewayPort: gatewayPort),
++      failed: l10n.magpieActionFailed,
++    );
++  }
++
++  Future<void> _addProvider(List<MagpiePreset> presets) async {
++    final l10n = context.l10n;
++    var preset = presets.firstOrNull;
++    final key = TextEditingController();
++    final added = await showDialog<bool>(
++      context: context,
++      builder: (dialogContext) => StatefulBuilder(
++        builder: (dialogContext, setDialogState) => AlertDialog(
++          key: const ValueKey('magpie-add-provider-dialog'),
++          title: Text(l10n.magpieAddProvider),
++          content: Column(
++            mainAxisSize: MainAxisSize.min,
++            children: [
++              DropdownButtonFormField<String>(
++                key: const ValueKey('magpie-preset-picker'),
++                initialValue: preset?.id,
++                items: [
++                  for (final item in presets)
++                    DropdownMenuItem(value: item.id, child: Text(item.name)),
++                ],
++                onChanged: (value) => setDialogState(() => preset = presets.where((item) => item.id == value).firstOrNull),
++                decoration: InputDecoration(labelText: l10n.magpiePresetLabel),
++              ),
++              TextField(
++                key: const ValueKey('magpie-provider-key'),
++                controller: key,
++                obscureText: true,
++                decoration: InputDecoration(labelText: l10n.magpieKeyLabel),
++              ),
++            ],
++          ),
++          actions: [
++            TextButton(onPressed: () => Navigator.of(dialogContext).pop(false), child: Text(l10n.commonCancel)),
++            TextButton(
++              key: const ValueKey('magpie-add-provider-save'),
++              onPressed: () => Navigator.of(dialogContext).pop(true),
++              child: Text(l10n.commonSave),
++            ),
++          ],
++        ),
++      ),
++    );
++    key.dispose();
++    if (added != true || preset == null) return;
++    if (key.text.trim().isEmpty) {
++      _notice(l10n.magpieKeyRequired);
++      return;
++    }
++    await _run(
++      () => ref.read(magpieGatewayActionsProvider).addProvider(preset!.id, key.text.trim()),
++      done: l10n.magpieProviderAdded,
++      failed: l10n.magpieActionFailed,
++    );
++  }
++
++  Future<void> _attach() async {
++    final l10n = context.l10n;
++    await _run(
++      () => ref.read(magpieGatewayActionsProvider).attachToChat(),
++      done: l10n.magpieAttachDone,
++      failed: l10n.magpieAttachFailed,
++    );
++  }
++
++  @override
++  Widget build(BuildContext context) {
++    final l10n = context.l10n;
++    final status = ref.watch(magpieStatusProvider);
++    final admin = ref.watch(magpieAdminProvider);
++    return AppPage.list(
++      title: l10n.magpieTitle,
++      children: [
++        status.when(
++          data: (value) => value == null
++              ? SettingsSection(
++                  children: [
++                    SettingsTile(
++                      key: const ValueKey('magpie-unavailable'),
++                      icon: AppIcons.engine,
++                      title: l10n.magpieUnavailable,
++                    ),
++                  ],
++                )
++              : _statusSections(l10n, value, admin),
++          loading: () => const [
++            Padding(
++              padding: EdgeInsets.all(24),
++              child: Center(child: CircularProgressIndicator(key: ValueKey('magpie-loading'))),
++            ),
++          ],
++          error: (_, _) => [
++            SettingsSection(
++              children: [
++                SettingsTile(
++                  key: const ValueKey('magpie-error'),
++                  icon: AppIcons.refresh,
++                  title: l10n.magpieLoadFailed,
++                  onTap: () => ref.invalidate(magpieStatusProvider),
++                ),
++              ],
++            ),
++          ],
++        ),
++      ],
++    );
++  }
++
++  List<Widget> _statusSections(L10n l10n, MagpieStatus status, AsyncValue<MagpieAdmin?> admin) {
++    final running = status.running;
++    return [
++      SettingsSection(
++        children: [
++          SettingsTile(
++            key: const ValueKey('magpie-status'),
++            icon: AppIcons.engine,
++            title: running ? l10n.magpieRunning : l10n.magpieStopped,
++            subtitle: running
++                ? '127.0.0.1:${status.gatewayPort} · ${status.rssKb == null ? '—' : '${status.rssKb} KB'}'
++                : (status.enabled ? l10n.magpieEnabledStopped : l10n.magpieDisabled),
++            trailing: Switch(
++              key: const ValueKey('magpie-toggle'),
++              value: status.enabled,
++              onChanged: _busy ? null : (value) => unawaited(_toggle(value)),
++            ),
++          ),
++          SettingsTile(
++            key: const ValueKey('magpie-ports'),
++            icon: AppIcons.settings,
++            title: l10n.magpiePortsTitle,
++            subtitle: '${l10n.magpieWebPort} ${status.webPort} · ${l10n.magpieGatewayPort} ${status.gatewayPort}',
++            onTap: _busy ? null : () => unawaited(_editPorts(status)),
++          ),
++          if (running)
++            SettingsTile(
++              key: const ValueKey('magpie-restart'),
++              icon: AppIcons.refresh,
++              title: l10n.magpieRestart,
++              onTap: _busy ? null : () => unawaited(_restart()),
++            ),
++        ],
++      ),
++      ...admin.when(
++        data: (value) => value == null ? const [] : _adminSections(l10n, value),
++        loading: () => const [],
++        error: (_, _) => const [],
++      ),
++    ];
++  }
++
++  List<Widget> _adminSections(L10n l10n, MagpieAdmin admin) => [
++        _providersSection(l10n, admin),
++        _callerKeysSection(l10n, admin),
++        _usageSection(l10n, admin),
++        SettingsSection(
++          children: [
++            SettingsTile(
++              key: const ValueKey('magpie-attach'),
++              icon: AppIcons.link,
++              title: l10n.magpieAttach,
++              subtitle: l10n.magpieAttachHint,
++              onTap: _busy ? null : () => unawaited(_attach()),
++            ),
++          ],
++        ),
++      ];
++
++  Widget _providersSection(L10n l10n, MagpieAdmin admin) {
++    final providers = ref.watch(magpieProvidersProvider(admin));
++    return providers.when(
++      data: (value) => SettingsSection(
++        title: l10n.magpieProvidersTitle,
++        children: [
++          if (value.providers.isEmpty)
++            SettingsTile(key: const ValueKey('magpie-providers-empty'), icon: AppIcons.cloud, title: l10n.magpieNoProviders)
++          else
++            for (final provider in value.providers)
++              SettingsTile(
++                key: ValueKey('magpie-provider-${provider.id}'),
++                icon: AppIcons.cloud,
++                title: provider.name,
++                subtitle: provider.host,
++                onLongPress: () => unawaited(_run(
++                  () => ref.read(magpieGatewayActionsProvider).deleteProvider(provider.id),
++                  done: l10n.magpieProviderDeleted,
++                  failed: l10n.magpieActionFailed,
++                )),
++              ),
++          SettingsTile(
++            key: const ValueKey('magpie-add-provider'),
++            icon: AppIcons.add,
++            title: l10n.magpieAddProvider,
++            onTap: _busy ? null : () => unawaited(_addProvider(value.presets)),
++          ),
++        ],
++      ),
++      loading: () => const SettingsSection(children: [SettingsTile(icon: AppIcons.cloud, title: '…')]),
++      error: (_, _) => SettingsSection(
++        children: [
++          SettingsTile(
++            key: const ValueKey('magpie-providers-error'),
++            icon: AppIcons.refresh,
++            title: l10n.magpieLoadFailed,
++            onTap: () => ref.invalidate(magpieProvidersProvider(admin)),
++          ),
++        ],
++      ),
++    );
++  }
++
++  Widget _callerKeysSection(L10n l10n, MagpieAdmin admin) {
++    final keys = ref.watch(magpieCallerKeysProvider(admin));
++    return keys.when(
++      data: (value) => SettingsSection(
++        title: l10n.magpieCallerKeysTitle,
++        children: [
++          if (value.keys.isEmpty)
++            SettingsTile(key: const ValueKey('magpie-keys-empty'), icon: AppIcons.apiKey, title: l10n.magpieNoCallerKeys)
++          else
++            for (final key in value.keys)
++              SettingsTile(
++                key: ValueKey('magpie-caller-key-${key.name}'),
++                icon: AppIcons.apiKey,
++                title: key.name,
++              ),
++        ],
++      ),
++      loading: () => const SettingsSection(children: [SettingsTile(icon: AppIcons.apiKey, title: '…')]),
++      error: (_, _) => SettingsSection(
++        children: [
++          SettingsTile(
++            key: const ValueKey('magpie-keys-error'),
++            icon: AppIcons.refresh,
++            title: l10n.magpieLoadFailed,
++            onTap: () => ref.invalidate(magpieCallerKeysProvider(admin)),
++          ),
++        ],
++      ),
++    );
++  }
++
++  Widget _usageSection(L10n l10n, MagpieAdmin admin) {
++    final usage = ref.watch(magpieUsageProvider(admin));
++    return usage.when(
++      data: (value) => SettingsSection(
++        title: l10n.magpieUsageTitle,
++        children: [
++          SettingsTile(
++            key: const ValueKey('magpie-usage'),
++            icon: AppIcons.chart,
++            title: '${l10n.magpieUsageCalls}: ${value.calls} (${value.errors})',
++            subtitle: '${l10n.magpieUsageCost}: \$${value.cost.toStringAsFixed(2)}',
++          ),
++        ],
++      ),
++      loading: () => const SettingsSection(children: [SettingsTile(icon: AppIcons.chart, title: '…')]),
++      error: (_, _) => const [],
++    );
++  }
++}
+diff --git a/app/lib/ui/settings/settings_screen.dart b/app/lib/ui/settings/settings_screen.dart
+index aa7554b..e5bf47c 100644
+--- a/app/lib/ui/settings/settings_screen.dart
++++ b/app/lib/ui/settings/settings_screen.dart
+@@ -78,6 +78,7 @@ import 'search/settings_search_page.dart';
+ import 'settings_widgets.dart';
+ import 'storage_cleanup_page.dart';
+ import 'audit_page.dart';
++import 'magpie_gateway_page.dart';
+ import 'system_access_page.dart';
+ import 'voice_settings_page.dart';
+ 
+@@ -384,6 +385,12 @@ class SettingsScreen extends ConsumerWidget {
+               spot: SettingsIndex.entry(SettingsPageId.audit),
+               onTap: () => _push(context, const AuditPage()),
+             ),
++            SettingsTile(
++              icon: AppIcons.server,
++              tint: SettingsHues.general,
++              spot: SettingsIndex.entry(SettingsPageId.magpieGateway),
++              onTap: () => _push(context, const MagpieGatewayPage()),
++            ),
+             ...nativeSettingsItems(context, ref, groups: const ['general'], tint: SettingsHues.general),
+           ],
+         ),
+diff --git a/app/test/settings/index/index_sync_test.dart b/app/test/settings/index/index_sync_test.dart
+index 28bc1b1..1b48b8a 100644
+--- a/app/test/settings/index/index_sync_test.dart
++++ b/app/test/settings/index/index_sync_test.dart
+@@ -9,6 +9,7 @@ import 'package:dsh_app/l10n/l10n.dart';
+ import 'package:dsh_app/runtime/runtime_bridge.dart';
+ import 'package:dsh_app/runtime/runtime_state.dart';
+ import 'package:dsh_app/state/audit_state.dart';
++import 'package:dsh_app/state/magpie_state.dart';
+ import 'package:dsh_app/state/account_state.dart';
+ import 'package:dsh_app/state/balance_state.dart';
+ import 'package:dsh_app/state/connection_state.dart';
+@@ -28,6 +29,7 @@ import 'package:dsh_app/ui/remote/remote_screen.dart';
+ import 'package:dsh_app/ui/settings/appearance/appearance_page.dart';
+ import 'package:dsh_app/ui/settings/about_page.dart';
+ import 'package:dsh_app/ui/settings/audit_page.dart';
++import 'package:dsh_app/ui/settings/magpie_gateway_page.dart';
+ import 'package:dsh_app/ui/settings/background_guide_page.dart';
+ import 'package:dsh_app/ui/settings/notification_settings.dart';
+ import 'package:dsh_app/ui/settings/interface_page.dart';
+@@ -76,6 +78,8 @@ final Map<SettingsPageId, List<String Function(L10n)>> _unlisted = {
+   SettingsPageId.remote: [(l) => l.remoteWebConsole],
+   // 操作审计: the empty row appears when the ledger has no matching events.
+   SettingsPageId.audit: [(l) => l.auditNoRecords],
++  // 中转网关: without the local engine the page is the one unavailable row.
++  SettingsPageId.magpieGateway: [(l) => l.magpieUnavailable],
+ };
+ 
+ /// Entries whose row shows the thing itself rather than the page's name
+@@ -252,6 +256,20 @@ void main() {
+     await _check(tester, SettingsPageId.about, () => _app(tester, const AboutPage(), _running()));
+   });
+ 
++  testWidgets('中转网关', (tester) async {
++    await _check(
++      tester,
++      SettingsPageId.magpieGateway,
++      () async {
++        await _app(tester, const MagpieGatewayPage(), [
++          ..._running(),
++          magpieStatusProvider.overrideWith((ref) async => null),
++        ]);
++        await tester.pumpAndSettle();
++      },
++    );
++  });
++
+   testWidgets('操作审计', (tester) async {
+     await _check(
+       tester,
+diff --git a/app/test/state/magpie_state_test.dart b/app/test/state/magpie_state_test.dart
+new file mode 100644
+index 0000000..645888a
+--- /dev/null
++++ b/app/test/state/magpie_state_test.dart
+@@ -0,0 +1,46 @@
++// magpie gateway state: pure JSON parsing of the admin replies.
++//   (dart test runs in CI; the admin HTTP path needs a live process)
++import 'package:dsh_app/state/magpie_state.dart';
++import 'package:dsh_client/dsh_client.dart';
++import 'package:flutter_test/flutter_test.dart';
++
++void main() {
++  test('parses providers and presets', () {
++    final value = MagpieProviders.fromJson({
++      'providers': [
++        {'id': 'deepseek', 'name': 'DeepSeek', 'preset': 'deepseek', 'host': 'api.deepseek.com'},
++        {'id': 'custom', 'name': '自建'},
++      ],
++      'presets': [
++        {'id': 'deepseek', 'name': 'DeepSeek'},
++      ],
++    });
++    expect(value.providers, hasLength(2));
++    expect(value.providers.first.id, 'deepseek');
++    expect(value.providers.first.host, 'api.deepseek.com');
++    expect(value.providers.last.preset, isNull);
++    expect(value.presets.single.id, 'deepseek');
++  });
++
++  test('parses caller keys and usage recap', () {
++    final keys = MagpieCallerKeys.fromJson({
++      'keys': [
++        {'name': 'dsh-go'},
++        {'key': 'k-2'},
++      ],
++    });
++    expect(keys.keys.map((k) => k.name), ['dsh-go', 'k-2']);
++
++    final usage = MagpieUsage.fromJson({'calls': 12, 'errors': 1, 'cost': 0.42});
++    expect(usage.calls, 12);
++    expect(usage.errors, 1);
++    expect(usage.cost, closeTo(0.42, 1e-9));
++    expect(MagpieUsage.fromJson(const {}).calls, 0);
++  });
++
++  test('magpie admin keeps its constructor contract', () {
++    final admin = MagpieAdmin(webPort: 8318, webKey: 'k');
++    expect(admin.webPort, 8318);
++    expect(admin.webKey, 'k');
++  });
++}
+diff --git a/packages/dsh_client/lib/dsh_client.dart b/packages/dsh_client/lib/dsh_client.dart
+index cc79765..b926d4a 100644
+--- a/packages/dsh_client/lib/dsh_client.dart
++++ b/packages/dsh_client/lib/dsh_client.dart
+@@ -24,6 +24,7 @@ export 'src/remote_account_api.dart';
+ export 'src/agent_team_api.dart';
+ export 'src/agent_transcript.dart';
+ export 'src/audit_api.dart';
++export 'src/magpie_api.dart';
+ export 'src/carrier.dart';
+ export 'src/client_inventory_api.dart';
+ export 'src/companion_api.dart';
+diff --git a/packages/dsh_client/lib/src/magpie_api.dart b/packages/dsh_client/lib/src/magpie_api.dart
+new file mode 100644
+index 0000000..21b7a53
+--- /dev/null
++++ b/packages/dsh_client/lib/src/magpie_api.dart
+@@ -0,0 +1,162 @@
++/// Built-in magpie gateway: the app's end of the bridge's lifecycle routes
++/// (`/dsh-go/v1/magpie/*`). The bridge owns the magpie process and its config;
++/// provider accounts and usage live in magpie's own admin API, which the app
++/// reaches directly on the local web port (see the gateway page state).
++library;
++
++import 'carrier.dart';
++import 'connection.dart';
++import 'errors.dart';
++import 'json.dart';
++import 'session_api.dart';
++
++const magpieStatusPath = '/dsh-go/v1/magpie/status';
++const magpieStartPath = '/dsh-go/v1/magpie/start';
++const magpieStopPath = '/dsh-go/v1/magpie/stop';
++const magpieConfigPath = '/dsh-go/v1/magpie/config';
++const magpieKeyPath = '/dsh-go/v1/magpie/key';
++
++/// The gateway's lifecycle state as the bridge reports it. `running` is the
++/// live process; `enabled` is the persisted switch (a stopped gateway may
++/// still be enabled, and starts with the next engine).
++class MagpieStatus {
++  const MagpieStatus({
++    required this.running,
++    required this.enabled,
++    required this.webPort,
++    required this.gatewayPort,
++    this.pid,
++    this.startedAt,
++    this.exitCode,
++    this.rssKb,
++    this.webKeySet,
++  });
++
++  factory MagpieStatus.fromJson(Object? value) {
++    final json = asMap(value);
++    if (json == null) throw const DshProtocolException('magpie status is not an object');
++    final running = json['running'];
++    final enabled = json['enabled'];
++    final webPort = asInt(json['webPort']);
++    final gatewayPort = asInt(json['gatewayPort']);
++    if (running is! bool || enabled is! bool || webPort == null || gatewayPort == null) {
++      throw const DshProtocolException('magpie status is missing required fields');
++    }
++    return MagpieStatus(
++      running: running,
++      enabled: enabled,
++      webPort: webPort,
++      gatewayPort: gatewayPort,
++      pid: asInt(json['pid']),
++      startedAt: DateTime.tryParse(asString(json['startedAt']) ?? '')?.toUtc(),
++      exitCode: asInt(json['exitCode']),
++      rssKb: asInt(json['rssKb']),
++      webKeySet: json['webKeySet'] is bool ? json['webKeySet'] as bool : null,
++    );
++  }
++
++  final bool running;
++  final bool enabled;
++  final int webPort;
++  final int gatewayPort;
++  final int? pid;
++  final DateTime? startedAt;
++  final int? exitCode;
++  final int? rssKb;
++
++  /// Only on the config view, not the live status.
++  final bool? webKeySet;
++}
++
++/// The web key the app needs to reach magpie's admin API locally. Null until
++/// the gateway ran once (the bridge mints it on the first start).
++class MagpieWebKey {
++  const MagpieWebKey({required this.webKey, this.webPort});
++
++  factory MagpieWebKey.fromJson(Object? value) {
++    final json = asMap(value);
++    if (json == null) throw const DshProtocolException('magpie key reply is not an object');
++    return MagpieWebKey(webKey: asString(json['webKey']), webPort: asInt(json['webPort']));
++  }
++
++  final String? webKey;
++  final int? webPort;
++}
++
++extension MagpieApi on DshClient {
++  /// `GET /dsh-go/v1/magpie/status`. Any non-200 is the stable `unavailable`
++  /// code: a bridge without this route or a dead engine is "no gateway", not
++  /// an error dialog.
++  Future<MagpieStatus?> magpieStatus({Duration timeout = const Duration(seconds: 8)}) async {
++    final transport = carrier;
++    if (transport is! DshHttpCarrier) return null;
++    final response = await transport.connection.get(magpieStatusPath, timeout: timeout, followRedirects: false);
++    if (response.statusCode == 404) return null;
++    if (response.statusCode != 200) {
++      throw const DshRemoteException('unavailable', 'magpie unavailable');
++    }
++    return MagpieStatus.fromJson(tryDecodeJson(response.text));
++  }
++
++  /// `POST /dsh-go/v1/magpie/config`. Null fields keep their value; the reply
++  /// is the status after applying (a running gateway restarts on port changes).
++  Future<MagpieStatus> saveMagpieConfig({
++    bool? enabled,
++    int? webPort,
++    int? gatewayPort,
++    Duration timeout = const Duration(seconds: 20),
++  }) async {
++    final transport = carrier;
++    if (transport is! DshHttpCarrier) {
++      throw const DshRemoteException('unavailable', 'magpie unavailable');
++    }
++    final response = await transport.connection.postJson(
++      magpieConfigPath,
++      {'enabled': ?enabled, 'webPort': ?webPort, 'gatewayPort': ?gatewayPort},
++      timeout: timeout,
++    );
++    if (response.statusCode != 200) {
++      throw _magpieError(response);
++    }
++    return MagpieStatus.fromJson(tryDecodeJson(response.text));
++  }
++
++  /// `POST /dsh-go/v1/magpie/start` (no-op when running). Reply is the status.
++  Future<MagpieStatus> startMagpie({Duration timeout = const Duration(seconds: 30)}) =>
++      _magpieAction(magpieStartPath, timeout);
++
++  /// `POST /dsh-go/v1/magpie/stop` (no-op when stopped). Reply is the status.
++  Future<MagpieStatus> stopMagpie({Duration timeout = const Duration(seconds: 15)}) =>
++      _magpieAction(magpieStopPath, timeout);
++
++  /// `GET /dsh-go/v1/magpie/key`.
++  Future<MagpieWebKey> magpieWebKey({Duration timeout = const Duration(seconds: 8)}) async {
++    final transport = carrier;
++    if (transport is! DshHttpCarrier) {
++      throw const DshRemoteException('unavailable', 'magpie unavailable');
++    }
++    final response = await transport.connection.get(magpieKeyPath, timeout: timeout, followRedirects: false);
++    if (response.statusCode != 200) throw _magpieError(response);
++    return MagpieWebKey.fromJson(tryDecodeJson(response.text));
++  }
++
++  Future<MagpieStatus> _magpieAction(String path, Duration timeout) async {
++    final transport = carrier;
++    if (transport is! DshHttpCarrier) {
++      throw const DshRemoteException('unavailable', 'magpie unavailable');
++    }
++    final response = await transport.connection.postJson(path, null, timeout: timeout);
++    if (response.statusCode != 200) throw _magpieError(response);
++    return MagpieStatus.fromJson(tryDecodeJson(response.text));
++  }
++}
++
++DshRemoteException _magpieError(DshHttpResponse response) {
++  final body = asMap(tryDecodeJson(response.text));
++  final error = asMap(body?['error']);
++  return DshRemoteException(
++    asString(error?['code']) ?? 'failed',
++    asString(error?['message']) ?? 'magpie request failed',
++    {'status': response.statusCode},
++  );
++}
+diff --git a/packages/dsh_client/test/magpie_api_test.dart b/packages/dsh_client/test/magpie_api_test.dart
+new file mode 100644
+index 0000000..60e6789
+--- /dev/null
++++ b/packages/dsh_client/test/magpie_api_test.dart
+@@ -0,0 +1,117 @@
++import 'dart:convert';
++import 'dart:typed_data';
++
++import 'package:dsh_client/dsh_client.dart';
++import 'package:test/test.dart';
++
++class _ScriptedConnection extends DshConnection {
++  _ScriptedConnection(this.handler) : super(Uri.parse('http://127.0.0.1:1'));
++
++  final Future<DshHttpResponse> Function(String method, String path, Object? body) handler;
++
++  @override
++  Future<DshHttpResponse> get(
++    String path, {
++    Map<String, String>? query,
++    Map<String, String>? headers,
++    Duration? timeout,
++    bool followRedirects = true,
++    int? maxResponseBytes,
++  }) => handler('GET', path, null);
++
++  @override
++  Future<DshHttpResponse> postJson(String path, Object? body, {Duration? timeout}) =>
++      handler('POST', path, body);
++}
++
++DshHttpResponse _json(int status, Object body) => DshHttpResponse(
++  status,
++  'application/json',
++  Uint8List.fromList(utf8.encode(jsonEncode(body))),
++);
++
++void main() {
++  final statusBody = {
++    'running': true,
++    'pid': 4321,
++    'startedAt': '2026-12-26T01:02:03.000Z',
++    'exitCode': null,
++    'enabled': true,
++    'webPort': 8318,
++    'gatewayPort': 8321,
++    'rssKb': 84000,
++    'binary': '/opt/magpie/magpie',
++  };
++
++  DshClient client(Future<DshHttpResponse> Function(String, String, Object?) handler) =>
++      DshClient.withCarrier(DshHttpCarrier(_ScriptedConnection(handler)));
++
++  test('magpieStatus parses the bridge reply and reports 404 as null', () async {
++    var calls = 0;
++    final result = await client((method, path, body) async {
++      calls++;
++      expect(method, 'GET');
++      expect(path, magpieStatusPath);
++      return _json(200, statusBody);
++    }).magpieStatus();
++    expect(calls, 1);
++    expect(result!.running, isTrue);
++    expect(result.enabled, isTrue);
++    expect(result.webPort, 8318);
++    expect(result.gatewayPort, 8321);
++    expect(result.pid, 4321);
++    expect(result.rssKb, 84000);
++    expect(result.startedAt, DateTime.utc(2026, 12, 26, 1, 2, 3));
++
++    expect(
++      await client((method, path, body) async => _json(404, {'error': {'code': 'route-not-found'}})).magpieStatus(),
++      isNull,
++    );
++  });
++
++  test('magpieStatus maps a failed bridge to the stable unavailable code', () async {
++    await expectLater(
++      client((method, path, body) async => _json(500, {'error': {'code': 'failed'}})).magpieStatus(),
++      throwsA(isA<DshRemoteException>().having((e) => e.code, 'code', 'unavailable')),
++    );
++  });
++
++  test('saveMagpieConfig posts only the given fields and parses the reply', () async {
++    Object? sent;
++    final result = await client((method, path, body) async {
++      expect(method, 'POST');
++      expect(path, magpieConfigPath);
++      sent = body;
++      return _json(200, statusBody);
++    }).saveMagpieConfig(enabled: true, gatewayPort: 9000);
++    expect(sent, {'enabled': true, 'gatewayPort': 9000});
++    expect(result.gatewayPort, 8321);
++  });
++
++  test('magpieWebKey parses the key reply', () async {
++    final key = await client((method, path, body) async {
++      expect(method, 'GET');
++      expect(path, magpieKeyPath);
++      return _json(200, {'webKey': 'abcd1234abcd1234', 'webPort': 8318});
++    }).magpieWebKey();
++    expect(key.webKey, 'abcd1234abcd1234');
++    expect(key.webPort, 8318);
++
++    final empty = await client((method, path, body) async => _json(200, {'webKey': null})).magpieWebKey();
++    expect(empty.webKey, isNull);
++  });
++
++  test('startMagpie and stopMagpie hit their routes and parse the status', () async {
++    final started = await client((method, path, body) async {
++      expect(path, magpieStartPath);
++      return _json(200, statusBody);
++    }).startMagpie();
++    expect(started.running, isTrue);
++
++    final stopped = await client((method, path, body) async {
++      expect(path, magpieStopPath);
++      return _json(200, {...statusBody, 'running': false, 'pid': null, 'rssKb': null});
++    }).stopMagpie();
++    expect(stopped.running, isFalse);
++  });
++}
+diff --git a/runtime/bridge/dsh-go-bridge/lib/index.js b/runtime/bridge/dsh-go-bridge/lib/index.js
+index e46cf63..6d2d5fb 100644
+--- a/runtime/bridge/dsh-go-bridge/lib/index.js
++++ b/runtime/bridge/dsh-go-bridge/lib/index.js
+@@ -392,6 +392,13 @@ export function apply(ctx, config) {
+       .then((audit) => audit.observeEngineEvent(event, sessionId))
+       .catch((error) => ctx.logger?.warn?.(error));
+   };
++  let magpiePromise;
++  const getMagpie = () => magpiePromise ??= import("./magpie.js")
++    .then(({ createMagpie }) => createMagpie(ctx, { readBody, send }))
++    .catch((error) => { magpiePromise = undefined; throw error; });
++  ctx.effect(() => () => {
++    void getMagpie().then((magpie) => magpie.dispose()).catch(() => {});
++  }, 'dsh-go-bridge: magpie gateway');
+   ctx.on('session/event', (session, event) => {
+     usage.observe(event);
+     if (AUDIT_SESSION_EVENTS.has(event.type)) observeAudit(event, session?.id);
+@@ -630,6 +637,9 @@ export function apply(ctx, config) {
+       if (path === `${SESSIONS_ROOT}/deletion` || path === `${SESSIONS_ROOT}/delete`) {
+         if (await (await getSessionDeletion()).handle(req, res, path)) return;
+       }
++      if (path.startsWith(`${PREFIX}/v1/magpie`)) {
++        if (await (await getMagpie()).handle(req, res, path)) return;
++      }
+       if (path === PLUGIN_CONFIG_BASE || path.startsWith(`${PLUGIN_CONFIG_BASE}/`)) {
+         if (req.method === "POST" && (req.aborted || (req.destroyed && !req.complete))) return;
+         if (await (await getPluginConfig()).handle(req, res, path)) return;
+diff --git a/runtime/bridge/dsh-go-bridge/lib/magpie.js b/runtime/bridge/dsh-go-bridge/lib/magpie.js
+new file mode 100644
+index 0000000..74d4d85
+--- /dev/null
++++ b/runtime/bridge/dsh-go-bridge/lib/magpie.js
+@@ -0,0 +1,248 @@
++// Built-in magpie gateway lifecycle: spawns the bundled magpie binary
++// (/opt/magpie/magpie, linux-arm64, MIT, yetone/magpie) as a local relay
++// (OpenAI/Anthropic/Gemini compatible) and answers /dsh-go/v1/magpie/*.
++// The bridge only manages the process and its config file; provider accounts
++// and usage live in magpie's own admin API, which the App talks to directly
++// on the local web port with a cookie made from the web key this route hands out.
++import { spawn } from "node:child_process";
++import { randomBytes } from "node:crypto";
++import { readFile, rename, writeFile, mkdir } from "node:fs/promises";
++import { readFileSync } from "node:fs";
++import { homedir } from "node:os";
++import { join } from "node:path";
++
++const ROUTE = "/dsh-go/v1/magpie";
++const BINARY = "/opt/magpie/magpie";
++
++function defaultConfigDir() {
++  return join((process.env.DSH_HOME?.trim() || join(homedir(), ".dsh")), "dsh-app", "magpie");
++}
++const DEFAULTS = Object.freeze({ v: 1, enabled: false, webPort: 8318, gatewayPort: 8321, webKey: "" });
++const PORT_MIN = 1024, PORT_MAX = 65535;
++const TERM_GRACE_MS = 3000;
++function invalid(message, code = "bad-request") {
++  return Object.assign(new Error(message), { status: 400, code });
++}
++
++function isPort(value) {
++  return Number.isInteger(value) && value >= PORT_MIN && value <= PORT_MAX;
++}
++
++function sanitize(raw) {
++  const input = raw ?? {};
++  if (typeof input !== "object" || Array.isArray(input)) throw invalid("config must be an object.");
++  const out = { ...DEFAULTS };
++  if (input.v !== undefined && input.v !== 1) throw invalid("v must be 1.");
++  if (input.enabled !== undefined) {
++    if (typeof input.enabled !== "boolean") throw invalid("enabled must be a boolean.");
++    out.enabled = input.enabled;
++  }
++  for (const key of ["webPort", "gatewayPort"]) {
++    if (input[key] !== undefined) {
++      if (!isPort(input[key])) throw invalid(`${key} must be an integer in ${PORT_MIN}..${PORT_MAX}.`);
++      out[key] = input[key];
++    }
++  }
++  return out;
++}
++
++function newWebKey() {
++  return randomBytes(20).toString("hex");
++}
++
++function rssKb(pid) {
++  if (!pid) return undefined;
++  try {
++    const m = /VmRSS:\s+(\d+) kB/.exec(readFileSync(`/proc/${pid}/status`, "utf8"));
++    return m ? Number(m[1]) : undefined;
++  } catch { return undefined; }
++}
++
++export function createMagpie(ctx, { readBody, send, binary = BINARY, configDir = defaultConfigDir() } = {}) {
++  const CONFIG_PATH = join(configDir, "config.v1.json");
++  const DATA_HOME = join(configDir, "home");
++
++  if (typeof readBody !== "function" || typeof send !== "function") {
++    throw new Error("magpie: readBody and send are required");
++  }
++  const state = {
++    child: null, pid: null, startedAt: null, exitCode: null, stopping: false, stopTimer: null,
++  };
++  let config;
++  let configLoaded;
++
++  function loadConfig() {
++    configLoaded ??= readFile(CONFIG_PATH, "utf8")
++      .then((text) => sanitize(JSON.parse(text)))
++      .catch((error) => {
++        if (error?.status) throw error;
++        return { ...DEFAULTS };
++      });
++    return configLoaded;
++  }
++
++  async function saveConfig(next) {
++    await mkdir(configDir, { recursive: true });
++    const tmp = `${CONFIG_PATH}.tmp`;
++    await writeFile(tmp, `${JSON.stringify(next, null, 2)}\n`);
++    await rename(tmp, CONFIG_PATH);
++    config = next;
++  }
++
++  function running() {
++    return state.child !== null && state.exitCode === null;
++  }
++
++  function status() {
++    return {
++      running: running(),
++      pid: state.pid,
++      startedAt: state.startedAt,
++      exitCode: state.exitCode,
++      enabled: config?.enabled ?? false,
++      webPort: config?.webPort ?? DEFAULTS.webPort,
++      gatewayPort: config?.gatewayPort ?? DEFAULTS.gatewayPort,
++      rssKb: running() ? rssKb(state.pid) : undefined,
++      binary,
++    };
++  }
++
++  function onExit(code) {
++    state.exitCode = typeof code === "number" ? code : null;
++    state.child = null;
++    state.stopping = false;
++    if (state.stopTimer) { clearTimeout(state.stopTimer); state.stopTimer = null; }
++    ctx.logger?.info?.(`magpie: gateway exited (code ${code ?? "signal"})`);
++  }
++
++  async function start() {
++    if (running()) return status();
++    if (state.exitCode !== null) state.exitCode = null;
++    let key = config.webKey;
++    if (typeof key !== "string" || key.length < 16) {
++      key = newWebKey();
++      config = { ...config, webKey: key };
++      await saveConfig(config);
++    }
++    await mkdir(DATA_HOME, { recursive: true });
++    const child = spawn(binary, [
++      "web", "--addr", `127.0.0.1:${config.webPort}`, "--gateway", "--no-open",
++    ], {
++      // magpie writes config under $XDG_CONFIG_HOME/magpie; redirect it into the
++      // persistent DSH_HOME area so rootfs re-extraction keeps accounts.
++      env: { ...process.env, XDG_CONFIG_HOME: DATA_HOME, MAGPIE_ADDR: `127.0.0.1:${config.gatewayPort}`, MAGPIE_WEB_KEY: key },
++      stdio: ["ignore", "ignore", "ignore"],
++      detached: false,
++    });
++    // A daemon: the engine must not wait on it; bridge dispose kills it explicitly.
++    child.unref?.();
++    state.child = child;
++    state.pid = child.pid;
++    state.startedAt = new Date().toISOString();
++    child.on("exit", onExit);
++    child.on("error", (error) => {
++      ctx.logger?.warn?.(`magpie: spawn failed (${error?.message ?? error})`);
++      onExit(null);
++    });
++    ctx.logger?.info?.(`magpie: gateway starting on 127.0.0.1:${config.gatewayPort} (web :${config.webPort})`);
++    return status();
++  }
++
++  function stop() {
++    if (!running()) {
++      return Promise.resolve(status());
++    }
++    state.stopping = true;
++    const child = state.child;
++    return new Promise((resolve) => {
++      const done = () => resolve(status());
++      child.once("exit", done);
++      try { child.kill("SIGTERM"); } catch { done(); }
++      state.stopTimer = setTimeout(() => {
++        try { child.kill("SIGKILL"); } catch {}
++      }, TERM_GRACE_MS);
++    });
++  }
++
++  async function handle(req, res, path) {
++    if (path !== ROUTE && !path.startsWith(`${ROUTE}/`)) return false;
++    try {
++      if (config === undefined) config = await loadConfig();
++      const sub = path === ROUTE ? "/status" : path.slice(ROUTE.length);
++      if (sub === "/status" && req.method === "GET") {
++        send(res, 200, status());
++        return true;
++      }
++      if (sub === "/start" && req.method === "POST") {
++        send(res, 200, await start());
++        return true;
++      }
++      if (sub === "/stop" && req.method === "POST") {
++        send(res, 200, await stop());
++        return true;
++      }
++      if (sub === "/config") {
++        if (req.method === "GET") {
++          send(res, 200, { ...config, webKeySet: Boolean(config.webKey) });
++          return true;
++        }
++        if (req.method === "POST") {
++          let body;
++          try {
++            body = JSON.parse((await readBody(req, 4096)).toString("utf8") || "{}");
++          } catch {
++            send(res, 400, { error: { code: "bad-request", message: "Request body must be JSON." } });
++            return true;
++          }
++          const next = sanitize({ ...config, ...body });
++          const wasRunning = running();
++          const portsChanged = next.webPort !== config.webPort || next.gatewayPort !== config.gatewayPort;
++          await saveConfig(next);
++          if (wasRunning && (portsChanged || !next.enabled)) await stop();
++          if (next.enabled && (!wasRunning || portsChanged) && !running()) await start();
++          send(res, 200, { ...status(), webKeySet: Boolean(next.webKey) });
++          return true;
++        }
++      }
++      if (sub === "/key" && req.method === "GET") {
++        if (!config.webKey) {
++          send(res, 200, { webKey: null });
++          return true;
++        }
++        send(res, 200, { webKey: config.webKey, webPort: config.webPort });
++        return true;
++      }
++      req.resume?.();
++      send(res, 405, { error: { code: "method-not-allowed", message: `Unsupported ${req.method} ${sub || "/"}.` } });
++      return true;
++    } catch (error) {
++      if (error?.status === 400) {
++        send(res, 400, { error: { code: error.code ?? "bad-request", message: error.message } });
++      } else {
++        ctx.logger?.warn?.(`magpie: request failed (${error?.message ?? error})`);
++        send(res, 500, { error: { code: "failed", message: "Magpie request failed." } });
++      }
++      return true;
++    }
++  }
++
++  function dispose() {
++    if (state.stopTimer) { clearTimeout(state.stopTimer); state.stopTimer = null; }
++    if (running()) {
++      try { state.child?.kill("SIGTERM"); } catch {}
++    }
++    state.child = null;
++  }
++
++  // Fire-and-forget: when enabled, the gateway comes up with the engine.
++  void (async () => {
++    try {
++      config = await loadConfig();
++      if (config.enabled) await start();
++    } catch (error) {
++      ctx.logger?.warn?.(`magpie: startup check failed (${error?.message ?? error})`);
++    }
++  })();
++
++  return { handle, dispose, dshGoMagpieVersion: 1 };
++}
+diff --git a/runtime/bridge/dsh-go-bridge/package.json b/runtime/bridge/dsh-go-bridge/package.json
+index 34353d7..c31ed13 100644
+--- a/runtime/bridge/dsh-go-bridge/package.json
++++ b/runtime/bridge/dsh-go-bridge/package.json
+@@ -17,6 +17,7 @@
+     "lib/web-array.js",
+     "lib/session-deletion.js",
+     "lib/audit.js",
++    "lib/magpie.js",
+     "lib/speech.js",
+     "lib/usage.js",
+     "lib/config-source.js",
+diff --git a/runtime/tests/magpie.test.mjs b/runtime/tests/magpie.test.mjs
+new file mode 100644
+index 0000000..3075232
+--- /dev/null
++++ b/runtime/tests/magpie.test.mjs
+@@ -0,0 +1,86 @@
++// Built-in magpie gateway bridge: config routes, lifecycle against a fake binary.
++//   node --test runtime/tests/magpie.test.mjs
++import assert from "node:assert/strict";
++import { test } from "node:test";
++import { chmod, mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { createMagpie } from "../bridge/dsh-go-bridge/lib/magpie.js";
++
++const ROUTE = "/dsh-go/v1/magpie";
++
++// A fake magpie binary: stays alive until killed, exits 0 on TERM.
++async function fakeBinary(t, dir) {
++  const path = join(dir, "magpie-fake");
++  await writeFile(path, "#!/bin/sh\ntrap 'exit 0' TERM\nwhile :; do sleep 0.2; done\n");
++  await chmod(path, 0o755);
++  return path;
++}
++
++async function tempMagpie(t, { enabled = false } = {}) {
++  const dir = await mkdtemp(join(tmpdir(), "magpie-"));
++  t.after(() => rm(dir, { recursive: true, force: true }));
++  const binary = await fakeBinary(t, dir);
++  let body = "";
++  const sent = [];
++  const magpie = createMagpie({}, {
++    readBody: async () => Buffer.from(body),
++    send: (res, status, value) => sent.push({ status, value }),
++    binary,
++    configDir: dir,
++  });
++  if (enabled) await magpie.handle({ method: "POST", resume() {} }, {}, `${ROUTE}/config`).then(() => { body = JSON.stringify({ enabled: true }); });
++  t.after(() => magpie.dispose());
++  return { magpie, sent, setBody: (value) => { body = value; }, req: (method) => ({ method, resume() {} }) };
++}
++
++test("magpie config defaults, write and validation", async (t) => {
++  const { magpie, sent, setBody, req } = await tempMagpie(t);
++  await magpie.handle(req("GET"), {}, `${ROUTE}/config`);
++  assert.equal(sent.at(-1).status, 200);
++  assert.equal(sent.at(-1).value.enabled, false);
++  assert.equal(sent.at(-1).value.webPort, 8318);
++  assert.equal(sent.at(-1).value.gatewayPort, 8321);
++
++  setBody(JSON.stringify({ enabled: true }));
++  await magpie.handle(req("POST"), {}, `${ROUTE}/config`);
++  assert.equal(sent.at(-1).status, 200);
++  assert.equal(sent.at(-1).value.enabled, true);
++
++  setBody("{not json");
++  await magpie.handle(req("POST"), {}, `${ROUTE}/config`);
++  assert.equal(sent.at(-1).status, 400);
++
++  setBody(JSON.stringify({ gatewayPort: 80 }));
++  await magpie.handle(req("POST"), {}, `${ROUTE}/config`);
++  assert.equal(sent.at(-1).status, 400);
++  assert.match(sent.at(-1).value.error.message, /1024\.\.65535/);
++});
++
++test("magpie start, status and stop against a fake binary", async (t) => {
++  const { magpie, sent, setBody, req } = await tempMagpie(t);
++  setBody(JSON.stringify({ enabled: true }));
++  await magpie.handle(req("POST"), {}, `${ROUTE}/config`);
++  const afterStart = sent.at(-1).value;
++  assert.equal(afterStart.running, true);
++  assert.equal(typeof afterStart.pid, "number");
++
++  await magpie.handle(req("GET"), {}, `${ROUTE}/status`);
++  assert.equal(sent.at(-1).value.running, true);
++  assert.ok(sent.at(-1).value.rssKb === undefined || typeof sent.at(-1).value.rssKb === "number");
++
++  setBody(JSON.stringify({ enabled: false }));
++  await magpie.handle(req("POST"), {}, `${ROUTE}/config`);
++  assert.equal(sent.at(-1).value.running, false);
++  await magpie.handle(req("GET"), {}, `${ROUTE}/key`);
++  assert.ok(sent.at(-1).value.webKey === null || typeof sent.at(-1).value.webKey === "string");
++});
++
++test("magpie routes reject unknown subpaths and methods", async (t) => {
++  const { magpie, sent, req } = await tempMagpie(t);
++  await magpie.handle(req("GET"), {}, `${ROUTE}/nonsense`);
++  assert.equal(sent.at(-1).status, 405);
++  await magpie.handle(req("PUT"), {}, `${ROUTE}/status`);
++  assert.equal(sent.at(-1).status, 405);
++  assert.equal(await magpie.handle(req("GET"), {}, "/dsh-go/v1/other"), false);
++});
