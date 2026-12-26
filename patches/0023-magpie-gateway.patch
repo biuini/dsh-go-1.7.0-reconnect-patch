@@ -324,10 +324,10 @@ index 9b2f38d..be3d9d5 100644
  }
 diff --git a/app/lib/state/magpie_state.dart b/app/lib/state/magpie_state.dart
 new file mode 100644
-index 0000000..1b18d0d
+index 0000000..095ef56
 --- /dev/null
 +++ b/app/lib/state/magpie_state.dart
-@@ -0,0 +1,363 @@
+@@ -0,0 +1,381 @@
 +// Built-in magpie gateway state: lifecycle through the bridge routes and the
 +// provider/caller-key admin through magpie's own loopback web API. Local host
 +// only — a remote engine cannot be reached on 127.0.0.1.
@@ -401,6 +401,14 @@ index 0000000..1b18d0d
 +    return MagpieCallerKeys.fromJson(body);
 +  }
 +
++  /// Rotates an existing caller key (by id) and returns its new secret.
++  Future<String> rotateCallerKey(String id) async {
++    final body = await _call('POST', '/api/caller-keys/rotate-key', {'key': id});
++    final secret = body['secret'];
++    if (secret is String && secret.isNotEmpty) return secret;
++    throw const DshRemoteException('magpie-admin', 'magpie did not return a rotated caller key');
++  }
++
 +  /// Creates a caller key and returns its generated secret.
 +  Future<String> createCallerKey(String name) async {
 +    final body = await _call('POST', '/api/caller-keys/add-key', {'name': name});
@@ -466,13 +474,17 @@ index 0000000..1b18d0d
 +/// One caller key: the secret is shown once at creation, so the row carries
 +/// only the name (the channel keeps the secret).
 +class MagpieCallerKey {
-+  const MagpieCallerKey({required this.name});
++  const MagpieCallerKey({required this.id, required this.name});
 +
 +  factory MagpieCallerKey.fromJson(Object? value) {
 +    final json = _asMapOrEmpty(value);
-+    return MagpieCallerKey(name: _asString(json['name']) ?? _asString(json['key']) ?? '');
++    return MagpieCallerKey(
++      id: _asString(json['id']) ?? '',
++      name: _asString(json['name']) ?? '',
++    );
 +  }
 +
++  final String id;
 +  final String name;
 +}
 +
@@ -595,10 +607,9 @@ index 0000000..1b18d0d
 +    return Uri.parse('http://127.0.0.1:${status.webPort}/?k=$webKey');
 +  }
 +
-+  /// Registers or refreshes the Magpie channel: openai endpoint on the
-+  /// gateway port, models asked from the gateway. The caller key is created
-+  /// on the first attach (its secret shown once) and kept by the channel
-+  /// afterwards; a later attach re-reads models with the stored key.
++  /// Registers or refreshes the Magpie channel in the Host's channel table
++  /// AND gives it to DSH as a provider route (ModelChannelActions.save alone
++  /// only writes the Host channel registry — DSH chats read customProviders).
 +  Future<String> attachToChat() async {
 +    final status = await _ref.read(magpieStatusProvider.future);
 +    if (status == null) throw const DshRemoteException('unavailable', 'no gateway');
@@ -610,24 +621,24 @@ index 0000000..1b18d0d
 +    final existing = channels?.channels
 +        .where((channel) => channel.note == magpieChannelMarker)
 +        .firstOrNull;
++    final keys = await admin.callerKeys();
++    final ours = keys.keys.where((key) => key.name == magpieCallerKeyName).firstOrNull;
++    final inDshAlready = existing?.dsh != null;
 +    String? callerKey;
-+    String? savedKeyId;
-+    if (existing == null) {
-+      final keys = await admin.callerKeys();
-+      final keyExists = keys.keys.any((key) => key.name == magpieCallerKeyName);
-+      if (keyExists) {
-+        throw const DshRemoteException('magpie-key-exists', 'caller key exists but the channel is gone');
++    if (!inDshAlready || existing == null) {
++      // Need the secret in hand to give DSH its own copy of the route.
++      if (ours == null || ours.id.isEmpty) {
++        callerKey = await admin.createCallerKey(magpieCallerKeyName);
++      } else {
++        callerKey = await admin.rotateCallerKey(ours.id);
 +      }
-+      callerKey = await admin.createCallerKey(magpieCallerKeyName);
-+    } else {
-+      savedKeyId = existing.id;
 +    }
 +    List<String> models = const [];
 +    try {
 +      models = await actions.models(
 +        endpoints,
 +        key: callerKey,
-+        channelId: savedKeyId,
++        channelId: callerKey == null ? existing?.id : null,
 +      );
 +    } catch (_) {
 +      // The loopback list below still works when Host model listing balks.
@@ -638,7 +649,7 @@ index 0000000..1b18d0d
 +    if (models.isEmpty) {
 +      throw DshRemoteException('magpie-no-models', '网关没有列出模型，先给供应商刷新模型列表');
 +    }
-+    await actions.save(
++    final saved = await actions.save(
 +      id: existing?.id,
 +      name: existing?.name ?? 'Magpie',
 +      endpoints: endpoints,
@@ -646,7 +657,14 @@ index 0000000..1b18d0d
 +      key: callerKey,
 +      note: magpieChannelMarker,
 +    );
-+    return existing?.name ?? 'Magpie';
++    if (callerKey != null) {
++      await actions.giveToDsh(saved, callerKey);
++    } else if (!inDshAlready) {
++      // Already attached once and key present on Host: giveToDsh skipped only
++      // if we had no secret; above branch always supplies one when DSH lacks it.
++      throw DshRemoteException('magpie-no-key', '未能取得网关调用密钥');
++    }
++    return saved.name;
 +  }
 +
 +  /// Reads `GET /v1/models` straight off the loopback gateway.
@@ -1217,10 +1235,10 @@ index 28bc1b1..1b48b8a 100644
        tester,
 diff --git a/app/test/state/magpie_state_test.dart b/app/test/state/magpie_state_test.dart
 new file mode 100644
-index 0000000..645888a
+index 0000000..72ebdbe
 --- /dev/null
 +++ b/app/test/state/magpie_state_test.dart
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,47 @@
 +// magpie gateway state: pure JSON parsing of the admin replies.
 +//   (dart test runs in CI; the admin HTTP path needs a live process)
 +import 'package:dsh_app/state/magpie_state.dart';
@@ -1248,11 +1266,12 @@ index 0000000..645888a
 +  test('parses caller keys and usage recap', () {
 +    final keys = MagpieCallerKeys.fromJson({
 +      'keys': [
-+        {'name': 'dsh-go'},
-+        {'key': 'k-2'},
++        {'id': 'a1', 'name': 'dsh-go'},
++        {'id': 'b2', 'name': 'k-2'},
 +      ],
 +    });
 +    expect(keys.keys.map((k) => k.name), ['dsh-go', 'k-2']);
++    expect(keys.keys.map((k) => k.id), ['a1', 'b2']);
 +
 +    final usage = MagpieUsage.fromJson({'calls': 12, 'errors': 1, 'cost': 0.42});
 +    expect(usage.calls, 12);

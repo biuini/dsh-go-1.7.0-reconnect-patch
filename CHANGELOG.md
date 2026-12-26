@@ -3,6 +3,20 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.3.3-r38 — 修复网关模型写不进 DSH 对话渠道（双包）
+
+- **根因**：`ModelChannelActions.save()` 只写宿主机的渠道表
+  `model-channels.json`（供外部 agent 使用），DSH 引擎对话读的自定义模型渠道
+  必须另外调用 `ModelChannelActions.giveToDsh(...)` 写入（并 `noteModelChannelDsh`
+  绑定）。之前漏调了这一步，所以渠道管理里能看到 Magpie，模型选择器里没有。
+- **修复**：「接入对话」在 `save` 后调用 `giveToDsh` 把网关地址、密钥与模型
+  写进引擎自定义渠道（provider = Magpie，OpenAI Completions，`/v1` 基址）；
+  对已经在宿主机表里但还没写进 DSH 的存量渠道（如 r37 点过的），自动用
+  `rotate-key` 取一次新 secret 补齐写入，再次点「接入对话」即可自愈。
+- 其余与 v2.3.3-r37 相同。
+- 构建元数据：`RELEASE_TAG=v2.3.3-r38`，APK 名 `dsh-go-2.3.3-arm64-r38-*.apk`，
+  `PATCH_SUFFIX="-r38"`。
+
 ## v2.3.3-r37 — 修复「接入对话」创建调用密钥失败（双包）
 
 - **根因**：magpie 调用密钥新建接口是 `POST /api/caller-keys/add-key`，之前误用了
