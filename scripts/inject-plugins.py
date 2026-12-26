@@ -40,11 +40,12 @@ PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager")
 PLUGINS_DIR = ROOT / "plugins"
 TARGET_DIR = "opt/dsh-go/plugins"
 MAGPIE_TARGET = "opt/dsh-go/magpie/magpie"
+MAGPIE_BUN_TARGET = "opt/dsh-go/magpie/bun"
 OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
 ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r35"
+PATCH_SUFFIX = "-r36"
 # Bridge entry points that must come from the patched source tree (the agent
 # backends under lib/agents and lib/vendor/agent-backends are collected too).
 BRIDGE_ENTRY_FILES = (
@@ -197,20 +198,32 @@ def add_plugins(tar_out):
 
 
 def main(argv):
-    args = [a for a in argv[1:] if a != "--magpie-bin"]
-    bin_path = None
-    if "--magpie-bin" in argv[1:]:
-        index = argv.index("--magpie-bin")
-        if index + 1 >= len(argv):
-            raise SystemExit("inject-plugins: --magpie-bin needs a path")
-        bin_path = Path(argv[index + 1])
-        args = [a for a in argv[1:] if a not in ("--magpie-bin", argv[index + 1])]
-    if len(args) != 1:
+    args = list(argv[1:])
+    bin_path = bun_path = None
+    i = 0
+    positional = []
+    while i < len(args):
+        a = args[i]
+        if a in ("--magpie-bin", "--magpie-bun"):
+            if i + 1 >= len(args):
+                raise SystemExit("inject-plugins: %s needs a path" % a)
+            if a == "--magpie-bin":
+                bin_path = Path(args[i + 1])
+            else:
+                bun_path = Path(args[i + 1])
+            i += 2
+            continue
+        positional.append(a)
+        i += 1
+    if len(positional) != 1:
         raise SystemExit(__doc__)
-    flavor = Path(args[0])
+    flavor = Path(positional[0])
     magpie = bin_path.read_bytes() if bin_path else None
     if magpie is not None and not magpie.startswith(b"\x7fELF"):
         raise SystemExit("inject-plugins: --magpie-bin is not an ELF binary")
+    bun = bun_path.read_bytes() if bun_path else None
+    if bun is not None and not bun.startswith(b"\x7fELF"):
+        raise SystemExit("inject-plugins: --magpie-bun is not an ELF binary")
     assets = flavor / "assets" / "runtime"
     manifest_path = assets / "manifest.json"
     if not manifest_path.is_file():
@@ -228,9 +241,12 @@ def main(argv):
     bridge_sha = bridge_digest(bridge)
     engine_deletion = engine_deletion_file(flavor)
     engine_deletion_sha = hashlib.sha256(engine_deletion).hexdigest()
+    bun_sha = hashlib.sha256(bun).hexdigest() if bun is not None else None
     if (list(manifest.get("preinstalledPlugins", [])) == list(PLUGIN_NAMES)
             and manifest.get("patchedBridge") == bridge_sha
-            and manifest.get("patchedEngineDeletion") == engine_deletion_sha):
+            and manifest.get("patchedEngineDeletion") == engine_deletion_sha
+            and (bun is None or manifest.get("magpieBunSha256") == bun_sha)
+            and (magpie is None or manifest.get("magpieSha256") == hashlib.sha256(magpie).hexdigest())):
         print("inject-plugins: already injected (%s)" % ", ".join(PLUGIN_NAMES))
         return 0
 
@@ -322,12 +338,17 @@ def main(argv):
             for key in counts:
                 counts[key] += added_counts[key]
             uncompressed += added_size
-            if magpie is not None:
+            if magpie is not None or bun is not None:
                 tar_out.addfile(dir_info("opt/dsh-go/magpie"))
-                tar_out.addfile(file_info(MAGPIE_TARGET, len(magpie), mode=0o755), io.BytesIO(magpie))
                 counts["dir"] += 1
+            if magpie is not None:
+                tar_out.addfile(file_info(MAGPIE_TARGET, len(magpie), mode=0o755), io.BytesIO(magpie))
                 counts["file"] += 1
                 uncompressed += len(magpie)
+            if bun is not None:
+                tar_out.addfile(file_info(MAGPIE_BUN_TARGET, len(bun), mode=0o755), io.BytesIO(bun))
+                counts["file"] += 1
+                uncompressed += len(bun)
 
         tar_bytes = tmp_tar.stat().st_size
         tar_sha = sha256_file(tmp_tar)
@@ -364,6 +385,9 @@ def main(argv):
     if magpie is not None:
         manifest["magpieBytes"] = len(magpie)
         manifest["magpieSha256"] = hashlib.sha256(magpie).hexdigest()
+    if bun is not None:
+        manifest["magpieBunBytes"] = len(bun)
+        manifest["magpieBunSha256"] = bun_sha
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     print("inject-plugins: injected %s + %d bridge files (runtime %s)" % (", ".join(PLUGIN_NAMES), len(replaced), version))

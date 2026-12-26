@@ -1560,10 +1560,10 @@ index e46cf63..6d2d5fb 100644
          if (await (await getPluginConfig()).handle(req, res, path)) return;
 diff --git a/runtime/bridge/dsh-go-bridge/lib/magpie.js b/runtime/bridge/dsh-go-bridge/lib/magpie.js
 new file mode 100644
-index 0000000..0752cb9
+index 0000000..d773d6f
 --- /dev/null
 +++ b/runtime/bridge/dsh-go-bridge/lib/magpie.js
-@@ -0,0 +1,250 @@
+@@ -0,0 +1,253 @@
 +// Built-in magpie gateway lifecycle: spawns the bundled magpie binary
 +// (/opt/magpie/magpie, linux-arm64, MIT, yetone/magpie) as a local relay
 +// (OpenAI/Anthropic/Gemini compatible) and answers /dsh-go/v1/magpie/*.
@@ -1581,6 +1581,9 @@ index 0000000..0752cb9
 +// Under opt/dsh-go: the app's engine upgrade syncs only ENGINE_PATHS
 +// (EngineUpgrade.kt), so a binary elsewhere would never reach an upgraded phone.
 +const BINARY = "/opt/dsh-go/magpie/magpie";
++// magpie's plugin host runs plugins on bun; it downloads one from GitHub when
++// none is at hand, which fails on phones. This bundled bun is handed to it.
++const BUN = "/opt/dsh-go/magpie/bun";
 +
 +function defaultConfigDir() {
 +  return join((process.env.DSH_HOME?.trim() || join(homedir(), ".dsh")), "dsh-app", "magpie");
@@ -1698,7 +1701,7 @@ index 0000000..0752cb9
 +    ], {
 +      // magpie writes config under $XDG_CONFIG_HOME/magpie; redirect it into the
 +      // persistent DSH_HOME area so rootfs re-extraction keeps accounts.
-+      env: { ...process.env, XDG_CONFIG_HOME: DATA_HOME, MAGPIE_ADDR: `127.0.0.1:${config.gatewayPort}`, MAGPIE_WEB_KEY: key },
++      env: { ...process.env, XDG_CONFIG_HOME: DATA_HOME, MAGPIE_BUN: BUN, MAGPIE_ADDR: `127.0.0.1:${config.gatewayPort}`, MAGPIE_WEB_KEY: key },
 +      stdio: ["ignore", "ignore", "ignore"],
 +      detached: false,
 +    });

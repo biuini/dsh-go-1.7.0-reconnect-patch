@@ -3,6 +3,23 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.3.3-r36 — 内置 bun 修复 magpie 插件无法安装（双包）
+
+- **根因**：magpie 的插件宿主需要 Bun 运行时（v1.5.0），默认在第一次用插件时
+  从 GitHub 下载 `bun-linux-aarch64.zip`；手机上访问 GitHub 失败，插件安装卡住。
+- **修复**：bun v1.5.0（linux-aarch64，142 MB）随 rootfs 内置到
+  `opt/dsh-go/magpie/bun`（CI 下载 zip，SHA-256 钉死校验），桥 `lib/magpie.js`
+  启动网关时设 `MAGPIE_BUN=/opt/dsh-go/magpie/bun`，magpie 不再联网下载。
+- **注入脚本**：`inject-plugins.py` 新增 `--magpie-bun`，manifest 记录
+  `magpieBunBytes` / `magpieBunSha256`。
+- 其余与 v2.3.3-r35 相同：内置 magpie 网关、原生管理页、打开管理界面
+  （登录授权/签到助手/路由分组）、一键接入对话、模型手动勾选测试通断、断连恢复、
+  厂商分区与搜索、思考模式胶囊、提示词增强、模型/技能管理、Agent 卸载清理、
+  归档会话强制删除、存储空间清理、回答版本树、操作审计、存储管理；仍不含用量与
+  费用、长期记忆。
+- 构建元数据：`RELEASE_TAG=v2.3.3-r36`，APK 名 `dsh-go-2.3.3-arm64-r36-*.apk`，
+  `PATCH_SUFFIX="-r36"`。
+
 ## v2.3.3-r35 — 中转网关页加「打开管理界面」入口（双包）
 
 - 中转网关页在网关运行后新增「打开管理界面」一行：一键用系统浏览器/内置
