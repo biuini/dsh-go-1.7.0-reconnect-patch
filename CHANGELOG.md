@@ -3,6 +3,18 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.3.3-r37 — 修复「接入对话」创建调用密钥失败（双包）
+
+- **根因**：magpie 调用密钥新建接口是 `POST /api/caller-keys/add-key`，之前误用了
+  改已有密钥的 `save`，空 key 被服务端拒绝，导致密钥列表一直为空、接入对话失败。
+- **修复**：改调 `add-key`（已在真 magpie 进程实测 HTTP 200 返回 `sk-magpie-…`）；
+  「接入对话」拉模型增加直连 `GET /v1/models` 兜底；失败提示附带具体原因，不再只给
+  笼统提示。
+- 其余与 v2.3.3-r36 相同（内置 magpie 网关与 bun、原生管理页、打开管理界面、
+  一键接入对话等）。
+- 构建元数据：`RELEASE_TAG=v2.3.3-r37`，APK 名 `dsh-go-2.3.3-arm64-r37-*.apk`，
+  `PATCH_SUFFIX="-r37"`。
+
 ## v2.3.3-r36 — 内置 bun 修复 magpie 插件无法安装（双包）
 
 - **根因**：magpie 的插件宿主需要 Bun 运行时（v1.5.0），默认在第一次用插件时

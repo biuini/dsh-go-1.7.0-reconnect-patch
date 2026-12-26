@@ -324,10 +324,10 @@ index 9b2f38d..be3d9d5 100644
  }
 diff --git a/app/lib/state/magpie_state.dart b/app/lib/state/magpie_state.dart
 new file mode 100644
-index 0000000..5788baf
+index 0000000..1b18d0d
 --- /dev/null
 +++ b/app/lib/state/magpie_state.dart
-@@ -0,0 +1,329 @@
+@@ -0,0 +1,363 @@
 +// Built-in magpie gateway state: lifecycle through the bridge routes and the
 +// provider/caller-key admin through magpie's own loopback web API. Local host
 +// only — a remote engine cannot be reached on 127.0.0.1.
@@ -403,7 +403,7 @@ index 0000000..5788baf
 +
 +  /// Creates a caller key and returns its generated secret.
 +  Future<String> createCallerKey(String name) async {
-+    final body = await _call('POST', '/api/caller-keys/save', {'key': '', 'name': name});
++    final body = await _call('POST', '/api/caller-keys/add-key', {'name': name});
 +    final secret = body['secret'];
 +    if (secret is String && secret.isNotEmpty) return secret;
 +    throw const DshRemoteException('magpie-admin', 'magpie did not return a caller key');
@@ -622,13 +622,21 @@ index 0000000..5788baf
 +    } else {
 +      savedKeyId = existing.id;
 +    }
-+    final models = await actions.models(
-+      endpoints,
-+      key: callerKey,
-+      channelId: savedKeyId,
-+    );
++    List<String> models = const [];
++    try {
++      models = await actions.models(
++        endpoints,
++        key: callerKey,
++        channelId: savedKeyId,
++      );
++    } catch (_) {
++      // The loopback list below still works when Host model listing balks.
++    }
 +    if (models.isEmpty) {
-+      throw const DshRemoteException('magpie-no-models', 'gateway lists no models yet');
++      models = await _loopbackModels(status.gatewayPort, callerKey);
++    }
++    if (models.isEmpty) {
++      throw DshRemoteException('magpie-no-models', '网关没有列出模型，先给供应商刷新模型列表');
 +    }
 +    await actions.save(
 +      id: existing?.id,
@@ -639,6 +647,32 @@ index 0000000..5788baf
 +      note: magpieChannelMarker,
 +    );
 +    return existing?.name ?? 'Magpie';
++  }
++
++  /// Reads `GET /v1/models` straight off the loopback gateway.
++  Future<List<String>> _loopbackModels(int gatewayPort, String? key) async {
++    final client = HttpClient()..connectionTimeout = const Duration(seconds: 10);
++    try {
++      final request = await client.openUrl(
++        'GET',
++        Uri.parse('http://127.0.0.1:$gatewayPort/v1/models'),
++      );
++      if (key != null && key.isNotEmpty) {
++        request.headers.set(HttpHeaders.authorizationHeader, 'Bearer $key');
++      }
++      final response = await request.close();
++      final text = await response.transform(utf8.decoder).join();
++      if (response.statusCode != 200) return const [];
++      final body = jsonDecode(text);
++      final data = body is Map<String, dynamic> ? body['data'] : null;
++      if (data is! List) return const [];
++      return [
++        for (final item in data)
++          if (item is Map && item['id'] is String) item['id'] as String,
++      ];
++    } finally {
++      client.close(force: true);
++    }
 +  }
 +}
 +
@@ -706,10 +740,10 @@ index 6572a32..ab170c1 100644
      SettingsPageId.engine,
 diff --git a/app/lib/ui/settings/magpie_gateway_page.dart b/app/lib/ui/settings/magpie_gateway_page.dart
 new file mode 100644
-index 0000000..cc82e22
+index 0000000..a43b630
 --- /dev/null
 +++ b/app/lib/ui/settings/magpie_gateway_page.dart
-@@ -0,0 +1,390 @@
+@@ -0,0 +1,396 @@
 +// 中转网关: the built-in magpie gateway's lifecycle, providers, caller keys
 +// and usage, plus the one-tap channel attach that hands the gateway's models
 +// to the conversation. Local host only.
@@ -748,8 +782,14 @@ index 0000000..cc82e22
 +    try {
 +      await action();
 +      if (done != null) messenger?.showBriefNotice(done);
-+    } catch (_) {
-+      messenger?.showBriefNotice(failed);
++    } catch (error) {
++      // Keep the detail short (brief notice truncates long strings anyway).
++      final detail = switch (error) {
++        DshRemoteException(:final message) => message,
++        DshException(:final message) => message,
++        _ => '',
++      };
++      messenger?.showBriefNotice(detail.isEmpty ? failed : '$failed：$detail');
 +    } finally {
 +      if (mounted) setState(() => _busy = false);
 +    }
