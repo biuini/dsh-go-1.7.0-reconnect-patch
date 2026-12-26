@@ -3,6 +3,21 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.3.3-r34 — 修复覆盖升级后 magpie 网关二进制缺失（双包）
+
+- **根因**：App 升级引擎时只同步白名单目录（`EngineUpgrade.kt` 的
+  `ENGINE_PATHS`：`opt/dsh`、`opt/node`、`opt/dsh-go`、`etc/dsh-app` 等），
+  覆盖安装（已有 rootfs 的用户）不会解压整个新 rootfs，`opt/magpie/magpie`
+  不在白名单里，于是 r33 上桥 spawn 网关失败，设置页停在「已开启，等待启动」。
+- **修复**：magpie 二进制改注入 `opt/dsh-go/magpie/magpie`（`opt/dsh-go` 整树
+  随升级同步），桥 `lib/magpie.js` 的二进制路径同步改为该路径。
+- 其余与 v2.3.3-r33 相同：同步上游 2.3.3、内置 magpie 中转网关（多供应商聚合、
+  原生管理页、一键接入对话）、模型手动勾选测试通断、断连恢复、厂商分区与搜索、
+  思考模式胶囊、提示词增强、模型/技能管理、Agent 卸载清理、归档会话强制删除、
+  存储空间清理、回答版本树、操作审计、存储管理；仍不含用量与费用、长期记忆。
+- 构建元数据：`RELEASE_TAG=v2.3.3-r34`，APK 名 `dsh-go-2.3.3-arm64-r34-*.apk`，
+  `PATCH_SUFFIX="-r34"`。
+
 ## v2.3.3-r33 — 内置 magpie 中转网关（双包）
 
 - **内置 magpie 中转网关**（`0023-magpie-gateway.patch` + rootfs 注入）：把

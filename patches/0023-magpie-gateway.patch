@@ -1504,10 +1504,10 @@ index e46cf63..6d2d5fb 100644
          if (await (await getPluginConfig()).handle(req, res, path)) return;
 diff --git a/runtime/bridge/dsh-go-bridge/lib/magpie.js b/runtime/bridge/dsh-go-bridge/lib/magpie.js
 new file mode 100644
-index 0000000..74d4d85
+index 0000000..0752cb9
 --- /dev/null
 +++ b/runtime/bridge/dsh-go-bridge/lib/magpie.js
-@@ -0,0 +1,248 @@
+@@ -0,0 +1,250 @@
 +// Built-in magpie gateway lifecycle: spawns the bundled magpie binary
 +// (/opt/magpie/magpie, linux-arm64, MIT, yetone/magpie) as a local relay
 +// (OpenAI/Anthropic/Gemini compatible) and answers /dsh-go/v1/magpie/*.
@@ -1522,7 +1522,9 @@ index 0000000..74d4d85
 +import { join } from "node:path";
 +
 +const ROUTE = "/dsh-go/v1/magpie";
-+const BINARY = "/opt/magpie/magpie";
++// Under opt/dsh-go: the app's engine upgrade syncs only ENGINE_PATHS
++// (EngineUpgrade.kt), so a binary elsewhere would never reach an upgraded phone.
++const BINARY = "/opt/dsh-go/magpie/magpie";
 +
 +function defaultConfigDir() {
 +  return join((process.env.DSH_HOME?.trim() || join(homedir(), ".dsh")), "dsh-app", "magpie");

@@ -39,12 +39,12 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager")
 PLUGINS_DIR = ROOT / "plugins"
 TARGET_DIR = "opt/dsh-go/plugins"
-MAGPIE_TARGET = "opt/magpie/magpie"
+MAGPIE_TARGET = "opt/dsh-go/magpie/magpie"
 OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
 ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r33"
+PATCH_SUFFIX = "-r34"
 # Bridge entry points that must come from the patched source tree (the agent
 # backends under lib/agents and lib/vendor/agent-backends are collected too).
 BRIDGE_ENTRY_FILES = (
@@ -323,7 +323,7 @@ def main(argv):
                 counts[key] += added_counts[key]
             uncompressed += added_size
             if magpie is not None:
-                tar_out.addfile(dir_info("opt/magpie"))
+                tar_out.addfile(dir_info("opt/dsh-go/magpie"))
                 tar_out.addfile(file_info(MAGPIE_TARGET, len(magpie), mode=0o755), io.BytesIO(magpie))
                 counts["dir"] += 1
                 counts["file"] += 1
