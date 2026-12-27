@@ -3,6 +3,25 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
+## v2.3.3-r39 — 上下文自动压缩（双包）
+
+- **上下文自动压缩**：超过 token 阈值（`thresholdTokens`）或上下文窗口比例
+  （`thresholdRatio`）时，自动把较早的会话历史交给摘要模型压成一条 checkpoint 消息；
+  最近 N 个用户轮次（`retainTurns`）与尾部 token 保留原文。手动入口 `/compact` 继续可用。
+- **摘要必须保留**：用户目标与约束、已确认的关键参数与结论、未完成待办；配置里的
+  `summaryMustKeep` 追加额外条目。摘要后预计上下文超过 `maxContextTokens` 时拒绝提交。
+- **失败回退**：摘要调用失败、摘要不更小或超限时原上下文保持不变，`compaction/end`
+  带错误，自动流程继续；每次压缩成功/失败都向 `$DSH_HOME/dsh-app/compaction.log`
+  追加一行 JSONL。
+- **集中配置**：`$DSH_HOME/dsh-app/context-compaction.json`，首次运行自动写入默认值；
+  字段与验证说明见 `docs/context-compaction.md`。
+- **实现**：新增 `runtime/context-compaction/index.js`（基于上游
+  `@deepseek-ai/dsh-compaction-basic`，由 `scripts/inject-plugins.py` 覆盖注入 rootfs 的
+  `opt/dsh/node_modules/@deepseek-ai/dsh-compaction-basic/lib/index.js`），以及
+  `runtime/tests/context-compaction.test.mjs`（10 项验证场景）。
+- 构建元数据：`RELEASE_TAG=v2.3.3-r39`，APK 名 `dsh-go-2.3.3-arm64-r39-*.apk`，
+  `PATCH_SUFFIX="-r39"`。
+
 ## v2.3.3-r38 — 修复网关模型写不进 DSH 对话渠道（双包）
 
 - **根因**：`ModelChannelActions.save()` 只写宿主机的渠道表

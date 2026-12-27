@@ -44,8 +44,9 @@ MAGPIE_BUN_TARGET = "opt/dsh-go/magpie/bun"
 OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
 ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
+ENGINE_COMPACTION = "opt/dsh/node_modules/@deepseek-ai/dsh-compaction-basic/lib/index.js"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r38"
+PATCH_SUFFIX = "-r39"
 # Bridge entry points that must come from the patched source tree (the agent
 # backends under lib/agents and lib/vendor/agent-backends are collected too).
 BRIDGE_ENTRY_FILES = (
@@ -141,6 +142,14 @@ def engine_deletion_file(flavor):
     candidate = flavor.resolve().parents[2] / "runtime" / "session-deletion" / "core.mjs"
     if not candidate.is_file():
         raise SystemExit("inject-plugins: missing deletion seam source: %s" % candidate)
+    return candidate.read_bytes()
+
+
+def engine_compaction_file(flavor):
+    # <upstream>/runtime/out/arm64-v8a -> <upstream>/runtime/context-compaction/index.js
+    candidate = flavor.resolve().parents[2] / "runtime" / "context-compaction" / "index.js"
+    if not candidate.is_file():
+        raise SystemExit("inject-plugins: missing context compaction engine source: %s" % candidate)
     return candidate.read_bytes()
 
 
@@ -241,10 +250,13 @@ def main(argv):
     bridge_sha = bridge_digest(bridge)
     engine_deletion = engine_deletion_file(flavor)
     engine_deletion_sha = hashlib.sha256(engine_deletion).hexdigest()
+    engine_compaction = engine_compaction_file(flavor)
+    engine_compaction_sha = hashlib.sha256(engine_compaction).hexdigest()
     bun_sha = hashlib.sha256(bun).hexdigest() if bun is not None else None
     if (list(manifest.get("preinstalledPlugins", [])) == list(PLUGIN_NAMES)
             and manifest.get("patchedBridge") == bridge_sha
             and manifest.get("patchedEngineDeletion") == engine_deletion_sha
+            and manifest.get("patchedEngineCompaction") == engine_compaction_sha
             and (bun is None or manifest.get("magpieBunSha256") == bun_sha)
             and (magpie is None or manifest.get("magpieSha256") == hashlib.sha256(magpie).hexdigest())):
         print("inject-plugins: already injected (%s)" % ", ".join(PLUGIN_NAMES))
@@ -271,6 +283,7 @@ def main(argv):
     replaced = set()
     bridge_seen = 0
     engine_replaced = False
+    compaction_replaced = False
     skipped_prefixes = tuple("%s/%s" % (TARGET_DIR, name) for name in PLUGIN_NAMES)
 
     try:
@@ -299,6 +312,10 @@ def main(argv):
                     member.size = len(engine_deletion)
                     tar_out.addfile(member, io.BytesIO(engine_deletion))
                     engine_replaced = True
+                elif member.name == ENGINE_COMPACTION:
+                    member.size = len(engine_compaction)
+                    tar_out.addfile(member, io.BytesIO(engine_compaction))
+                    compaction_replaced = True
                 elif member.name.startswith(BRIDGE_PREFIX + "/") and member.isfile():
                     bridge_seen += 1
                     rel = member.name[len(BRIDGE_PREFIX) + 1:]
@@ -334,6 +351,8 @@ def main(argv):
                 uncompressed += len(payload)
             if not engine_replaced:
                 raise SystemExit("inject-plugins: rootfs is missing %s" % ENGINE_DELETION)
+            if not compaction_replaced:
+                raise SystemExit("inject-plugins: rootfs is missing %s" % ENGINE_COMPACTION)
             added_counts, added_size = add_plugins(tar_out)
             for key in counts:
                 counts[key] += added_counts[key]
@@ -382,6 +401,7 @@ def main(argv):
     manifest["runtimeVersion"] = version
     manifest["patchedBridge"] = bridge_sha
     manifest["patchedEngineDeletion"] = engine_deletion_sha
+    manifest["patchedEngineCompaction"] = engine_compaction_sha
     if magpie is not None:
         manifest["magpieBytes"] = len(magpie)
         manifest["magpieSha256"] = hashlib.sha256(magpie).hexdigest()
