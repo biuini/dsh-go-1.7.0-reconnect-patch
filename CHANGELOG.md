@@ -3,24 +3,22 @@
 本仓库只记录相对上游的修补构建；上游本身的更新日志见
 [上游 Release](https://github.com/ccch1mneyyy/dsh-Go/releases)。
 
-## v2.3.3-r39 — 上下文自动压缩（双包）
+## v2.3.3-r40 — 移除内置 magpie 中转网关与上下文自动压缩（双包）
 
-- **上下文自动压缩**：超过 token 阈值（`thresholdTokens`）或上下文窗口比例
-  （`thresholdRatio`）时，自动把较早的会话历史交给摘要模型压成一条 checkpoint 消息；
-  最近 N 个用户轮次（`retainTurns`）与尾部 token 保留原文。手动入口 `/compact` 继续可用。
-- **摘要必须保留**：用户目标与约束、已确认的关键参数与结论、未完成待办；配置里的
-  `summaryMustKeep` 追加额外条目。摘要后预计上下文超过 `maxContextTokens` 时拒绝提交。
-- **失败回退**：摘要调用失败、摘要不更小或超限时原上下文保持不变，`compaction/end`
-  带错误，自动流程继续；每次压缩成功/失败都向 `$DSH_HOME/dsh-app/compaction.log`
-  追加一行 JSONL。
-- **集中配置**：`$DSH_HOME/dsh-app/context-compaction.json`，首次运行自动写入默认值；
-  字段与验证说明见 `docs/context-compaction.md`。
-- **实现**：新增 `runtime/context-compaction/index.js`（基于上游
-  `@deepseek-ai/dsh-compaction-basic`，由 `scripts/inject-plugins.py` 覆盖注入 rootfs 的
-  `opt/dsh/node_modules/@deepseek-ai/dsh-compaction-basic/lib/index.js`），以及
-  `runtime/tests/context-compaction.test.mjs`（10 项验证场景）。
-- 构建元数据：`RELEASE_TAG=v2.3.3-r39`，APK 名 `dsh-go-2.3.3-arm64-r39-*.apk`，
-  `PATCH_SUFFIX="-r39"`。
+- **移除 magpie 网关**：不再应用 `0023-magpie-gateway.patch`，删除
+  `patches/0023-magpie-gateway.patch` 与 `docs/magpie-gateway-design.md`；
+  `inject-plugins.py` 删除 `--magpie-bin` / `--magpie-bun`、
+  `opt/dsh-go/magpie/` 注入与 `magpie*Bytes`/`magpie*Sha256` manifest 字段
+  （升级时会把旧 manifest 里的这些字段清掉），桥入口文件列表去掉 `lib/magpie.js`；
+  CI 删除 magpie 与 bun 的下载步骤及 `MAGPIE_SHA256` / `MAGPIE_BUN_SHA256` 钉死校验，
+  l10n 检查键去掉 `magpieTitle`。
+- **移除上下文自动压缩**：不再应用 `0024-context-compaction.patch`，删除
+  `patches/0024-context-compaction.patch` 与 `docs/context-compaction.md`；
+  `inject-plugins.py` 恢复不替换引擎模块、不记录 `patchedEngineCompaction`。
+- 其余修补保留 `0001..0022`（含模型管理、技能管理、提示词增强、存储管理、
+  回答版本树、操作审计、Agent 卸载等）。
+- 构建元数据：`RELEASE_TAG=v2.3.3-r40`，APK 名 `dsh-go-2.3.3-arm64-r40-*.apk`，
+  `PATCH_SUFFIX="-r40"`。
 
 ## v2.3.3-r38 — 修复网关模型写不进 DSH 对话渠道（双包）
 
