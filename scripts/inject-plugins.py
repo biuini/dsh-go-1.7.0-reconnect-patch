@@ -34,6 +34,7 @@ import subprocess
 import sys
 import tarfile
 from pathlib import Path
+from rea_bundle import REA_DIR, REA_SHA512, add_rea
 
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager")
@@ -43,7 +44,7 @@ OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
 ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r40"
+PATCH_SUFFIX = "-r41"
 # Bridge entry points that must come from the patched source tree (the agent
 # backends under lib/agents and lib/vendor/agent-backends are collected too).
 BRIDGE_ENTRY_FILES = (
@@ -219,6 +220,8 @@ def main(argv):
     engine_deletion = engine_deletion_file(flavor)
     engine_deletion_sha = hashlib.sha256(engine_deletion).hexdigest()
     if (list(manifest.get("preinstalledPlugins", [])) == list(PLUGIN_NAMES)
+            and manifest.get('reaSha512') == REA_SHA512
+            and manifest.get('runtimeVersion', '').endswith(PATCH_SUFFIX)
             and manifest.get("patchedBridge") == bridge_sha
             and manifest.get("patchedEngineDeletion") == engine_deletion_sha
             and "magpieSha256" not in manifest):
@@ -246,7 +249,7 @@ def main(argv):
     replaced = set()
     bridge_seen = 0
     engine_replaced = False
-    skipped_prefixes = tuple("%s/%s" % (TARGET_DIR, name) for name in PLUGIN_NAMES)
+    skipped_prefixes = tuple("%s/%s" % (TARGET_DIR, name) for name in PLUGIN_NAMES) + (REA_DIR,)
 
     try:
         with tarfile.open(rootfs_path, "r|xz") as tar_in, \
@@ -313,6 +316,7 @@ def main(argv):
             for key in counts:
                 counts[key] += added_counts[key]
             uncompressed += added_size
+            uncompressed += add_rea(tar_out, counts, dir_info, file_info)
         tar_bytes = tmp_tar.stat().st_size
         tar_sha = sha256_file(tmp_tar)
 
@@ -342,6 +346,7 @@ def main(argv):
     manifest["uncompressedBytes"] = uncompressed
     manifest["entries"] = counts
     manifest["preinstalledPlugins"] = list(PLUGIN_NAMES)
+    manifest['reaSha512'] = REA_SHA512
     manifest["runtimeVersion"] = version
     manifest["patchedBridge"] = bridge_sha
     manifest["patchedEngineDeletion"] = engine_deletion_sha

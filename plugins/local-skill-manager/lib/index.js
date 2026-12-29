@@ -1,4 +1,5 @@
 // Local dsh-go plugin: skill manager (categories, one-tap use, update check, duplicates).
+import { createRea } from './rea.mjs'
 import {
   scanSkills,
   findDuplicates,
@@ -225,12 +226,18 @@ function deleteExtrasAll(state) {
 
 export function apply(ctx) {
   ctx.inject(['dshGo'], (ctx) => {
+    const rea = createRea(ctx)
     ctx.dshGo.panel('skills', {
       view: () => ({
         v: 2,
         type: 'stack',
         title: '技能管理',
         children: [
+          { type: 'text', text: { $: 'data.reaStatus' }, tone: 'muted' },
+          { type: 'actions', items: [
+            { label: '开启 REA', action: 'rea-on', icon: 'play' },
+            { label: '关闭 REA', action: 'rea-off', icon: 'stop' },
+          ] },
           {
             type: 'chips',
             label: '分类',
@@ -262,10 +269,11 @@ export function apply(ctx) {
         ],
       }),
       data: (scope, emit) => {
-        emit(buildSkillsSnapshot(getState(scope)))
-        return () => {}
+        return rea.subscribe(() => emit({ ...buildSkillsSnapshot(getState(scope)), ...rea.snapshot() }))
       },
       actions: {
+        'rea-on': () => rea.action(true),
+        'rea-off': () => rea.action(false),
         tab: (scope, event) => {
           const state = getState(scope)
           const tab = typeof event?.value === 'string' ? event.value : event?.value?.value

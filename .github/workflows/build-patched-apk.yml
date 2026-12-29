@@ -30,8 +30,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.3.3-r40
-  RELEASE_TITLE: 'DSH Go 2.3.3-r36 同步上游 2.3.3 + 模型手动勾选测试通断 + 断连恢复 + 厂商分区与搜索 + 思考模式胶囊 + 提示词增强 + 模型/技能管理 + Agent 卸载清理 + 归档会话强制删除 + 存储空间清理 + 回答版本树 + 操作审计 + 存储管理（含 Root / 无 Root 双包；移除用量与费用与长期记忆；移除内置 magpie 中转网关）'
+  RELEASE_TAG: v2.3.3-r41
+  RELEASE_TITLE: 'DSH Go 2.3.3-r41 · 技能管理内置 REA 7.2.0（默认关闭）· ARM64 Root / 无 Root'
 
 jobs:
   apk:
@@ -46,12 +46,12 @@ jobs:
         include:
           # RootAccessGate unlocked for the root variant (0003).
           - variant: root
-            apk_name: dsh-go-2.3.3-arm64-r40-root.apk
+            apk_name: dsh-go-2.3.3-arm64-r41-root.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.3.3-arm64-r40-noroot.apk
+            apk_name: dsh-go-2.3.3-arm64-r41-noroot.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
             l10n: 'true'
     steps:
@@ -133,6 +133,7 @@ jobs:
       - name: Preinstall native plugins into runtime rootfs
         run: |
           set -euo pipefail
+          node --test scripts/rea.test.mjs
           python3 scripts/inject-plugins.py upstream/runtime/out/arm64-v8a
           ( cd upstream && python3 tooling/check_runtime_bundle.py arm64 )
 
@@ -267,7 +268,9 @@ jobs:
         run: |
           set -euo pipefail
           python3 - "${{ matrix.apk_name }}" <<'PY'
-          import json, sys, zipfile
+          import json, sys, zipfile, tarfile
+          sys.path.insert(0, 'scripts')
+          from rea_bundle import REA_DIR, REA_SHA512, REQUIRED
           apk = sys.argv[1]
           with zipfile.ZipFile(apk) as z:
               names = z.namelist()
@@ -278,6 +281,14 @@ jobs:
               libs = [n for n in names if n.endswith('/libapp.so')]
               assert libs and z.getinfo(libs[0]).file_size > 10_000_000, 'libapp.so missing/too small'
               manifest = json.loads(z.read('assets/runtime/manifest.json'))
+              assert manifest['runtimeVersion'].endswith('-r41') and manifest['reaSha512'] == REA_SHA512
+              required = {REA_DIR + '/' + item for item in REQUIRED}
+              required.add('opt/dsh-go/plugins/local-skill-manager/lib/rea.mjs')
+              with z.open('assets/runtime/' + manifest['rootfs']) as raw, tarfile.open(fileobj=raw, mode='r|xz') as fs:
+                  for member in fs:
+                      if member.isfile() and member.size:
+                          required.discard(member.name)
+              assert not required, f'missing REA files: {required}'
               assert manifest.get('preinstalledPlugins') == [
                   'dsh-go-model-organizer', 'local-skill-manager',
               ], 'preinstalled plugins missing from runtime manifest'
@@ -324,6 +335,7 @@ jobs:
           - 思考模式：输入框上方胶囊行加一颗「思考模式」胶囊，点开直接换档（0009）
           - 提示词增强：输入框旁一颗增强按钮，用当前模型把草稿改写成可直接执行的提示词（0010）
           - 预装「模型管理」：五大类模型列表、渠道筛选/启停/排序、通断测试、批量清理、报错翻译；错误详情支持一键复制；编辑模式可勾选模型后「测试选中」
+          - 「插件 → 技能管理」新增内置 REA 7.2.0 开关。默认关闭，开启后在本机引擎全局生效并记住选择。已装独立版请先停用，避免同名冲突。额外分析后端不随包提供。
           - 预装「技能管理」：技能分类、一键启用、更新检查、重复技能清理
           - 快捷入口：输入框上方「插件」胶囊里直接开两张面板；对话详情「插件」页与「全部功能」页也可进
           - Agent 可卸载：Agent 设置页 / 版本卡片里一键卸载本应用安装的 Claude SDK、Codex、Pi、Antigravity，并同时清空该 Agent 的聊天记录、登录凭据和 API Key
@@ -421,5 +433,5 @@ jobs:
             exit 0
           fi
           git add SHA256SUMS
-          git commit -m "chore: SHA256SUMS for the v2.3.3-r40 artifacts"
+          git commit -m "chore: SHA256SUMS for the $RELEASE_TAG artifacts"
           git push origin "HEAD:${GITHUB_REF_NAME}"
