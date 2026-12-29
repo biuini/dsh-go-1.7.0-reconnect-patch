@@ -30,8 +30,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.3.3-r41
-  RELEASE_TITLE: 'DSH Go 2.3.3-r41 · 技能管理内置 REA 7.2.0（默认关闭）· ARM64 Root / 无 Root'
+  RELEASE_TAG: v2.3.3-r42
+  RELEASE_TITLE: 'DSH Go 2.3.3-r42 · 内置蓝镜 Ran Scope 0.2.3 · ARM64 Root / 无 Root'
 
 jobs:
   apk:
@@ -46,12 +46,12 @@ jobs:
         include:
           # RootAccessGate unlocked for the root variant (0003).
           - variant: root
-            apk_name: dsh-go-2.3.3-arm64-r41-root.apk
+            apk_name: dsh-go-2.3.3-arm64-r42-root.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.3.3-arm64-r41-noroot.apk
+            apk_name: dsh-go-2.3.3-arm64-r42-noroot.apk
             patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
             l10n: 'true'
     steps:
@@ -125,11 +125,8 @@ jobs:
           fi
           ( cd upstream && python3 tooling/check_runtime_bundle.py arm64 )
 
-      # The two native plugins ride in the runtime rootfs itself: the files live
-      # under opt/dsh-go/plugins/ and the app overlay inserts them by path, so
-      # they load on every profile (fresh install and upgrade alike) without a
-      # marketplace round trip. Their manifests are pinned to the plugin page
-      # only (no composer capsule / plus-panel entry).
+      # The three native plugins load by absolute path from the runtime rootfs.
+      # Keep Ran Scope's original panel, strip and turn-note declarations.
       - name: Preinstall native plugins into runtime rootfs
         run: |
           set -euo pipefail
@@ -270,6 +267,7 @@ jobs:
           python3 - "${{ matrix.apk_name }}" <<'PY'
           import json, sys, zipfile, tarfile
           sys.path.insert(0, 'scripts')
+          import ran_scope
           from rea_bundle import REA_DIR, REA_SHA512, REQUIRED
           apk = sys.argv[1]
           with zipfile.ZipFile(apk) as z:
@@ -281,16 +279,29 @@ jobs:
               libs = [n for n in names if n.endswith('/libapp.so')]
               assert libs and z.getinfo(libs[0]).file_size > 10_000_000, 'libapp.so missing/too small'
               manifest = json.loads(z.read('assets/runtime/manifest.json'))
-              assert manifest['runtimeVersion'].endswith('-r41') and manifest['reaSha512'] == REA_SHA512
+              assert manifest['runtimeVersion'].endswith('-r42') and manifest['reaSha512'] == REA_SHA512
+              assert manifest['ranScopeVersion'] == ran_scope.VERSION
+              assert manifest['ranScopeSha512'] == ran_scope.SHA512
+              prefix = 'opt/dsh-go/plugins/dsh-ran-scope/'
               required = {REA_DIR + '/' + item for item in REQUIRED}
               required.add('opt/dsh-go/plugins/local-skill-manager/lib/rea.mjs')
+              required.update(prefix + item for item in ran_scope.REQUIRED)
+              required.add('etc/dsh-app/dsh-web.patch.yml')
               with z.open('assets/runtime/' + manifest['rootfs']) as raw, tarfile.open(fileobj=raw, mode='r|xz') as fs:
                   for member in fs:
                       if member.isfile() and member.size:
+                          if member.name == prefix + 'package.json':
+                              pkg = json.loads(fs.extractfile(member).read())
+                              assert (pkg['name'], pkg['version']) == (ran_scope.NAME, ran_scope.VERSION)
+                              panels = pkg['dshGo']['contributes']['panels']
+                              assert {p['id'] for p in panels} == {'TH-main', 'TH-context', 'TH-settings', 'TH-usage'}
+                          if member.name == 'etc/dsh-app/dsh-web.patch.yml':
+                              overlay = fs.extractfile(member).read().decode()
+                              assert overlay.count('name: /' + prefix + 'lib/index.js') == 1
                           required.discard(member.name)
-              assert not required, f'missing REA files: {required}'
+              assert not required, f'missing runtime files: {required}'
               assert manifest.get('preinstalledPlugins') == [
-                  'dsh-go-model-organizer', 'local-skill-manager',
+                  'dsh-go-model-organizer', 'local-skill-manager', 'dsh-ran-scope',
               ], 'preinstalled plugins missing from runtime manifest'
               print(f'APK verified: {len(names)} entries, libapp.so={z.getinfo(libs[0]).file_size}')
           PY
@@ -329,6 +340,7 @@ jobs:
 
           两个包内容相同，只差 0003 root 通道：
 
+          - 新增预装「蓝镜 Ran Scope」0.2.3（MIT）：全部功能 → 蓝镜、蓝镜用量、蓝镜上下文、蓝镜设置。保留状态条和回合尾注。已装独立版请先停用，避免重复加载。原项目：https://github.com/ShirasuMizuyuki/dsh-ran-scope
           - 断连恢复：断网、锁屏、切网后自动重连（0001）
           - 选择模型：厂商分区可折叠、跨渠道搜索模型名与渠道名（0004 + 0005 + 0006）
           - 启动：链接转换做完后不再永久跳过 tawcroot（0007）；空 l2s store 不再遍历整个 rootfs（0008）
@@ -363,6 +375,7 @@ jobs:
             gh release upload "$RELEASE_TAG" "${{ matrix.apk_name }}" --clobber
           else
             gh release create "$RELEASE_TAG" "${{ matrix.apk_name }}" \
+              --target "$GITHUB_SHA" \
               --title "$RELEASE_TITLE" \
               --notes-file RELEASE_NOTES.md
           fi
@@ -380,6 +393,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
+          ref: ${{ github.ref_name }}
 
       - uses: actions/download-artifact@v4
         with:

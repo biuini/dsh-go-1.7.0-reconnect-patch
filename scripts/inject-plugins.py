@@ -10,7 +10,7 @@ bundle has been extracted into it.  The script:
 
   * streams the official rootfs tar.xz through a new tar.xz (every unrelated
     member keeps its name, mode, owner, mtime and bytes),
-  * adds `opt/dsh-go/plugins/<plugin>/` for each plugin under `plugins/`,
+  * adds `opt/dsh-go/plugins/<plugin>/` for local plugins and pinned Ran Scope,
   * appends insert entries to `etc/dsh-app/dsh-web.patch.yml`,
   * replaces the prebuilt bridge under `opt/dsh-go/dsh-go-bridge/lib/` with the
     patched source tree (`runtime/bridge/dsh-go-bridge/` next to the flavor),
@@ -34,17 +34,18 @@ import subprocess
 import sys
 import tarfile
 from pathlib import Path
+import ran_scope
 from rea_bundle import REA_DIR, REA_SHA512, add_rea
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager")
+PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager", ran_scope.NAME)
 PLUGINS_DIR = ROOT / "plugins"
 TARGET_DIR = "opt/dsh-go/plugins"
 OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
 ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r41"
+PATCH_SUFFIX = "-r42"
 # Bridge entry points that must come from the patched source tree (the agent
 # backends under lib/agents and lib/vendor/agent-backends are collected too).
 BRIDGE_ENTRY_FILES = (
@@ -150,6 +151,8 @@ def bridge_digest(files):
 
 
 def plugin_files(name):
+    if name == ran_scope.NAME:
+        return sorted(ran_scope.package_files(ran_scope.fetch()).items())
     base = PLUGINS_DIR / name
     if not (base / "package.json").is_file():
         raise SystemExit("inject-plugins: missing plugin package: %s" % base)
@@ -162,7 +165,7 @@ def plugin_files(name):
             continue
         if path.name.endswith(SKIP_SUFFIXES):
             continue
-        out.append((rel.as_posix(), path))
+        out.append((rel.as_posix(), path.read_bytes()))
     return out
 
 
@@ -180,7 +183,7 @@ def add_plugins(tar_out):
         base = TARGET_DIR + "/" + name
         add_dir(base)
         dirs = set()
-        for rel, path in plugin_files(name):
+        for rel, data in plugin_files(name):
             parts = rel.split("/")[:-1]
             cur = base
             for part in parts:
@@ -188,7 +191,6 @@ def add_plugins(tar_out):
                 if cur not in dirs:
                     dirs.add(cur)
                     add_dir(cur)
-            data = path.read_bytes()
             tar_out.addfile(file_info(base + "/" + rel, len(data)), io.BytesIO(data))
             counts["file"] += 1
             size += len(data)
@@ -221,6 +223,7 @@ def main(argv):
     engine_deletion_sha = hashlib.sha256(engine_deletion).hexdigest()
     if (list(manifest.get("preinstalledPlugins", [])) == list(PLUGIN_NAMES)
             and manifest.get('reaSha512') == REA_SHA512
+            and manifest.get('ranScopeSha512') == ran_scope.SHA512
             and manifest.get('runtimeVersion', '').endswith(PATCH_SUFFIX)
             and manifest.get("patchedBridge") == bridge_sha
             and manifest.get("patchedEngineDeletion") == engine_deletion_sha
@@ -347,6 +350,8 @@ def main(argv):
     manifest["entries"] = counts
     manifest["preinstalledPlugins"] = list(PLUGIN_NAMES)
     manifest['reaSha512'] = REA_SHA512
+    manifest['ranScopeVersion'] = ran_scope.VERSION
+    manifest['ranScopeSha512'] = ran_scope.SHA512
     manifest["runtimeVersion"] = version
     manifest["patchedBridge"] = bridge_sha
     manifest["patchedEngineDeletion"] = engine_deletion_sha
