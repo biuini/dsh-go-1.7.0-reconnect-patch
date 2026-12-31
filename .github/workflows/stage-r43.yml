@@ -15,7 +15,7 @@ jobs:
       - name: Apply verified r43 patch and commit
         run: |
           set -euo pipefail
-          awk 'index($0,"@@ -341,6 +349,7 @@")==1 {skip=1; next} index($0,"--- a/scripts/inject-plugins.py")==1 {skip=0} !skip {print}' patches/github-token-r43.patch | git apply --recount
+          awk 'index($0,"@@ -295,13 +299,17 @@")==1 {skip=1; next} index($0,"--- a/scripts/inject-plugins.py")==1 {skip=0} !skip {print}' patches/github-token-r43.patch | git apply --recount
           rm patches/github-token-r43.patch
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
