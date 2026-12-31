@@ -34,18 +34,19 @@ import subprocess
 import sys
 import tarfile
 from pathlib import Path
+import github_token_bundle
 import ran_scope
 from rea_bundle import REA_DIR, REA_SHA512, add_rea
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager", ran_scope.NAME)
+PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager", ran_scope.NAME, github_token_bundle.NAME)
 PLUGINS_DIR = ROOT / "plugins"
 TARGET_DIR = "opt/dsh-go/plugins"
 OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
 ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r42"
+PATCH_SUFFIX = "-r43"
 # Bridge entry points that must come from the patched source tree (the agent
 # backends under lib/agents and lib/vendor/agent-backends are collected too).
 BRIDGE_ENTRY_FILES = (
@@ -153,6 +154,8 @@ def bridge_digest(files):
 def plugin_files(name):
     if name == ran_scope.NAME:
         return sorted(ran_scope.package_files(ran_scope.fetch()).items())
+    if name == github_token_bundle.NAME:
+        return sorted(github_token_bundle.package_files(github_token_bundle.fetch()).items())
     base = PLUGINS_DIR / name
     if not (base / "package.json").is_file():
         raise SystemExit("inject-plugins: missing plugin package: %s" % base)
@@ -224,6 +227,8 @@ def main(argv):
     if (list(manifest.get("preinstalledPlugins", [])) == list(PLUGIN_NAMES)
             and manifest.get('reaSha512') == REA_SHA512
             and manifest.get('ranScopeSha512') == ran_scope.SHA512
+            and manifest.get('githubTokenVersion') == github_token_bundle.VERSION
+            and manifest.get('githubTokenSha512') == github_token_bundle.SHA512
             and manifest.get('runtimeVersion', '').endswith(PATCH_SUFFIX)
             and manifest.get("patchedBridge") == bridge_sha
             and manifest.get("patchedEngineDeletion") == engine_deletion_sha
@@ -352,6 +357,8 @@ def main(argv):
     manifest['reaSha512'] = REA_SHA512
     manifest['ranScopeVersion'] = ran_scope.VERSION
     manifest['ranScopeSha512'] = ran_scope.SHA512
+    manifest['githubTokenVersion'] = github_token_bundle.VERSION
+    manifest['githubTokenSha512'] = github_token_bundle.SHA512
     manifest["runtimeVersion"] = version
     manifest["patchedBridge"] = bridge_sha
     manifest["patchedEngineDeletion"] = engine_deletion_sha
