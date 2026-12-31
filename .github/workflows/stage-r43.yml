@@ -12,23 +12,29 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
           persist-credentials: true
-      - name: Apply r43 plugin and version changes
+      - name: Apply r43 plugin changes
         run: |
           set -euo pipefail
-          awk 'index($0,"--- a/scripts/inject-plugins.py")==1 {keep=1} keep {print}' patches/github-token-r43.patch | git apply --recount
+          awk 'index($0,"--- /dev/null")==1 {keep=1} keep {print}' patches/github-token-r43.patch | git apply --recount
           python3 - <<'PY'
           from pathlib import Path
-          p=Path('.github/workflows/build-patched-apk.yml')
-          s=p.read_text()
-          replacements={
-            'v2.3.3-r42':'v2.3.3-r43',
-            'arm64-r42-root.apk':'arm64-r43-root.apk',
-            'arm64-r42-noroot.apk':'arm64-r43-noroot.apk',
-            "endswith('-r42')":"endswith('-r43')",
-          }
-          for old,new in replacements.items(): s=s.replace(old,new)
+          p=Path('scripts/inject-plugins.py'); s=p.read_text()
+          def sub(old,new):
+              global s
+              if old not in s: raise SystemExit('expected source anchor missing: '+old[:72])
+              s=s.replace(old,new,1)
+          sub('from pathlib import Path\nimport ran_scope', 'from pathlib import Path\nimport github_token_bundle\nimport ran_scope')
+          sub('PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager", ran_scope.NAME)', 'PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager", ran_scope.NAME, github_token_bundle.NAME)')
+          sub('PATCH_SUFFIX = "-r42"', 'PATCH_SUFFIX = "-r43"')
+          sub('    if name == ran_scope.NAME:\n        return sorted(ran_scope.package_files(ran_scope.fetch()).items())', '    if name == ran_scope.NAME:\n        return sorted(ran_scope.package_files(ran_scope.fetch()).items())\n    if name == github_token_bundle.NAME:\n        return sorted(github_token_bundle.package_files(github_token_bundle.fetch()).items())')
+          sub("            and manifest.get('ranScopeSha512') == ran_scope.SHA512", "            and manifest.get('ranScopeSha512') == ran_scope.SHA512\n            and manifest.get('githubTokenVersion') == github_token_bundle.VERSION\n            and manifest.get('githubTokenSha512') == github_token_bundle.SHA512")
+          sub("    manifest['ranScopeSha512'] = ran_scope.SHA512", "    manifest['ranScopeSha512'] = ran_scope.SHA512\n    manifest['githubTokenVersion'] = github_token_bundle.VERSION\n    manifest['githubTokenSha512'] = github_token_bundle.SHA512")
+          p.write_text(s)
+          p=Path('.github/workflows/build-patched-apk.yml'); s=p.read_text()
+          for old,new in {'v2.3.3-r42':'v2.3.3-r43','arm64-r42-root.apk':'arm64-r43-root.apk','arm64-r42-noroot.apk':'arm64-r43-noroot.apk',"endswith('-r42')":"endswith('-r43')"}.items(): s=s.replace(old,new)
           p.write_text(s)
           PY
+          python3 -m py_compile scripts/inject-plugins.py scripts/github_token_bundle.py
           rm patches/github-token-r43.patch
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
