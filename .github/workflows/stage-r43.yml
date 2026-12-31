@@ -1,0 +1,28 @@
+name: Stage r43 APK build
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  apply-and-dispatch:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          persist-credentials: true
+      - name: Apply verified r43 patch and commit
+        run: |
+          set -euo pipefail
+          git apply patches/github-token-r43.patch
+          rm patches/github-token-r43.patch
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add .github/workflows/build-patched-apk.yml scripts/inject-plugins.py scripts/github_token_bundle.py patches/github-token-r43.patch
+          git commit -m 'build: preinstall GitHub token plugin in r43 APKs'
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Dispatch r43 APK build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run build-patched-apk.yml --ref "${GITHUB_REF_NAME}"

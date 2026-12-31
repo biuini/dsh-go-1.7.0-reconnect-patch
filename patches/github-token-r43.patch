@@ -1,0 +1,185 @@
+--- a/.github/workflows/build-patched-apk.yml
++++ b/.github/workflows/build-patched-apk.yml
+@@ -30,8 +30,8 @@
+   # Both variants publish into this one release: one page, two APKs. The matrix
+   # runs serially (max-parallel: 1), so the first variant creates the release and
+   # the second uploads its APK into it.
+-  RELEASE_TAG: v2.3.3-r42
+-  RELEASE_TITLE: 'DSH Go 2.3.3-r42 · 内置蓝镜 Ran Scope 0.2.3 · ARM64 Root / 无 Root'
++  RELEASE_TAG: v2.3.3-r43
++  RELEASE_TITLE: 'DSH Go 2.3.3-r43 · 内置蓝镜与 GitHub 令牌插件 · ARM64 Root / 无 Root'
+ 
+ jobs:
+   apk:
+@@ -46,12 +46,12 @@
+         include:
+           # RootAccessGate unlocked for the root variant (0003).
+           - variant: root
+-            apk_name: dsh-go-2.3.3-arm64-r42-root.apk
++            apk_name: dsh-go-2.3.3-arm64-r43-root.apk
+             patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
+             l10n: 'true'
+           # Without it: Android Shell keeps Shizuku / self-ADB only.
+           - variant: noroot
+-            apk_name: dsh-go-2.3.3-arm64-r42-noroot.apk
++            apk_name: dsh-go-2.3.3-arm64-r43-noroot.apk
+             patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
+             l10n: 'true'
+     steps:
+@@ -125,8 +125,7 @@
+           fi
+           ( cd upstream && python3 tooling/check_runtime_bundle.py arm64 )
+ 
+-      # The three native plugins load by absolute path from the runtime rootfs.
+-      # Keep Ran Scope's original panel, strip and turn-note declarations.
++      # Pinned plugin source is checked before it enters the runtime rootfs.
+       - name: Preinstall native plugins into runtime rootfs
+         run: |
+           set -euo pipefail
+@@ -279,13 +278,18 @@
+               libs = [n for n in names if n.endswith('/libapp.so')]
+               assert libs and z.getinfo(libs[0]).file_size > 10_000_000, 'libapp.so missing/too small'
+               manifest = json.loads(z.read('assets/runtime/manifest.json'))
+-              assert manifest['runtimeVersion'].endswith('-r42') and manifest['reaSha512'] == REA_SHA512
++              import github_token_bundle
++              assert manifest['runtimeVersion'].endswith('-r43') and manifest['reaSha512'] == REA_SHA512
+               assert manifest['ranScopeVersion'] == ran_scope.VERSION
+               assert manifest['ranScopeSha512'] == ran_scope.SHA512
++              assert manifest['githubTokenVersion'] == github_token_bundle.VERSION
++              assert manifest['githubTokenSha512'] == github_token_bundle.SHA512
+               prefix = 'opt/dsh-go/plugins/dsh-ran-scope/'
++              github_prefix = 'opt/dsh-go/plugins/dsh-go-github-token/'
+               required = {REA_DIR + '/' + item for item in REQUIRED}
+               required.add('opt/dsh-go/plugins/local-skill-manager/lib/rea.mjs')
+               required.update(prefix + item for item in ran_scope.REQUIRED)
++              required.update(github_prefix + item for item in github_token_bundle.REQUIRED)
+               required.add('etc/dsh-app/dsh-web.patch.yml')
+               with z.open('assets/runtime/' + manifest['rootfs']) as raw, tarfile.open(fileobj=raw, mode='r|xz') as fs:
+                   for member in fs:
+                       if member.isfile() and member.size:
+@@ -295,13 +299,17 @@
+                               assert (pkg['name'], pkg['version']) == (ran_scope.NAME, ran_scope.VERSION)
+                               panels = pkg['dshGo']['contributes']['panels']
+                               assert {p['id'] for p in panels} == {'TH-main', 'TH-context', 'TH-settings', 'TH-usage'}
++                          if member.name == github_prefix + 'package.json':
++                              pkg = json.loads(fs.extractfile(member).read())
++                              assert (pkg['name'], pkg['version']) == (github_token_bundle.NAME, github_token_bundle.VERSION)
++                              assert {p['id'] for p in pkg['dshGo']['contributes']['panels']} == {'github'}
+                         if member.name == 'etc/dsh-app/dsh-web.patch.yml':
+                             overlay = fs.extractfile(member).read().decode()
+                             assert overlay.count('name: /' + prefix + 'lib/index.js') == 1
+                       required.discard(member.name)
+               assert not required, f'missing runtime files: {required}'
+               assert manifest.get('preinstalledPlugins') == [
+-                  'dsh-go-model-organizer', 'local-skill-manager', 'dsh-ran-scope',
++                  'dsh-go-model-organizer', 'local-skill-manager', 'dsh-ran-scope', 'dsh-go-github-token',
+               ], 'preinstalled plugins missing from runtime manifest'
+               print(f'APK verified: {len(names)} entries, libapp.so={z.getinfo(libs[0]).file_size}')
+           PY
+@@ -341,6 +349,7 @@
+           两个包内容相同，只差 0003 root 通道：
+ 
+           - 新增预装「蓝镜 Ran Scope」0.2.3（MIT）：全部功能 → 蓝镜、蓝镜用量、蓝镜上下文、蓝镜设置。保留状态条和回合尾注。已装独立版请先停用，避免重复加载。原项目：https://github.com/ShirasuMizuyuki/dsh-ran-scope
++          - 新增预装「GitHub 令牌」0.4.0：设置 › 对话插件面板中保存令牌；`github_api` 工具可供各对话中的模型调用。安装包只含插件程序，不包含个人令牌或本机凭据。原项目：https://github.com/zane-oc/dsh-go-github-token
+           - 断连恢复：断网、锁屏、切网后自动重连（0001）
+           - 选择模型：厂商分区可折叠、跨渠道搜索模型名与渠道名（0004 + 0005 + 0006）
+           - 启动：链接转换做完后不再永久跳过 tawcroot（0007）；空 l2s store 不再遍历整个 rootfs（0008）
+--- a/scripts/inject-plugins.py
++++ b/scripts/inject-plugins.py
+@@ -34,18 +34,19 @@
+ import sys
+ import tarfile
+ from pathlib import Path
++import github_token_bundle
+ import ran_scope
+ from rea_bundle import REA_DIR, REA_SHA512, add_rea
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+-PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager", ran_scope.NAME)
++PLUGIN_NAMES = ("dsh-go-model-organizer", "local-skill-manager", ran_scope.NAME, github_token_bundle.NAME)
+ PLUGINS_DIR = ROOT / "plugins"
+ TARGET_DIR = "opt/dsh-go/plugins"
+ OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
+ BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
+ ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
+ RUNTIME_JSON = "etc/dsh-app/runtime.json"
+-PATCH_SUFFIX = "-r42"
++PATCH_SUFFIX = "-r43"
+ # Bridge entry points that must come from the patched source tree (the agent
+ # backends under lib/agents and lib/vendor/agent-backends are collected too).
+ BRIDGE_ENTRY_FILES = (
+@@ -153,6 +154,8 @@
+ def plugin_files(name):
+     if name == ran_scope.NAME:
+         return sorted(ran_scope.package_files(ran_scope.fetch()).items())
++    if name == github_token_bundle.NAME:
++        return sorted(github_token_bundle.package_files(github_token_bundle.fetch()).items())
+     base = PLUGINS_DIR / name
+     if not (base / "package.json").is_file():
+         raise SystemExit("inject-plugins: missing plugin package: %s" % base)
+@@ -224,6 +227,8 @@
+     if (list(manifest.get("preinstalledPlugins", [])) == list(PLUGIN_NAMES)
+             and manifest.get('reaSha512') == REA_SHA512
+             and manifest.get('ranScopeSha512') == ran_scope.SHA512
++            and manifest.get('githubTokenVersion') == github_token_bundle.VERSION
++            and manifest.get('githubTokenSha512') == github_token_bundle.SHA512
+             and manifest.get('runtimeVersion', '').endswith(PATCH_SUFFIX)
+             and manifest.get("patchedBridge") == bridge_sha
+             and manifest.get("patchedEngineDeletion") == engine_deletion_sha
+@@ -352,6 +357,8 @@
+     manifest['reaSha512'] = REA_SHA512
+     manifest['ranScopeVersion'] = ran_scope.VERSION
+     manifest['ranScopeSha512'] = ran_scope.SHA512
++    manifest['githubTokenVersion'] = github_token_bundle.VERSION
++    manifest['githubTokenSha512'] = github_token_bundle.SHA512
+     manifest["runtimeVersion"] = version
+     manifest["patchedBridge"] = bridge_sha
+     manifest["patchedEngineDeletion"] = engine_deletion_sha
+--- /dev/null
++++ b/scripts/github_token_bundle.py
+@@ -0,0 +1,45 @@
++"""Pinned source-only distribution of dsh-go-github-token."""
++import base64
++import hashlib
++import io
++import json
++import tarfile
++from pathlib import PurePosixPath
++from urllib.request import urlopen
++
++NAME = 'dsh-go-github-token'
++VERSION = '0.4.0'
++SHA512 = 'XcXgtrW6afpr0SiX/mHw7smJTTIfpdtFCVjIVLTbzEMRc49sEj39HhfdFNH+fN/7aOCLVQ7EVu6TdBDpVrlJfQ=='
++REQUIRED = {'LICENSE', 'package.json', 'lib/index.js', 'cordis.patch.yml',
++            'locale/en.json', 'locale/zh.json', 'README.md', 'README.zh-CN.md'}
++
++
++def fetch():
++    for registry in ('registry.npmjs.org', 'registry.npmmirror.com'):
++        try:
++            with urlopen(f'https://{registry}/{NAME}/-/{NAME}-{VERSION}.tgz', timeout=45) as response:
++                return response.read(2 << 20)
++        except OSError:
++            if registry == 'registry.npmmirror.com':
++                raise
++
++
++def package_files(data):
++    if hashlib.sha512(data).digest() != base64.b64decode(SHA512):
++        raise ValueError('GitHub token plugin: SHA512 mismatch')
++    files = {}
++    with tarfile.open(fileobj=io.BytesIO(data), mode='r:gz') as src:
++        for entry in src:
++            parts = PurePosixPath(entry.name).parts
++            if not entry.isfile() or len(parts) < 2 or parts[0] != 'package' or '..' in parts:
++                raise ValueError('invalid GitHub token npm entry: ' + entry.name)
++            path = '/'.join(parts[1:])
++            if path in files:
++                raise ValueError('duplicate GitHub token entry: ' + path)
++            files[path] = src.extractfile(entry).read()
++    if not all(files.get(key) for key in REQUIRED):
++        raise ValueError('incomplete GitHub token plugin package')
++    pkg = json.loads(files['package.json'])
++    if (pkg['name'], pkg['version'], pkg['main']) != (NAME, VERSION, 'lib/index.js'):
++        raise ValueError('unexpected GitHub token plugin manifest')
++    return files
