@@ -45,8 +45,9 @@ TARGET_DIR = "opt/dsh-go/plugins"
 OVERLAY = "etc/dsh-app/dsh-web.patch.yml"
 BRIDGE_PREFIX = "opt/dsh-go/dsh-go-bridge"
 ENGINE_DELETION = "opt/dsh/node_modules/@deepseek-ai/dsh-session-persistence-jsonl/lib/dsh-go-deletion.mjs"
+RUNTIME_FIX_DIR = ROOT / "runtime-fix"
 RUNTIME_JSON = "etc/dsh-app/runtime.json"
-PATCH_SUFFIX = "-r44"
+PATCH_SUFFIX = "-r45"
 # Bridge entry points that must come from the patched source tree (the agent
 # backends under lib/agents and lib/vendor/agent-backends are collected too).
 BRIDGE_ENTRY_FILES = (
@@ -200,6 +201,18 @@ def add_plugins(tar_out):
     return counts, size
 
 
+def load_runtime_fix():
+    base = RUNTIME_FIX_DIR
+    if not base.is_dir():
+        return {}
+    out = {}
+    for path in sorted(base.rglob("*")):
+        if not path.is_file():
+            continue
+        out[path.relative_to(base).as_posix()] = path.read_bytes()
+    return out
+
+
 def main(argv):
     args = list(argv[1:])
     positional = []
@@ -224,6 +237,7 @@ def main(argv):
     bridge_sha = bridge_digest(bridge)
     engine_deletion = engine_deletion_file(flavor)
     engine_deletion_sha = hashlib.sha256(engine_deletion).hexdigest()
+    runtime_fix = load_runtime_fix()
     if (list(manifest.get("preinstalledPlugins", [])) == list(PLUGIN_NAMES)
             and manifest.get('reaSha512') == REA_SHA512
             and manifest.get('ranScopeSha512') == ran_scope.SHA512
@@ -257,6 +271,7 @@ def main(argv):
     replaced = set()
     bridge_seen = 0
     engine_replaced = False
+    runtime_replaced = set()
     skipped_prefixes = tuple("%s/%s" % (TARGET_DIR, name) for name in PLUGIN_NAMES) + (REA_DIR,)
 
     try:
@@ -281,6 +296,11 @@ def main(argv):
                     data = (json.dumps(runtime, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
                     member.size = len(data)
                     tar_out.addfile(member, io.BytesIO(data))
+                elif member.name in runtime_fix and member.isfile():
+                    payload = runtime_fix[member.name]
+                    member.size = len(payload)
+                    tar_out.addfile(member, io.BytesIO(payload))
+                    runtime_replaced.add(member.name)
                 elif member.name == ENGINE_DELETION:
                     member.size = len(engine_deletion)
                     tar_out.addfile(member, io.BytesIO(engine_deletion))
@@ -320,6 +340,9 @@ def main(argv):
                 uncompressed += len(payload)
             if not engine_replaced:
                 raise SystemExit("inject-plugins: rootfs is missing %s" % ENGINE_DELETION)
+            missing_runtime = sorted(set(runtime_fix) - runtime_replaced)
+            if missing_runtime:
+                raise SystemExit("inject-plugins: rootfs is missing runtime fix files: %s" % missing_runtime)
             added_counts, added_size = add_plugins(tar_out)
             for key in counts:
                 counts[key] += added_counts[key]
