@@ -1,6 +1,6 @@
 # Builds the patched ARM64 APK without needing a self-hosted runner or the
-# upstream release secrets: upstream v2.3.3 source + the patches in this
-# repo, runtime bundle lifted from the official v2.3.3 APK, Flutter 3.47.7 on
+# upstream release secrets: upstream v2.4.0 source + the patches in this
+# repo, runtime bundle lifted from the official v2.4.0 APK, Flutter 3.47.7 on
 # a hosted runner, then bundletool for a universal signed APK.
 name: Build patched APK
 
@@ -30,8 +30,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.3.3-r41
-  RELEASE_TITLE: 'DSH Go 2.3.3-r41 · 技能管理内置 REA 7.2.0（默认关闭）· ARM64 Root / 无 Root'
+  RELEASE_TAG: v2.4.0-r44
+  RELEASE_TITLE: 'DSH Go 2.4.0-r44 · 同步上游 v2.4.0 · 内置蓝镜与 GitHub 令牌 · ARM64 Root / 无 Root'
 
 jobs:
   apk:
@@ -46,13 +46,11 @@ jobs:
         include:
           # RootAccessGate unlocked for the root variant (0003).
           - variant: root
-            apk_name: dsh-go-2.3.3-arm64-r41-root.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0003-root-gate-unlock.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
+            apk_name: dsh-go-2.4.0-arm64-r44-root.apk
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.3.3-arm64-r41-noroot.apk
-            patches: '0001-reconnect-on-transport-close-codes.patch 0004-group-models-by-vendor.patch 0005-collapsible-vendor-sections.patch 0006-search-models-across-channels.patch 0007-forget-stale-tawcroot-failure.patch 0008-skip-empty-l2s-store-walk.patch 0009-thinking-mode-capsule.patch 0010-prompt-enhance-button.patch 0011-agent-uninstall.patch 0012-archived-force-delete.patch 0013-storage-cleanup.patch 0015-reply-version-tree.patch 0016-audit-log.patch 0017-storage-manager.patch 0018-review-fixes.patch 0019-r26-compile-fixes.patch 0020-workspace-crash-fix.patch 0021-prompt-enhance-agent-preset.patch 0022-prompt-enhance-open-session-preset.patch'
+            apk_name: dsh-go-2.4.0-arm64-r44-noroot.apk
             l10n: 'true'
     steps:
       # persist-credentials stays on: the last step pushes the merged SHA256SUMS
@@ -62,7 +60,7 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Fetch and patch upstream v2.3.3
+      - name: Fetch and patch upstream v2.4.0
         run: |
           set -euo pipefail
           . ./upstream.env
@@ -83,19 +81,24 @@ jobs:
           fi
           mkdir -p upstream
           tar -xzf upstream.tar.gz -C upstream --strip-components=1
-          for name in ${{ matrix.patches }}; do
-            echo "applying $name"
-            ( cd upstream && patch -p1 -i "$GITHUB_WORKSPACE/patches/$name" )
-          done
+          # The v2.4.0 port is a whole-file overlay instead of a patch series:
+          # every file the r9..r43 patches touched was merged onto v2.4.0 by a
+          # three-way merge and shipped verbatim, so nothing has to match hunk
+          # context here. The overlay digest is pinned in upstream.env.
+          curl -fL --retry 5 --retry-delay 3 -o overlay.tar.gz \
+            "https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/download/upstream-source-v2.4.0/r44-overlay.tar.gz"
+          printf '%s  overlay.tar.gz\n' "$PATCH_OVERLAY_SHA256" | sha256sum -c -
+          tar -xzf overlay.tar.gz -C upstream
+          echo "overlay applied: $(tar -tzf overlay.tar.gz | grep -c '[^/]$') files"
 
       # The runtime bundle (proot rootfs + JNI libs) is version-bound to the
-      # app. Taking it from the official 2.3.3 APK guarantees the manifest
+      # app. Taking it from the official 2.4.0 APK guarantees the manifest
       # digests match, without running upstream's runtime build pipeline.
       - name: Extract runtime bundle from the official APK
         run: |
           set -euo pipefail
           curl -fL --retry 5 --retry-delay 3 -o official-arm64.apk \
-            https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/download/upstream-source-v2.3.3/dsh-go-2.3.3-arm64.apk
+            https://github.com/ccch1mneyyy/dsh-Go/releases/download/v2.4.0/dsh-go-2.4.0-arm64.apk
           mkdir -p upstream/runtime/out/arm64-v8a/assets/runtime \
                    upstream/runtime/out/arm64-v8a/jniLibs/arm64-v8a \
                    upstream/runtime/out-tawcroot/jniLibs/arm64-v8a \
@@ -125,11 +128,8 @@ jobs:
           fi
           ( cd upstream && python3 tooling/check_runtime_bundle.py arm64 )
 
-      # The two native plugins ride in the runtime rootfs itself: the files live
-      # under opt/dsh-go/plugins/ and the app overlay inserts them by path, so
-      # they load on every profile (fresh install and upgrade alike) without a
-      # marketplace round trip. Their manifests are pinned to the plugin page
-      # only (no composer capsule / plus-panel entry).
+      # The three native plugins load by absolute path from the runtime rootfs.
+      # Keep Ran Scope's original panel, strip and turn-note declarations.
       - name: Preinstall native plugins into runtime rootfs
         run: |
           set -euo pipefail
@@ -210,8 +210,8 @@ jobs:
           max=3
           until flutter build appbundle --release --flavor arm64 \
               --target-platform android-arm64 \
-              --build-name 2.3.3 --build-number "$build_number" \
-              --dart-define="DSH_APP_VERSION=2.3.3+$build_number"; do
+              --build-name 2.4.0 --build-number "$build_number" \
+              --dart-define="DSH_APP_VERSION=2.4.0+$build_number"; do
             code=$?
             if [ "$attempt" -ge "$max" ]; then
               echo "bundle failed after $attempt attempts (last exit $code)" >&2
@@ -270,6 +270,7 @@ jobs:
           python3 - "${{ matrix.apk_name }}" <<'PY'
           import json, sys, zipfile, tarfile
           sys.path.insert(0, 'scripts')
+          import ran_scope
           from rea_bundle import REA_DIR, REA_SHA512, REQUIRED
           apk = sys.argv[1]
           with zipfile.ZipFile(apk) as z:
@@ -281,16 +282,38 @@ jobs:
               libs = [n for n in names if n.endswith('/libapp.so')]
               assert libs and z.getinfo(libs[0]).file_size > 10_000_000, 'libapp.so missing/too small'
               manifest = json.loads(z.read('assets/runtime/manifest.json'))
-              assert manifest['runtimeVersion'].endswith('-r41') and manifest['reaSha512'] == REA_SHA512
+              assert manifest['runtimeVersion'].endswith('-r44') and manifest['reaSha512'] == REA_SHA512
+              assert manifest['ranScopeVersion'] == ran_scope.VERSION
+              assert manifest['ranScopeSha512'] == ran_scope.SHA512
+              import github_token_bundle
+              assert manifest['githubTokenVersion'] == github_token_bundle.VERSION
+              assert manifest['githubTokenSha512'] == github_token_bundle.SHA512
+              prefix = 'opt/dsh-go/plugins/dsh-ran-scope/'
+              github_prefix = 'opt/dsh-go/plugins/dsh-go-github-token/'
               required = {REA_DIR + '/' + item for item in REQUIRED}
               required.add('opt/dsh-go/plugins/local-skill-manager/lib/rea.mjs')
+              required.update(prefix + item for item in ran_scope.REQUIRED)
+              required.update(github_prefix + item for item in github_token_bundle.REQUIRED)
+              required.add('etc/dsh-app/dsh-web.patch.yml')
               with z.open('assets/runtime/' + manifest['rootfs']) as raw, tarfile.open(fileobj=raw, mode='r|xz') as fs:
                   for member in fs:
                       if member.isfile() and member.size:
+                          if member.name == prefix + 'package.json':
+                              pkg = json.loads(fs.extractfile(member).read())
+                              assert (pkg['name'], pkg['version']) == (ran_scope.NAME, ran_scope.VERSION)
+                              panels = pkg['dshGo']['contributes']['panels']
+                              assert {p['id'] for p in panels} == {'TH-main', 'TH-context', 'TH-settings', 'TH-usage'}
+                          if member.name == github_prefix + 'package.json':
+                              pkg = json.loads(fs.extractfile(member).read())
+                              assert (pkg['name'], pkg['version']) == (github_token_bundle.NAME, github_token_bundle.VERSION)
+                              assert {p['id'] for p in pkg['dshGo']['contributes']['panels']} == {'github'}
+                          if member.name == 'etc/dsh-app/dsh-web.patch.yml':
+                              overlay = fs.extractfile(member).read().decode()
+                              assert overlay.count('name: /' + prefix + 'lib/index.js') == 1
                           required.discard(member.name)
-              assert not required, f'missing REA files: {required}'
+              assert not required, f'missing runtime files: {required}'
               assert manifest.get('preinstalledPlugins') == [
-                  'dsh-go-model-organizer', 'local-skill-manager',
+                  'dsh-go-model-organizer', 'local-skill-manager', 'dsh-ran-scope', 'dsh-go-github-token',
               ], 'preinstalled plugins missing from runtime manifest'
               print(f'APK verified: {len(names)} entries, libapp.so={z.getinfo(libs[0]).file_size}')
           PY
@@ -320,7 +343,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > RELEASE_NOTES.md <<'EOF'
-          DSH Go 2.3.3，基于上游 v2.3.3。同一版两个包，按手机的授权方式选一个装：
+          DSH Go 2.4.0-r44，基于上游 v2.4.0。同一版两个包，按手机的授权方式选一个装：
 
           | 包 | Android Shell 通道 |
           | --- | --- |
@@ -329,6 +352,8 @@ jobs:
 
           两个包内容相同，只差 0003 root 通道：
 
+          - 新增预装「蓝镜 Ran Scope」0.2.3（MIT）：全部功能 → 蓝镜、蓝镜用量、蓝镜上下文、蓝镜设置。保留状态条和回合尾注。已装独立版请先停用，避免重复加载。原项目：https://github.com/ShirasuMizuyuki/dsh-ran-scope
+          - 新增预装「GitHub 令牌」0.4.0（MIT）：对话插件面板里保存个人访问令牌后，`github_api` 工具可供各对话调用 GitHub REST；安装包只含插件程序，不含任何令牌或凭据。原项目：https://github.com/zane-oc/dsh-go-github-token
           - 断连恢复：断网、锁屏、切网后自动重连（0001）
           - 选择模型：厂商分区可折叠、跨渠道搜索模型名与渠道名（0004 + 0005 + 0006）
           - 启动：链接转换做完后不再永久跳过 tawcroot（0007）；空 l2s store 不再遍历整个 rootfs（0008）
@@ -345,7 +370,8 @@ jobs:
           - 操作审计：设置 › 通用 ›「操作审计」记录权限/工具/插件操作，支持分类/结果/时间/关键词筛选与导出；仅存固定元数据，不记对话正文、工具参数或凭据（0016）
           - 存储管理：存储空间清理升级为可勾选管理页，提供存储概览、按修改时间筛选、附件/工作区/技能/插件/备份/审计日志分组与批量清理（0017）
           - 修复：存储空间清理 › 工作区展开时因逐条列出全部嵌套文件导致闪退，现只列顶层文件和目录汇总（0020）
-          - 同步上游 2.3.3（Skydive 后台屏、操控权限、主屏/语音默认、连接状态）
+          - 同步上游 2.4.0（含 v2.3.3 以来的上游更改）
+          - 保留预装蓝镜 Ran Scope 0.2.3 与 GitHub 令牌 0.4.0，APK 中不包含个人凭据
           - 已移除长期记忆插件（dsh-go-memory）
           - 模型管理新增「测试选中」：在编辑模式勾选任意模型（可跨渠道）后只测所选通断
           - 移除「用量与费用」面板及其桥接记录/客户端 API（原 0014）
@@ -363,6 +389,7 @@ jobs:
             gh release upload "$RELEASE_TAG" "${{ matrix.apk_name }}" --clobber
           else
             gh release create "$RELEASE_TAG" "${{ matrix.apk_name }}" \
+              --target "$GITHUB_SHA" \
               --title "$RELEASE_TITLE" \
               --notes-file RELEASE_NOTES.md
           fi
@@ -380,6 +407,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
+          ref: ${{ github.ref_name }}
 
       - uses: actions/download-artifact@v4
         with:
