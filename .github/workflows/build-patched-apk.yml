@@ -30,8 +30,8 @@ env:
   # Both variants publish into this one release: one page, two APKs. The matrix
   # runs serially (max-parallel: 1), so the first variant creates the release and
   # the second uploads its APK into it.
-  RELEASE_TAG: v2.4.0-r45
-  RELEASE_TITLE: 'DSH Go 2.4.0-r45 · 同步上游 v2.4.0 · 修复会话删除与模型渠道 · ARM64 Root / 无 Root'
+  RELEASE_TAG: v2.4.0-r46
+  RELEASE_TITLE: 'DSH Go 2.4.0-r46 · 恢复模型厂商分类 · 修复会话删除与模型渠道 · ARM64 Root / 无 Root'
 
 jobs:
   apk:
@@ -46,11 +46,11 @@ jobs:
         include:
           # RootAccessGate unlocked for the root variant (0003).
           - variant: root
-            apk_name: dsh-go-2.4.0-arm64-r45-root.apk
+            apk_name: dsh-go-2.4.0-arm64-r46-root.apk
             l10n: 'true'
           # Without it: Android Shell keeps Shizuku / self-ADB only.
           - variant: noroot
-            apk_name: dsh-go-2.4.0-arm64-r45-noroot.apk
+            apk_name: dsh-go-2.4.0-arm64-r46-noroot.apk
             l10n: 'true'
     steps:
       # persist-credentials stays on: the last step pushes the merged SHA256SUMS
@@ -86,7 +86,7 @@ jobs:
           # three-way merge and shipped verbatim, so nothing has to match hunk
           # context here. The overlay digest is pinned in upstream.env.
           curl -fL --retry 5 --retry-delay 3 -o overlay.tar.gz \
-            "https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/download/upstream-source-v2.4.0/r44-overlay.tar.gz"
+            "https://github.com/biuini/dsh-go-1.7.0-reconnect-patch/releases/download/upstream-source-v2.4.0/r46-overlay.tar.gz"
           printf '%s  overlay.tar.gz\n' "$PATCH_OVERLAY_SHA256" | sha256sum -c -
           tar -xzf overlay.tar.gz -C upstream
           echo "overlay applied: $(tar -tzf overlay.tar.gz | grep -c '[^/]$') files"
@@ -288,7 +288,7 @@ jobs:
               libs = [n for n in names if n.endswith('/libapp.so')]
               assert libs and z.getinfo(libs[0]).file_size > 10_000_000, 'libapp.so missing/too small'
               manifest = json.loads(z.read('assets/runtime/manifest.json'))
-              assert manifest['runtimeVersion'].endswith('-r45') and manifest['reaSha512'] == REA_SHA512
+              assert manifest['runtimeVersion'].endswith('-r46') and manifest['reaSha512'] == REA_SHA512
               assert manifest['ranScopeVersion'] == ran_scope.VERSION
               assert manifest['ranScopeSha512'] == ran_scope.SHA512
               import github_token_bundle
@@ -349,7 +349,7 @@ jobs:
         run: |
           set -euo pipefail
           cat > RELEASE_NOTES.md <<'EOF'
-          DSH Go 2.4.0-r45，基于上游 v2.4.0。同一版两个包，按手机的授权方式选一个装：
+          DSH Go 2.4.0-r46，基于上游 v2.4.0。同一版两个包，按手机的授权方式选一个装：
 
           | 包 | Android Shell 通道 |
           | --- | --- |
@@ -378,6 +378,7 @@ jobs:
           - 修复：存储空间清理 › 工作区展开时因逐条列出全部嵌套文件导致闪退，现只列顶层文件和目录汇总（0020）
           - 同步上游 2.4.0（含 v2.3.3 以来的上游更改）
           - 修复：补齐 v2.4.0 运行时缺失的删除与配置补丁，永久删除会话与模型渠道读取恢复正常
+          - 恢复：模型选择弹层按厂商分类折叠展示，当前选中模型所在厂商自动展开
           - 保留预装蓝镜 Ran Scope 0.2.3 与 GitHub 令牌 0.4.0，APK 中不包含个人凭据
           - 已移除长期记忆插件（dsh-go-memory）
           - 模型管理新增「测试选中」：在编辑模式勾选任意模型（可跨渠道）后只测所选通断
